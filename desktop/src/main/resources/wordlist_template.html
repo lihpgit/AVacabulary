@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单词速览</title>
+<style>
+:root {
+  --bg: #fafaf7; --fg: #1b1b1b; --sub: #6b6b66; --line: #e6e6df; --bar: rgba(250,250,247,.92);
+  --accent: #2f6fed; --hover: #eef3ff; --open: #f3f7ff;
+  --cols: __COLUMNS__;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16171a; --fg: #ececec; --sub: #9a9aa3; --line: #2a2c31; --bar: rgba(22,23,26,.92);
+          --accent: #7aa2ff; --hover: #1f2430; --open: #1b2030; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+
+#bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: 10px 16px; background: var(--bar); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line); }
+#bar h1 { font-size: 16px; margin: 0; font-weight: 700; }
+#bar .count { color: var(--sub); font-size: 13px; }
+#bar .sp { flex: 1; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+#bar .seg button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--fg); }
+#bar .seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.seg small { opacity: .7; margin-left: 4px; }
+#empty { padding: 48px; text-align: center; color: var(--sub); }
+#toggleAll { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--fg); }
+#toggleAll:hover { background: var(--hover); }
+
+#list { padding: 0 30px 40vh 8px; }
+#az { position: fixed; right: 2px; top: var(--bar-h, 90px); bottom: 4px; width: 26px; z-index: 9;
+  display: flex; flex-direction: column; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+#az span { flex: 0 1 22px; min-height: 0; display: grid; place-items: center; font-size: 14px; font-weight: 700;
+  color: var(--accent); cursor: pointer; }
+#az span.off { color: var(--sub); opacity: .35; }
+#bar button.tool { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--fg); }
+#bar button.tool[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+#bar button.tool:disabled { opacity: .4; cursor: default; }
+.row { scroll-margin-top: var(--bar-h, 48px); border-bottom: 1px solid var(--line); }
+.words, .trans { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+
+.wcell { display: flex; align-items: center; justify-content: space-between; gap: 4px; container-type: inline-size;
+  padding: 10px 8px 4px; cursor: pointer; min-width: 0; user-select: none; -webkit-user-select: none; }
+.wcell:hover { background: var(--hover); }
+.wcell.open { background: var(--open); }
+.w { --ws: clamp(24px, 2.7vw, 46px); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; min-width: 0;
+  /* --n 是最长单段的估算宽度（em）；放不下时按格宽缩小，56px 留给斩按钮和间距 */
+  font-size: max(13px, min(var(--ws), calc((100cqw - 56px) / var(--n, 6)))); }
+.zan { flex: none; font: inherit; font-size: 15px; line-height: 1; padding: 6px 8px; border-radius: 5px; cursor: pointer;
+  border: 1px solid #e5484d; background: transparent; color: #e5484d; }
+.zan.done { border-color: var(--line); color: var(--sub); text-decoration: line-through; }
+.wcell.moved .w { opacity: .35; }
+.trans { display: none; }
+.row.has-open .trans, body.show-all .trans { display: grid; }
+.tcell { padding: 2px 8px 10px; font-size: clamp(13px, 1.3vw, 18px); color: var(--sub);
+  line-height: 1.4; overflow-wrap: anywhere; visibility: hidden; min-width: 0; }
+.tcell.open, body.show-all .tcell { visibility: visible; }
+.tcell .ph { display: block; font-size: .9em; opacity: .8; }
+.tcell .sense + .sense { display: block; margin-top: 6px; }
+.tcell .sense { display: block; }
+[hidden] { display: none !important; }
+#story { max-width: 1500px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 64px) 40vh; font-size: clamp(22px, 2vw, 32px); line-height: 1.85; }
+#story h2 { font-size: 1.25em; margin: 1.4em 0 .6em; }
+#story p { margin: 0 0 1.1em; }
+#story .zh { display: none; margin-top: -.7em; font-size: .72em; line-height: 1.7; color: var(--sub); }
+body.show-all #story .zh { display: block; }
+#trFab { position: fixed; right: 28px; bottom: 28px; z-index: 15; font: inherit; font-size: 16px; padding: 12px 20px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--bar); backdrop-filter: blur(8px); color: var(--fg);
+  box-shadow: 0 4px 18px rgba(0,0,0,.25); opacity: .5; cursor: pointer; transition: opacity .15s; }
+#trFab:hover { opacity: 1; }
+.tw { font-weight: 800; color: var(--accent); cursor: pointer; border-bottom: 2px solid transparent; }
+.tw:hover { border-bottom-color: var(--accent); }
+.lw { cursor: pointer; }
+.lw:hover { border-bottom: 1px dashed var(--sub); }
+#pop { position: fixed; z-index: 20; max-width: min(360px, 90vw); padding: 10px 14px; border-radius: 10px;
+  background: var(--fg); color: var(--bg); font-size: 15px; line-height: 1.5; box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+#pop b { font-size: 1.15em; margin-right: 8px; }
+#pop .sense + .sense { margin-top: 6px; }
+#pop .sense, #pop .ph { display: block; }
+#pop .ph { opacity: .7; }
+/* 窄窗口：列数不变，缩字号与按钮，避免普通单词被拦腰断开 */
+@media (max-width: 1000px) {
+  .w { --ws: clamp(17px, 2.4vw, 24px); }
+  .zan { font-size: 12px; padding: 4px 4px; }
+  .wcell { padding-left: 6px; padding-right: 2px; }
+}
+</style>
+</head>
+<body>
+<div id="bar">
+  <h1>单词速览</h1>
+  <div class="seg" id="states" role="group" aria-label="状态"></div>
+  <div class="seg" id="books" role="group" aria-label="词书"></div>
+  <span class="sp"></span>
+  <button id="storyBtn" class="tool" type="button" aria-pressed="false" hidden>阅读故事</button>
+  <button id="hoverBtn" class="tool" type="button" aria-pressed="false">悬停朗读：关</button>
+  <button id="exportBtn" class="tool" type="button">导出改动</button>
+  <button id="toggleAll" type="button">显示全部翻译</button>
+</div>
+<article id="story" hidden></article>
+<div id="pop" hidden></div>
+<button id="trFab" type="button" hidden>显示翻译</button>
+<div id="list"></div>
+<nav id="az" aria-label="字母索引"></nav>
+
+<script>
+const WORDS = /*__WORDS__*/[];
+const BOOKS = /*__BOOKS__*/[];
+const COLS = __COLUMNS__;
+const FLOOR = /*__FLOOR__*/{};
+const STORIES = /*__STORIES__*/[];
+const STATES = [["unmastered", "未斩"], ["mastered", "已斩"]];
+const CHANGES_KEY = "wordlist_changes";
+const ALL_KEY = "wordlist_showall";
+const VIEW_KEY = "wordlist_view";
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+
+const listEl = document.getElementById("list");
+const barEl = document.getElementById("bar");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ── 当前视图：状态 × 词书（book = -1 表示全部）──
+const view = { state: "unmastered", book: -1 };
+try {
+  const v = JSON.parse(store.get(VIEW_KEY));
+  if (v && STATES.some(s => s[0] === v.state)) view.state = v.state;
+  if (v && Number.isInteger(v.book) && v.book >= -1 && v.book < BOOKS.length) view.book = v.book;
+} catch (e) {}
+const posKey = () => "wordlist_pos_" + view.state + "_" + (view.book < 0 ? "all" : BOOKS[view.book]);
+
+// ── 网页里点过的斩：{ topicId: {v: 是否已斩, t: 点击时间, x: 是否导出过} }，已作废的丢弃 ──
+let changes = {};
+try { changes = JSON.parse(store.get(CHANGES_KEY)) || {}; } catch (e) {}
+const baseMastered = it => it.s === "mastered";
+for (const id of Object.keys(changes)) if (!(changes[id].t > (FLOOR[id] || 0))) delete changes[id];
+const isMastered = it => changes[it.id] ? changes[it.id].v : baseMastered(it);
+const stateOf = it => isMastered(it) ? "mastered" : "unmastered";
+const zanHtml = it => '<button class="zan' + (isMastered(it) ? " done" : "") + '" type="button" title="' +
+  (isMastered(it) ? "取消斩" : "斩") + '">斩</button>';
+
+// ── 渲染：一行 = .row > (.words + .trans) ──
+const openIds = new Set();     // 点开过翻译的词，切换视图后仍保留
+let shown = [];                // 当前视图的单词
+const cellsById = new Map();   // id -> {wc, tc, row}
+let rowEls = [];
+
+// 同一拼写（忽略大小写）的多个词条并成一格，释义依次列出
+const keyOf = it => it.w.toLowerCase();
+function group(items) {
+  const m = new Map();
+  for (const it of items) {
+    const g = m.get(keyOf(it));
+    if (g) g.list.push(it); else m.set(keyOf(it), { id: it.id, w: it.w, au: it.au, list: [it] });
+  }
+  return [...m.values()];
+}
+const inView = (it, state, book) => stateOf(it) === state && (book < 0 || it.b === book);
+const emWidth = w => Math.max(...w.split(/[\s-]+/).map(part => [...part].reduce((n, c) =>
+  n + (/[mwMW]/.test(c) ? .95 : /[ijlIftr.'’()]/.test(c) ? .4 : /[A-Z]/.test(c) ? .75 : .62), 0))) + .3;
+const senseHtml = it => '<span class="sense">' + (it.a ? '<span class="ph">' + esc(it.a) + '</span>' : "") + esc(it.m) + '</span>';
+
+function renderBar() {
+  const count = (state, book) => new Set(WORDS.filter(w => inView(w, state, book)).map(keyOf)).size;
+  const btn = (attr, val, label, n, on) => '<button type="button" ' + attr + '="' + val + '" aria-pressed="' + on + '">' +
+    esc(label) + '<small>' + n + '</small></button>';
+  document.getElementById("states").innerHTML = STATES.map(([k, label]) =>
+    btn("data-state", k, label, count(k, view.book), view.state === k)).join("");
+  document.getElementById("books").innerHTML = ["全部", ...BOOKS].map((label, i) =>
+    btn("data-book", i - 1, label, count(view.state, i - 1), view.book === i - 1)).join("");
+}
+
+function render() {
+  renderBar();
+  shown = group(WORDS.filter(w => inView(w, view.state, view.book)));
+  cellsById.clear(); rowEls = []; listEl.textContent = "";
+  renderExport();
+  renderIndex();
+  renderStory();
+  if (!shown.length) { listEl.innerHTML = '<div id="empty">这个分类下没有单词</div>'; return; }
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < shown.length; i += COLS) {
+    const row = document.createElement("div");
+    row.className = "row";
+    const ws = document.createElement("div"); ws.className = "words";
+    const ts = document.createElement("div"); ts.className = "trans";
+    for (let j = i; j < Math.min(i + COLS, shown.length); j++) {
+      const it = shown[j];
+      const open = openIds.has(it.id);
+      const wc = document.createElement("div");
+      wc.className = open ? "wcell open" : "wcell"; wc.dataset.id = it.id;
+      wc.innerHTML = '<span class="w" style="--n:' + emWidth(it.w).toFixed(2) + '">' + esc(it.w) + '</span>' +
+        zanHtml(it.list[0]);
+      const tc = document.createElement("div");
+      tc.className = open ? "tcell open" : "tcell";
+      tc.innerHTML = it.list.map(senseHtml).join("");
+      if (open) row.classList.add("has-open");
+      ws.appendChild(wc); ts.appendChild(tc);
+      cellsById.set(it.id, { wc, tc, row, g: it });
+    }
+    row.appendChild(ws); row.appendChild(ts);
+    row._first = shown[i];
+    frag.appendChild(row); rowEls.push(row);
+  }
+  listEl.appendChild(frag);
+}
+
+// ── 交互 ──
+let player = null;
+
+function speak(text) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+let playSeq = 0;
+function play(it) {
+  const seq = ++playSeq;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (!it.au) { if (player) player.pause(); return speak(it.w); }
+  if (!player) player = new Audio();
+  player.pause();
+  let spoken = false;
+  const fallback = () => { if (seq === playSeq && !spoken) { spoken = true; speak(it.w); } };
+  player.onerror = fallback;
+  player.src = it.au;
+  const p = player.play();
+  if (p && p.catch) p.catch(fallback);
+}
+
+listEl.addEventListener("click", e => {
+  const wc = e.target.closest(".wcell");
+  if (!wc) return;
+  const id = Number(wc.dataset.id);
+  if (e.target.closest(".zan")) {            // 斩 / 取消斩：不切换释义
+    e.stopPropagation();
+    toggleZan(cellsById.get(id).g, wc);
+    return;
+  }
+  const c = cellsById.get(id);
+  const open = !wc.classList.contains("open");
+  wc.classList.toggle("open", open);
+  if (open) openIds.add(id); else openIds.delete(id);
+  c.tc.classList.toggle("open", open);
+  c.row.classList.toggle("has-open", !!c.row.querySelector(".wcell.open"));
+});
+
+// ── 斩：单词留在原位变灰，切换分类或重新打开后才移走 ──
+function toggleZan(g, wc) {
+  const v = !isMastered(g.list[0]);
+  for (const it of g.list) {
+    // 没导出过的撤回直接删掉；导出过的要留一条更新的记录，好覆盖旧文件
+    if (v === baseMastered(it) && !(changes[it.id] && changes[it.id].x)) delete changes[it.id];
+    else changes[it.id] = { v: v, t: Date.now(), x: !!(changes[it.id] && changes[it.id].x) };
+  }
+  store.set(CHANGES_KEY, JSON.stringify(changes));
+  wc.querySelector(".zan").outerHTML = zanHtml(g.list[0]);
+  wc.classList.toggle("moved", stateOf(g.list[0]) !== view.state);
+  renderBar();
+  renderExport();
+  clearTimeout(hoverTimer);                   // 点击已经读过，悬停计时不再重复读
+  play(g);
+}
+
+const exportBtn = document.getElementById("exportBtn");
+function renderExport() {
+  const n = Object.keys(changes).length;
+  exportBtn.textContent = n ? "导出改动 (" + n + ")" : "导出改动";
+  exportBtn.disabled = !n;
+}
+exportBtn.addEventListener("click", () => {
+  for (const id in changes) changes[id].x = true;
+  store.set(CHANGES_KEY, JSON.stringify(changes));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ changes: changes })], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "wordlist-changes-" + Date.now() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// ── 悬停朗读：浏览器要求先有一次点击才允许出声，所以每次打开默认关 ──
+const HOVER_MS = 900;
+const SILENCE = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
+const hoverBtn = document.getElementById("hoverBtn");
+let hoverOn = false, hoverCell = null, hoverTimer = null;
+hoverBtn.addEventListener("click", () => {
+  hoverOn = !hoverOn;
+  hoverBtn.setAttribute("aria-pressed", hoverOn);
+  hoverBtn.textContent = "悬停朗读：" + (hoverOn ? "开" : "关");
+  clearTimeout(hoverTimer);
+  if (hoverOn) {                              // 在点击手势里解锁播放
+    if (!player) player = new Audio();
+    playSeq++;
+    player.onerror = null;
+    player.src = SILENCE;
+    const p = player.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+});
+function hoverTo(cell) {
+  if (cell === hoverCell) return;             // 在同一格内移动不重复播
+  hoverCell = cell;
+  clearTimeout(hoverTimer);
+  if (cell && hoverOn) hoverTimer = setTimeout(() => play(cell.dataset.k ? wordByKey().get(cell.dataset.k) : cellsById.get(Number(cell.dataset.id)).g), HOVER_MS);
+}
+listEl.addEventListener("mouseover", e => hoverTo(e.target.closest(".wcell")));
+listEl.addEventListener("mouseleave", () => hoverTo(null));
+
+// ── 故事：当前「词书 + 状态」有故事时显示按钮；目标词悬停朗读，点击弹出释义 3 秒 ──
+const storyEl = document.getElementById("story");
+const storyBtn = document.getElementById("storyBtn");
+const popEl = document.getElementById("pop");
+let storyOpen = false, popTimer = null, wordMap = null;
+const wordByKey = () => wordMap || (wordMap = new Map(group(WORDS).map(g => [keyOf(g), g])));
+const storyOf = () => STORIES.find(s => view.book >= 0 && s.book === BOOKS[view.book] && s.state === view.state);
+
+// 把文章里的词还原成词库里的原形；查不到返回 null
+const IRREGULAR = { was: "be", were: "be", been: "be", is: "be", are: "be", am: "be", had: "have", has: "have", did: "do", does: "do", done: "do",
+  went: "go", gone: "go", said: "say", saw: "see", seen: "see", took: "take", taken: "take", gave: "give", given: "give", made: "make",
+  came: "come", knew: "know", known: "know", felt: "feel", held: "hold", told: "tell", thought: "think", got: "get", left: "leave",
+  kept: "keep", let: "let", lay: "lie", lain: "lie", sat: "sit", stood: "stand", ran: "run", ate: "eat", eaten: "eat", built: "build",
+  sent: "send", spent: "spend", met: "meet", woke: "wake", wore: "wear", worn: "wear", began: "begin", begun: "begin", became: "become",
+  found: "find", heard: "hear", meant: "mean", lent: "lend", swept: "sweep", shot: "shoot", flew: "fly", burned: "burn", burnt: "burn",
+  led: "lead", lost: "lose", paid: "pay", put: "put", read: "read", rode: "ride", sold: "sell", spoke: "speak", taught: "teach",
+  understood: "understand", won: "win", wrote: "write", written: "write", fell: "fall", drew: "draw", drawn: "draw", grew: "grow",
+  brought: "bring", bought: "buy", caught: "catch", chose: "choose", drank: "drink", drove: "drive", forgot: "forget", forgotten: "forget",
+  hid: "hide", slept: "sleep", threw: "throw", men: "man", women: "woman", children: "child", feet: "foot", teeth: "tooth", people: "person",
+  lying: "lie", lit: "light", undid: "undo", better: "good", best: "good", worse: "bad", worst: "bad", halves: "half", leaves: "leaf", lives: "life", knives: "knife", shelves: "shelf" };
+const NO_STEM = new Set(["does", "news", "evening", "morning", "during", "nothing", "something", "anything", "everything", "others", "its", "red", "bed"]);
+function lemmaOf(word) {
+  const has = k => wordByKey().has(k);
+  let w = word.toLowerCase();
+  if (has(w)) return w;
+  if (w.endsWith("'s")) { w = w.slice(0, -2); if (has(w)) return w; }
+  if (IRREGULAR[w] && has(IRREGULAR[w])) return IRREGULAR[w];
+  if (NO_STEM.has(w) || w.includes("'")) return null;
+  const tries = [];
+  const stem = (suffix, adds) => { if (w.endsWith(suffix)) { const b = w.slice(0, -suffix.length);
+    if (b.length >= (suffix[0] === "i" ? 2 : 3)) for (const a of adds) tries.push(b + a);
+    if (b.length >= 4 && b[b.length - 1] === b[b.length - 2]) tries.push(b.slice(0, -1)); } };   // stopped -> stop
+  stem("ies", ["y"]); stem("ied", ["y"]); stem("s", [""]); stem("es", [""]);
+  stem("ed", ["e", ""]); stem("ing", ["e", ""]); stem("er", ["", "e"]); stem("est", ["", "e"]); stem("ly", [""]);
+  return tries.find(has) || null;
+}
+
+function renderStory() {
+  const s = storyOf();
+  if (!s) storyOpen = false;
+  storyBtn.hidden = !s;
+  storyBtn.setAttribute("aria-pressed", storyOpen);
+  storyBtn.textContent = storyOpen ? "返回单词" : "阅读故事";
+  storyEl.hidden = !storyOpen;
+  listEl.hidden = storyOpen;
+  azEl.hidden = storyOpen;
+  document.getElementById("trFab").hidden = !storyOpen;
+  hidePop();
+  if (!storyOpen) { storyEl.textContent = ""; return; }
+  // 目标词（**word** / **变形|原形**）高亮；其余单词能在词库里查到的也可朗读、看释义
+  const mark = text => {
+    const re = /\*\*([^*|]+)(?:\|([^*]+))?\*\*|[A-Za-z]+(?:'[A-Za-z]+)?/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(text))) {
+      out += esc(text.slice(last, m.index));
+      last = m.index + m[0].length;
+      const target = m[1] !== undefined;
+      const shown = target ? m[1] : m[0];
+      const k = target ? (m[2] || m[1]).toLowerCase() : lemmaOf(m[0]);
+      out += k && wordByKey().has(k)
+        ? '<span class="' + (target ? "tw" : "lw") + '" data-k="' + esc(k) + '">' + esc(shown) + '</span>' : esc(shown);
+    }
+    return out + esc(text.slice(last));
+  };
+  storyEl.innerHTML = s.chapters.map(c => '<h2>' + esc(c.title) + '</h2>' +
+    c.paras.map((p, i) => {
+      const zh = c.zh && c.zh[i];
+      return '<p>' + mark(p) + '</p>' +
+        (zh ? '<p class="zh">' + esc(zh) + '</p>' : "");
+    }).join("")).join("");
+}
+storyBtn.addEventListener("click", () => {
+  if (!storyOpen) savePos();                  // 记下单词列表的位置
+  storyOpen = !storyOpen;
+  renderStory();
+  if (storyOpen) window.scrollTo(0, 0); else restoreView();
+});
+
+function hidePop() { clearTimeout(popTimer); popEl.hidden = true; }
+function showPop(el) {
+  const g = wordByKey().get(el.dataset.k);
+  popEl.innerHTML = '<b>' + esc(g.w) + '</b>' + g.list.map(senseHtml).join("");
+  popEl.hidden = false;
+  const r = el.getBoundingClientRect(), pw = popEl.offsetWidth, ph = popEl.offsetHeight;
+  popEl.style.left = Math.max(8, Math.min(r.left, innerWidth - pw - 8)) + "px";
+  popEl.style.top = (r.bottom + ph + 12 > innerHeight ? r.top - ph - 8 : r.bottom + 8) + "px";
+  clearTimeout(popTimer);
+  popTimer = setTimeout(hidePop, 3000);
+}
+storyEl.addEventListener("click", e => {
+  const el = e.target.closest(".tw, .lw");
+  if (el) showPop(el);
+});
+storyEl.addEventListener("mouseover", e => hoverTo(e.target.closest(".tw, .lw")));
+storyEl.addEventListener("mouseleave", () => hoverTo(null));
+window.addEventListener("scroll", hidePop, { passive: true });
+
+// ── A–Z 索引 ──
+const azEl = document.getElementById("az");
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#";
+const letterOf = w => /^[a-z]/i.test(w) ? w[0].toUpperCase() : "#";
+let firstByLetter = new Map();
+function renderIndex() {
+  firstByLetter = new Map();
+  for (const it of shown) if (!firstByLetter.has(letterOf(it.w))) firstByLetter.set(letterOf(it.w), it.id);
+  azEl.innerHTML = [...LETTERS].map(l => '<span data-l="' + l + '"' + (firstByLetter.has(l) ? "" : ' class="off"') + '>' + l + '</span>').join("");
+}
+function jumpTo(l) {
+  const c = cellsById.get(firstByLetter.get(l));
+  if (c) c.row.scrollIntoView({ block: "start" });
+}
+function jumpAt(e) {
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  if (el && el.dataset.l) jumpTo(el.dataset.l);
+}
+azEl.addEventListener("pointerdown", e => { azEl.setPointerCapture(e.pointerId); jumpAt(e); });
+azEl.addEventListener("pointermove", e => { if (azEl.hasPointerCapture(e.pointerId)) jumpAt(e); });
+
+const toggleBtn = document.getElementById("toggleAll");
+function setShowAll(on, persist) {
+  document.body.classList.toggle("show-all", on);
+  toggleBtn.textContent = on ? "隐藏全部翻译" : "显示全部翻译";
+  document.getElementById("trFab").textContent = on ? "隐藏翻译" : "显示翻译";
+  if (persist) store.set(ALL_KEY, on ? "1" : "0");
+}
+const toggleAll = () => {
+  const anchor = currentAnchor();             // 切换会改变行高，保持当前行不动
+  const para = storyOpen ? [...storyEl.querySelectorAll("p:not(.zh)")].find(p => p.getBoundingClientRect().bottom > barH()) : null;
+  const y0 = para && para.getBoundingClientRect().top;
+  setShowAll(!document.body.classList.contains("show-all"), true);
+  if (anchor) restore(anchor);
+  if (para) window.scrollBy(0, para.getBoundingClientRect().top - y0);
+};
+toggleBtn.addEventListener("click", toggleAll);
+document.getElementById("trFab").addEventListener("click", toggleAll);
+
+// 鼠标点按钮不让它拿焦点，否则按空格会再触发一次按钮而不是翻页
+document.addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
+
+// ── 阅读位置 ──
+function barH() { return barEl.getBoundingClientRect().height; }
+function currentAnchor() {
+  const top = barH();
+  for (const row of rowEls) {
+    const r = row.getBoundingClientRect();
+    if (r.bottom > top + 1) return { id: row._first.id, w: row._first.w, off: Math.round(r.top - top) };
+  }
+  return null;
+}
+function savePos() {
+  const a = currentAnchor();
+  if (a) store.set(posKey(), JSON.stringify(a));
+}
+function restore(a) {
+  let c = cellsById.get(a.id);
+  if (!c) {                                   // 词已不在列表：退化到第一个 w >= 已存 w
+    const key = String(a.w || "").toLowerCase();
+    const hit = shown.find(x => x.w.toLowerCase() >= key);
+    c = hit ? cellsById.get(hit.id) : null;
+    a = { off: 0 };
+  }
+  if (!c) return;
+  c.row.scrollIntoView({ block: "start" });
+  if (a.off) window.scrollBy(0, -a.off);
+}
+
+let timer = null;
+window.addEventListener("scroll", () => {
+  if (timer) return;
+  timer = setTimeout(() => { timer = null; savePos(); }, 300);
+}, { passive: true });
+window.addEventListener("pagehide", savePos);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") savePos(); });
+
+// ── 切换状态 / 词书 ──
+function syncBarH() { document.documentElement.style.setProperty("--bar-h", barH() + "px"); }
+function restoreView() {
+  window.scrollTo(0, 0);
+  try {
+    const a = JSON.parse(store.get(posKey()));
+    if (a) restore(a);
+  } catch (e) {}
+}
+barEl.addEventListener("click", e => {
+  const b = e.target.closest(".seg button");
+  if (!b) return;
+  savePos();                                  // 先记下旧视图的位置
+  if (b.dataset.state) view.state = b.dataset.state; else view.book = Number(b.dataset.book);
+  store.set(VIEW_KEY, JSON.stringify(view));
+  render(); syncBarH(); restoreView();
+});
+window.addEventListener("resize", syncBarH);
+
+// ── 启动 ──
+if (store.get(ALL_KEY) === "1") setShowAll(true, false);
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+render();
+syncBarH();
+requestAnimationFrame(restoreView);
+</script>
+</body>
+</html>

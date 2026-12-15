@@ -38,3 +38,15 @@ tasks.withType<JavaExec>().configureEach {
     systemProperty("vocab.assets", rootProject.projectDir.resolve("app/src/main/assets/baicizhan").absolutePath)
     systemProperty("vocab.data", rootProject.projectDir.resolve("mac_data").absolutePath)
 }
+
+// 导出单词速览 HTML：./gradlew :desktop:exportHtml [-Pcolumns=5] [-PchangesDir=路径]
+tasks.register<JavaExec>("exportHtml") {
+    group = "application"
+    description = "导出单词速览离线 HTML 到 mac_data/wordlist/"
+    mainClass.set("com.example.testapplication.desktop.HtmlExporterKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    val c = providers.gradleProperty("columns").orElse("5").get()
+    args("--columns=$c", "--changesDir=" + providers.gradleProperty("changesDir").orElse("").get())
+    // 测试用：-PdataDir=某目录，读写该目录而不是 mac_data/
+    providers.gradleProperty("dataDir").orNull?.let { systemProperty("vocab.data", it) }
+}

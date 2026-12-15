@@ -248,6 +248,7 @@ Compose Multiplatform 桌面版，只做**语境猜词**（无列表/闪卡）�
 | `DesktopAudio.kt` | `afplay` 播放 + `afconvert` 解码；每段前拼 250ms 静音防「吞头」 |
 | `DesktopPrefs.kt` | 单 JSON 文件 `mac_data/prefs.json` 持久化 |
 | `SyncJson.kt` | 与 Android `exportProgress/importProgress` 对齐（`overrides` + `notRecognized` 互通） |
+| `HtmlExporter.kt` | `./gradlew :desktop:exportHtml`：导出单词速览离线 HTML + 音频到 `mac_data/wordlist/`；模板 `src/main/resources/wordlist_template.html`；页面内切换未斩/已斩与词书、悬停朗读、斩、A–Z；音频在 `html_audio/`；生成前合并 `~/Downloads/wordlist-changes*.json` 进 `prefs.json`（按词记录在 `mac_data/html_sync.json`）；故事正文在 `resources/wordlist_stories.json`（`**word**` / `**变形|原形**` 标注目标词）；参数 `-Pcolumns`/`-PchangesDir` |
 
 **与 Android 的对应：**
 - 过滤视图用 `Int filterMode`（`FILTER_UNMASTERED`/`FILTER_MASTERED`/`FILTER_UNKNOWN` = 0/1/2），顶栏 3 选项下拉；旧 `filter_mode=3` 经 `normalizeFilterMode` 归一化为 2。

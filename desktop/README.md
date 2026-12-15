@@ -133,6 +133,43 @@ JSON 格式与 Android 版完全一致，可在手机和 Mac 之间互相导入�
 
 ---
 
+## 导出单词速览 HTML
+
+把全部词书的单词（去重）导出成一个可离线打开的页面。
+
+```bash
+./gradlew :desktop:exportHtml               # 默认每行 5 个
+./gradlew :desktop:exportHtml -Pcolumns=4
+./gradlew :desktop:exportHtml -PchangesDir=/某目录   # 网页改动文件不在 ~/Downloads 时
+```
+
+产物在 `mac_data/wordlist/`：`index.html` + `html_audio/`（专供该页面的音频，从 zpk 抽出，全部单词约 200MB，重复生成是增量的）。
+
+**页面操作**
+
+- 顶部切换**未斩 / 已斩**和**词书**（每个词条只归属优先级最高的那本）。同一拼写的多个词条合成一格，释义依次列出。「不认识」不单列，按斩的状态归类。
+- 点单词看释义；「显示全部翻译」一键全开。
+- 点「悬停朗读」开启后，鼠标停在单词上约 1 秒自动读一次，移开再回来会再读。浏览器要求先有一次点击才能出声，所以每次打开默认关闭。
+- 每个单词右侧的「斩」：红色 = 未斩，灰色划线 = 已斩。点后单词留在原位变灰，切换分类或重新打开后才移走，再点一次可撤回。
+- 右侧 A–Z 条可点击或拖动跳转。
+- **阅读故事**：某个「词书 + 状态」有配套故事时（目前是中考 + 未斩），顶部出现「阅读故事」按钮。故事里的目标词高亮，其余能在词库里查到的词也可操作：悬停朗读（需先开「悬停朗读」），点击弹出释义 3 秒。右下角的半透明悬浮按钮一键显示 / 隐藏全部段落的中文翻译。故事正文在 `desktop/src/main/resources/wordlist_stories.json`，目标词写成 `**word**`，变形写成 `**insisted|insist**`；生成时会核对标注的词是否都在词库里。
+- 阅读位置按「状态 + 词书」分别记在 `localStorage`。个别环境下 `file://` 的 `localStorage` 不可用，可在产物目录运行 `python3 -m http.server` 后打开 `http://127.0.0.1:8000/index.html`。
+
+**把网页里的斩同步回来**
+
+1. 网页点「导出改动」，下载 `wordlist-changes-*.json`（默认进 `~/Downloads`）。
+2. 退出 Mac 版应用（开着的话会覆盖改动），再运行 `./gradlew :desktop:exportHtml`。
+
+导出器只修改点过斩的词（并移出「不认识」），改前备份 `mac_data/prefs.json.bak`。同步记录在 `mac_data/html_sync.json`（按词记录，请勿删除，删了旧导出文件会重新生效）：
+
+- 合并过的点击不会重复生效；多个浏览器各自导出互不影响。
+- 点了没导出、之后该词在 Mac 版（或手机导入）里改过并重新生成过页面，以那边为准。
+- 导出后又撤回的，要再导出一次，撤回才会生效。
+
+要同步到手机，再用 Mac 版导出进度、手机导入。反过来，手机上的进度要先导入 Mac 版再生成页面。
+
+---
+
 ## 常见问题
 
 - **启动报找不到词库**：确认在**仓库根目录**运行，且 `app/src/main/assets/baicizhan/` 存在。
@@ -146,4 +183,4 @@ JSON 格式与 Android 版完全一致，可在手机和 Mac 之间互相导入�
 | 模块 | 说明 |
 |------|------|
 | `core/` | Android 与桌面共享的纯 JVM 代码（`Word`、`WordBook`、`ZpakParser`、`ZpkMeta`） |
-| `desktop/` | Compose Desktop 应用：`App`（普通窗口）、`DockedBar`（贴底条）、`GuessState`（状态与逻辑）、`DesktopRepository`（JDBC 读库 + zpk 缓存）、`DesktopAudio`（afplay 播放）、`DesktopPrefs`（JSON 持久化）、`SyncJson`（进度互通） |
+| `desktop/` | Compose Desktop 应用：`App`（普通窗口）、`DockedBar`（贴底条）、`GuessState`（状态与逻辑）、`DesktopRepository`（JDBC 读库 + zpk 缓存）、`DesktopAudio`（afplay 播放）、`DesktopPrefs`（JSON 持久化）、`SyncJson`（进度互通）、`HtmlExporter`（导出单词速览 HTML） |
