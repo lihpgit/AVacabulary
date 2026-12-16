@@ -72,6 +72,10 @@ body { font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue
 #story p { margin: 0 0 1.1em; }
 #story .zh { display: none; margin-top: -.7em; font-size: .72em; line-height: 1.7; color: var(--sub); }
 body.show-all #story .zh { display: block; }
+#story p.playing { background: var(--open); box-shadow: 0 0 0 10px var(--open); border-radius: 4px; }
+.pa { font: inherit; font-size: .5em; width: 2.2em; height: 2.2em; margin-right: .7em; padding: 0; vertical-align: .25em;
+  border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--sub); cursor: pointer; }
+.pa:hover, p.playing .pa { border-color: var(--accent); color: var(--accent); }
 #trFab { position: fixed; right: 28px; bottom: 28px; z-index: 15; font: inherit; font-size: 16px; padding: 12px 20px;
   border-radius: 999px; border: 1px solid var(--line); background: var(--bar); backdrop-filter: blur(8px); color: var(--fg);
   box-shadow: 0 4px 18px rgba(0,0,0,.25); opacity: .5; cursor: pointer; transition: opacity .15s; }
@@ -316,7 +320,7 @@ function hoverTo(cell) {
   if (cell === hoverCell) return;             // 在同一格内移动不重复播
   hoverCell = cell;
   clearTimeout(hoverTimer);
-  if (cell && hoverOn) hoverTimer = setTimeout(() => play(cell.dataset.k ? wordByKey().get(cell.dataset.k) : cellsById.get(Number(cell.dataset.id)).g), HOVER_MS);
+  if (cell && hoverOn && !paraBusy()) hoverTimer = setTimeout(() => play(cell.dataset.k ? wordByKey().get(cell.dataset.k) : cellsById.get(Number(cell.dataset.id)).g), HOVER_MS);
 }
 listEl.addEventListener("mouseover", e => hoverTo(e.target.closest(".wcell")));
 listEl.addEventListener("mouseleave", () => hoverTo(null));
@@ -369,6 +373,7 @@ function renderStory() {
   azEl.hidden = storyOpen;
   document.getElementById("trFab").hidden = !storyOpen;
   hidePop();
+  stopPara();
   if (!storyOpen) { storyEl.textContent = ""; return; }
   // 目标词（**word** / **变形|原形**）高亮；其余单词能在词库里查到的也可朗读、看释义
   const mark = text => {
@@ -388,10 +393,50 @@ function renderStory() {
   storyEl.innerHTML = s.chapters.map(c => '<h2>' + esc(c.title) + '</h2>' +
     c.paras.map((p, i) => {
       const zh = c.zh && c.zh[i];
-      return '<p>' + mark(p) + '</p>' +
+      const au = c.au && c.au[i];
+      return (au ? '<p data-au="' + esc(au) + '"><button class="pa" type="button" aria-label="朗读本段">▶</button>' : '<p>') + mark(p) + '</p>' +
         (zh ? '<p class="zh">' + esc(zh) + '</p>' : "");
     }).join("")).join("");
 }
+// ── 段落朗读：独立播放器，播完自动接本章下一段；播放期间悬停朗读让路 ──
+let paraPlayer = null, paraEl = null;
+const paraBusy = () => !!paraEl && !paraPlayer.paused;
+function paraIcon() { if (paraEl) paraEl.querySelector(".pa").textContent = paraPlayer.paused ? "▶" : "❚❚"; }
+function setPara(p) {
+  if (paraEl) { paraEl.classList.remove("playing"); paraEl.querySelector(".pa").textContent = "▶"; }
+  paraEl = p;
+  if (p) p.classList.add("playing");
+}
+function stopPara() { if (paraPlayer) paraPlayer.pause(); setPara(null); }
+function nextPara(p) {                         // 同一章内下一个有音频的段落
+  for (let n = p.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) if (n.dataset.au) return n;
+  return null;
+}
+function playPara(p, auto) {
+  if (!paraPlayer) {
+    paraPlayer = new Audio();
+    paraPlayer.addEventListener("ended", () => { const n = paraEl && nextPara(paraEl); if (n) playPara(n, true); else setPara(null); });
+    paraPlayer.addEventListener("error", () => setPara(null));
+    paraPlayer.addEventListener("play", paraIcon);
+    paraPlayer.addEventListener("pause", paraIcon);
+  }
+  playSeq++; clearTimeout(hoverTimer);        // 停掉正在读的单词
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (player) player.pause();
+  setPara(p);
+  paraPlayer.src = p.dataset.au;
+  const r = paraPlayer.play();
+  if (r && r.catch) r.catch(() => setPara(null));
+  if (auto) {                                 // 连播时下一段不在屏幕里就跟过去
+    const b = p.getBoundingClientRect();
+    if (b.top < barH() || b.bottom > innerHeight) p.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+}
+function togglePara(p) {
+  if (p !== paraEl) return playPara(p, false);
+  if (paraPlayer.paused) paraPlayer.play(); else paraPlayer.pause();
+}
+
 storyBtn.addEventListener("click", () => {
   if (!storyOpen) savePos();                  // 记下单词列表的位置
   storyOpen = !storyOpen;
@@ -411,6 +456,8 @@ function showPop(el) {
   popTimer = setTimeout(hidePop, 3000);
 }
 storyEl.addEventListener("click", e => {
+  const pa = e.target.closest(".pa");
+  if (pa) return togglePara(pa.parentElement);
   const el = e.target.closest(".tw, .lw");
   if (el) showPop(el);
 });

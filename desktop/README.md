@@ -153,6 +153,16 @@ JSON 格式与 Android 版完全一致，可在手机和 Mac 之间互相导入�
 - 每个单词右侧的「斩」：红色 = 未斩，灰色划线 = 已斩。点后单词留在原位变灰，切换分类或重新打开后才移走，再点一次可撤回。
 - 右侧 A–Z 条可点击或拖动跳转。
 - **阅读故事**：某个「词书 + 状态」有配套故事时（目前是中考 + 未斩），顶部出现「阅读故事」按钮。故事里的目标词高亮，其余能在词库里查到的词也可操作：悬停朗读（需先开「悬停朗读」），点击弹出释义 3 秒。右下角的半透明悬浮按钮一键显示 / 隐藏全部段落的中文翻译。故事正文在 `desktop/src/main/resources/wordlist_stories.json`，目标词写成 `**word**`，变形写成 `**insisted|insist**`；生成时会核对标注的词是否都在词库里。
+- **段落朗读**：故事每段开头有一个 ▶ 按钮，点击朗读该段（再点暂停 / 继续），读完自动接本章下一段，正在读的段落高亮；段落朗读期间悬停朗读暂时不响。音频由脚本预先生成（`en-US-AvaNeural`，走 edge-tts），不入库：
+  ```bash
+  # 一次性环境
+  python3 -m venv desktop/story_src/.venv && desktop/story_src/.venv/bin/pip install edge-tts faster-whisper
+  # 改过故事后：增量生成（只补缺的段落）→ 再导出
+  desktop/story_src/.venv/bin/python desktop/story_src/tts.py
+  desktop/story_src/.venv/bin/python desktop/story_src/tts.py --verify   # 可选：转写回听，逐词比对，列出疑似读错和多音词
+  ./gradlew :desktop:exportHtml
+  ```
+  音频存在 `mac_data/story_audio/`（文件名 = 段落纯文本 SHA-1 前 16 位，改了哪段只重生成哪段），导出时拷到 `mac_data/wordlist/story_audio/`；没有音频的段落不显示按钮。
 - 阅读位置按「状态 + 词书」分别记在 `localStorage`。个别环境下 `file://` 的 `localStorage` 不可用，可在产物目录运行 `python3 -m http.server` 后打开 `http://127.0.0.1:8000/index.html`。
 
 **把网页里的斩同步回来**

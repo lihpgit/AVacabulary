@@ -5,6 +5,8 @@
     <!-- WordPlaybackService 后台保活需要 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- StoryPlaybackService：故事朗读（媒体播放类前台服务） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
@@ -30,6 +32,16 @@
                 android:value="word_audio_playback" />
         </service>
 
+        <!-- 故事朗读：Media3 MediaSessionService，灭屏连播 + 通知栏/锁屏控制 -->
+        <service
+            android:name=".vocab.StoryPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
         <!-- 入口：透明跳转到 WordListActivity -->
         <activity
             android:name=".MainActivity"
@@ -51,6 +63,11 @@
             android:exported="false"
             android:label="刷词"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".vocab.StoryActivity"
+            android:exported="false"
+            android:label="故事"
+            android:launchMode="singleTop" />
         <activity
             android:name=".vocab.SyncActivity"
             android:exported="false"

@@ -2,6 +2,7 @@ package com.example.testapplication.desktop
 
 import com.example.testapplication.vocab.Word
 import com.example.testapplication.vocab.WordBook
+import com.example.testapplication.vocab.storyAudioName
 import com.example.testapplication.vocab.wordAudioBytesFromZpk
 import org.json.JSONArray
 import org.json.JSONObject
@@ -74,10 +75,31 @@ fun main(args: Array<String>) {
     val storiesText = object {}.javaClass.getResourceAsStream("/wordlist_stories.json")
         ?.readBytes()?.toString(Charsets.UTF_8) ?: "[]"
     val stories = JSONArray(storiesText)
+    // 段落朗读音频：desktop/story_src/tts.py 生成在 story_audio/，按段落纯文本的 hash 命名（core 的 storyAudioName）；没有的段落页面上不出按钮
+    val storySrc = File(DesktopPaths.dataDir, "story_audio")
+    val storyDst = File(outDir, "story_audio")
+    val storyUsed = HashSet<String>()
+    var storyParas = 0
+    var storyHit = 0                           // 有音频的段落数（文本相同的段落共用一个文件，所以不能数文件）
     for (i in 0 until stories.length()) {
         val chapters = stories.getJSONObject(i).getJSONArray("chapters")
         for (j in 0 until chapters.length()) {
             val c = chapters.getJSONObject(j)
+            val paras = c.getJSONArray("paras")
+            val au = JSONArray()
+            for (k in 0 until paras.length()) {
+                storyParas++
+                val name = storyAudioName(paras.getString(k))
+                val src = File(storySrc, name)
+                if (src.isFile) {
+                    val dst = File(storyDst.apply { mkdirs() }, name)
+                    if (!(dst.exists() && dst.length() == src.length())) src.copyTo(dst, overwrite = true)
+                    storyUsed += name
+                    storyHit++
+                    au.put("story_audio/$name")
+                } else au.put(JSONObject.NULL)
+            }
+            c.put("au", au)
             val zh = c.optJSONArray("zh") ?: continue
             if (zh.length() != c.getJSONArray("paras").length()) println("提示: 「${c.getString("title")}」的译文段数与原文不一致")
         }
@@ -88,6 +110,9 @@ fun main(args: Array<String>) {
     val unknown = marked - known
     println("故事: ${stories.length()} 篇，标注目标词 ${marked.size} 个" +
         if (unknown.isEmpty()) "" else "；词库里找不到: $unknown")
+    storyDst.listFiles()?.filter { it.name.endsWith(".mp3") && it.name !in storyUsed }?.forEach { it.delete() }
+    println("故事音频: $storyHit / $storyParas 段" +
+        if (storyHit < storyParas) "（缺的先跑 desktop/story_src/tts.py）" else "")
     val html = tpl
         .replace("/*__WORDS__*/[]", json)
         .replace("/*__BOOKS__*/[]", JSONArray(books.map { it.displayName }).toString())

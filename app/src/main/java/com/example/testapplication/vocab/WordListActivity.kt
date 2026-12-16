@@ -317,6 +317,12 @@ fun WordListScreen() {
                     }
                 },
                 actions = {
+                    // 故事阅读入口（配套故事 + 段落朗读）
+                    TextButton(onClick = {
+                        context.startActivity(Intent(context, StoryActivity::class.java))
+                    }) {
+                        Text("故事", fontSize = 13.sp)
+                    }
                     // 语境猜词入口
                     TextButton(onClick = {
                         context.startActivity(

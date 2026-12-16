@@ -321,6 +321,28 @@ class WordRepository private constructor(private val appContext: Context) {
         }
     }
 
+    @Volatile private var dictionaryCache: Map<String, Word>? = null
+
+    /**
+     * 故事页查词用：全部词书的「小写单词 → Word」。只读库，不动 loadState / currentBook / 已读分桶。
+     * 同一拼写有多个 topic 时，释义不同的合并成多行。masteredInDb 在这里无意义，恒为 false。
+     */
+    suspend fun loadDictionary(): Map<String, Word> = withContext(Dispatchers.IO) {
+        dictionaryCache?.let { return@withContext it }
+        ensureAssetsExtracted()
+        if (_bookTopicIds.value.isEmpty()) refreshCrossBookCounts()
+        val ids = _bookTopicIds.value.values.flatMapTo(HashSet()) { it }
+        val out = HashMap<String, Word>()
+        for ((id, d) in readWordDetails(ids).toSortedMap()) {
+            val key = d.word.lowercase()
+            val old = out[key]
+            out[key] = if (old == null) Word(id, d.word, d.accent, d.meanCn, d.sentence, d.sentenceTrans, false)
+            else if (d.meanCn.isBlank() || d.meanCn in old.meanCn) old
+            else old.copy(meanCn = old.meanCn + "\n" + d.meanCn)
+        }
+        out.also { dictionaryCache = it }
+    }
+
     /**
      * 把 assets 里的数据库文件强制重新覆盖到 filesDir。
      * 适用场景：将新的 DB 文件放入 assets 重新打包安装后，点此按钮刷新。

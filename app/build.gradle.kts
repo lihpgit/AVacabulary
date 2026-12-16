@@ -65,6 +65,10 @@ dependencies {
     // MediaSession：蓝牙/耳机媒体按键控制
     implementation("androidx.media:media:1.7.0")
 
+    // Media3：故事朗读（ExoPlayer + MediaSessionService，灭屏连播 / 锁屏控制）
+    implementation("androidx.media3:media3-exoplayer:1.5.1")
+    implementation("androidx.media3:media3-session:1.5.1")
+
     // MMKV：高性能 KV 存储（斩/取消斩、已读标记、播放设置等）
     implementation("com.tencent:mmkv:2.0.2")
 
@@ -79,6 +83,21 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 }
+
+// 故事页素材：故事 JSON（desktop 资源）+ 段落朗读音频（mac_data/story_audio，tts.py 生成，不入库）
+// 构建时同步到 build/generated/storyAssets，作为额外的 assets 目录打进 APK（assets/story/...）。
+// 音频缺失不会让构建失败，只是对应段落在 App 里没有声音。
+val storyAssetsDir = layout.buildDirectory.dir("generated/storyAssets")
+val prepareStoryAssets = tasks.register<Sync>("prepareStoryAssets") {
+    from(rootProject.file("desktop/src/main/resources/wordlist_stories.json")) { into("story") }
+    from(rootProject.file("mac_data/story_audio")) {
+        include("*.mp3")
+        into("story/audio")
+    }
+    into(storyAssetsDir)
+}
+android.sourceSets.getByName("main").assets.srcDir(storyAssetsDir)
+tasks.named("preBuild") { dependsOn(prepareStoryAssets) }
 
 // 兼容 Java 工具链：部分 IDE/扩展会调用 testClasses，Android 项目默认无此任务
 tasks.register("testClasses") {

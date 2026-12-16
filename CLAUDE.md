@@ -35,7 +35,9 @@ app/src/main/
 │       ├── SyncActivity.kt           # 同步进度（导入/导出）
 │       ├── ZpakParser.kt             # ZPAK0300 格式解析
 │       ├── ZpkMeta.kt                # zpk 内 meta.json 解析 + 音频路径选取
-│       └── WordPlaybackService.kt    # 后台播放服务（闪卡例句音频）
+│       ├── WordPlaybackService.kt    # 后台播放服务（闪卡例句音频）
+│       ├── StoryActivity.kt          # 故事阅读页（目标词高亮、点词看释义、译文、段落朗读）
+│       └── StoryPlaybackService.kt   # 故事朗读服务（Media3 MediaSessionService，灭屏连播）
 └── assets/baicizhan/
     ├── lookup.db                     # 单词详情（word/meanCn/sentence 等）
     ├── baicizhantopicproblem.db      # 各词书掌握状态（topic_obn < 1 = 已斩）
@@ -199,6 +201,18 @@ WordListActivity 和 FlashCardActivity 都用这同一个模式。
 
 ---
 
+## StoryActivity 功能（故事阅读 + 朗读）
+
+- 入口：单词列表页顶栏「故事」。素材与桌面版网页同源：`desktop/src/main/resources/wordlist_stories.json` + `mac_data/story_audio/*.mp3`（`desktop/story_src/tts.py` 生成，不入库）。
+- **素材打包**：`app/build.gradle.kts` 的 `prepareStoryAssets`（`Sync`，挂在 `preBuild` 前）把两者同步到 `app/build/generated/storyAssets/story/`，作为额外 assets 目录进 APK → `assets/story/wordlist_stories.json`、`assets/story/audio/<hash>.mp3`。**续写故事后要重新打包安装才能看到新章节**；音频缺失不会让构建失败，只是那一段没有播放按钮。
+- **解析与命名在 `core/Story.kt`**（`parseStories` / `storyTokens` / `storyAudioName` / `lemmaCandidates`），桌面 `HtmlExporter` 也用同一个 `storyAudioName`；Python 侧 `tts.py` 的 `plain`/`name_of` 须保持一致。
+- **播放架构**：`StoryPlaybackService` 持有 ExoPlayer，整篇故事是一个播放列表（一段一个 `MediaItem`，`mediaId = "<book>|<state>|<flat 段落序号>"`，URI 为 `asset:///story/audio/..`），由播放器自己接续下一段，所以灭屏/退后台不依赖界面。`StoryActivity` 只通过 `MediaController` 发指令、听 `onMediaItemTransition`/`onIsPlayingChanged`。音频焦点、拔耳机暂停、唤醒锁都交给 ExoPlayer（`setAudioAttributes(.., true)` / `setHandleAudioBecomingNoisy` / `WAKE_MODE_LOCAL`）。
+- 页面：顶栏切换故事（中考/高考）、「目录」跳章、「译文」开关；段落前 ▶ 从该段开始播，正在播的段落高亮并自动滚入屏幕；底部播放条：上一段 / 播放暂停 / 下一段 / 倍速（0.8/1.0/1.2）。点单词弹释义（`WordRepository.loadDictionary()`，全词书只读查词，不动 `loadState`）。
+- MMKV `story_prefs`：`story_idx`、`show_zh`、`speed`、`pos_<book>|<state>`（上次播到的段落）。
+- 清单：`FOREGROUND_SERVICE_MEDIA_PLAYBACK` + service `foregroundServiceType="mediaPlayback"`；`gradle.properties` 里 `android.jetifier.ignorelist=media3`（不让 Jetifier 改写 Media3）。
+
+---
+
 ## SettingsActivity 功能
 
 三个操作条目 + 使用说明：
@@ -248,7 +262,7 @@ Compose Multiplatform 桌面版，只做**语境猜词**（无列表/闪卡）�
 | `DesktopAudio.kt` | `afplay` 播放 + `afconvert` 解码；每段前拼 250ms 静音防「吞头」 |
 | `DesktopPrefs.kt` | 单 JSON 文件 `mac_data/prefs.json` 持久化 |
 | `SyncJson.kt` | 与 Android `exportProgress/importProgress` 对齐（`overrides` + `notRecognized` 互通） |
-| `HtmlExporter.kt` | `./gradlew :desktop:exportHtml`：导出单词速览离线 HTML + 音频到 `mac_data/wordlist/`；模板 `src/main/resources/wordlist_template.html`；页面内切换未斩/已斩与词书、悬停朗读、斩、A–Z；音频在 `html_audio/`；生成前合并 `~/Downloads/wordlist-changes*.json` 进 `prefs.json`（按词记录在 `mac_data/html_sync.json`）；故事正文在 `resources/wordlist_stories.json`（`**word**` / `**变形|原形**` 标注目标词）；参数 `-Pcolumns`/`-PchangesDir` |
+| `HtmlExporter.kt` | `./gradlew :desktop:exportHtml`：导出单词速览离线 HTML + 音频到 `mac_data/wordlist/`；模板 `src/main/resources/wordlist_template.html`；页面内切换未斩/已斩与词书、悬停朗读、斩、A–Z；音频在 `html_audio/`；生成前合并 `~/Downloads/wordlist-changes*.json` 进 `prefs.json`（按词记录在 `mac_data/html_sync.json`）；故事正文在 `resources/wordlist_stories.json`（`**word**` / `**变形|原形**` 标注目标词）；段落朗读音频由 `desktop/story_src/tts.py`（edge-tts，`--verify` 回听校验）生成到 `mac_data/story_audio/<sha1 前16位>.mp3`，导出时拷到 `wordlist/story_audio/` 并给每章注入 `au` 数组，`storyAudioName` 的 hash 规则须与 `tts.py` 的 `plain`/`name_of` 一致；参数 `-Pcolumns`/`-PchangesDir` |
 
 **与 Android 的对应：**
 - 过滤视图用 `Int filterMode`（`FILTER_UNMASTERED`/`FILTER_MASTERED`/`FILTER_UNKNOWN` = 0/1/2），顶栏 3 选项下拉；旧 `filter_mode=3` 经 `normalizeFilterMode` 归一化为 2。
