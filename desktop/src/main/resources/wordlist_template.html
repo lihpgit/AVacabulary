@@ -67,7 +67,7 @@ body { font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue
 .tcell .sense + .sense { display: block; margin-top: 6px; }
 .tcell .sense { display: block; }
 [hidden] { display: none !important; }
-#story { max-width: 1500px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 64px) 40vh; font-size: clamp(22px, 2vw, 32px); line-height: 1.85; }
+#story { max-width: 1500px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 64px) 40vh; font-size: calc(clamp(22px, 2vw, 32px) * var(--story-scale, 1)); line-height: 1.85; }
 #story h2 { font-size: 1.25em; margin: 1.4em 0 .6em; }
 #story p { margin: 0 0 1.1em; }
 #story .zh { display: none; margin-top: -.7em; font-size: .72em; line-height: 1.7; color: var(--sub); }
@@ -76,10 +76,17 @@ body.show-all #story .zh { display: block; }
 .pa { font: inherit; font-size: .5em; width: 2.2em; height: 2.2em; margin-right: .7em; padding: 0; vertical-align: .25em;
   border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--sub); cursor: pointer; }
 .pa:hover, p.playing .pa { border-color: var(--accent); color: var(--accent); }
-#trFab { position: fixed; right: 28px; bottom: 28px; z-index: 15; font: inherit; font-size: 16px; padding: 12px 20px;
+#trFab, #fsFab, #readBtn { position: fixed; right: 28px; bottom: 28px; z-index: 15; font: inherit; font-size: 16px; padding: 12px 20px;
   border-radius: 999px; border: 1px solid var(--line); background: var(--bar); backdrop-filter: blur(8px); color: var(--fg);
   box-shadow: 0 4px 18px rgba(0,0,0,.25); opacity: .5; cursor: pointer; transition: opacity .15s; }
-#trFab:hover { opacity: 1; }
+#fsFab { bottom: 84px; }
+#prog { position: fixed; right: 28px; top: calc(var(--bar-h, 60px) + 10px); z-index: 15; font-size: 14px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bar); backdrop-filter: blur(8px); color: var(--fg); opacity: .8; pointer-events: none;
+  font-variant-numeric: tabular-nums; }
+#readBtn { bottom: 140px; font-size: 24px; padding: 18px 30px; opacity: 1; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#readBtn:hover { opacity: .5; }             /* 与另外两个悬浮按钮相反：平时不透明，鼠标移上去变半透明 */
+#readBtn.drag { cursor: grabbing; transition: none; }
+#trFab:hover, #fsFab:hover { opacity: 1; }
 .tw { font-weight: 800; color: var(--accent); cursor: pointer; border-bottom: 2px solid transparent; }
 .tw:hover { border-bottom-color: var(--accent); }
 .lw { cursor: pointer; }
@@ -112,6 +119,9 @@ body.show-all #story .zh { display: block; }
 <article id="story" hidden></article>
 <div id="pop" hidden></div>
 <button id="trFab" type="button" hidden>显示翻译</button>
+<button id="fsFab" type="button" hidden>字号：中</button>
+<div id="prog" hidden></div>
+<button id="readBtn" type="button" hidden>▶ 朗读</button>
 <div id="list"></div>
 <nav id="az" aria-label="字母索引"></nav>
 
@@ -372,9 +382,12 @@ function renderStory() {
   listEl.hidden = storyOpen;
   azEl.hidden = storyOpen;
   document.getElementById("trFab").hidden = !storyOpen;
+  readBtn.hidden = !storyOpen;
+  restoreRead();
+  fsFab.hidden = !storyOpen;
   hidePop();
   stopPara();
-  if (!storyOpen) { storyEl.textContent = ""; return; }
+  if (!storyOpen) { storyEl.textContent = ""; progParas = []; updateProg(); return; }
   // 目标词（**word** / **变形|原形**）高亮；其余单词能在词库里查到的也可朗读、看释义
   const mark = text => {
     const re = /\*\*([^*|]+)(?:\|([^*]+))?\*\*|[A-Za-z]+(?:'[A-Za-z]+)?/g;
@@ -394,25 +407,60 @@ function renderStory() {
     c.paras.map((p, i) => {
       const zh = c.zh && c.zh[i];
       const au = c.au && c.au[i];
-      return (au ? '<p data-au="' + esc(au) + '"><button class="pa" type="button" aria-label="朗读本段">▶</button>' : '<p>') + mark(p) + '</p>' +
+      const st = c.st && c.st[i];             // 每句话的 [句首字符下标, 秒]
+      return (au ? '<p data-au="' + esc(au) + '"' + (st ? ' data-st="' + esc(JSON.stringify(st)) + '"' : "") + '><button class="pa" type="button" aria-label="朗读本段">▶</button>' : '<p>') + mark(p) + '</p>' +
         (zh ? '<p class="zh">' + esc(zh) + '</p>' : "");
     }).join("")).join("");
+  // 进度用：每段记下所在章节和读到这段为止的累计词数
+  let ch = 0, words = 0;
+  progParas = [];
+  for (const el of storyEl.children) {
+    if (el.tagName === "H2") ch++;
+    else if (!el.classList.contains("zh")) { words += el.textContent.split(/\s+/).length; progParas.push({ el, ch, words }); }
+  }
+  progChapters = ch;
+  updateProg();
 }
-// ── 段落朗读：独立播放器，播完自动接本章下一段；播放期间悬停朗读让路 ──
+// ── 阅读进度：右上角半透明小标签，显示第几章 / 共几章 和按词数算的百分比 ──
+let progParas = [], progChapters = 0, progTick = false;
+function updateProg() {
+  const el = document.getElementById("prog");
+  el.hidden = !storyOpen || !progParas.length;
+  if (el.hidden) return;
+  const top = barH();
+  let i = progParas.findIndex(x => x.el.getBoundingClientRect().bottom > top + 1);
+  if (i < 0) i = progParas.length - 1;
+  const total = progParas[progParas.length - 1].words;
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  const pct = atEnd ? 100 : Math.floor((i ? progParas[i - 1].words : 0) / total * 100);
+  el.textContent = "第 " + progParas[i].ch + " / " + progChapters + " 章 · " + pct + "%";
+}
+window.addEventListener("scroll", () => {
+  if (progTick) return;
+  progTick = true;
+  requestAnimationFrame(() => { progTick = false; updateProg(); });
+}, { passive: true });
+window.addEventListener("resize", updateProg);
+// ── 段落朗读：独立播放器，播完自动接下一段（跨章节一直读到全篇结束）；播放期间悬停朗读让路 ──
 let paraPlayer = null, paraEl = null;
 const paraBusy = () => !!paraEl && !paraPlayer.paused;
-function paraIcon() { if (paraEl) paraEl.querySelector(".pa").textContent = paraPlayer.paused ? "▶" : "❚❚"; }
+const readBtn = document.getElementById("readBtn");
+function paraIcon() {
+  if (paraEl) paraEl.querySelector(".pa").textContent = paraPlayer.paused ? "▶" : "❚❚";
+  readBtn.textContent = !paraEl ? "▶ 朗读" : paraPlayer.paused ? "▶ 继续" : "❚❚ 暂停";
+}
 function setPara(p) {
   if (paraEl) { paraEl.classList.remove("playing"); paraEl.querySelector(".pa").textContent = "▶"; }
   paraEl = p;
   if (p) p.classList.add("playing");
+  paraIcon();
 }
 function stopPara() { if (paraPlayer) paraPlayer.pause(); setPara(null); }
-function nextPara(p) {                         // 同一章内下一个有音频的段落
-  for (let n = p.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) if (n.dataset.au) return n;
+function nextPara(p) {                         // 下一个有音频的段落，越过章节标题
+  for (let n = p.nextElementSibling; n; n = n.nextElementSibling) if (n.dataset.au) return n;
   return null;
 }
-function playPara(p, auto) {
+function playPara(p, auto, from) {            // from：从这段音频的第几秒开始（点词跳回句首时用）
   if (!paraPlayer) {
     paraPlayer = new Audio();
     paraPlayer.addEventListener("ended", () => { const n = paraEl && nextPara(paraEl); if (n) playPara(n, true); else setPara(null); });
@@ -423,8 +471,11 @@ function playPara(p, auto) {
   playSeq++; clearTimeout(hoverTimer);        // 停掉正在读的单词
   try { speechSynthesis.cancel(); } catch (e) {}
   if (player) player.pause();
+  const same = p === paraEl && paraPlayer.readyState > 0;   // 还是这一段：不重新加载，直接跳
   setPara(p);
-  paraPlayer.src = p.dataset.au;
+  if (!same) paraPlayer.src = p.dataset.au;
+  if (same) paraPlayer.currentTime = from || 0;
+  else if (from) paraPlayer.addEventListener("loadedmetadata", () => { paraPlayer.currentTime = from; }, { once: true });
   const r = paraPlayer.play();
   if (r && r.catch) r.catch(() => setPara(null));
   if (auto) {                                 // 连播时下一段不在屏幕里就跟过去
@@ -437,11 +488,78 @@ function togglePara(p) {
   if (paraPlayer.paused) paraPlayer.play(); else paraPlayer.pause();
 }
 
+// ── 故事字号：悬浮按钮在几档之间循环，记住选择；切换时保持当前段落在原位 ──
+const fsFab = document.getElementById("fsFab");
+const FS_STEPS = [["小", .8], ["中", 1], ["大", 1.25], ["特大", 1.5], ["超大", 1.8]];
+let fsIdx = Math.min(FS_STEPS.length - 1, Math.max(0, parseInt(store.get("story_fs") ?? "1", 10) || 0));
+function applyFs() {
+  storyEl.style.setProperty("--story-scale", FS_STEPS[fsIdx][1]);
+  fsFab.textContent = "字号：" + FS_STEPS[fsIdx][0];
+}
+applyFs();
+fsFab.addEventListener("click", () => {
+  const anchor = [...storyEl.querySelectorAll("p:not(.zh)")].find(p => p.getBoundingClientRect().bottom > barH());
+  const top = anchor && anchor.getBoundingClientRect().top;
+  fsIdx = (fsIdx + 1) % FS_STEPS.length;
+  store.set("story_fs", String(fsIdx));
+  applyFs();
+  if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+});
+// 朗读开关是悬浮按钮，可以拖到任意位置（记住位置）；拖动超过几像素就不算点击
+let readDrag = null, readDragged = false;
+function placeRead(x, y) {                     // 夹在窗口内
+  const w = readBtn.offsetWidth, h = readBtn.offsetHeight;
+  x = Math.max(4, Math.min(x, innerWidth - w - 4));
+  y = Math.max(4, Math.min(y, innerHeight - h - 4));
+  readBtn.style.left = x + "px"; readBtn.style.top = y + "px";
+  readBtn.style.right = "auto"; readBtn.style.bottom = "auto";
+  return { x, y };
+}
+function restoreRead() {
+  try { const a = JSON.parse(store.get("story_read_pos")); if (a && !readBtn.hidden) placeRead(a.x, a.y); } catch (e) {}
+}
+readBtn.addEventListener("pointerdown", e => {
+  if (e.button) return;
+  const r = readBtn.getBoundingClientRect();
+  readDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, on: false };
+  readDragged = false;
+  readBtn.setPointerCapture(e.pointerId);
+});
+readBtn.addEventListener("pointermove", e => {
+  if (!readDrag) return;
+  if (!readDrag.on && Math.hypot(e.clientX - readDrag.x0, e.clientY - readDrag.y0) < 5) return;
+  readDrag.on = true; readBtn.classList.add("drag");
+  readDrag.pos = placeRead(e.clientX - readDrag.dx, e.clientY - readDrag.dy);
+});
+const endReadDrag = () => {
+  if (!readDrag) return;
+  if (readDrag.on) { readDragged = true; if (readDrag.pos) store.set("story_read_pos", JSON.stringify(readDrag.pos)); }
+  readDrag = null; readBtn.classList.remove("drag");
+  setTimeout(() => { readDragged = false; }, 0);      // 松手没产生点击时也别吞掉下一次点击
+};
+readBtn.addEventListener("pointerup", endReadDrag);
+readBtn.addEventListener("pointercancel", endReadDrag);
+window.addEventListener("resize", restoreRead);
+readBtn.addEventListener("click", () => {      // 暂停 / 继续；还没开始时从屏幕里第一段读起
+  if (readDragged) { readDragged = false; return; }   // 刚拖完松手产生的点击不算
+  if (paraEl) return togglePara(paraEl);
+  const ps = [...storyEl.querySelectorAll("p[data-au]")];
+  const p = ps.find(x => x.getBoundingClientRect().bottom > barH() + 8) || ps[0];
+  if (p) playPara(p, false);
+});
+// 故事页里空格 = 暂停 / 继续朗读（浏览器默认是往下翻一屏）；单词列表里仍是翻页
+document.addEventListener("keydown", e => {
+  if (!storyOpen || e.code !== "Space" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+  e.preventDefault();
+  if (!e.repeat) readBtn.click();
+});
 storyBtn.addEventListener("click", () => {
-  if (!storyOpen) savePos();                  // 记下单词列表的位置
+  savePos();                                  // 记下离开的那一边（单词列表 / 故事）的位置
   storyOpen = !storyOpen;
+  store.set("story_open", storyOpen ? "1" : "0");
   renderStory();
-  if (storyOpen) window.scrollTo(0, 0); else restoreView();
+  restoreView();                              // 回到这一边上次看到的地方
 });
 
 function hidePop() { clearTimeout(popTimer); popEl.hidden = true; }
@@ -460,7 +578,27 @@ storyEl.addEventListener("click", e => {
   if (pa) return togglePara(pa.parentElement);
   const el = e.target.closest(".tw, .lw");
   if (el) showPop(el);
+  replaySentence(e);
 });
+// 朗读进行中点正文里的词：跳回这句话的开头重读，然后照常往下读（没在朗读时不动，只弹释义）
+function replaySentence(e) {
+  if (!paraBusy()) return;
+  const p = e.target.closest("p[data-au]");
+  if (!p || !p.dataset.st || !getSelection().isCollapsed) return;
+  let r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+  if (!r && document.caretPositionFromPoint) {
+    const c = document.caretPositionFromPoint(e.clientX, e.clientY);
+    if (c) { r = document.createRange(); r.setStart(c.offsetNode, c.offset); }
+  }
+  if (!r || !p.contains(r.startContainer)) return;
+  const pre = document.createRange();
+  pre.selectNodeContents(p);
+  pre.setEnd(r.startContainer, r.startOffset);
+  const off = pre.toString().length - p.querySelector(".pa").textContent.length;   // 去掉段首按钮的字符
+  let t = 0;
+  for (const [c, sec] of JSON.parse(p.dataset.st)) { if (c <= off) t = sec; else break; }
+  playPara(p, false, t);
+}
 storyEl.addEventListener("mouseover", e => hoverTo(e.target.closest(".tw, .lw")));
 storyEl.addEventListener("mouseleave", () => hoverTo(null));
 window.addEventListener("scroll", hidePop, { passive: true });
@@ -517,7 +655,26 @@ function currentAnchor() {
   }
   return null;
 }
+// 故事页：记屏幕里第一段的序号和偏移，每篇故事各记各的
+const storyPosKey = () => "story_pos_" + view.state + "_" + BOOKS[view.book];
+const storyParas = () => [...storyEl.querySelectorAll("p:not(.zh)")];
+function saveStoryPos() {
+  const top = barH(), ps = storyParas();
+  const i = ps.findIndex(p => p.getBoundingClientRect().bottom > top + 1);
+  if (i >= 0) store.set(storyPosKey(), JSON.stringify({ i, off: Math.round(ps[i].getBoundingClientRect().top - top) }));
+}
+function restoreStoryPos() {
+  window.scrollTo(0, 0);
+  try {
+    const a = JSON.parse(store.get(storyPosKey())), p = a && storyParas()[a.i];
+    if (!p) return;
+    window.scrollBy(0, p.getBoundingClientRect().top - barH() - (a.off || 0));
+  } catch (e) {}
+}
+let posReady = false;                         // 启动时先恢复位置再允许保存，否则页面还在顶部时会把存的位置冲掉
 function savePos() {
+  if (!posReady) return;
+  if (storyOpen) return saveStoryPos();
   const a = currentAnchor();
   if (a) store.set(posKey(), JSON.stringify(a));
 }
@@ -545,6 +702,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 // ── 切换状态 / 词书 ──
 function syncBarH() { document.documentElement.style.setProperty("--bar-h", barH() + "px"); }
 function restoreView() {
+  if (storyOpen) return restoreStoryPos();
   window.scrollTo(0, 0);
   try {
     const a = JSON.parse(store.get(posKey()));
@@ -564,9 +722,10 @@ window.addEventListener("resize", syncBarH);
 // ── 启动 ──
 if (store.get(ALL_KEY) === "1") setShowAll(true, false);
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+storyOpen = store.get("story_open") === "1";  // 上次停在故事页就直接回到故事页
 render();
 syncBarH();
-requestAnimationFrame(restoreView);
+requestAnimationFrame(() => { restoreView(); posReady = true; });
 </script>
 </body>
 </html>

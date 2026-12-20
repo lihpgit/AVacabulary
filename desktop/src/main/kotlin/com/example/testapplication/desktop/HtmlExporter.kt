@@ -81,12 +81,17 @@ fun main(args: Array<String>) {
     val storyUsed = HashSet<String>()
     var storyParas = 0
     var storyHit = 0                           // 有音频的段落数（文本相同的段落共用一个文件，所以不能数文件）
+    // 每句话在音频里的起点（tts.py --align 生成）：{文件名: [[句首字符下标, 秒], ...]}；页面用它做「点词跳回句首重读」
+    val sentences = File(storySrc, "sentences.json").takeIf { it.isFile }
+        ?.let { runCatching { JSONObject(it.readText()) }.getOrNull() } ?: JSONObject()
+    var storyAligned = 0
     for (i in 0 until stories.length()) {
         val chapters = stories.getJSONObject(i).getJSONArray("chapters")
         for (j in 0 until chapters.length()) {
             val c = chapters.getJSONObject(j)
             val paras = c.getJSONArray("paras")
             val au = JSONArray()
+            val st = JSONArray()
             for (k in 0 until paras.length()) {
                 storyParas++
                 val name = storyAudioName(paras.getString(k))
@@ -97,9 +102,13 @@ fun main(args: Array<String>) {
                     storyUsed += name
                     storyHit++
                     au.put("story_audio/$name")
-                } else au.put(JSONObject.NULL)
+                    val s = sentences.optJSONArray(name)
+                    if (s != null) storyAligned++
+                    st.put(s ?: JSONObject.NULL)
+                } else { au.put(JSONObject.NULL); st.put(JSONObject.NULL) }
             }
             c.put("au", au)
+            c.put("st", st)
             val zh = c.optJSONArray("zh") ?: continue
             if (zh.length() != c.getJSONArray("paras").length()) println("提示: 「${c.getString("title")}」的译文段数与原文不一致")
         }
@@ -113,6 +122,8 @@ fun main(args: Array<String>) {
     storyDst.listFiles()?.filter { it.name.endsWith(".mp3") && it.name !in storyUsed }?.forEach { it.delete() }
     println("故事音频: $storyHit / $storyParas 段" +
         if (storyHit < storyParas) "（缺的先跑 desktop/story_src/tts.py）" else "")
+    println("故事句子时间: $storyAligned / $storyHit 段" +
+        if (storyAligned < storyHit) "（缺的先跑 desktop/story_src/tts.py --align）" else "")
     val html = tpl
         .replace("/*__WORDS__*/[]", json)
         .replace("/*__BOOKS__*/[]", JSONArray(books.map { it.displayName }).toString())

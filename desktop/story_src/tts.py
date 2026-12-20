@@ -3,6 +3,8 @@
 # 用法：desktop/story_src/.venv/bin/python desktop/story_src/tts.py [--verify] [--force] [--data=目录]
 #   默认只生成缺失的段落（增量），并清理不再被引用的旧文件；--force 全部重来（换音色时用）
 #   --verify  用 faster-whisper 转写后与原文逐词比对，结果记入 manifest.json；另列出多音词位置供人工听
+#   --align   用 faster-whisper 的逐词时间戳算出每句话在音频里的起点，写入 sentences.json（增量；--realign 全部重算）
+#             页面用它实现「朗读时点一个词 → 跳回这句话的开头重读」；改了文字、重新生成音频后要再跑一次
 # 产物：mac_data/story_audio/<sha1(段落纯文本) 前 16 位>.mp3 + manifest.json（不入库）
 #   之后 ./gradlew :desktop:exportHtml 会按同样的 hash 把音频带进页面（HtmlExporter.kt 的 storyAudioName）
 import asyncio, difflib, hashlib, json, os, re, subprocess, sys
@@ -13,6 +15,7 @@ SRC = os.path.join(ROOT, 'desktop/src/main/resources/wordlist_stories.json')
 opts = dict(a.lstrip('-').partition('=')[::2] for a in sys.argv[1:])
 OUT = os.path.join(opts.get('data') or os.path.join(ROOT, 'mac_data'), 'story_audio')
 MANIFEST = os.path.join(OUT, 'manifest.json')
+SENTENCES = os.path.join(OUT, 'sentences.json')  # {音频文件名: [[句首在段落纯文本里的字符下标, 秒], ...]}
 
 # 读起来两种发音都可能的词：转写比对分辨不了，只能人工听
 HETERONYMS = set('''read lead live wind close tear bow row wound minute present record object content
@@ -45,6 +48,59 @@ def words(t):
     for w in re.findall(r"[a-z']+|\d+", t):
         w = w.strip("'")
         if w: out += SAME.get(w, NUM.get(w, w)).split()
+    return out
+
+
+ABBR = {'mr', 'mrs', 'ms', 'dr', 'st', 'prof', 'vs', 'etc'}
+
+
+def sentence_starts(text):
+    """段落纯文本里每句话开头的字符下标。句末标点（可带右引号/括号）+ 空白 + 非小写开头才算断句。"""
+    starts = [0]
+    for m in re.finditer(r'[.!?…]+["”’\')\]]*\s+', text):
+        nxt = text[m.end():m.end() + 1]
+        if not nxt or nxt.islower(): continue                       # "Scary?" she asked. 这种不断
+        before = re.search(r"([A-Za-z]+)$", text[:m.start()])
+        if text[m.start()] == '.' and before and (before.group(1).lower() in ABBR or len(before.group(1)) == 1): continue
+        starts.append(m.end())
+    return starts
+
+
+def pos_words(t):
+    """同 words()，但带上每个词在原文里的字符下标。"""
+    out = []
+    for m in re.finditer(r"[A-Za-z'’‘]+|\d+", t):
+        w = m.group(0).lower().replace('’', "'").replace('‘', "'").strip("'")
+        if w: out += [(x, m.start()) for x in SAME.get(w, NUM.get(w, w)).split()]
+    return out
+
+
+def align(model, text, path):
+    """返回 [[句首字符下标, 起始秒], ...]；第一句恒为 0 秒。"""
+    starts = sentence_starts(text)
+    if len(starts) == 1: return [[0, 0]]
+    segs, _ = model.transcribe(path, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
+    b = []                                                           # (归一后的词, 起, 止)
+    for s in segs:
+        for w in s.words or []:
+            b += [(x, w.start, w.end) for x in words(w.word)]
+    a = pos_words(text)
+    a2b = {}
+    for blk in difflib.SequenceMatcher(None, [x for x, _ in a], [x for x, _, _ in b], autojunk=False).get_matching_blocks():
+        for k in range(blk.size): a2b[blk.a + k] = blk.b + k
+    out = [[0, 0]]
+    for c in starts[1:]:
+        ai = next((i for i, (_, pos) in enumerate(a) if pos >= c), None)
+        if ai is None: continue
+        if ai in a2b:                                                # 句首词对上了：起点往前留一点，但不越过上一个词的结尾
+            bi = a2b[ai]
+            t = max(b[bi - 1][2] + 0.02 if bi else 0, b[bi][1] - 0.3)
+        else:                                                        # 没对上：用前面最近一个对上的词的结尾
+            prev = max((i for i in a2b if i < ai), default=None)
+            if prev is None: continue
+            t = b[a2b[prev]][2]
+        t = round(t, 2)
+        if t > out[-1][1]: out.append([c, t])
     return out
 
 
@@ -117,6 +173,27 @@ def main():
         for where, text in paras:
             hit = sorted({w for w in words(text) if w in HETERONYMS})
             if hit: print('  ', where, name_of(text), ', '.join(hit))
+
+    if 'align' in opts or 'realign' in opts:
+        from faster_whisper import WhisperModel
+        model = WhisperModel(opts.get('model') or 'small.en', device='cpu', compute_type='int8')
+        sent = json.load(open(SENTENCES, encoding='utf-8')) if os.path.exists(SENTENCES) and 'realign' not in opts else {}
+        sent = {k: v for k, v in sent.items() if k in wanted}
+        todo = [(w, t) for w, t in paras if name_of(t) not in sent and os.path.exists(os.path.join(OUT, name_of(t)))]
+        if opts.get('limit'): todo = todo[:int(opts['limit'])]
+        for k, (where, text) in enumerate(todo):
+            n = name_of(text)
+            if n in sent: continue                                   # 文本相同的段落共用
+            sent[n] = align(model, text, os.path.join(OUT, n))
+            want = len(sentence_starts(text))
+            if len(sent[n]) < want: print('句子没对全', where, n, '%d / %d' % (len(sent[n]), want))
+            if 'show' in opts:
+                for c, t in sent[n]: print('   %6.2f  %s' % (t, text[c:c + 60]))
+            if k % 20 == 19:
+                print('对齐 %d / %d' % (k + 1, len(todo)), flush=True)
+                json.dump(sent, open(SENTENCES, 'w', encoding='utf-8'))
+        json.dump(sent, open(SENTENCES, 'w', encoding='utf-8'))
+        print('句子对齐: %d 段，共 %d 句' % (len(sent), sum(len(v) for v in sent.values())))
 
     json.dump(manifest, open(MANIFEST, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     total = sum(v.get('dur', 0) for v in manifest.values())
