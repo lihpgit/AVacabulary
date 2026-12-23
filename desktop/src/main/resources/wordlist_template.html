@@ -10,10 +10,14 @@
   --accent: #2f6fed; --hover: #eef3ff; --open: #f3f7ff;
   --cols: __COLUMNS__;
 }
+/* 夜间配色：没手动选过就跟随系统；点顶栏按钮后由 html 上的 data-theme 决定（light / dark） */
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #16171a; --fg: #ececec; --sub: #9a9aa3; --line: #2a2c31; --bar: rgba(22,23,26,.92);
-          --accent: #7aa2ff; --hover: #1f2430; --open: #1b2030; }
+  :root:not([data-theme="light"]) { --bg: #16171a; --fg: #ececec; --sub: #9a9aa3; --line: #2a2c31; --bar: rgba(22,23,26,.92);
+          --accent: #7aa2ff; --hover: #1f2430; --open: #1b2030; color-scheme: dark; }
 }
+:root[data-theme="dark"] { --bg: #16171a; --fg: #ececec; --sub: #9a9aa3; --line: #2a2c31; --bar: rgba(22,23,26,.92);
+          --accent: #7aa2ff; --hover: #1f2430; --open: #1b2030; color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); }
 body { font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
@@ -72,6 +76,10 @@ body { font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue
 #story p { margin: 0 0 1.1em; }
 #story .zh { display: none; margin-top: -.7em; font-size: .72em; line-height: 1.7; color: var(--sub); }
 body.show-all #story .zh { display: block; }
+/* 正在读的那句话（CSS Custom Highlight，不改动正文结构） */
+::highlight(sent) { background-color: rgba(47,111,237,.22); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) ::highlight(sent) { background-color: rgba(122,162,255,.32); } }
+:root[data-theme="dark"] ::highlight(sent) { background-color: rgba(122,162,255,.32); }
 #story p.playing { background: var(--open); box-shadow: 0 0 0 10px var(--open); border-radius: 4px; }
 .pa { font: inherit; font-size: .5em; width: 2.2em; height: 2.2em; margin-right: .7em; padding: 0; vertical-align: .25em;
   border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--sub); cursor: pointer; }
@@ -81,8 +89,17 @@ body.show-all #story .zh { display: block; }
   box-shadow: 0 4px 18px rgba(0,0,0,.25); opacity: .5; cursor: pointer; transition: opacity .15s; }
 #fsFab { bottom: 84px; }
 #prog { position: fixed; right: 28px; top: calc(var(--bar-h, 60px) + 10px); z-index: 15; font-size: 14px; padding: 6px 14px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--bar); backdrop-filter: blur(8px); color: var(--fg); opacity: .8; pointer-events: none;
-  font-variant-numeric: tabular-nums; }
+  border: 1px solid var(--line); background: var(--bar); backdrop-filter: blur(8px); color: var(--fg); opacity: .8; cursor: pointer;
+  font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; }
+#prog:hover, #prog[aria-expanded="true"] { opacity: 1; }
+/* 章节目录：点进度标签展开 */
+#toc { position: fixed; right: 28px; top: calc(var(--bar-h, 60px) + 52px); z-index: 16; width: min(420px, calc(100vw - 56px));
+  max-height: calc(100vh - var(--bar-h, 60px) - 80px); overflow-y: auto; padding: 6px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg); box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+#toc button { display: block; width: 100%; text-align: left; font: inherit; font-size: 15px; line-height: 1.4; padding: 8px 12px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--fg); cursor: pointer; }
+#toc button:hover { background: var(--hover); }
+#toc button[aria-current="true"] { background: var(--open); color: var(--accent); font-weight: 600; }
 #readBtn { bottom: 140px; font-size: 24px; padding: 18px 30px; opacity: 1; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 #readBtn:hover { opacity: .5; }             /* 与另外两个悬浮按钮相反：平时不透明，鼠标移上去变半透明 */
 #readBtn.drag { cursor: grabbing; transition: none; }
@@ -104,6 +121,7 @@ body.show-all #story .zh { display: block; }
   .wcell { padding-left: 6px; padding-right: 2px; }
 }
 </style>
+<script>try { const t = localStorage.getItem("wordlist_theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
 <div id="bar">
@@ -113,6 +131,7 @@ body.show-all #story .zh { display: block; }
   <span class="sp"></span>
   <button id="storyBtn" class="tool" type="button" aria-pressed="false" hidden>阅读故事</button>
   <button id="hoverBtn" class="tool" type="button" aria-pressed="false">悬停朗读：关</button>
+  <button id="themeBtn" class="tool" type="button">夜间模式</button>
   <button id="exportBtn" class="tool" type="button">导出改动</button>
   <button id="toggleAll" type="button">显示全部翻译</button>
 </div>
@@ -120,7 +139,8 @@ body.show-all #story .zh { display: block; }
 <div id="pop" hidden></div>
 <button id="trFab" type="button" hidden>显示翻译</button>
 <button id="fsFab" type="button" hidden>字号：中</button>
-<div id="prog" hidden></div>
+<button id="prog" type="button" aria-expanded="false" title="点击展开目录" hidden></button>
+<div id="toc" hidden></div>
 <button id="readBtn" type="button" hidden>▶ 朗读</button>
 <div id="list"></div>
 <nav id="az" aria-label="字母索引"></nav>
@@ -426,14 +446,15 @@ let progParas = [], progChapters = 0, progTick = false;
 function updateProg() {
   const el = document.getElementById("prog");
   el.hidden = !storyOpen || !progParas.length;
-  if (el.hidden) return;
+  if (el.hidden) { closeToc(); return; }
   const top = barH();
   let i = progParas.findIndex(x => x.el.getBoundingClientRect().bottom > top + 1);
   if (i < 0) i = progParas.length - 1;
   const total = progParas[progParas.length - 1].words;
   const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
   const pct = atEnd ? 100 : Math.floor((i ? progParas[i - 1].words : 0) / total * 100);
-  el.textContent = "第 " + progParas[i].ch + " / " + progChapters + " 章 · " + pct + "%";
+  el.textContent = "第 " + progParas[i].ch + " / " + progChapters + " 章 · " + pct + "% ▾";
+  progCh = progParas[i].ch;
 }
 window.addEventListener("scroll", () => {
   if (progTick) return;
@@ -441,6 +462,29 @@ window.addEventListener("scroll", () => {
   requestAnimationFrame(() => { progTick = false; updateProg(); });
 }, { passive: true });
 window.addEventListener("resize", updateProg);
+// ── 章节目录：点进度标签展开，点某一章跳到那一章开头；点别处或按 Esc 收起 ──
+const tocEl = document.getElementById("toc"), progEl = document.getElementById("prog");
+let progCh = 1;
+function closeToc() { tocEl.hidden = true; progEl.setAttribute("aria-expanded", "false"); }
+function openToc() {
+  const hs = [...storyEl.querySelectorAll("h2")];
+  tocEl.innerHTML = hs.map((h, i) => '<button type="button" data-i="' + i + '"' + (i + 1 === progCh ? ' aria-current="true"' : "") + '>' +
+    esc(h.textContent) + '</button>').join("");
+  tocEl.hidden = false;
+  progEl.setAttribute("aria-expanded", "true");
+  const cur = tocEl.querySelector('[aria-current="true"]');
+  if (cur) cur.scrollIntoView({ block: "center" });            // 目录很长时把当前章露出来
+}
+progEl.addEventListener("click", () => { if (tocEl.hidden) openToc(); else closeToc(); });
+tocEl.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const h = storyEl.querySelectorAll("h2")[Number(b.dataset.i)];
+  closeToc();
+  if (h) window.scrollTo(0, h.getBoundingClientRect().top + scrollY - barH() - 12);
+});
+document.addEventListener("click", e => { if (!tocEl.hidden && !e.target.closest("#toc, #prog")) closeToc(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeToc(); });
 // ── 段落朗读：独立播放器，播完自动接下一段（跨章节一直读到全篇结束）；播放期间悬停朗读让路 ──
 let paraPlayer = null, paraEl = null;
 const paraBusy = () => !!paraEl && !paraPlayer.paused;
@@ -454,6 +498,41 @@ function setPara(p) {
   paraEl = p;
   if (p) p.classList.add("playing");
   paraIcon();
+  sentP = null;                               // 换段：句子高亮重新算
+  if (!p) updateSent();
+}
+// ── 句子高亮：按 data-st 里每句话的起始秒，把正在读的那句标出来；暂停时保留，停止朗读时清掉 ──
+const sentHL = window.Highlight && window.CSS && CSS.highlights ? new Highlight() : null;
+if (sentHL) CSS.highlights.set("sent", sentHL);
+let sentP = null, sentNodes = [], sentSt = [], sentLen = 0, sentIdx = -1;
+function sentPoint(off) {                      // 段落纯文本里的字符下标 → [文本节点, 节点内偏移]
+  for (const n of sentNodes) if (off < n.end) return [n.node, off - n.start];
+  const l = sentNodes[sentNodes.length - 1];
+  return [l.node, l.node.length];
+}
+function updateSent() {
+  if (!sentHL) return;
+  if (!paraEl || !paraEl.dataset.st) { sentHL.clear(); sentP = null; return; }
+  if (sentP !== paraEl) {
+    sentP = paraEl; sentIdx = -1; sentNodes = []; sentLen = 0;
+    sentSt = JSON.parse(paraEl.dataset.st);
+    const w = document.createTreeWalker(paraEl, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) {
+      if (n.parentElement.closest(".pa")) continue;          // 段首按钮不算正文
+      sentNodes.push({ node: n, start: sentLen, end: sentLen + n.length });
+      sentLen += n.length;
+    }
+    if (!sentNodes.length) { sentHL.clear(); return; }
+  }
+  const t = paraPlayer.currentTime;
+  let i = 0;
+  while (i + 1 < sentSt.length && sentSt[i + 1][1] <= t) i++;
+  if (i === sentIdx) return;
+  sentIdx = i;
+  const r = new Range();
+  r.setStart(...sentPoint(sentSt[i][0]));
+  r.setEnd(...sentPoint(i + 1 < sentSt.length ? sentSt[i + 1][0] : sentLen));
+  sentHL.clear(); sentHL.add(r);
 }
 function stopPara() { if (paraPlayer) paraPlayer.pause(); setPara(null); }
 function nextPara(p) {                         // 下一个有音频的段落，越过章节标题
@@ -467,6 +546,8 @@ function playPara(p, auto, from) {            // from：从这段音频的第几
     paraPlayer.addEventListener("error", () => setPara(null));
     paraPlayer.addEventListener("play", paraIcon);
     paraPlayer.addEventListener("pause", paraIcon);
+    paraPlayer.addEventListener("timeupdate", updateSent);
+    paraPlayer.addEventListener("seeked", updateSent);
   }
   playSeq++; clearTimeout(hoverTimer);        // 停掉正在读的单词
   try { speechSynthesis.cancel(); } catch (e) {}
@@ -476,6 +557,7 @@ function playPara(p, auto, from) {            // from：从这段音频的第几
   if (!same) paraPlayer.src = p.dataset.au;
   if (same) paraPlayer.currentTime = from || 0;
   else if (from) paraPlayer.addEventListener("loadedmetadata", () => { paraPlayer.currentTime = from; }, { once: true });
+  updateSent();
   const r = paraPlayer.play();
   if (r && r.catch) r.catch(() => setPara(null));
   if (auto) {                                 // 连播时下一段不在屏幕里就跟过去
@@ -641,6 +723,20 @@ const toggleAll = () => {
 };
 toggleBtn.addEventListener("click", toggleAll);
 document.getElementById("trFab").addEventListener("click", toggleAll);
+
+// ── 日间 / 夜间：默认跟随系统，点一下切到另一种并记住 ──
+const themeBtn = document.getElementById("themeBtn");
+const sysDark = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => (document.documentElement.dataset.theme || (sysDark.matches ? "dark" : "light")) === "dark";
+const syncTheme = () => { themeBtn.textContent = isDark() ? "日间模式" : "夜间模式"; };
+themeBtn.addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  store.set("wordlist_theme", next);
+  syncTheme();
+});
+sysDark.addEventListener("change", syncTheme);
+syncTheme();
 
 // 鼠标点按钮不让它拿焦点，否则按空格会再触发一次按钮而不是翻页
 document.addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
