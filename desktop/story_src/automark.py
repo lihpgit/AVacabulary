@@ -5,14 +5,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 HERE = os.path.dirname(os.path.abspath(__file__))
 html = open(os.path.join(ROOT, 'mac_data/wordlist/index.html'), encoding='utf-8').read()
 W = json.loads(re.search(r'const WORDS = (\[.*?\]);\n', html, re.S).group(1).replace('<\\/', '</'))
-targets = {w['w'].lower() for w in W if w['s'] == 'unmastered' and w['b'] in (1, 2, 3)}
+# BOOK=cet4 时处理 cet4_part*.py，只补标四级 / 六级的未斩词
+PREFIX, BOOKS_OK = {'gaokao': ('gaokao', (1, 2, 3)), 'cet4': ('cet4', (2, 3))}[os.environ.get('BOOK', 'gaokao')]
+targets = {w['w'].lower() for w in W if w['s'] == 'unmastered' and w['b'] in BOOKS_OK}
 # 太常见、或在文中多半不是词库里那个意思的，不自动标
-SKIP = set('given lower even still mean like well too so just very much kind right left last long back down up over wed punch'.split())
+SKIP = set('given lower even still mean like well too so just very much kind right left last long back down up over wed punch hop living crown'.split())
 MARK = re.compile(r'\*\*([^*|]+)(?:\|([^*]+))?\*\*')
 TOKEN = re.compile(r"\*\*[^*]+\*\*|[A-Za-z]+(?:'[A-Za-z]+)?")
 dry = '--dry' in sys.argv
 only = [a for a in sys.argv[1:] if not a.startswith('--')]
-files = sorted(glob.glob(os.path.join(HERE, 'gaokao_part*.py')))
+files = sorted(glob.glob(os.path.join(HERE, PREFIX + '_part*.py')))
 used = set()
 for f in files:
     for m in MARK.finditer(open(f, encoding='utf-8').read()): used.add((m.group(2) or m.group(1)).lower())
