@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-11-24 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1119.html'>← 1119</a><a href='1124-1556.html'>1124-1556 →</a><span class='note'>面试复盘-20261124-23问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-11-24 面试 · 23 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261124-1459.m4a，总长 27:46。00:44 接通（开头网络卡，05:11 前后你那边又断了一下），01:09 面试官开场「你是二面」，23:40「我这边问得差不多了」，25:06 转入反问，27:30 结束。<strong>全程没有评价性的话</strong>，收尾是「面完结果如果有下一步，人事再跟你谈」。转写：transcript_20261124_1459.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官，人在上海（转写「我们再上啊」⚠️）。他懂手机通信这条线（问了 LTE、高通/MTK、telephony 整编、小米解锁工具），说「ADAS 我知道，我也做过」。<strong>大概率是 11-19 那家的二面 ❓</strong>：他开口就是「你是二面」「上次看同事说的是……」，自述「我们做自己的手机，手机已经上市了」，公司名两次转写成「签阅」，你反问时说的「我记得节约文不在无锡」按发音是「阶跃」——和 11-19 你问的「××千里和阶跃星辰是一个公司吗」对得上。<br />
+<strong>这场拿到的最重要的信息不是技术题，是岗位性质：外包岗（合作方签约），团队建在无锡，做手机上的 SystemUI、Launcher 和自研应用，偏上层、和 framework 结合不多；工作时间他问的是「早×晚九能接受吗」⚠️（转写不清，按上下文是工时不是薪资）。</strong><br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去源码/官方文档核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p><strong>这场没有被问倒的题，但有三处是「答的不是他问的」，外加一句对手机厂面试官很伤的话：「芯片我们其实不用关心」。</strong> 面试官零评价，问到 23 分半就收了，AI 用量和反问都是流程性的。按内容看是一场「确认背景」的二面，不是深挖的二面。</p>
+<p><strong>先说变好的（和 11-19 那份复盘逐条对）：</strong></p>
+<ul>
+<li><strong>car service 的 get 口径按 11-20 定稿讲出来了</strong>（04:30–05:54）：get 同步只回确认号 → 调用线程带请求 ID 挂起 → 指令往下发 → 响应带请求 ID 回来 → 找到线程填值、唤醒；并且说出了「写代码看着是同步，但不占 car service 的 binder 线程」这一句。11-19 卡了 5 分钟的地方，这场 2 分钟讲完，面试官没有质疑。</li>
+<li><strong>「可能」每百字 0.14</strong>（11-19 是 0.28，11-17 晚 0.77）——连续第二场下降，全场只有 10 次。</li>
+<li><strong>被打断时收得住</strong>：11:58 他说「这个我都明白」、12:22 他说「流程不讲」，你两次都直接停下来答他要的那一句，没有硬把链路讲完。</li>
+<li>协程状态机那条链（label / COROUTINE_SUSPENDED / resumeWith / dispatcher）第二次讲对，withContext 切主线程一句答对。</li>
+<li>反问没有自我贬低的话。</li>
+</ul>
+<p><strong>硬伤按严重度：</strong></p>
+<ol>
+<li><strong>「芯片我们其实不用关心」（14:21，第 11 题）+「没有看它的 CPU 是哪一个」（15:11，第 13 题）。</strong> 他问的是「你们编的是高通还是 MTK」，这是手机系统开发的入门问句。你做了一年多的那台红米 7A 是高通骁龙 439 ✅，这四个字你答不出来。更可惜的是你手里有一个很好的答案没用：<strong>你改的是 Telecom/Telephony 这一层，它本来就和芯片平台无关，平台差异在 RIL 以下</strong>——这句话既答了问题又显得懂分层。他后面连问四题（整编吗 / 多机型怎么适配 / 怎么编怎么验证 / 用什么刷），全是从这句「不关心」追下去的。</li>
+<li><strong>「请求卡住、MCU 不返回怎么处理」答成了「怎么用 Perfetto 分析 binder 耗时」（05:54，第 4 题）。</strong> 他问的是处理（超时怎么办），你答的是排查（怎么定位慢在哪），两分钟里「超时」两个字没出现。这是全场填充词最密的一段（嗯+呃 每百字 3.97，Telecom 那段是 1.84）。<strong>同一个坑第二次</strong>：11-19 第 10 题「回调怎么保证不丢」你只答了请求 ID，复盘里写了超时/死亡通知/乱序三件事并标了 ❓ 让你确认做没做，这场还是没有。紧接着第 5 题他问「这种情况多吗」，你答「基本上没有」然后把确认号流程又讲了一遍——没有数据，也没有机制，等于这两题合起来他没拿到答案。</li>
+<li><strong>「是替代 CarService 是吧」没有正面答「是」（03:47，第 3 题）。</strong> 你答的是「功能是一样的」，然后说「那时候原生 car service 刚出来，它用的是同步的方式……我们就基于这个做了一个异步处理」。这句有两个问题：一是听起来像「在原生 CarService 基础上改的」，和你 11-19 复盘第 5 题定的理由（当时交付的是 AOSP，镜像里没有 AAOS 那套）不是一个说法 ❓；二是把「自研的原因」讲成了「原生是同步的会占满 binder 线程」——原生读属性确实是同步接口，但订阅是异步回调，这么说容易被懂 AAOS 的人反问。这场面试官不是车机背景，没追。</li>
+<li><strong>自我介绍第一句还是「上家是做信贷」（01:14，第 1 题）。</strong> 11-19 复盘第 1 题写的就是这条：对手机系统岗，开头应该是「改 AOSP、做特权应用」。这场好一点——第二句就进了脱敏 ROM——但「海外账号问题、信贷应用开发维护」仍然排在前面。另外他要的是「简单讲一下」，你讲了 1 分 44 秒。</li>
+<li><strong>车机这段自己说了「而已」（18:19，第 16 题）。</strong> 他说「车机跟你们关系也不大，你们只负责 APP 这一块」，你答「开发的话就涉及到 T-box、车速档位这些信号的交互而已」。11-16、11-17 晚被定性「偏应用」的地方，这次是你自己把定性的词说出来的。这个岗位本身就偏上层，这句在这场不扣分，但习惯要改。</li>
+<li><strong>协程「比线程有什么优点」答成了协程原理（20:28，第 19 题）。</strong> 1 分 20 秒讲状态机，「优点」只在最后落了一句「不涉及线程的创建跟切换」。最后是面试官替你总结：「等于把很复杂的切线程操作做了封装，底层还是线程池来回跑」，你答「对」。他的总结不算错，但漏了最该说的两条（挂起不阻塞线程、结构化并发），而且又是对方总结你点头——11-19 复盘「下一步」第 3 条。</li>
+<li><strong>AI 用量被对方报的数字带着走（24:02，第 22 题）。</strong> 他问占比，你没给数，他说「80% 有吗」，你说「百分七八十差不多」。这个数是他给的不是你算的。另外他问「图形化的还是 CLI 的」，你答「偏可视化工具，就是 Claude」——你日常用的 Claude Code 就是命令行形态 ❓，这句和实际对不上的话下次直说 CLI。</li>
+<li><strong>外包岗是反问时才知道的（25:17，第 23 题）。</strong> 你的反应是「啊，外包岗是吧……我还以为是项目外包」。然后工时那句你直接答了「算正常吧，还好还好」，签约主体、驻场地点（无锡还是上海）、你人在北京怎么办，都没问清。信息是这场最大的收获，但你是在没问清的情况下先表了态。</li>
+</ol>
+<p><strong>表达统计</strong>（全文 6972 字，含面试官）：这个 163 / 嗯 110 / 呃 49 / 然后 47 / 「的话」41 / 就是 34 / 相当于 29 / 其实 28 / 可能 10。每百字：「嗯」1.58（11-19 是 1.40，升）；「呃」0.70（0.86，降）；「可能」0.14（0.28，降）；「相当于」0.42（0.31，升）。被打断 2 次（11:58、12:22），都是他嫌链路讲得细。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>面试官反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01:09</td>
+<td>二面，再简单讲一下工作经验、做过哪些业务</td>
+<td>1'44"</td>
+<td>「OK」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02:59</td>
+<td>上次同事说你做交付，Launcher 这块以前接触过吗</td>
+<td>40"</td>
+<td>「也就是做交互」</td>
+</tr>
+<tr>
+<td>3</td>
+<td>03:47</td>
+<td>你们这个是替代 CarService 是吧</td>
+<td>2'00"（中间断线一次）</td>
+<td>追卡住的情况</td>
+</tr>
+<tr>
+<td>4</td>
+<td>05:54</td>
+<td>请求卡住了、交给 QNX/MCU 不返回结果，你们怎么处理</td>
+<td>2'00"</td>
+<td>没接，换问法</td>
+</tr>
+<tr>
+<td>5</td>
+<td>08:13</td>
+<td>这种情况多吗，还是基本没有</td>
+<td>1'05"</td>
+<td>换话题</td>
+</tr>
+<tr>
+<td>6</td>
+<td>09:23</td>
+<td>脱敏手机是定制的，你们自己出货吗（像外卖虚拟号对吧）</td>
+<td>45"</td>
+<td>「走 LTE 是吧」</td>
+</tr>
+<tr>
+<td>7</td>
+<td>10:35</td>
+<td>除了短信，还定制了 framework 的 telecom 那块对吧</td>
+<td>1'20"</td>
+<td><strong>打断：「这个我都明白」</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>12:05</td>
+<td>工单号是替换来电还是替换去电</td>
+<td>40"</td>
+<td><strong>打断：「这流程不讲」</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td>12:46</td>
+<td>呼出去之后，运营商那边是用哪个号码拨的</td>
+<td>8"</td>
+<td>接着问</td>
+</tr>
+<tr>
+<td>10</td>
+<td>13:03</td>
+<td>用户那边来电显示的是你们工单号吗</td>
+<td>50"</td>
+<td>「哦哦我知道了」</td>
+</tr>
+<tr>
+<td>11</td>
+<td>13:57</td>
+<td>通讯做了多久；编的是高通还是 MTK</td>
+<td>5"</td>
+<td><strong>「你不关心这个？」</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>14:25</td>
+<td>telephony/telecom/framework 源码要编译吗，整编吗</td>
+<td>25"</td>
+<td>「你们是刷纯 ROM 是吧」</td>
+</tr>
+<tr>
+<td>13</td>
+<td>15:07</td>
+<td>红米也有 MTK 和高通两种底层，要推给别的机型怎么做</td>
+<td>30"</td>
+<td>「那就没有兼容问题」</td>
+</tr>
+<tr>
+<td>14</td>
+<td>15:52</td>
+<td>改的 telecom 怎么编、怎么验证</td>
+<td>35"</td>
+<td>接着问刷机</td>
+</tr>
+<tr>
+<td>15</td>
+<td>16:31</td>
+<td>没有小米内部刷机工具，你用什么刷</td>
+<td>1'05"</td>
+<td>「明白」</td>
+</tr>
+<tr>
+<td>16</td>
+<td>17:45</td>
+<td>百度地图是做 APP 给车厂装对吧，车机跟你们关系不大</td>
+<td>15"</td>
+<td>接着问信号</td>
+</tr>
+<tr>
+<td>17</td>
+<td>18:33</td>
+<td>百度也要接车厂给的信号值吗，要接他们的 SDK 吗</td>
+<td>30"</td>
+<td>他自己补「接口包」</td>
+</tr>
+<tr>
+<td>18</td>
+<td>19:27</td>
+<td>现在用 Java 还是 Kotlin；哪个项目用的 Compose</td>
+<td>50"</td>
+<td>「OK」</td>
+</tr>
+<tr>
+<td>19</td>
+<td>20:28</td>
+<td>协程跟线程比有什么优点</td>
+<td>1'25"</td>
+<td><strong>他总结「封装了切线程，底层还是线程池」，你答「对」</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td>22:16</td>
+<td>在 Default 上跑着，能在某个代码块切到主线程刷界面吗</td>
+<td>15"</td>
+<td>接着追</td>
+</tr>
+<tr>
+<td>21</td>
+<td>22:51</td>
+<td>嵌套的这个切换什么时候切回来，需要我控制吗</td>
+<td>45"</td>
+<td>「没问题」</td>
+</tr>
+<tr>
+<td>22</td>
+<td>23:46</td>
+<td>AI 编程在用吗，占工作比例多少；图形化的还是 CLI 的</td>
+<td>1'15"</td>
+<td>「你们做得也比较……」（没说完）</td>
+</tr>
+<tr>
+<td>23</td>
+<td>25:06</td>
+<td>反问：岗位内容 / 外包岗 / 无锡 / 面试官在哪；他反问在职状态、所在城市、工时</td>
+<td>2'25"</td>
+<td>「有下一步人事再跟你谈」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 二面，再简单讲一下工作经验（01:09，当时 1'44"）</strong><br />
+问题：(1) 他说的是「再简单讲一下」「主要做过哪些业务」——二面、而且他看过一面记录，要的是 40 秒的版本，你给了完整版。(2) 第一句「上家是在做一个信贷」，然后「海外账号问题、信贷应用的开发维护」，第三句才到「电话脱敏的定制 ROM」。这家做手机，对口的是第三句。(3) 「对 TelecomManager 这些系统应用的源码做修改」——TelecomManager 是 API 类，改的是 Telecom 服务。<br />
+更好：三段各一句，对口的那段放第一句并多给半句。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>我做了十一年 Android，最近三段分别在系统定制、车机应用和车机服务。最近一段是基于开源的 AOSP 系统给公司做了一台催收专用手机：改了 Telecom 的去电和来电链路，加了一个系统签名的特权应用，让催收员全程看不到借款人的真实号码，自己编译、刷机、验证；同时负责海外信贷 App 的开发，用的是 Kotlin 和 Compose。之前在百度做车机地图，负责地图和车机各模块的信号交互、引擎的 JNI 封装和路测问题。再早做过一套自研的车辆信号服务，定位相当于原生的 CarService，给上层应用提供统一接口。</p>
+</blockquote>
+<p>核实：❓ 手机系统岗用这个版本；车机岗用 11-17 晚第 1 题的版本。</p>
+<p class="q"><a id="q2"></a><strong>2. Launcher 这块以前接触过吗（02:59，当时 40"）</strong><br />
+问题：答的是实话（「没做开发，有交互」），这点对。但举的两个例子都偏：「悬浮屏用 RemoteViews 做」和「有车厂想用 Launcher bindService 的方式启动 car service」——后一个讲的是 car service 的启动方式，不是你对 Launcher 的了解。他最后替你收了一句「也就是做交互」。反问时才知道这个岗位就是做 SystemUI 和 Launcher 的，所以这题其实是全场最关键的一题，你用 40 秒带过了。11-03、11-16 两场的 SystemUI/Launcher 题都是空的，这是第三次。<br />
+更好：先说实话，再给出「我知道 Launcher 是什么、和系统怎么交互」的一段，最后把自己做过的两个交互点挂上去。<br />
+口述（<strong>50 秒</strong>）：</p>
+<blockquote>
+<p>Launcher 本身我没有做过开发，直说。和它打过交道的是两处。一处是地图：我们的小组件和悬浮卡片是通过 RemoteViews 交给桌面那边显示的，所以布局能用哪些控件、更新怎么走跨进程，这些限制我踩过。另一处是车机项目里有车厂要求由 Launcher 用 bindService 把我们的服务拉起来，所以启动时序上要和 Launcher 对齐。原理层面我了解的是：Launcher 就是一个声明了 HOME 类别的 Activity，系统启动完成后由 AMS 拉起；桌面图标的数据来自 LauncherApps 和 PackageManager，应用安装卸载通过回调通知它刷新；点图标就是一次普通的 startActivity。这块如果岗位需要，我上手不会慢，因为下面那一段——AMS 启动 Activity、窗口和动画——是我熟的。</p>
+</blockquote>
+<p>核实：✅ Launcher = CATEGORY_HOME 的 Activity，由 ATMS/AMS 的 startHomeActivity 拉起；✅ LauncherApps.Callback 通知包变化。⚠️ 「启动完成后拉起」的精确时点是 systemReady 之后、开机动画结束之前，SystemUI 先于 Launcher 起——这是 11-03 那场你答空的时序题，去那份复盘里对一下。❓ 「小组件/悬浮卡片用 RemoteViews」是按你当场那句写的，实际是 AppWidget 还是别的形态按实际说。❓ 最后一句「窗口和动画是我熟的」——不熟就删。</p>
+<p class="q"><a id="q3"></a><strong>3. 你们是替代 CarService 是吧（03:47，当时 2'00"）</strong><br />
+问题：见结论第 3 条。他问的是一个是非题，你没答「是」；理由讲成了「原生是同步的会占满 binder 线程」。后半段（04:30 起）把类同步方案讲清楚了，这是好的部分——但中间 05:03 一句「上层应用的话去上对定了是」断在网络卡顿上，他问「你掉线了吗」，你重讲时接得住。叫法上这场说的是「发给 VHAL，VHAL 再跟 QNX、MCU 交互」。<br />
+更好：第一句答「是」，第二句给原因，然后只讲 get 这一个设计点。<br />
+口述（<strong>70 秒</strong>）：</p>
+<blockquote>
+<p>是替代。那个项目里硬件平台交付的系统是 AOSP，没有 Android Automotive 那一套，所以我们自己做了一层，定位和原生 CarService 一样：对上给应用统一接口，对下屏蔽不同车厂的信号差异。设计上我讲一个点，就是读信号。读分两条路：大多数情况读的是服务里的缓存，同步返回；少数情况要读底下的真实值，一来一回要 100 多毫秒。这条路如果做成普通的同步调用，每个请求都要占我们一个 binder 线程等 100 多毫秒，应用一多线程池就满了。所以做成这样：应用调 get，我们收到就回一个确认，binder 线程马上释放；应用侧的工具类把调用线程和一个请求 ID 记下来，然后挂起；我们把请求交给工作线程往下发；结果回来时带着同一个 ID 逐层回调上来，应用侧按 ID 找到那个线程，把值填进去再唤醒。对写业务的人来说它还是一个同步方法，但等的这段时间不占服务端的线程。</p>
+</blockquote>
+<p>核实：✅ 这是你 11-20 定稿的口径（get 同步只回 ACK、回调 oneway、调用线程 park）。❓ <strong>「原生 car service 刚出来、是同步的、我们基于它做了异步」这句以后别说</strong>：和「镜像里没有 AAOS」是两个理由，只能留一个；留哪个你定。⚠️ 原生的事实：CarPropertyManager.getProperty 是同步接口，属性变化走注册回调；异步的 getPropertiesAsync 是 Android 14 才加的（记忆，去 Android15CarService/03_模块划分 或 CarPropertyManager.java 核）。❓ 下面那一层这场你叫 VHAL；11-19 复盘定的是「只说 VehicleService」，11-23 你又把口径改成按标准做法讲——叫法跟着哪一版，要一起定死。</p>
+<p class="q"><a id="q4"></a><strong>4. 请求卡住、交给 QNX/MCU 之后不返回结果，怎么处理（05:54，当时 2'00"）</strong><br />
+问题：答偏。你从「原生上很容易出现」讲起，然后讲抓 Perfetto trace、看 binder 线程调用、顺着 binder flow 找到对端服务处理了多久、再看是不是所有 binder 线程都在忙。这是「一次调用慢了怎么定位慢在哪」的答案，内容本身是对的（binder flow 那段讲得不错），但他问的是你设计的这套「挂起等回调」的机制里，回调永远不来怎么办。线程是你挂起的，它什么时候醒是你的责任。<br />
+更好：三句——挂起带超时；超时后做什么；下面整个断了怎么办。然后才是一句「排查用 Perfetto」。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>分三层处理。第一层，挂起是带超时的：调用线程不是无限期挂着，到了超时时间没等到回调，它自己醒过来，把这条请求记录从表里移除，给调用方返回一个超时的错误码，由业务决定用缓存里的旧值还是提示失败。第二层，迟到的回调：超时之后结果才回来，按请求 ID 已经查不到记录了，直接丢弃，只用它更新缓存，不会唤醒错的线程。第三层，下面整条链路断了：我们和下面的服务之间有心跳，断了就把所有在途的请求统一置成失败、全部唤醒，然后重连，重连成功后重新注册回调、刷新一遍缓存。排查层面，如果是偶发的慢，我会抓 Perfetto，顺着 binder 的调用关系看时间花在了哪一段——是对端处理慢，还是对端的 binder 线程都在忙、请求排了几百毫秒才被执行。</p>
+</blockquote>
+<p>核实：❓ <strong>这段的前两层是「应该怎么做」。</strong> 你 11-20 口述的是「调用线程 park」，没说带不带超时；心跳 + 重连 + 重新注册回调、VHAL 崩溃后刷新数据是你说过的 ✅（11-05、11-24）。带超时就直接说；没带就改成「当时挂起没加超时，是个隐患，现在我会用带超时的挂起」。这个 ❓ 从 11-19 第 10 题留到现在，下一场之前要填掉。✅ 带超时的挂起：LockSupport.parkNanos，或 CountDownLatch.await(timeout)。<br />
+⚠ 面试陷阱：听到「卡住了 / 不返回 / 丢了怎么办」，对方要的是机制（超时、重试、降级），不是排查方法。先答机制，再补排查。</p>
+<p class="q"><a id="q5"></a><strong>5. 这种情况多吗，还是基本没有（08:13，当时 1'05"）</strong><br />
+问题：答了「基本上没有」，然后把确认号的流程重讲了一遍，最后落到「耗时在 VHAL→QNX、QNX→MCU 这几段，binder 只是提交请求」。他问的是频率，你给不出数，就用重讲设计来填时间。<br />
+更好：一句频率、一句原因、一句怎么知道的。<br />
+口述（<strong>20 秒</strong>）：</p>
+<blockquote>
+<p>量产后很少。原因是超时基本只出现在下面那段物理链路上，binder 这段只是提交请求，不会卡。我们能确认这一点是因为每一跳都按请求 ID 打了日志，出了问题用脚本把各层日志按时间合并，一眼能看出请求停在哪一层。</p>
+</blockquote>
+<p>核实：❓ 「很少」后面如果能跟一个数或一个具体案例（哪次超时、最后查到是哪一层）就加上；没有就到此为止，不要重讲流程。日志工具那句来自你 11-23 的口述 ✅。</p>
+<p class="q"><a id="q6"></a><strong>6. 脱敏手机是你们自己出货吗？像外卖的虚拟号对吧（09:23，当时 45"）</strong><br />
+问题：他问了两件事：出货吗；是不是虚拟号那种。第一件你没答（应该是「不出货，公司内部催收员用」），直接讲了业务目的。第二件你答的是「整套用 SIP 协议可以实现，但菲律宾那边必须走 LTE」——结论对，但没解释虚拟号（运营商/平台侧的中间号）和你们的方案（终端侧隐藏）的区别，他听完只接了一句「走 LTE 是吧」。<br />
+更好：两句分别答，再用一句话把「为什么不用虚拟号」说透。<br />
+口述（<strong>35 秒</strong>）：</p>
+<blockquote>
+<p>不对外出货，是公司内部发给催收员用的工作机，量不大。和外卖的虚拟号目的一样，做法不一样。虚拟号是在平台侧加一个中间号码，双方都看不到对方；那种方式要运营商或者云通信平台支持。我们在菲律宾，催收必须用本地真实号码从运营商的移动网络打出去，中间号这条路走不通，所以只能在终端上做：电话照常用真实号码拨出去，只是这台手机上所有能看到号码的地方——通话界面、通话记录、通知——都换成工单号。</p>
+</blockquote>
+<p>核实：❓ 「必须用本地真实号码打」的原因你当场说的是「菲律宾那边必须让你在 LTE 上走」，是监管要求还是接通率/成本考虑，按实际说。</p>
+<p class="q"><a id="q7"></a><strong>7. 除了短信，还定制了 framework 的 telecom 那块对吧（10:35，当时 1'20"）</strong><br />
+问题：他问的是一个确认句，你从需求梳理讲起，把去电链路又走了一遍（placeCall → CallsManager → Call 对象 → Telephony → modem），讲到 1 分 20 秒被打断：「这个我都明白」。链路内容和 11-19 一样是对的，但这位面试官懂通信，这段对他是已知信息。<br />
+更好：对懂行的人，只报改动点，不走流程。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>对，主要改 Telecom，一共三处。去电：在 Call 对象往通话界面、通话记录、通知这几个出口传数据的地方，把号码换成工单号，往下给 Telephony 的还是真实号码。来电：在来电过滤那一环加了一个过滤器，直接拒接并把来电信息交给特权应用上报。入口：placeCall 里加了调用方 UID 的判断，只有我们的特权应用能发起，第三方应用拨不出去。</p>
+</blockquote>
+<p>核实：✅ 三处都是你讲过的（11-09、11-19）。⚠️ Telecom 服务虽然是一个独立的 APK（/system/priv-app/Telecom），但它声明跑在 system 进程里，也就是 system_server——所以严格说没有「Telecom 进程」，之前几份复盘的口述里写了「Telecom 进程」，这点去 packages/services/Telecomm/AndroidManifest.xml 看一眼 android:process 再定叫法；面试里说「Telecom 服务」最安全。</p>
+<p class="q"><a id="q8"></a><strong>8. 工单号是替换来电的还是替换去电的（12:05，当时 40"）</strong><br />
+问题：第一句答对了（「替换的是去电的」），然后开始走来电链路（Telephony 的 ConnectionService → ……），被第二次打断：「这流程不讲」。打断之后你收得很好，直接说了过滤器、上报服务端。<br />
+更好：一句去电、一句来电，不带类名。<br />
+口述（<strong>15 秒</strong>）：</p>
+<blockquote>
+<p>替换的是去电。来电不显示也不替换——直接被拦掉，催收员这边不响铃，来电记录上报给服务端，由服务端安排回拨。</p>
+</blockquote>
+<p>核实：✅。</p>
+<p class="q"><a id="q9"></a><strong>9. 呼出去之后，运营商那边是用哪个号码拨的（12:46，当时 8"）</strong><br />
+问题：答对，一句话。<br />
+口述（<strong>10 秒</strong>）：</p>
+<blockquote>
+<p>真实号码。网络侧完全是一通正常的电话，我们没有动信令，改的只是这台手机上的显示。</p>
+</blockquote>
+<p>核实：✅。</p>
+<p class="q"><a id="q10"></a><strong>10. 用户那边的来电显示是你们的工单号吗（13:03，当时 50"）</strong><br />
+问题：答对（「不显示工单号，对方看到的是催收员的真实号码，我们屏蔽的是催收员看到债务人号码」）。后面你主动补了一句「如果想让债务人也看不到，可以通过 SIP 协议做混淆」——方向对，「混淆」这个词不准，这是在通信面试官面前主动递了一个不严谨的说法。<br />
+口述（<strong>20 秒</strong>）：</p>
+<blockquote>
+<p>不是。对方看到的就是催收员这张卡的真实号码，知道是催收打来的。我们只做了单向隐藏：催收员看不到借款人的号码。如果要做成双向，就得上中间号，那是平台侧的方案，终端改不出来。</p>
+</blockquote>
+<p>核实：✅。</p>
+<p class="q"><a id="q11"></a><strong>11. 通讯做了多久；你们编的是高通还是 MTK（13:57，当时 5"）</strong><br />
+问题：全场最伤的一句：「芯片我们其实是不用关心这个。」他的反应是「你不关心这个？」然后连追四题。对一个做手机的人来说，不知道自己刷的机器是什么平台，约等于没真正碰过底层。<br />
+更好：先报平台，再用分层解释为什么改动与平台无关。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>高通的，红米 7A 是骁龙 439。不过我改的这一层和平台关系不大：Telecom 和 Telephony 框架是 AOSP 的通用代码，高通和 MTK 的差异在更下面——RIL 的厂商实现和 modem。我们的改动停在 Telecom，没有往 RIL 以下走，所以平台相关的部分用的是这个机型现成的设备树和厂商库，没有动。</p>
+</blockquote>
+<p>核实：✅ 红米 7A（代号 pine）是高通骁龙 439（SDM439）。✅ 分层：Telecom（通话管理）→ Telephony 框架 / com.android.phone → RIL（厂商实现，高通 qcril、MTK 自己的一套）→ modem。❓ 你们那批手机的具体型号、LineageOS 的版本号，去当时的工程里看一眼 device 目录和 lunch 的目标名，下次能报出来。</p>
+<p class="q"><a id="q12"></a><strong>12. telephony、telecom、framework 的源码要编译吗，整编吗（14:25，当时 25"）</strong><br />
+问题：答了「编的」，然后讲 LineageOS、红米 7A 被「破解」后有一套对应的源码、拉下来改、刷镜像、sideload。没有回答「整编还是单编」。「破解」这个词不合适——那是社区维护的开源适配。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>要编。系统用的是 LineageOS，它是基于 AOSP 的开源系统，社区给这个机型维护了设备树和内核。出包的时候是整编，出一个完整的刷机包。开发调试的时候不整编：改的是 Telecom 就单编这个模块，改到 framework 就单编 framework，把产物推到手机上重启验证，一轮几分钟。</p>
+</blockquote>
+<p>核实：❓ <strong>你当场说的是「打 make framework、加日志、recovery 清分区、sideload 刷机」——也就是每次都走刷机。</strong> 如果当时确实没用过「单编 + push」，这段后半句改成「当时每次都是编完走 sideload 刷，比较慢；更快的做法是单编模块推上去」。⚠️ 单编命令按版本不同：模块名 Telecom（m Telecom），framework 在 Android 11 以后的目标名是 framework-minus-apex；推送要 userdebug 版本 + adb root / remount。没亲手做过就别报命令。</p>
+<p class="q"><a id="q13"></a><strong>13. 红米也有 MTK 和高通两种底层，要推给别的机型怎么做（15:07，当时 30"）</strong><br />
+问题：先说了「没有去看它的 CPU 是哪一个」，然后答「只刷红米 7A 这一个特定型号，7A 和 7A Pro 的源码都不兼容，所以不用关心」。他替你总结：「那就没有兼容的问题，哪个手机能刷就用哪个。」事实是对的，但你把「没做」讲成了「不用关心」，而且没答他问的「怎么做」。<br />
+更好：先说实际只做了一款，再说如果要扩机型，哪部分能复用、哪部分要重做。<br />
+口述（<strong>35 秒</strong>）：</p>
+<blockquote>
+<p>实际只适配了红米 7A 一款，因为是内部工作机，统一采购一个型号最省事，所以没遇到多机型的问题。如果要扩，我的改动可以分两部分看：Telecom 里的修改和特权应用是平台无关的，直接搬过去就行；要重新做的是每个机型自己的那部分——设备树、内核、厂商库，这些要么用社区已经适配好的，要么得有厂商的 BSP。所以选机型的前提是这款机器有可用的开源适配，或者能拿到厂商支持。</p>
+</blockquote>
+<p>核实：✅ 逻辑成立。❓ 「7A 和 7A Pro 源码不兼容」是你当场说的，型号名我没法核，别主动提。</p>
+<p class="q"><a id="q14"></a><strong>14. 你改的 telecom 怎么编、怎么验证（15:52，当时 35"）</strong><br />
+问题：答的是「make framework，加日志，recovery 清分区数据，sideload 刷机，看日志确认修改生效，再让测试验证通话记录、通话界面、状态」。流程是真的，但听起来验证手段只有「加日志 + 测试点一遍」。<br />
+更好：分自测和回归两层，自测里给出能看到 Telecom 内部状态的手段。<br />
+口述（<strong>35 秒</strong>）：</p>
+<blockquote>
+<p>编译前面说了。验证分两层。自测：打一通电话，看三个出口——通话界面、通话记录、通知栏——显示的是不是工单号；同时用 dumpsys telecom 看 Telecom 里这通电话的状态和号码字段，确认往下传的还是真实号码；再用一个普通应用去拨号，确认被入口的 UID 判断拦掉。回归：交给测试按用例过一遍去电、来电拦截、短信，包括双卡、通话中来电这些场景。</p>
+</blockquote>
+<p>核实：⚠️ dumpsys telecom 能输出 CallsManager 里当前通话和最近的 Call 事件日志——命令存在是确定的 ✅，输出里具体有哪些字段没核。❓ 你当时用没用过 dumpsys telecom；没用过就改成「看 Telecom 的日志」。❓ 双卡、通话中来电这些用例是我举的例子，按实际测过的说。</p>
+<p class="q"><a id="q15"></a><strong>15. 没有小米内部的刷机工具，你用什么刷（16:31，当时 1'05"）</strong><br />
+问题：答了 TWRP、新机型要解 bootloader 锁、要用小米的解锁工具；后面主动讲了为什么选红米 7A（老、限制少），以及做高风险 API 检测要 root、装面具和 LSPosed 时发现新机型解锁要插卡等很多天。内容是亲手做过的人才讲得出来的，这段是加分的。小问题：前半句「以前的直接可以通过 TWRP 刷」和面试官那句「要解锁了才能刷」之间你说了一串「对对对」，没说清红米 7A 自己当时解没解锁。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>用的都是公开的工具。第一步解 bootloader 锁，用小米官方的解锁工具，绑定账号、过了等待期就能解。第二步用 fastboot 刷入第三方的 recovery，我们用的 TWRP。第三步进 recovery 清数据分区，用 adb sideload 把我们编出来的包刷进去。选红米 7A 就是因为它老，解锁限制少、社区适配成熟。后来做另一个工具需要 root 新一点的机型，就发现新机型的解锁条件严了很多，要插卡等十几天。</p>
+</blockquote>
+<p>核实：⚠️ 据我所知小米/红米机型的 bootloader 出厂都是锁的，红米 7A 也要走官方解锁，只是等待期短——你当场的说法像是「老机型不用解锁」，这点按你实际操作过的说；你们那批机器是自己一台台解的还是拿到手就是解锁的 ❓。❓ 「15 天」是你报的数。<br />
+⚠ 面试陷阱：11-19 复盘第 4 题留过的问题在这里又连上了——bootloader 是解锁的、能刷第三方 recovery，那号码缓存的安全就有一个洞。这位面试官没往安全上追；一面那位问过。</p>
+<p class="q"><a id="q16"></a><strong>16. 百度地图是做 APP 给车厂装对吧，车机跟你们关系不大（17:45，当时 15"）</strong><br />
+问题：他给了一个定性，你接的是「开发的话，就涉及到 T-box、车速档位这些信号的交互而已」。「而已」是你自己加的。<br />
+更好：承认形态（是 APP），然后说清 APP 之外你碰了哪些车机侧的东西。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>交付形态是 APK，这个没错。但它不是一个独立跑的应用，和车机的耦合点很多：定位要融合车速、档位、轮速这些车身信号做惯导；转向信息要发给仪表；方向盘按键、语音、蓝牙电话都要对接；还有副屏显示。我负责的就是这些对接，三十多个车型每个都要适配、路测、验收。</p>
+</blockquote>
+<p>核实：✅ 都是你讲过的（11-10、11-11、11-23 口径）。❓ 「三十多个车型」按 11-11 你说的 35 车型。</p>
+<p class="q"><a id="q17"></a><strong>17. 百度也要接车厂给的信号值吗，要接他们的 SDK 吗（18:33，当时 30"）</strong><br />
+问题：答对了方向（要接，通过 AIDL，给的是一个接口 jar 包），但开头绕到了 ADAS，他说「ADAS 我知道，我也做过」把你拉了回来。「AIDL」说成了「AIDR」（转写如此）。<br />
+口述（<strong>20 秒</strong>）：</p>
+<blockquote>
+<p>要接。车速、档位这类信号由车厂的车辆服务提供，对我们来说是跨进程调用。车厂给的是一个接口包，里面是 AIDL 接口和封装好的管理类，我们绑定服务、注册回调拿数据。每家车厂的包不一样，所以我们内部包了一层适配，上面的业务代码不直接依赖某一家的接口。</p>
+</blockquote>
+<p>核实：❓ 「内部包了一层适配」按实际；这是 11-11 你自称「不会」的多车型适配题的答案，做过就要说出来。</p>
+<p class="q"><a id="q18"></a><strong>18. 现在用 Java 还是 Kotlin；哪个项目用的 Compose（19:27，当时 50"）</strong><br />
+问题：答对。信贷应用用 Kotlin + Compose；脱敏那部分跟着系统源码用 Java。中间他问「应该不是印尼那个项目吧」你答「是呀」，来回确认了两轮才对齐。<br />
+口述（<strong>15 秒</strong>）：</p>
+<blockquote>
+<p>应用开发用 Kotlin，界面用 Compose，海外信贷 App 整个就是这套。系统定制那部分跟着源码走，Telecom 是 Java 就用 Java 改。</p>
+</blockquote>
+<p>核实：✅。</p>
+<p class="q"><a id="q19"></a><strong>19. 协程跟线程比有什么优点（20:28，当时 1'25"）</strong><br />
+问题：题目是「优点」，你答的是「原理」。状态机、label、COROUTINE_SUSPENDED、resumeWith、按 dispatcher 切线程这条链讲对了（11-09 也讲对过），但优点只在最后挤出半句「不涉及线程的创建跟切换，直接用底层线程池」。然后他替你总结，你答「对」。<br />
+更好：先报三条优点，每条一句；原理只用一句话当支撑，他追再展开。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>三点。第一，等待的时候不占线程：线程遇到 IO 是阻塞在那儿，协程是挂起，把线程让出来给别的协程用，所以少量线程可以承载大量并发任务。第二，轻：一个线程要一块独立的栈，大约一兆；一个协程就是堆上的一个对象，开成千上万个也没问题。第三，好管理：协程有作用域，页面销毁时取消作用域，里面所有协程一起取消，异常也会按父子关系传播，线程没有这层结构；另外异步代码可以按顺序写，不用嵌回调。它底层还是跑在线程池上的，能做到挂起是因为编译器把挂起函数编成了状态机，挂起时保存现场、返回，恢复时从保存的位置继续。</p>
+</blockquote>
+<p>核实：✅ 挂起不阻塞、结构化并发、状态机（Continuation / label / COROUTINE_SUSPENDED / resumeWith）。⚠️ Android 上 Java 线程默认栈大小约 1MB——量级确定，精确值没核，说「大约一兆」即可。<br />
+⚠ 面试陷阱：问「优点 / 区别 / 为什么用」先给结论清单；问「原理 / 怎么实现」才讲状态机。11-19 的性能工具题是同一个毛病——题目要清单，你给了一条线。</p>
+<p class="q"><a id="q20"></a><strong>20. 在 Default 上跑着，想在某个代码块切到主线程刷界面，能做到吗（22:16，当时 15"）</strong><br />
+问题：答对：withContext 指定 dispatcher。只是没说出 Dispatchers.Main 这个名字。<br />
+口述（<strong>10 秒</strong>）：</p>
+<blockquote>
+<p>能，用 withContext(Dispatchers.Main) 把刷界面那几行包起来，块里的代码就在主线程执行。</p>
+</blockquote>
+<p>核实：✅。</p>
+<p class="q"><a id="q21"></a><strong>21. 这个嵌套的切换什么时候切回来，需要我控制吗（22:51，当时 45"）</strong><br />
+问题：结论对（「不用做处理」「执行完以后再切回去继续执行」），但表述很乱——「子线程里面这个协程所对应的协程里面就会继续执行」，听的人要猜。<br />
+口述（<strong>25 秒</strong>）：</p>
+<blockquote>
+<p>不需要控制。withContext 是一个挂起函数：外面的协程在这一行挂起，块里的代码到主线程执行，执行完带着返回值恢复外面的协程，恢复时自动回到原来的调度器，也就是 Default 的线程池，接着跑后面的代码。所以写出来是顺序的三段：后台算数据、主线程刷界面、回后台继续。只要注意块里别放耗时操作，它在主线程上。</p>
+</blockquote>
+<p>核实：✅ withContext 结束后在原协程的上下文（原 dispatcher）恢复。✅ 回到的是 Default 线程池，不保证是切走前的同一个线程。</p>
+<p class="q"><a id="q22"></a><strong>22. AI 编程在用吗，占工作比例多少；图形化的还是 CLI 的（23:46，当时 1'15"）</strong><br />
+问题：(1) 比例：你说的是「需求实现和 bug 修改都会交给 AI」，没给数；他问「80% 有吗」，你答「百分七八十差不多」。数字是对方的。(2) 工具形态：答「偏可视化工具，就是 Claude，通过 skill 编排做切换，维护多个 skill 做自动化流转，再切 agent、切子 agent」。他问的是二选一，你没选，而且「切 agent、子 agent」这半句是你 11-22 自己说过不清楚具体指什么的东西。<br />
+更好：比例拆成「代码谁写」和「谁负责」两句；形态直接二选一；流程用你真实的那套 Skill 串联。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>在用，日常开发基本离不开。比例要分开说：代码初稿大部分是 AI 生成的，七八成；但需求拆分、方案确认、review 和最终验证是我做的，这部分没法交出去。工具用的是命令行形态的 Claude Code。我的用法不是直接让它写，而是用 Skill 把流程固定下来：一个总控的 Skill 管流程，下面串几个——先拆需求，再扫描要改哪些文件、缺什么信息让我补，编码前先出分析让我确认，然后才改代码，改完自动 review，最后生成单测。中间有两个人工确认的卡点，所以是半自动的。</p>
+</blockquote>
+<p>核实：✅ Skill 串联那段是你 11-22 口述的原样。❓ 工具形态：我的依据是你日常用 Claude Code；如果你实际主要用的是桌面应用，就说桌面应用，但要正面二选一。❓ 「七八成」如果你自己估不出来，就不报数，只说「初稿大部分由 AI 生成」。「切 agent、子 agent」讲不清就不提。</p>
+<p class="q"><a id="q23"></a><strong>23. 反问（25:06，当时 2'25"）</strong><br />
+问题：你问了「岗位内容是啥」——11-19 一面已经问过、对方也答过，那份复盘里写了「二面不用再问」。这次歪打正着问出了关键信息：<strong>外包岗</strong>。但之后的处理有三个问题：(1) 你的第一反应是「啊，外包岗是吧……我还以为是项目外包」，把意外露在了脸上；(2) 你问了「我记得阶跃不在无锡」和「您在哪边」，没问对你真正要紧的：和谁签合同、人在哪办公、你在北京怎么算；(3) 他问工时能不能接受（转写「早×晚九」⚠️），你直接说「算正常吧，还好还好」。他最后自己也说「地点这边我们也确认不了」。<br />
+更好：知道是外包岗之后，反问只问三件决定你去不去的事，并且不当场对工时表态到底。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>了解，那我确认三件事。第一，合同是和哪一方签，是合作方公司对吧？第二，办公地点：是在无锡的团队现场，还是有可能在上海或者远程？我人在北京，需要提前考虑搬过去的事。第三，团队现在的规模和这个岗位具体负责的模块——是 SystemUI、Launcher 里的哪一块，还是自研应用。工时方面我了解了，具体等地点确定后和人事一起谈。</p>
+</blockquote>
+<p>核实：⚠️ 工时那句的转写是「找1万9个能接受吗」「早说完酒算正常吧」，我按上下文判断为工作时间（早九或早十到晚九）；你自己回忆一下他原话是哪一个，这直接影响你的判断。❓ 面试官在上海，是按「我们再上啊」还原的。❓ 无锡是外包团队的建点地（他原话「慢慢会在无锡建一些外包团队，负责项目的开发、维护」）。</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>按「下一场一定还会碰到」排序，每条都是 30 分钟内能做完的动作：</p>
+<ol>
+<li><strong>把脱敏手机的硬件事实背成一行。</strong> 机型、芯片平台（高通骁龙 439）、系统（LineageOS 版本号 ❓）、构建类型（user / userdebug ❓）、解锁方式、刷机方式。打开当时的工程看一眼 device 目录和 lunch 目标，五分钟的事。这一行背下来，第 11–15 题五道题都不会再从「不关心」开始。</li>
+<li><strong>「卡住 / 丢了 / 不返回怎么办」= 先答超时。</strong> 第 4 题口述念三遍。同时把那个 ❓ 填了：挂起当时带不带超时。带，就理直气壮地说；不带，就用「当时没加，现在会加」。这是 11-19 第 10 题留下来的同一个洞。</li>
+<li><strong>第 3 题的理由二选一并写下来</strong>：「交付的是 AOSP、没有 AAOS」还是「原生同步接口会占满线程」。两场说了两个，下一个懂车机的面试官会把它们对起来问。叫法（VHAL / VehicleService）跟 11-23 的新口径一起定。</li>
+<li><strong>听清题型再开口：是非题先答是或不是，清单题先报清单。</strong> 这场的第 3 题（是不是替代）、第 6 题（出不出货）、第 19 题（优点）、第 22 题（图形化还是 CLI）都是这个问题；11-19 的性能工具题也是。练法：把这四题口述的第一句各念三遍，只练第一句。</li>
+<li><strong>对方总结时，不全就补。</strong> 第 19 题「封装了切线程」你答了「对」。固定句式还是那句：「大方向是的，补充一点——」。11-19 两次、11-16 一次、这场一次。</li>
+<li><strong>Launcher / SystemUI 补一页。</strong> 这是 11-03、11-16、这场三次出现的空白，而且这家的岗位就是做这个的。最小的一步：把第 2 题口述里「原理层面」那四句核一遍（HOME Activity 怎么被拉起、和 SystemUI 的启动先后、LauncherApps 回调），能讲 60 秒就够应付「接触过吗」这个级别的问题。</li>
+<li><strong>「而已」「不用关心」这类自我降级的词删掉。</strong> 第 11、13、16 题。事实不变，把「只是……而已」换成「具体做的是……」。</li>
+<li><strong>去不去这个岗位，先把信息补齐再判断。</strong> 现在缺四个事实：签约主体、办公地点（无锡 / 上海）、工时到底是几点到几点、薪资结构。这四个是人事环节该问清的；如果人事联系你，照第 23 题口述那三问去问。这是外包岗 + 异地 + 长工时的组合，和你 11-22 在想的「薪资稳定」那个方向是否一致，等事实齐了再对。</li>
+</ol>
+<p>和前几场的交叉：<br />
+- <strong>oneway / 类同步</strong>：11-19 卡 5 分钟 → 这场 2 分钟讲完没被质疑。11-20 定口径这一步是有效的；说明「先把事实定死再背」这个方法对你管用，第 1、2、3 条都是照这个方法做。<br />
+- <strong>「可能」</strong>：0.77（11-17 晚）→ 0.28（11-19）→ 0.14（这场）。<br />
+- <strong>自我介绍信贷开头</strong>：还在，但比 11-19 靠前进了一句。<br />
+- <strong>SystemUI / Launcher</strong>：11-03 空、11-16 三连问全空、这场用 40 秒带过。三场了，而且这次是目标岗位的主业。<br />
+- <strong>答非所问</strong>：11-19 是性能工具题，这场是第 4、19 题。长度在收（这场最长的回答 2 分钟，没有再出现 5 分钟的单题），偏题还在。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li><strong>是否 11-19 那家的二面</strong>：依据是面试官原话「你是二面」「上次看同事说的」、自述「做自己的手机、已经上市」、公司名两次转写为「签阅」、你反问里的「节约文不在无锡」；和 11-19 转写里的「千里」「阶跃星辰」发音对得上。没有任何一句直接报出公司全名，所以页首标了 ❓，没有写成确定。</li>
+<li><strong>工时那句</strong>：转写是「找1万9个能接受吗 / 早说完酒算正常吧」。考虑过是不是在谈薪资（「一万九」），按前一句「那你工作，比如说」和你的回答「算正常吧」判断为工作时间，全文都标了 ⚠️，没有写成确定的「早九晚九」或「早十晚九」。</li>
+<li><strong>红米 7A 的芯片</strong>：骁龙 439 是我的记忆 ✅，没有在这次会话里联网查；代号 pine 同样是记忆。口述里只用了「高通骁龙 439」。</li>
+<li><strong>小米解锁</strong>：「红米 7A 也需要官方解锁」是我的记忆，和你当场的说法（老机型直接 TWRP）不一致，所以写成 ⚠️ 并让你按实际操作过的为准，没有直接判你说错。</li>
+<li><strong>第 7 题「Telecom 进程」</strong>：Telecom 服务跑在 system 进程是我的记忆，标 ⚠️ 并给了核实文件；这一条会影响之前几份复盘（1109、1119）口述里的「Telecom 进程」叫法，这次没有回头改那几份文件，只在这里记一笔。</li>
+<li><strong>第 3 题原生接口的事实</strong>：getProperty 同步 ✅；getPropertiesAsync 是 Android 14 加的 ⚠️（记忆）。口述里没有用到这个事实，只在核实里写了。</li>
+<li><strong>第 4 题口述</strong>：带超时的挂起、迟到回调丢弃，这两层是我按标准做法补的，不是你说过的事实，整段标了 ❓ 并给了替换说法；心跳 / 重连 / 重新注册回调 / 刷新缓存来自你 11-05 和 11-24 的口述。</li>
+<li><strong>第 12、14 题</strong>：单编 + push、dumpsys telecom 是我补的更好做法，你当场说的是每次 sideload 刷机 + 看日志；已标 ❓ 并要求没做过就按实际说，命令没亲手敲过不要报。</li>
+<li><strong>第 2 题</strong>：Launcher 原理那几句是我补的；「窗口和动画是我熟的」这句标了「不熟就删」。</li>
+<li><strong>第 22 题工具形态</strong>：判断「和实际对不上」的依据是你日常用 Claude Code；你也可能主要用桌面应用，所以标 ❓ 而不是判错。</li>
+<li><strong>转写还原</strong>：「tcomt manager」→ TelecomManager ✅；「电话脱米 / 托米 / 短信透明」→ 电话脱敏 ✅；「语mo view」→ RemoteViews ⚠️；「banner service」→ bindService ✅；「Y班 / 班所有 / bandle」→ binder ✅；「V哈 / view heart / 威号」→ VHAL（你当场的叫法）；「prophoto 翠日志」→ Perfetto trace ✅；「bandle flow」→ binder flow（Perfetto 里连接调用两端的箭头）✅；「盲等袋」→ 忙等待 ⚠️；「cos manager / co 对象」→ CallsManager / Call 对象 ✅；「inconfu」→ IncomingCallFilter ✅；「LOS」→ LineageOS ✅；「吹普」→ TWRP ✅；「不toroot锁」→ bootloader 锁 ✅；「面具、lS po」→ Magisk、LSPosed ✅；「coting设口ing设」→ COROUTINE_SUSPENDED ✅；「review 方法」→ resumeWith ✅；「V斯con / 维维 comp」→ withContext ✅；「T24」（09:12，「MCU 到 T24」）没还原出来，没有采用。</li>
+<li><strong>表达统计</strong>：含面试官的话，无说话人分离。分段密度（超时段 06:12–08:13、Telecom 段 10:42–12:02）里面试官的话占比很低，「超时段最密」的结论不受影响。</li>
+<li><strong>问题计数</strong>：脱敏相关按面试官每次换问法拆成 5 题（6–10）；刷机相关 5 题（11–15）；协程 3 题（19–21）；语言和 Compose 归属合成 1 题（18）；AI 两问合成 1 题（22）；反问算 1 题。共 23 题。</li>
+<li><strong>时长</strong>：答题时长按转写时间戳估算，第 3 题含一次断线重讲。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

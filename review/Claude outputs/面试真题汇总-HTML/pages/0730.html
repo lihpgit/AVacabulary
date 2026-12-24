@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-07-30 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='0729.html'>← 0729</a><a href='0803.html'>0803 →</a><span class='note'>面试复盘-20260730-21问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-07-30 面试 · 21 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20260730-1508.m4a，总长 52:31，录音从 Service 启动方式那题的回答中段开始（自我介绍、项目追问、Service 题的题干都没录到）。转写：transcript_20260730_1508.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官 ⚠️（全程一个提问风格、无交接痕迹）。业务特征（反问环节 50:36–51:27）：车机系统应用——投屏、系统设置、车辆信号接入；「做应用的，但也有 framework，看业务分配」；加班集中在节点和 SOP。面试官最后反过来问「你们之前加班怎么样」，是在评估你能不能接受节点加班。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去 cs.android.com 核实，❓ = 你自己的事实，填不出来就别说。<br />
+这份是 2026-11-04 补写的，距面试已三个月；「当时」一栏按转写如实写，口述一栏按 11 月已经定稿的口径写。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>面试官全场<strong>零评价</strong>：每题答完直接切下一题，没有「可以」「不错」，也没有否定，结尾只说「我这边问的差不多，等会儿就…」。一场 50 分钟的 framework 基础广度扫描，题库和 11-03 那场几乎是同一套（Binder、启动流程、Handler 三件套、ANR、事件分发、View 绘制、线程池、协程）。零评价本身就是结论：没有一题让他停下来多问一句「你再展开」，所有追问都是「你没答到，我再给你一次机会」型。</p>
+<p>这场的核心问题按严重度排：</p>
+<p><strong>1. Kotlin / 协程 / 泛型连环「不知道」（40:10–49:30，9 分钟 11 道小题）。</strong> 高阶函数「没系统分类」、第四个调度器「忘了叫什么」、Flow 冷热「其他的我就不清楚了」、泛型型变「讲不清楚」、协变逆变「忘了」。中间还有两处答错：Dispatchers.Main「在主线程就直接执行」（那是 Main.immediate），线程「至少分配 4KB」（Java 线程默认栈约 1MB）。他一开始问「Kotlin 你这边说有用过是吧」——这句话的意思是简历上写了，所以这一组是被当作「简历自报的技能」来验的，连环放弃的杀伤力比不会一道冷门 framework 题大得多。</p>
+<p><strong>2. ContentProvider 三连放弃（06:20–07:49）。</strong> 「增删改查跑在什么线程」→「没完全关注」；「使用时注意什么」→「这块不清楚了，后期全用 SQLite/Room」。这是四大组件之一，三连追问是他在给台阶，你三次都没接。</p>
+<p><strong>3. 性能案例没有闭环（35:38–40:09，4 分半）。</strong> 讲了卡顿分类 → SurfaceView buffer 正常 → 主线程 300ms 内掉帧「影响不大」→ 发现频繁 GC → heap dump → 「某些场景不合理持有」→「按模块经验值走查」。全程叙事型，没有一个数字，没有「我改了什么、改完怎么验证」。到 11-03 那场，性能案例仍然选错了（选网络被判「偏系统」），<strong>这是从 7 月到 11 月一直没解决的反复项</strong>。</p>
+<p><strong>4. AIDL 修饰关键字答跑题（07:50）。</strong> 他问的是 in / out / inout / oneway 这几个方向修饰符，你讲的是代理、方法描述符、两个 Parcel。他追了一句「oneway 用过吗」才把你拉回来。</p>
+<p><strong>5. RecyclerView 优化「暂时没想起来，新项目都用 Compose」（35:18）。</strong> 「我们现在用别的」不是答案，面试官要的是你做过列表优化的证据。</p>
+<p><strong>做对的事（别丢）：</strong> Binder 一次拷贝发生在客户端、服务端已 mmap 这一追问答对了（05:57）；同步屏障讲到了「主线程已有耗时消息在跑时仍无法保证立刻执行」，这是加分点；Looper 死循环不卡死讲到了 nativePollOnce / epoll / eventfd 唤醒、input 和 VSync 经 socket 唤醒，层次清楚；无栈排查 ANR 讲到了 Looper Printer 粗定位 + 字节码插桩方法进出打点 + ID-签名映射表，思路完整；协程状态机、COROUTINE_SUSPENDED、状态存堆上这几句是对的；CAN 信号诚实说是别的同事封装的 API。</p>
+<p><strong>表达统计</strong>（全文 13929 字，含面试官，面试官大约占五分之一）：<strong>嗯 329</strong>（每百字 2.36，本场最高）/ 的话 100（0.72）/ 呃 86 / 就是 81 / 对 75 / 然后 71 / 可能 52 / 其实 48 / 那个 43 / 相当于 20。自评句三处：「我这块说的有点乱」（05:20）、「我暂时没想起来」（35:26）、「这块我讲不清楚」（48:53）。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00</td>
+<td>Service 的启动方式（中段录到）→ 进程通信方式 → Binder 原理 → 追：一次拷贝发生在哪端？</td>
+<td><strong>5'30"</strong></td>
+<td>「那个一次拷贝发生在什么端呢」</td>
+</tr>
+<tr>
+<td>06:20</td>
+<td>ContentProvider 用过吗 → 增删改查跑在什么线程 → 使用时注意什么</td>
+<td>1'30"</td>
+<td>连追两问，第三问放弃</td>
+</tr>
+<tr>
+<td>07:50</td>
+<td>AIDL 有几个修饰关键字、各做什么 → 用过 oneway 吗</td>
+<td>1'45"</td>
+<td>「你有使用过 oneway 这个修饰符吗」</td>
+</tr>
+<tr>
+<td>09:36</td>
+<td>Launcher 点图标到 App 完整启动流程</td>
+<td><strong>4'50"</strong></td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>14:25</td>
+<td>Handler 消息机制</td>
+<td>1'30"</td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>15:54</td>
+<td>IdleHandler</td>
+<td>1'</td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>17:00</td>
+<td>同步屏障的设计初衷</td>
+<td>1'55"</td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>18:55</td>
+<td>Looper 死循环为什么不卡死/不 ANR → ANR 是什么、设计原理、哪些场景触发</td>
+<td><strong>3'45"</strong></td>
+<td>顺接排查题</td>
+</tr>
+<tr>
+<td>22:41</td>
+<td>没有调用栈信息怎么排查 ANR</td>
+<td><strong>3'20"</strong></td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>26:00</td>
+<td>线程池怎么用、注意什么</td>
+<td>2'30"</td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>28:31</td>
+<td>View 绘制机制（含自定义 View）</td>
+<td>2'20"</td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>30:51</td>
+<td>事件分发机制</td>
+<td><strong>3'45"</strong></td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>34:35</td>
+<td>RecyclerView →（打断）你使用中做了哪些优化</td>
+<td>1'</td>
+<td>「就说一下你使用中你做了哪些」</td>
+</tr>
+<tr>
+<td>35:38</td>
+<td>性能优化做过哪些</td>
+<td><strong>4'30"</strong></td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>40:10</td>
+<td>Kotlin 扩展函数原理 → 什么是高阶函数、Lambda → 内联函数为什么用</td>
+<td>2'35"</td>
+<td>三连追问</td>
+</tr>
+<tr>
+<td>42:46</td>
+<td>协程四种调度器及使用场景 → Dispatchers.Main 原理</td>
+<td>2'25"</td>
+<td>「它的原理是啥呀」</td>
+</tr>
+<tr>
+<td>45:13</td>
+<td>Flow 冷流和热流的区别</td>
+<td>30"</td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>45:43</td>
+<td>suspend 关键字做了什么 → 协程和线程的区别</td>
+<td>2'35"</td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>48:20</td>
+<td>Kotlin 和 Java 的泛型（擦除/型变）怎么理解 → 协变和逆变了解吗</td>
+<td>1'10"</td>
+<td>「那协变和逆变这个有了解过吗」</td>
+</tr>
+<tr>
+<td>49:31</td>
+<td>做过车载，有接入 CAN 信号吗</td>
+<td>55"</td>
+<td>「那我这边就问的差不多了」</td>
+</tr>
+<tr>
+<td>50:25</td>
+<td>反问（项目 / CAN 自研还是三方 / framework 还是应用 / 加班）</td>
+<td>2'</td>
+<td>反问你「你们之前加班怎么样」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. Service 启动方式 → Android 进程通信方式 → Binder 原理 → 一次拷贝发生在哪端？（00:00，当时 5'30"）</strong><br />
+当时：startService「执行完由 AMS 判断隔多长时间回收」（不准确：startService 的 Service 不会自动回收，要 stopSelf/stopService）；bindService「生命周期和 Activity 绑定、用来跨进程」。Binder 部分讲了内存隔离、内核空间映射、mmap、ServiceManager handle 0、AMS 注册、getService 拿代理，但顺序乱，01:48 一句「一次通信会有两次……copy」转写不清 ❓；自评「我这块说的有点乱」。追问「一次拷贝在哪端」答对：客户端 copy_from_user，服务端已 mmap。<br />
+答（Service 部分 30 秒 + Binder 部分 75 秒）：</p>
+<blockquote>
+<p>Service 两种启动方式。startService：onCreate → onStartCommand，多次 start 只会多次 onStartCommand，不绑定任何调用方，要自己 stopSelf 或者外面 stopService 才会 onDestroy，适合独立后台任务；bindService：onCreate → onBind 返回一个 IBinder，调用方拿到后直接调方法，所有 unbind 后 onDestroy，生命周期跟着绑定者，适合跨进程给别人提供接口。两种可以同时用，这时要 unbind 且 stop 才销毁。Android 8 以后后台 startService 受限，要 startForegroundService 或者 WorkManager。<br />
+进程通信：Binder 是主流，另外还有 socket（zygote 起进程、InputChannel 用它）、共享内存 ashmem / SharedMemory（图形 buffer、大数据）、管道和信号。<br />
+Binder 一句话：内核驱动做中转的 RPC，特点是一次拷贝加实名寻址。每个进程的 ProcessState 打开 /dev/binder 并 mmap 一块缓冲区，内核和用户空间映射同一批物理页——注意是每个进程都做，不只是服务端。客户端 ioctl BINDER_WRITE_READ，驱动 copy_from_user 直接把 Parcel 数据拷进目标进程的那块缓冲区，服务端 binder 线程被唤醒后在用户空间直接读，所以只拷一次；socket 要进内核再出内核是两次。拷贝发生在客户端发起的那一刻，目的地是服务端的 mmap 区。<br />
+寻址：ServiceManager 是 0 号句柄，AMS、WMS 这类实名服务 addService 注册，应用 getService 拿到 handle；驱动里 binder_node 是实体、binder_ref 是引用带计数；用户态 BpBinder 持 handle，BBinder 是实体，Java 层就是 AIDL 的 Proxy 和 Stub。线程模型：服务端 binder 线程池默认最多 15 个工作线程，缓冲区 1MB 减 8KB，大数据走 ashmem 或传 fd，不然 TransactionTooLargeException。</p>
+</blockquote>
+<p>（一次拷贝 ✅；15 个线程 = ProcessState::DEFAULT_MAX_BINDER_THREADS ⚠️，加主线程常说成 16；1MB−8KB = BINDER_VM_SIZE ✅。startService 「AMS 隔多久回收」那句当时是错的，不要再说。）</p>
+<p class="q"><a id="q2"></a><strong>2. ContentProvider 用过吗 → 增删改查跑在什么线程 → 使用时注意什么（06:20，当时 1'30"）</strong><br />
+当时：「早期做查询，后期只用它做 SDK 初始化，因为它优先于 Application 创建」（不严谨：是 Application attach 之后、Application.onCreate 之前）；线程：「没完全关注，基于 Binder 应该在 Binder 线程」（猜对了但没说出条件）；注意事项：「不清楚了，都用 SQLite/Room」。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>用过两类场景：一是跨进程共享数据，比如把配置和埋点开关暴露给同一台车机上的其他应用；二是借它的初始化时机做 SDK 自动初始化——ContentProvider.onCreate 在 handleBindApplication 里 installContentProviders 时调用，在 Application.attach 之后、Application.onCreate 之前，所以 WorkManager、LeakCanary 这类库都用一个空 Provider 自启动，Jetpack 后来用 App Startup 把这些合成一个 Provider 减少启动开销。<br />
+线程：跨进程调用时 query/insert/update/delete 跑在 Provider 所在进程的 <strong>Binder 线程池</strong>里，所以必须线程安全，并发多个客户端会同时进来；同进程调用就在调用者线程。onCreate 是主线程，不能做重活，不然拖慢所有应用启动。<br />
+注意事项四条：一，Cursor 跨进程靠 CursorWindow 走 ashmem，默认 2MB 窗口，一行太大会报「Couldn't read row 0, col 0」，所以大字段别放 Cursor，用 openFile 传 fd；二，selection 用占位符和 selectionArgs，别拼字符串，防注入；三，exported 和权限，Android 12 以后带 intent-filter 的组件必须显式写 exported，Provider 要配 readPermission/writePermission 或者 grantUriPermissions；四，Cursor 用完必须 close，批量用 applyBatch 或 bulkInsert 减少 Binder 往返，多次变更只 notifyChange 一次。</p>
+</blockquote>
+<p>（Binder 线程池执行 ✅；CursorWindow 2MB 默认 ⚠️，看 config_cursorWindowSize；onCreate 时机 ✅ 在 ActivityThread.handleBindApplication。）</p>
+<p class="q"><a id="q3"></a><strong>3. AIDL 有几个修饰关键字、各做什么 → 用过 oneway 吗（07:50，当时 1'45"）</strong><br />
+当时：跑题讲代理、方法描述符/transaction code、两个 Parcel；没一个关键字。追「oneway 用过吗」答「异步，用于监听回调，调完直接返回」✅。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>AIDL 的修饰关键字主要是方向标记和 oneway。方向标记有三个：<strong>in</strong>、<strong>out</strong>、<strong>inout</strong>，用在非基本类型的参数上。in 是数据只从客户端流向服务端，客户端对象序列化过去，服务端改了不回传；out 是客户端传一个空壳，不序列化内容，服务端填完再序列化回来，客户端那边 readFromParcel 覆盖，所以 out 参数的类要有无参构造；inout 是双向，两次序列化，最贵。基本类型、String、IBinder 只能是 in，默认也是 in。方向写对能省一半的 Parcel 拷贝。<br />
+<strong>oneway</strong> 用在方法或整个接口上，transact 带 FLAG_ONEWAY，客户端不等 reply 直接返回，所以方法必须 void、不能有 out 参数、服务端异常传不回来。驱动把它挂到目标节点的 async_todo 队列，同一个 Binder 实体上的 oneway 是串行的；oneway 有独立的缓冲配额，大约是 mmap 区的一半，刷太快会 transaction failed。同进程调 oneway 不会异步，是直接本地调用。另外还有 @nullable 注解、parcelable 声明和 import，这些是语法不是修饰。<br />
+我用 oneway 的场景是回调接口：客户端把一个 Binder 对象 register 过去，服务端数据变化时 oneway 回调，不阻塞服务端的线程。</p>
+</blockquote>
+<p>（in/out/inout 语义 ✅；async_todo 串行 ⚠️、一半配额 ⚠️，binder.c 的 binder_alloc_new_buf。）</p>
+<p class="q"><a id="q4"></a><strong>4. Launcher 点图标到 App 完整启动流程（09:36，当时 4'50"）</strong><br />
+当时：Launcher startActivity → Instrumentation → 「getService 获取 AMS，一次跨进程」→ AMS 权限检查/Intent 解析 → pause Launcher → 进程不存在则 socket 通知 Zygote fork → ActivityThread.main / prepareMainLooper / attach → bindApplication 创 Application + onCreate → LaunchActivityItem/ClientTransaction → Binder 线程经 H 切主线程 → Instrumentation 反射 newActivity → attach → onCreate → setContentView。骨架完整，是本场答得最稠的一题，但 5 分钟太长，而且「getService 是一次跨进程」有偏差（ActivityManager.getService 是缓存的单例，拿到后才是跨进程 transact）。<br />
+答（90 秒，四段，每段一个关键对象）：</p>
+<blockquote>
+<p>分四段。第一段 Launcher 进程：点击 → Activity.startActivity → Instrumentation.execStartActivity → 通过 IActivityTaskManager 的代理 transact 到 system_server，Android 10 以后 Activity 这块归 ATMS。<br />
+第二段 system_server：ActivityStarter 解析 Intent、查权限、确定 Task 和 launchMode，然后让栈顶的 Launcher 先 pause——发一个 PauseActivityItem 的 ClientTransaction 回 Launcher，Launcher onPause 完回 activityPaused；接着 startSpecificActivity 发现目标进程不存在，AMS.startProcessLocked 通过 ZygoteProcess 走 socket 让 zygote fork，Android 10 以后有 USAP 预 fork 池可以更快。<br />
+第三段新进程：fork 出来跑 ActivityThread.main，prepareMainLooper，new ActivityThread 并 attach——这是新进程第一次 Binder 调 AMS.attachApplication，把 ApplicationThread 交给 AMS；AMS 回调 bindApplication，主线程 handleBindApplication 创建 LoadedApk、Instrumentation、Application，先 installContentProviders 再 Application.onCreate。<br />
+第四段启动 Activity：ATMS 的 realStartActivityLocked 组一个 ClientTransaction，里面 LaunchActivityItem 加 ResumeActivityItem，scheduleTransaction 到应用的 Binder 线程，经 H 的 EXECUTE_TRANSACTION 切到主线程，TransactionExecutor 按生命周期状态机执行：performLaunchActivity 里 Instrumentation.newActivity 反射创建、activity.attach 创建 PhoneWindow、onCreate → setContentView 建 DecorView；然后 handleResumeActivity：onResume 之后 WindowManager.addView 创建 ViewRootImpl，setView 里 requestLayout 加 WMS.addToDisplay，等 VSync 跑第一次 performTraversals，首帧出来后 reportDrawn，Launcher 这时才收到 onStop。<br />
+关键点三个：pause 先于 fork；Application 在 ContentProvider 之后才 onCreate；Activity 的创建和 resume 是一个 ClientTransaction 里两个 item。</p>
+</blockquote>
+<p>（ClientTransaction / TransactionExecutor 自 Android 9 ✅；USAP 自 Android 10 ✅；ATMS 拆分是 Android 10 ✅。）</p>
+<p class="q"><a id="q5"></a><strong>5. Handler 消息机制（14:25，当时 1'30"）</strong><br />
+当时：A 线程 Looper + MessageQueue，B 线程 post/send，msg.target = handler，入队，Looper 取出调 handleMessage。✅ 但只有骨架。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>四个角色：Looper 一个线程一个，存在 ThreadLocal 里，prepare 创建、loop 死循环；MessageQueue 是 Looper 持有的单链表，按 when 排序，不是真的队列；Message 用 obtain 从对象池拿，池上限 50；Handler 构造时拿当前线程的 Looper 和它的 queue，所以 Handler 属于哪个线程取决于构造它的线程。<br />
+发消息：B 线程 handler.post 或 sendMessage，最终 enqueueMessage，设 msg.target = this，按 when 插到链表合适位置；如果插在头部或者队列在阻塞，nativeWake 写 eventfd 唤醒 A 线程。A 线程 Looper.loop 里 queue.next 取到消息，调 msg.target.dispatchMessage：先看 msg.callback 也就是 post 的 Runnable，再看 Handler 自己的 mCallback，最后才是 handleMessage。执行完 recycleUnchecked 放回池。<br />
+本质是生产者消费者，线程间共享的是 MessageQueue 这一个对象，所以跨线程通信不需要锁业务数据，只锁入队。两个常见坑：非静态内部类 Handler 持 Activity，Message 又被 MessageQueue 持有，延时消息没执行完 Activity 就泄漏，退出时 removeCallbacksAndMessages(null)；postDelayed 不精确，只保证不早于，主线程忙就晚。</p>
+</blockquote>
+<p class="q"><a id="q6"></a><strong>6. IdleHandler（15:54，当时 1'）</strong><br />
+当时：空闲时执行，可做延迟加载；MessageQueue 里一个 IdleHandler 集合「应该是数组」（实为 ArrayList）；next() 无消息时遍历执行。基本对。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>IdleHandler 是 MessageQueue 提供的空闲回调：queue.addIdleHandler 加进 mIdleHandlers 这个 ArrayList；在 next() 里，当当前没有到期消息、线程即将 nativePollOnce 阻塞之前，把列表拷到数组里逐个调 queueIdle，返回 false 的删掉，返回 true 的下次空闲还调。它只在「从忙到闲」的那一刻跑一轮，不是闲着就反复跑。<br />
+系统里的用法比应用里更重要：ActivityThread 的 Idler 在首帧之后向 AMS 报 activityIdle，AMS 收到后才去 stop 上一个 Activity、处理 pending 的进程启动，所以上一个页面的 onStop 总比新页面的 onResume 晚一拍，就是这个机制；GcIdler 在空闲时触发 GC。应用里我用它做两件事：首帧之后再初始化非关键 SDK；LeakCanary 也是在 IdleHandler 里触发检测。坑：主线程一直有消息它就永远不跑，所以不能把必须执行的逻辑放这里；另外 queueIdle 自己不能耗时，否则下一条消息就晚了。</p>
+</blockquote>
+<p>（ArrayList ✅ MessageQueue.mIdleHandlers；Idler → activityIdle → 上一个 Activity stop ✅ 在 ActivityThread.handleResumeActivity 末尾 addIdleHandler。）</p>
+<p class="q"><a id="q7"></a><strong>7. 同步屏障的设计初衷（17:00，当时 1'55"）</strong><br />
+当时：让屏障后的异步消息优先；ViewRootImpl 发绘制消息前 postSyncBarrier；next() 遇屏障只取异步消息；不撤销会卡住；补了「主线程已有耗时消息在跑时仍无法保证立刻执行」。✅ 这题答得好，压缩即可。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>初衷是给 UI 绘制插队。主线程队列里业务消息很多，VSync 到了绘制消息排在后面就掉帧，所以 ViewRootImpl.scheduleTraversals 先 postSyncBarrier，再让 Choreographer postCallback 发一个异步消息。屏障本身是一个 target 为 null 的 Message，next() 取消息时看到头部是屏障，就往后找第一个 isAsynchronous 的消息执行，所有同步消息都被挡住。等 doTraversal 真正执行时 removeSyncBarrier 撤掉，队列恢复。<br />
+三个要点：Choreographer 的 FrameHandler 发的消息都是 setAsynchronous(true)，应用也可以用 Handler.createAsync 发异步消息；屏障只是不让同步消息插前面，如果主线程正在跑一个耗时消息，绘制照样要等它结束，所以同步屏障解决的是排队不是抢占；postSyncBarrier 是 hidden API，忘了 remove 整个主线程就卡死，这也是为什么它不开放给应用。</p>
+</blockquote>
+<p class="q"><a id="q8"></a><strong>8. Looper 死循环为什么不卡死 / 不 ANR → ANR 是什么、原理、哪些场景（18:55，当时 3'45"）</strong><br />
+当时：nativePollOnce 挂起等 epoll fd，nativeWake 唤醒；input/动画/VSync 经 socket 唤醒；「挂起不等于阻塞」✅。ANR：「不是异常，是超时监控」✅；场景 Activity/Service/广播/Provider（「Provider 没看代码」）+ InputManagerService；「在子线程设延时消息」（不准：定时器在 system_server 里，不在应用进程）；时长「5 秒或 10 秒」（混了）。<br />
+答（90 秒，分两段）：</p>
+<blockquote>
+<p>为什么不卡死：loop 是死循环，但没消息时 next() 调 nativePollOnce，底层 Looper::pollOnce 在 epoll_wait 上挂起，线程让出 CPU，不是忙等。唤醒有三个来源：自己进程 enqueueMessage 时 nativeWake 往 eventfd 写一个字节；输入事件通过 InputChannel 的 socket fd，这个 fd 也 addFd 注册到了同一个 epoll；VSync 通过 DisplayEventReceiver 的 socket fd。所以主线程是「有事就醒、没事就睡」，ANR 和这个循环本身没关系，ANR 是某一条消息执行太久。<br />
+ANR 是什么：system_server 的超时监控，不是应用抛的异常。机制是 AMS 在要求应用做某件事之前，先往自己的 Handler 发一个延时消息，应用做完会回调 AMS 把消息 remove；时间到消息还在就判 ANR，dump 栈、弹框。定时器在 system_server 里，应用进程里没有任何计时代码，所以应用自己 catch 不到。<br />
+四类场景和时长：输入事件 5 秒，由 InputDispatcher 自己判，它看的是发给窗口的事件有没有在 5 秒内 finish 回来，这也是 Activity 唯一的 ANR 来源——Activity 生命周期本身没有 ANR；Service 前台 20 秒、后台 200 秒，在 ActiveServices 里；广播前台队列 10 秒、后台 60 秒，只对有序广播和 onReceive；ContentProvider 发布 10 秒。另外 Android 8 以后还有 startForegroundService 后 5 秒内不调 startForeground 的 ANR。<br />
+一句话总结：主线程只要 5 秒内把输入事件处理完、Service 和广播在限时内返回，就不会 ANR；而不是「主线程阻塞 5 秒就 ANR」——主线程卡 30 秒但没有输入事件和组件启动，是不会 ANR 的。</p>
+</blockquote>
+<p>（input 5s / Service 20s/200s / 广播 10s/60s / Provider 10s ✅，常量在 InputDispatcher、ActiveServices.SERVICE_TIMEOUT、BroadcastQueue、ActivityManagerService；「主线程卡住但无事件不 ANR」✅。）</p>
+<p class="q"><a id="q9"></a><strong>9. 没有调用栈信息怎么排查 ANR（22:41，当时 3'20"）</strong><br />
+当时：事后抓栈不准、只能看 CPU/内存整体；前置：Looper Printer 时间差粗定位；字节码插桩方法进出打点 + ID-签名映射，压栈出栈算耗时；「Perfetto 要连设备」。思路完整，缺两样：系统现成的信息（trace 文件里的锁和 CPU 段）、Android 11 以后的 ApplicationExitInfo。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>分事后和事前。事后，即使没有应用自己的栈，系统也给了三份信息：一是 /data/anr 下的 trace，是 ANR 发生后 system_server 给进程发 SIGQUIT、SignalCatcher 线程 dump 的，看主线程状态——是 Blocked 等锁就看 held by 哪个线程、是在 Binder transact 就看对端、是 Native 就看在哪个系统调用；二是 logcat 里 AMS 打的「CPU usage from … ms to … ms ago」，看是自己进程占满 CPU、还是别的进程抢、还是 iowait 高；三是 Android 11 以后 ActivityManager.getHistoricalProcessExitReasons 拿 ApplicationExitInfo，REASON_ANR 的那条带 getTraceInputStream，下次启动就能把 trace 上传，不用 root 也不用等用户复现。<br />
+事前就是自己埋监控，三层精度：最粗的是 Looper.setMessageLogging 的 Printer，Dispatching 到 Finished 的时间差知道哪条消息慢，但不知道消息里哪个方法慢；中间是 WatchDog，子线程每隔一段往主线程 post 一个标记，到时没回来就在子线程主动 dump 主线程栈，这样抓到的是卡顿正在发生时的栈，比事后的准；最细的是编译期插桩，Matrix TraceCanary 那套，用 ASM 在每个方法进出插一个带方法 ID 的打点，运行时写进环形 buffer，方法签名和 ID 的映射表留在打包产物里，卡顿时回放 buffer 就能还原那段时间主线程的方法树和每个方法的耗时，精确到方法级。代价是包大小和 1–3% 的运行开销，所以一般只开给灰度。<br />
+还有一个容易漏的：ANR 不一定是主线程慢。主线程在等一个 Binder 调用，对端 system_server 或者车机的其他服务慢，栈上看就是主线程停在 BinderProxy.transactNative，这时候要看对端的 trace，不是改自己的代码。</p>
+</blockquote>
+<p>（SIGQUIT / SignalCatcher ✅；ApplicationExitInfo 自 Android 11 ✅；TraceCanary 原理 ✅。）</p>
+<p class="q"><a id="q10"></a><strong>10. 线程池怎么用、注意什么（26:00，当时 2'30"）</strong><br />
+当时：生产者消费者；OkHttp 内置线程池；参数：核心数/最大数/存活时间/阻塞队列/拒绝策略；execute 流程 core → 队列 → 非核心线程；Worker 循环取任务 ✅。「注意什么」完全没答。<br />
+答（75 秒）：</p>
+<blockquote>
+<p>先说机制再说坑。ThreadPoolExecutor 七个参数，关键是前五个和它们的配合顺序：execute 进来先看工作线程数小于 corePoolSize 就直接 addWorker 起新线程；到了 core 就 workQueue.offer 入队；队列满了才起非核心线程直到 maximumPoolSize；再满就走拒绝策略。每个线程是一个 Worker，继承 AQS 实现 Runnable，runWorker 里循环 getTask，核心线程用 take 阻塞、非核心用 poll 带 keepAliveTime 超时，超时拿不到就退出。<br />
+注意的事四条。一，队列类型决定一切：LinkedBlockingQueue 不给容量就是无界，maximumPoolSize 永远用不上，任务堆积直接 OOM，Executors.newFixedThreadPool 就是这样，所以阿里规范禁止用 Executors 工厂；SynchronousQueue 不存任务，newCachedThreadPool 用它，线程数无上限，突发流量直接起几百个线程。二，拒绝策略默认 AbortPolicy 抛 RejectedExecutionException，Android 上就是崩溃，要显式选 CallerRunsPolicy 或者 Discard。三，异常处理：execute 里抛异常线程直接死、还会走 UncaughtExceptionHandler；submit 把异常吞进 Future，不 get 永远不知道，所以 ThreadFactory 里一定给线程命名并设 UncaughtExceptionHandler，不然 ANR trace 里一排 pool-1-thread-3 没法排查。四，核心数按任务类型定：CPU 密集 N 或 N+1，IO 密集 2N 左右，车机上核少，别一个 SDK 一个线程池，统一到一两个共享池里。<br />
+OkHttp 的 Dispatcher 用的就是 SynchronousQueue 的 cached 池，但它自己在外面限制了 64 个并发请求、每个 host 5 个，所以线程数实际是受控的。</p>
+</blockquote>
+<p>（Worker extends AQS ✅；OkHttp 64 / 5 ✅ Dispatcher.maxRequests / maxRequestsPerHost。）</p>
+<p class="q"><a id="q11"></a><strong>11. View 绘制机制（含自定义 View）（28:31，当时 2'20"）</strong><br />
+当时：LayoutInflater 解析创建 View；onResume 后 WindowManager addView → ViewRootImpl setView → requestLayout → performTraversals → measure/layout/draw；自定义 View 的 onMeasure 依赖父 MeasureSpec、layout 由父定位、onDraw 避免循环耗时。方向对，偏浅，没有硬件加速那一段。<br />
+答（80 秒）：</p>
+<blockquote>
+<p>三个阶段。入口：onResume 之后 WindowManager.addView，WindowManagerGlobal 创建 ViewRootImpl，setView 里 requestLayout 请求遍历，同时 addToDisplay 向 WMS 要 Surface；之后每次 requestLayout 或 invalidate 都是 scheduleTraversals：postSyncBarrier 加 Choreographer.postCallback，等下一个 VSync 跑 performTraversals。<br />
+遍历：performMeasure 从 DecorView 开始，顶层 MeasureSpec 由窗口尺寸给，父 View 根据自己的 spec 和子 View 的 LayoutParams 算子 View 的 spec，子 View 在 onMeasure 里 setMeasuredDimension；performLayout 父 View 在 onLayout 里给每个子 View 调 layout 定四个边；performDraw 开始绘制。<br />
+绘制：硬件加速下 draw 不直接画，每个 View 对应一个 RenderNode，onDraw 里的 Canvas 操作被录成 DisplayList；ThreadedRenderer.syncAndDrawFrame 把 DisplayList 同步到 RenderThread，主线程这时就结束了；RenderThread 从 BufferQueue dequeueBuffer，把 DisplayList 翻成 GPU 命令，Bitmap 上传纹理，画完 queueBuffer 给 SurfaceFlinger，SF 在下一个 VSync 合成上屏。所以主线程只管「算布局和录制」，真正的 GPU 工作在 RenderThread，这是 Android 5 以后流畅度的基础。<br />
+自定义 View 三条规矩：onMeasure 必须处理 AT_MOST，不然 wrap_content 等于 match_parent；onDraw 里不 new 对象、不做 IO，Paint 和 Path 提前建好，因为它每帧都可能被调；只改外观用 invalidate，只走 draw，尺寸变了才 requestLayout，它会向上冒泡到 ViewRootImpl 重新 measure 一整条链。</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. 事件分发机制（30:51，当时 3'45"）</strong><br />
+当时：IMS 创建 InputReader/InputDispatcher 线程；与 WMS 交互找焦点窗口；InputChannel socket 到 ViewRootImpl → DecorView → Activity.dispatchTouchEvent → PhoneWindow.superDispatchTouchEvent → DecorView → ViewGroup onInterceptTouchEvent 默认不拦截 → 倒序遍历子 View → OnTouchListener/onTouchEvent → 不消费回传。✅ 基本对，就是 3 分 45 太长。<br />
+答（90 秒，系统侧 30 秒 + 应用侧 60 秒）：</p>
+<blockquote>
+<p>系统侧：InputReader 线程通过 EventHub epoll 读 /dev/input 的原始事件，加工成 MotionEvent 交给 InputDispatcher 线程；Dispatcher 对 touch 做命中测试找到触摸点下的窗口，这个窗口信息是 WMS 同步过来的；找到后通过这个窗口的 InputChannel 发出去，InputChannel 底层是一对 socketpair，一端在 system_server，一端在应用的 ViewRootImpl 里，fd 注册在主线程 Looper 的 epoll 上。<br />
+应用侧：ViewRootImpl 的 WindowInputEventReceiver 收到事件，经过一串 InputStage——先给输入法、再给 View 的 preIme、最后 ViewPostImeInputStage 处理触摸——调 DecorView.dispatchTouchEvent。DecorView 先交给 Window.Callback 也就是 Activity.dispatchTouchEvent，Activity 调 PhoneWindow.superDispatchTouchEvent 回到 DecorView 的 super，也就是 ViewGroup.dispatchTouchEvent。ViewGroup 里：先 onInterceptTouchEvent，默认 false；不拦截就按 z 序倒着遍历子 View，命中区域且可见的，调它的 dispatchTouchEvent；DOWN 时谁消费了就记进 mFirstTouchTarget 这条链，后续 MOVE、UP 直接发给它不再遍历；没人消费就自己当 View 处理。View.dispatchTouchEvent 里 OnTouchListener 优先，返回 false 才走 onTouchEvent，clickable 的 View 在 UP 时触发 performClick。<br />
+收尾：整条链没人消费，回到 Activity.onTouchEvent；最后 ViewRootImpl finishInputEvent 把「处理完了」通过 socket 发回 InputDispatcher，Dispatcher 的 waitQueue 里这个事件 5 秒没收到 finish 就是 ANR。<br />
+两个常问的点：子 View 用 requestDisallowInterceptTouchEvent 让父 View 这一轮不要拦截；父 View 一旦在 MOVE 里拦截，子 View 会收到一个 CANCEL。</p>
+</blockquote>
+<p>（InputStage 链 ✅ ViewRootImpl 内部类；mFirstTouchTarget ✅；窗口信息 Android 11 以后经 SurfaceFlinger 同步给 InputDispatcher ⚠️。）</p>
+<p class="q"><a id="q13"></a><strong>13. RecyclerView → 你使用中做过哪些优化（34:35，当时 1'）</strong><br />
+当时：「三级缓存」（实为四级），滑出不立即清理。优化：「暂时没想起来，新项目都用 Compose」。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>先说缓存，四级：Scrap 是一次 layout 内的临时暂存；mCachedViews 默认 2 个，滑出去的整个 ViewHolder 连数据一起留着，滑回来不用重新 bind；ViewCacheExtension 给开发者自定义；RecycledViewPool 按 viewType 每种默认 5 个，只留 View 不留数据，取出来要重新 onBind。<br />
+我做过的优化按收益排。一，bind 便宜：onBindViewHolder 里不 new 对象、不 setOnClickListener（放到 onCreateViewHolder 里设一次）、不做格式化计算，数据在 ViewModel 层预处理好；二，局部刷新：用 DiffUtil 或 ListAdapter，带 payload 的 notifyItemChanged 只刷变化的字段，杜绝 notifyDataSetChanged；三，稳定 id：setHasStableIds 让动画和复用能对上同一条数据；四，预取：LinearLayoutManager 默认开了 GapWorker 在空闲帧预创建下一屏的 ViewHolder，嵌套列表要给内层 setInitialPrefetchItemCount，并且多个内层共享一个 RecycledViewPool；五，布局本身：item 层级压平，图片按 item 尺寸 decode 并在 onViewRecycled 里取消请求；六，尺寸固定时 setHasFixedSize(true) 避免每次数据变都 requestLayout。<br />
+在地图项目里列表是检索结果和路线列表，那时候做的主要是前三条；现在 Compose 的 LazyColumn 对应的是 key 和 contentType 两个参数，道理一样：key 决定复用和动画，contentType 决定能不能跨 item 复用。</p>
+</blockquote>
+<p>（四级缓存 ✅；GapWorker 预取 ✅ RecyclerView 25.1 起默认开。）</p>
+<p class="q"><a id="q14"></a><strong>14. 性能优化做过哪些（35:38，当时 4'30"）</strong><br />
+当时：卡顿分类 → SurfaceView buffer 没满 → 主线程监控「300ms 内掉帧影响不大」→ 发现频繁 GC → heap dump 泄漏少但「某些场景不合理持有」→「按模块经验值走查」。全是过程描述，没有根因、没有修改、没有数字。<br />
+诊断：这是 7 月到 11 月的反复项。你有一个完整闭环的 GC 卡顿案例，但每次都讲成「排查了很多方向」的流水账。「做过哪些」要答「一个闭环案例 + 一句话列举其他」，不是列举排查步骤。<br />
+答（2 分钟）：</p>
+<blockquote>
+<p>讲一个闭环的。百度地图在现代车机上长续航路测，跑几个小时后缩放地图偶发掉帧，复现不稳定。第一步解决「抓得到」：车机上常驻 Perfetto ring buffer，低开销只开 sched、gfx、am 这几类，测试看到卡顿就触发一次 trigger，把前几十秒的 trace 落盘。<br />
+分析时把一帧按段看：Choreographer 的 doFrame 里 input、animation、traversal，然后 RenderThread，然后 SurfaceFlinger。先排除了底图：地图底图是引擎画在 SurfaceView 上的，BufferQueue 没有堆积，SF 合成时间也正常，所以不是渲染侧。缩到主线程后看线程状态：卡的那几帧主线程是 Running 不是 Sleeping，说明不是等锁等 IO，是自己在干活；展开 slice 里有分配等待 GC 的痕迹，HeapTaskDaemon 同时在跑并发 GC——这就是内存抖动。<br />
+用 Android Studio 的 allocation tracking 按分配量排序，顶上是坐标转换：每帧把上千个经纬度点转成屏幕坐标，每个点 new 一个对象，一帧上千个小对象，长时间跑就把 GC 触发频率推上去了。修法是把点对象换成复用的数组和一个小对象池，Projection 批量计算，每帧零分配。验证用同一场景再抓一遍 trace，主线程 Running 段里的 GC 等待没了，掉帧次数明显下降 ❓（当时的具体数字我没留，不要编）。<br />
+这个案例之外，内存上做过线上监控：按 Runtime 内存占用率阈值触发 hprof 裁剪上传、结合业务节点看泄漏；启动上做过分区慢挂载的状态机初始化，是另一个故事。</p>
+</blockquote>
+<p>（GC 案例口径 ✅ 已在 11 月多场定稿；「SF 线程 Runnable 抢不到 CPU」那条只作为排除分支一句带过，不再当案例讲。）</p>
+<p class="q"><a id="q15"></a><strong>15. Kotlin 扩展函数原理 → 什么是高阶函数、Lambda → 内联函数为什么用（40:10，当时 2'35"）</strong><br />
+当时：扩展函数「编译为静态函数，第一个参数是接收者」✅；高阶函数「语法糖，trailing lambda 可省括号，没系统分类」（没给定义）；内联「编译期内联到调用处，少一层栈」（对但没说核心收益）。<br />
+答（90 秒，三小段）：</p>
+<blockquote>
+<p>扩展函数：编译成所在文件门面类里的一个静态方法，比如 StringExt.kt 里的 fun String.foo() 变成 StringExtKt.foo(String receiver)，调用处 "a".foo() 就是一次静态调用，接收者作第一个参数传进去。所以它是静态解析的：不参与虚分派，不能被子类覆写，声明类型是什么就调哪个；成员方法和扩展同名时成员优先；访问不了 private；对可空类型也能定义，this 可以是 null。本质是工具类的语法糖，没有运行时开销。<br />
+高阶函数就是参数或返回值是函数类型的函数，比如 fun run(block: () -&gt; Unit)。Lambda 是函数类型的字面量，编译后是一个实现了 Function0 到 Function22 接口的对象，捕获外部变量时这些变量变成字段，所以每次执行到 lambda 就有一次对象分配，闭包捕获可变局部变量还会多一层 Ref 包装；Kotlin 2.0 默认改成 invokedynamic 生成，和 Java 一致。<br />
+内联解决的就是这个分配：inline 函数在编译期把函数体和传进来的 lambda 一起复制到调用处，既没有 Function 对象也没有 invoke 调用，集合链式操作在热路径上才不产生垃圾。还带来两个只有内联才有的能力：lambda 里 return 是非局部返回，直接返回外层函数；reified 让泛型参数在运行时可见，省掉传 Class。代价是代码膨胀，所以只对带 lambda 参数的小函数用 inline，普通函数标 inline 没意义，JIT 本来就会内联，IDE 还会警告。配套的 noinline 排除某个 lambda，crossinline 允许在别的 lambda 里间接调用。</p>
+</blockquote>
+<p>（Function0–22 ✅；Kotlin 2.0 默认 indy lambda ✅ <code>-Xlambdas=indy</code> 成为默认。）</p>
+<p class="q"><a id="q16"></a><strong>16. 协程四种调度器及场景 → Dispatchers.Main 原理（42:46，当时 2'25"）</strong><br />
+当时：Default/Main/IO，第四个「不知道叫什么」（Unconfined）；Main「在主线程就直接执行」（<strong>错</strong>：那是 Main.immediate）；IO 线程池；自评「Android 上用 lifecycleScope 就接触不到」。<br />
+答（75 秒）：</p>
+<blockquote>
+<p>四个：Default、IO、Main、Unconfined。Default 线程数等于 CPU 核数最少 2，给 CPU 密集的计算；IO 上限 64 和核数取大，给阻塞 IO，两者底层共用一个 CoroutineScheduler 的线程池，IO 只是一个 limitedParallelism 视图，所以 withContext 从 Default 切 IO 很多时候不换线程；Main 是 MainCoroutineDispatcher，Android 上通过 ServiceLoader 加载 AndroidDispatcherFactory 得到 HandlerContext，包着主线程 Looper 的 Handler；Unconfined 不指定线程，启动时在调用者线程跑到第一个挂起点，恢复时在谁 resume 它就在谁的线程继续，用事件循环防止嵌套栈溢出，只在测试或者确定不涉及线程切换的回调里用。<br />
+Dispatchers.Main 的原理：dispatch 就是 handler.post(block)，而且这个 Handler 是 async 的，发的消息不被同步屏障挡；关键是 Main 的 isDispatchNeeded 永远返回 true，所以即使当前已经在主线程，withContext(Main) 也会 post 一条消息，多绕一圈消息队列，顺序上会排到当前消息之后。Main.immediate 才会先判断 Looper.myLooper() 是不是主线程，是就直接执行，不是才 post——lifecycleScope 和 viewModelScope 默认用的就是 Main.immediate，这是它们比手写 Main 少一次调度的原因。<br />
+场景一句话：网络和数据库用 IO，JSON 解析和列表 diff 用 Default，更新 UI 用 Main.immediate，Unconfined 基本不在业务代码里出现。</p>
+</blockquote>
+<p>（Main 总是 post、immediate 才判断 ✅ HandlerDispatcher.kt 的 isDispatchNeeded；IO 与 Default 共享线程 ✅ limitedParallelism。）</p>
+<p class="q"><a id="q17"></a><strong>17. Flow 冷流和热流的区别（45:13，当时 30"）</strong><br />
+当时：「冷流可重建、热流用缓存数据，其他的我就不清楚了」。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>冷流是 flow { } 这种，没人 collect 就什么都不发生，每来一个 collector 就把 builder 从头跑一遍，所以是一对一的、无状态的，像一个可挂起的生产函数；Retrofit 返回的、Room 返回的都是冷流。热流是 StateFlow 和 SharedFlow，它们独立于 collector 存在，数据源一直在发，多个 collector 共享同一份发射，是一对多的广播。<br />
+StateFlow 是带当前值的热流：必须有初始值，replay 恒等于 1，自带 distinctUntilChanged，新 collector 立刻拿到最新值，适合 UI 状态，是 LiveData 的替代；SharedFlow 可配 replay 和 buffer，不去重，适合事件，比如一次性的 toast、导航。冷流转热流用 stateIn / shareIn，SharingStarted.WhileSubscribed(5000) 让没订阅者 5 秒后停掉上游，配合 repeatOnLifecycle 在后台不浪费。<br />
+一个坑：用 SharedFlow 发一次性事件，collector 不在的时候事件就丢了，replay 设 1 又会重放；真正的一次性事件要用 Channel 或者把事件建模成状态加 consumed 标记。</p>
+</blockquote>
+<p class="q"><a id="q18"></a><strong>18. suspend 做了什么 → 协程和线程的区别（45:43，当时 2'35"）</strong><br />
+当时：suspend「CPS 转 Continuation，编译期标记必须在协程内调用、可能耗时」（浅）；协程「依赖线程、线程至少 4KB（<strong>错</strong>，约 1MB）、编译成状态机、挂起返回 COROUTINE_SUSPENDED、状态存堆上」（后半对）。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>suspend 在编译期做三件事。一，签名改写：方法多一个 Continuation 参数，返回类型变成 Any?，要么返回真实结果，要么返回 COROUTINE_SUSPENDED 这个标记表示「我挂起了，结果以后通过 continuation.resumeWith 给你」。二，方法体变状态机：以每个挂起点为界切成几段，用一个 label 记当前跑到哪，局部变量保存到 continuation 对象的字段里——这就是「状态存在堆上」，所以挂起时栈可以完全释放。三，限制：suspend 函数只能在协程或另一个 suspend 函数里调，因为它需要调用方把 continuation 传进来。<br />
+两个误区：suspend 不等于切线程，也不等于非阻塞——函数体里写 Thread.sleep 它照样阻塞当前线程，真正的挂起是靠 suspendCoroutine 这种原语把 continuation 交出去然后 return；真正切线程的是 withContext 和调度器。<br />
+协程和线程的区别：线程是内核调度的，有自己的内核栈和用户栈，Java 线程默认栈约 1MB，创建和切换都走系统调用，几百个线程就很重；协程是用户态的，本体就是一个 continuation 对象，几十到几百字节，挂起恢复是普通方法调用和一次 dispatch，几万个协程没问题。但协程不是并行，它跑在线程上，一个协程占着线程不挂起别的协程就进不来，所以是协作式的；它的真正价值是用顺序代码写异步逻辑，加上结构化并发——作用域取消整组任务，不再有线程泄漏和回调地狱。</p>
+</blockquote>
+<p>（Continuation / label / COROUTINE_SUSPENDED ✅；Java 线程默认栈 1MB ⚠️ 不同版本和 ABI 略有差别，但绝不是 4KB。）</p>
+<p class="q"><a id="q19"></a><strong>19. Kotlin 和 Java 的泛型怎么理解 → 协变和逆变（48:20，当时 1'10"）</strong><br />
+当时：「用 in 和 out 区分，具体怎么操作讲不清楚，平常用但不清楚」；协变逆变「忘了，一个只读一个只写，对应哪个不记得」。<br />
+答（75 秒）：</p>
+<blockquote>
+<p>共同点：两边都是编译期泛型，运行时擦除，List<String> 和 List<Int> 运行时都是 List，所以不能 new T()、不能 is T。不同点在怎么表达型变。Java 只有使用处型变，用 ? extends 和 ? super 写在每个用的地方；Kotlin 多了声明处型变，在类定义上标 out 或 in，一处声明到处生效，用的地方还可以用投影和星号。<br />
+协变 out：类只「生产」T，方法只返回 T 不接收 T，那 List<String> 就可以当 List<Any> 用，Kotlin 的 List 就是 List<out E>，所以只读列表能向上转；逆变 in：类只「消费」T，方法只接收 T，Comparable<in T>，那 Comparable<Any> 能当 Comparable<String> 用。记法就是 PECS：Producer-Extends 对应 out，Consumer-Super 对应 in。MutableList 既读又写，所以是不变的，MutableList<String> 不能当 MutableList<Any>，否则就能往里塞 Int。Java 数组是协变的但不安全，String[] 当 Object[] 塞个 Integer 运行时才 ArrayStoreException；Kotlin 的 Array 是不变的，把这个洞堵了。<br />
+Kotlin 还多一个 reified：inline 函数的泛型参数在内联后类型已知，运行时可以 is T 和 T::class，这是 Java 没有的。</p>
+</blockquote>
+<p>（声明处型变 / PECS / Array 不变 ✅。）</p>
+<p class="q"><a id="q20"></a><strong>20. 做过车载，有接入 CAN 信号吗（49:31，当时 55"）</strong><br />
+当时：「有，但由单独模块的同事封装 API；出问题时对比数据是否异常、时间戳是否对应」。诚实，但没把 GM 那段带出来——那段才是「我做过车辆信号」的证据，而本场自我介绍没录到，不确定你提过没有 ❓。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>百度那个项目里 CAN 信号不是我接的，车厂有专门模块封装成 API 给地图用，我负责的是消费这些信号——档位、轮速、限速用于导航逻辑——出问题时对比信号值和时间戳，和车机侧一起定位。真正接过车辆信号的是更早在通用车机那个项目：那套车机是 AOSP 不是 AAOS，没有 CarService 和 VHAL，我们自研了一个 service，对下通过 JNI 读底层车辆数据并做不同车型的格式统一，对上用 AIDL 仿照 CarSensorManager 那套接口给应用用，调用方做白名单校验。所以 CAN 信号到应用这条链我在两个位置都做过：GM 项目在服务端，百度项目在消费端。</p>
+</blockquote>
+<p>（GM car service 口径 ✅ 按 11 月定稿版；JNI 以下的传输通道不是你做的，别往下说。）</p>
+<p class="q"><a id="q21"></a><strong>21. 反问（50:25，当时 2'）</strong><br />
+当时：问了项目是什么、CAN 是自研还是三方、framework 还是应用、加班厉害吗。四个问题里三个是在打探工作强度，最后一个「加班厉害吗」直接引来面试官反问「你们之前加班怎么样」。信息量低，而且把姿态放低了。<br />
+答（三个问题，30 秒）：</p>
+<blockquote>
+<p>这个岗位应用层和 framework 的工作比例大概多少，是同一个人跨，还是分开的两组？<br />
+车辆信号接入现在是走原生 CarService 还是平台封装的 API，有没有计划统一？<br />
+项目现在在哪个阶段，离 SOP 还有多久，接下来半年最头疼的问题是什么？<br />
+（加班问题放到 HR 面问，技术面不问。）</p>
+</blockquote>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>对照 11-03 那场的五个「不知道」（系统属性三前缀、SystemUI/Launcher 时序、Compose 动机、分屏、火焰图/bootchart）和 11-02/11-03 复盘定位的问题（自我介绍信贷开头、动机叙事被动、性能案例选错、car service 口径），这场的丢分点分三类：</p>
+<p><strong>A. 7 月就出现、11 月仍在丢的反复项</strong><br />
+1. <strong>性能案例无闭环</strong>（本场 Q14 → 11-03 Q19 选网络被判「偏系统」）。四个月、至少五场，同一个 GC 卡顿案例一直没有按「现象 → 抓取 → 定性 → 根因 → 修复 → 验证」讲过一次。这是所有反复项里最该先修的，因为它是每场必问。<br />
+2. <strong>「我们现在用别的」式回避</strong>（本场 RecyclerView「新项目都用 Compose」、ContentProvider「都用 Room」→ 11-03 Compose 动机「不知道」）。模式一样：用技术选型代替知识回答。<br />
+3. <strong>Kotlin / 协程基础</strong>（本场 11 道小题 5 个不知道、2 个答错 → 11-03 Kotlin 优势题已能答，但协程调度器、Flow 冷热、泛型型变这三个 11 月没再被问到，<strong>不等于已经会了</strong>）。</p>
+<p><strong>B. 本场独有、之后没再被问但没补的</strong><br />
+4. ContentProvider 线程模型和使用注意（Q2）。<br />
+5. AIDL in/out/inout 方向标记（Q3）。<br />
+6. ANR 四类超时的具体数值和「定时器在 system_server」这个事实（Q8，当时说「子线程」「5 秒或 10 秒」）。<br />
+7. 线程池「注意什么」（Q10 完全没答）。<br />
+8. Dispatchers.Main vs Main.immediate（Q16 答反）、线程栈大小（Q18 说 4KB）。</p>
+<p><strong>C. 本场已经做对、后来保持住的</strong><br />
+- Binder 一次拷贝在客户端（Q1 追问答对，11-03 Q6 也对）。<br />
+- 同步屏障「不能抢占正在执行的消息」这个加分点。<br />
+- Looper 不卡死的 epoll / eventfd / socket 三个唤醒源。</p>
+<p>和 11-03 五个「不知道」的直接交叉：本场没有问系统属性、SystemUI 时序、分屏、bootchart；Compose 没被问「为什么」，但 Q13 的回避方式和 11-03 Compose 题是同一个模式。也就是说 11-03 的五个「不知道」在 7 月的题库里基本没出现——它们是<strong>换到 framework 岗位后新冒出来的洞</strong>，不是旧洞没补。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>录音从 Service 题中段开始，自我介绍和项目追问都没录到，所以本场没有自我介绍时长和开头方式的数据，也不确定你是否提过 GM 项目 ❓；Q20 口述里把 GM 带出来是按「应该提」写的。</li>
+<li>面试官人数「一位」是按提问风格推断 ⚠️，转写无说话人分离。</li>
+<li>Q1 01:48「一次通信会有两次……copy」转写残缺 ❓，我没有判为「答错」，只记为口径不稳；05:57 对追问的回答是对的。</li>
+<li>Q1 当时「startService 由 AMS 判断隔多久回收」我判为错误 ✅：startService 启动的 Service 不会被 AMS 定时回收，只会在内存不足时随进程被杀。</li>
+<li>Q4 当时「getService 获取 AMS 是一次跨进程通信」我写为「有偏差」而不是「错」：首次 getService 确实是一次到 servicemanager 的 Binder 调用，但之后 ActivityManager.getService 是缓存单例，启动流程里的跨进程是 startActivity 的 transact。</li>
+<li>Q8 当时「5 秒或 10 秒」没有逐个判错，统一改写为四类超时的正确值；「在子线程里设延时消息」判为不准确 ✅，定时器在 system_server 的 AMS Handler 上。</li>
+<li>Q8 「Activity 生命周期本身没有 ANR、只有输入事件 ANR」✅；startForegroundService 5 秒 ANR 自 Android 8 ✅。</li>
+<li>Q12 「窗口信息经 SurfaceFlinger 同步给 InputDispatcher」是 Android 11 以后的变化 ⚠️，之前由 WMS 直接 setInputWindows；口述里说「WMS 同步过来的」两个版本都不算错。</li>
+<li>Q13 当时「三级缓存」判为错 ✅，RecyclerView.Recycler 有四级。</li>
+<li>Q15 Kotlin 2.0 默认 invokedynamic 生成 lambda ✅（KT-45375）；之前版本默认生成匿名类。</li>
+<li>Q16 Main.immediate 与 Main 的区别 ✅，kotlinx-coroutines-android 的 HandlerContext.isDispatchNeeded；IO 和 Default 共享 CoroutineScheduler ✅。</li>
+<li>Q18 「Java 线程默认栈约 1MB」标 ⚠️：ART 对 Java 线程的默认栈大小在不同版本、32/64 位下略有差别，但量级是 1MB，当时说的 4KB 是错的。</li>
+<li>Q19 Kotlin List 声明为 List<out E> ✅；Comparable<in T> ✅。</li>
+<li>Q2 CursorWindow 默认 2MB 标 ⚠️，由 config_cursorWindowSize 决定，厂商可改。</li>
+<li>Q3 oneway 的 async_todo 串行与一半配额 ⚠️，沿用 11-03 那份的标注，没有逐行核。</li>
+<li>表达统计含面试官发言，「对」75 次中一部分是面试官的「对吧」，没有拆分；「嗯」329 次是转写把填充音也识别出来了，和 11-03 那场（145）口径不完全一致，只能场内比较。</li>
+<li>时间线「当时答题时长」按转写时间戳估算，误差 ±10 秒。</li>
+<li>本文档是 2026-11-04 补写，和 10 月以后「面试当天写」的几份不同：「当时」一栏只依据转写，不依据你的回忆；凡是转写听不出的（面试官原题措辞、你是否提过某段经历）都标了 ❓。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

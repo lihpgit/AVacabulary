@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-11-25 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1124-1556.html'>← 1124-1556</a><a href='1202.html'>1202 →</a><span class='note'>面试复盘-20261125-15问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-11-25 面试 · 15 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261125-1659.m4a，总长 42:04。前 2 分钟在等对方进会，02:20 正式开始，<strong>41:33 你讲 AI 工作流讲到一半对方掉线，41:45 你说了一句「这就很尴尬了」，录音结束</strong>。你确认后面没有再续上，所以这场<strong>没有反问、没有面试官评价、没有流程说明</strong>。有效面试约 39 分钟。转写：transcript_20261125_1659.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+岗位：你说是一个新岗位，方向就是导航（不是 11-11 那份 JD）。一位面试官，从提问看是做车载地图 HMI / 集成侧的人：多屏、桌面卡片、容器选型、主题同步、车标跳变、瓦片不更新、在线离线切换，全是「把地图 SDK 集成进车机时会踩的坑」。<strong>全场只问百度车机地图这一段</strong>，没问 car service，没问信贷，没问 Binder / 协程这类基础题。<br />
+中途还有一次网络问题：11:40–12:05 你答多屏那段对方完全没听到，题目重问了一遍。<br />
+时长标注是口述建议时长；✅ = 我记忆确定，⚠️ = 要去源码/官方文档核实，❓ = 你自己的事实，填不出来就别说。<strong>这次会话我没有读源码也没有联网查，技术事实全部来自记忆。</strong></p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p><strong>这是 7 月以来题目和你履历最对口的一场——15 问里 13 问问的是你做了两年九个月的那个项目，没有一道题超纲。但对方问的是「集成侧的具体做法」，你有四道答的是「我理解 / 印象中」，其中一道事实错（桌面卡片答 RemoteViews）、一道答偏（主题不同步答成渲染卡住）、一道自己把卖点打掉（35 个车型的多分辨率适配答「我们这边没遇到过」）。</strong> 面试官全程没有评价，反应只有「OK」「嗯」；加上结尾掉线，结果我判断不了。</p>
+<p><strong>先说变好的：</strong></p>
+<ul>
+<li><strong>网络排查那一题（第 11 题）内容是全场最好的</strong>：应用层 EventListener 看超时 → 抓包确认 TCP / TLS 握手全断 → 统计同时段所有应用，发现预装应用正常、普通应用超时 → 推到专用 PDN / 普通 PDN → 定位到系统侧只在建链时验证一次网络。对方问的正好是「怎么排查、怎么抛给其他团队」，你答的就是这个，6 分钟他一次没打断。问题只在时长。</li>
+<li><strong>「回到市区怎么切回在线」（第 14 题）答到点上</strong>：后台先静默算一次在线路线，成功了才提示，切不切让用户点。对方用自己的话复述了一遍并确认，这是全场唯一一次他明确接住你的答案。</li>
+<li><strong>HUD / 仪表那题最后的评估是加分的</strong>：如果仪表和 HUD 都走 Android，地图一崩全断。这是有判断的话，不是背的。</li>
+<li><strong>三次先复述题目再答</strong>（17:39 卡片、19:20 三种 View、26:31 瓦片不更新），对方都确认或纠正了。11-17 那场听错题之后这个习惯是有效的。<strong>唯一没复述的第 9 题，就是答偏的那题。</strong></li>
+<li>惯导：11-04 那场只讲了「什么时候用」，这场讲到了 GNSS 和惯导按可信度融合、出隧道逐步收敛，方向对了。</li>
+<li>没有被归类成「偏应用」，没有自我贬低的话。</li>
+</ul>
+<p><strong>硬伤按严重度：</strong></p>
+<ol>
+<li><strong>桌面导航卡片答「用过的应该是 RemoteViews」（18:21，第 7 题）——事实错。</strong> RemoteViews 只支持一小批控件，不支持 SurfaceView，放不了实时底图 ✅。对方问得很细（卡片上有底图、车标、TBT 信息，而且和中控主图「不是完全投一份」），你先把题理解成「极简地图」，被纠正后答 RemoteViews 和「系统做分屏投过去」。他回了一个「O」就换题。你现在说这块不知道——那当场更好的答案是「卡片我没做过，我知道的做法是……」，正确内容见第 7 题。</li>
+<li><strong>主题切换不同步答偏（21:30，第 9 题）。</strong> 对方问的是：系统深浅色一切，Android View 立刻变了，底图样式慢半拍或者没变。你开口是「这个比较常见」，然后讲了 1 分 40 秒「引擎拿了 buffer 没释放、下次渲染卡住」。你事后也确认是听成了渲染不同步。先说了「常见」再答偏，比直接说没遇到过更伤。</li>
+<li><strong>多分辨率适配答「我们这边没有遇到过」（13:08，第 5 题）。</strong> 简历上写的是 35 个车型，对方连着三问（第 3、4、5 题）都在问「这 35 个车型你们代码怎么组织」。你前两问答了分支和 flavor，到分辨率这问说没遇到过，然后现场推了一个「建不同 module、用资源配置」。<strong>这是 11-11 按另一份导航 JD 复习时你自己标的最弱项（多车型适配，当时自称「不会」），到今天没补，真被问到了。</strong></li>
+<li><strong>三种 View 说不清，而且和你自己的口径对不上（19:38，第 8 题）。</strong> TextureView 那句讲到一半说「我忘了它拿的是……」；GLSurfaceView 说成「把 SurfaceView 交给 native，他们用 OpenGL 绘制，上层通过 GL renderer 做渲染、显示隐藏」。结论「我们用的是 GLSurfaceView」你事后确认了，但第 9 题里你又说「引擎渲染完自己 swap buffer」——用 GLSurfaceView 的话，swap 是 GLSurfaceView 的 GL 线程做的，不是引擎做的 ✅。同一场里两句话互相打架，11-11 你定的口径（SurfaceView + native 自己 swap）也要跟着改。见第 8 题核实栏。</li>
+<li><strong>「35 款车型是一套 SDK 还是每款定制」答成了「我们交付 APK 不交付 SDK，走了两个引擎主线版本」（08:44，第 3 题）。</strong> 对方想听的是复用方式：公共部分多大、车型差异放在哪。你答的是引擎版本号。他只好换个问法再问一遍（第 4 题）。</li>
+<li><strong>三道题超时</strong>：网络排查 6'05"，团队分工 2'55"，HUD / 仪表 3'00"。网络那题内容好，但 6 分钟占了有效面试的六分之一；11-06 那场复盘就写过同一个案例超 5 分钟。</li>
+<li><strong>面的是导航岗，自我介绍第一句还是「上家是在优赛做海外信贷」（02:27，第 1 题）。</strong> 百度地图排第二，car service 排第三。对方接的第一句就是「我比较感兴趣的是你百度那个车联网的项目」——他替你把顺序纠正了。按之前的记录这至少是第九次（序号可能差一两次）。</li>
+<li><strong>在线切离线的说法和 11-11 你定的口径不一样（34:15，第 12 题）。</strong> 11-11 定的是：弹倒计时卡片，用户点了立即离线重算，<strong>不点到时间自动重算</strong>。今天说的是「没有（确认）的话可能直接取消，告知不能使用」。两个版本只能留一个 ❓。</li>
+<li><strong>两次网络问题都出在你这场的通话上</strong>（11:40 对方没听到、41:33 掉线）。哪一端的问题录音里判断不了，但结果是面试没有收尾。</li>
+<li><strong>「可能」每百字 0.51，继续回升</strong>（11-24 两场是 0.14、0.41）。集中在第 12–13 题（在线离线，7 次）和第 15 题（AI，7 次）。</li>
+</ol>
+<p><strong>表达统计</strong>（02:20–41:50，全文约 10,045 字，含面试官）：这个 230 / 嗯 146 / 就是 111 / 呃 108 / 然后 96 / 的话 81 / 可能 51 / 对 49 / 其实 31 / 相当于 23。每百字：「嗯」1.45（上一场 1.23，升）；「呃」1.08（1.20，降）；「可能」0.51（0.41，升）；「相当于」0.23（0.33，降）。分段看「嗯+呃」：网络排查那 6 分钟最低（1.67），在线离线（3.65）、出隧道（3.54）、桌面卡片（3.33）最高——<strong>和「是不是印象中的内容」完全对应</strong>。没有被打断过。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>面试官反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>02:20</td>
+<td>简单自我介绍</td>
+<td>2'15"</td>
+<td>「我比较感兴趣的是你百度那个车联网的项目」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>04:48</td>
+<td>你这边带三个人，是 leader 角色吗；说一下团队情况、每个人的分工、你负责哪块</td>
+<td>2'55"</td>
+<td>「OK」，直接问 35 车型</td>
+</tr>
+<tr>
+<td>3</td>
+<td>08:22</td>
+<td>做过 35 款车型：一套 SDK，还是每款定制一个，还是一个基线 SDK</td>
+<td>50"</td>
+<td>「OK，那……」换问法再问</td>
+</tr>
+<tr>
+<td>4</td>
+<td>09:42</td>
+<td>是不是有好几个分支，不同车型对应不同的 HMI 分支</td>
+<td>45"</td>
+<td>接着问多屏</td>
+</tr>
+<tr>
+<td>5</td>
+<td>10:48 / 12:22 重问</td>
+<td>不同车型屏幕分辨率不一样：一个分辨率一套 HMI，还是一套代码适配多个分辨率</td>
+<td>1'25"</td>
+<td>没接话，你自己转到下一问</td>
+</tr>
+<tr>
+<td>6</td>
+<td>12:57</td>
+<td>HUD、仪表的投屏怎么做</td>
+<td>3'00"</td>
+<td>「嗯嗯」</td>
+</tr>
+<tr>
+<td>7</td>
+<td>17:31</td>
+<td>桌面上的导航卡片（有底图、车标、TBT 信息，和中控不完全一样），你们做过吗</td>
+<td>40"（之前来回确认 45"）</td>
+<td>「O」</td>
+</tr>
+<tr>
+<td>8</td>
+<td>19:04</td>
+<td>SurfaceView、TextureView、GLSurfaceView 有什么区别，怎么选</td>
+<td>1'20"</td>
+<td>「嗯」</td>
+</tr>
+<tr>
+<td>9</td>
+<td>21:03</td>
+<td>系统深浅色切换时，底图样式和 Android View 切换不同步，遇到过吗</td>
+<td>1'40"</td>
+<td>「O」</td>
+</tr>
+<tr>
+<td>10</td>
+<td>23:15</td>
+<td>出隧道 GPS 恢复，车标往前跳或往后跳，你们的方案是什么</td>
+<td>2'05"</td>
+<td>「嗯嗯嗯，好」</td>
+</tr>
+<tr>
+<td>11</td>
+<td>26:05</td>
+<td>网络不好时瓦片更新慢或不更新（你简历写了 TLS 握手超时），怎么排查、怎么抛给其他团队</td>
+<td><strong>6'05"</strong></td>
+<td>没打断，听完换题</td>
+</tr>
+<tr>
+<td>12</td>
+<td>33:02</td>
+<td>在线、离线的切换策略：什么情况下在线变离线、离线变在线（前提是用户没有手动选）</td>
+<td>1'05"</td>
+<td>「在转离比较好做，那离转在怎么做」</td>
+</tr>
+<tr>
+<td>13</td>
+<td>34:40</td>
+<td>离线转在线怎么做</td>
+<td>1'15"</td>
+<td>举了个具体场景再问</td>
+</tr>
+<tr>
+<td>14</td>
+<td>36:10</td>
+<td>场景：偏远地区自动切了离线，回到市区网络好了，怎么找到时机切回或提示；检测机制是什么</td>
+<td>1'10"</td>
+<td><strong>复述并确认</strong>：「后台默默算一下……可以的话提示用户」</td>
+</tr>
+<tr>
+<td>15</td>
+<td>38:50</td>
+<td>用过 vibe coding / 用 AI 写代码吗；拿到一个需求怎么让 AI 帮你完成</td>
+<td>2'25"（未讲完）</td>
+<td>41:33 掉线</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 简单自我介绍（02:20，当时 2'15"）</strong><br />
+问题：(1) 导航岗，顺序还是信贷 → 脱敏手机 → 百度地图 → car service。(2) 百度那段讲了 60 秒，内容是对的（车机模块交互、T-box 的 GNSS、给 ADAS 的限速曲率、引擎的 JNI 封装、小度和账号），但都是名词罗列，没有一个数字，35 车型和两年九个月都没说。(3) car service 那段又把 audio 列进去了（「音频路由、注册、焦点策略」）。你说这是随口带出来的，那就从自我介绍里删掉——昨天那场就是因为这一句被追问到沉默。(4) 结尾「最近的话就这样」后面停了 7 秒。<br />
+更好：导航岗就把地图放第一句，给两个数字；另外两段各一句。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>我做了十一年 Android，和这个岗位最相关的是在百度做的车机地图，两年九个月，做的是现代的定制项目，前后落地了 35 个车型。地图分三层：上面是 Java 的业务和 UI 层，中间是 Java 加 JNI 的 SDK 层，下面是 C++ 的引擎；上面两层归我们项目组，我负责技术选型、问题兜底和跟引擎团队的问题定位。具体做过的有三块：一是跟车机各模块的交互，T-box 的定位信号、给辅助驾驶的限速和曲率、方向盘按键、语音和账号；二是引擎接口的 JNI 封装和车厂要求的算路、导航逻辑微调；三是多屏和路测问题收敛。在这之前在信恒创给通用的车机项目做车辆信号服务，之后做了一年多海外信贷 App 和一台基于 AOSP 定制的催收手机。</p>
+</blockquote>
+<p>核实：❓ 「35 个车型」「两年九个月」按简历（2021.10–2024.07）。❓ 三块按实际改，别加没做过的。❓ 车型验收节点你之前叫 G1–G5，这里没放。</p>
+<p class="q"><a id="q2"></a><strong>2. 带三个人，是 leader 角色吗；团队情况、每个人的分工、你负责哪块（04:48，当时 2'55"）</strong><br />
+问题：(1) 对方问了三件事：是不是 leader、每个人干什么、你负责哪块。你答了分层架构（1 分钟）和自己的职责（1 分半），<strong>「另外三个人各自负责什么」一句没说</strong>。(2) 自称「所谓的一个小组长」——「所谓的」三个字把角色说虚了。(3) 引擎问题取证那段（绑路错误、偏航，看打点和匹配道路的距离、角度有没有超阈值，带证据流转给引擎同学）是好内容，但夹在一个 3 分钟的答案中间。(4) 中间通话卡了一次（05:00–05:16），不算你的。<br />
+更好：先答是不是，再报人数和分工，最后讲你自己多做的那一块。<br />
+口述（<strong>70 秒</strong>）：</p>
+<blockquote>
+<p>是，我是这个项目组里的技术负责人，带三个开发。项目组一共六七个人，有一位技术项目经理负责需求准入和人力排期，他管节点，我管技术。三个人的分工是按模块分的：【❓ 一位负责……，一位负责……，一位负责……】。我自己除了写代码，多做三件事。第一是技术选型，需求准入以后方案我来定。第二是问题分发和兜底，缺陷进来我先分，组里解决不了的回到我这里。第三是跟引擎团队的边界：比如路测报绑路错误或者偏航不对，引擎的源码我有只读权限，我会先看定位打点和匹配道路之间的距离、航向夹角是不是超过了阈值，把证据定位清楚再流转给引擎的同学，不是直接把问题扔过去。另外每个车型的验收节点，工期风险由我汇总给项目经理。</p>
+</blockquote>
+<p>核实：❓ <strong>三个人各自的模块必须填</strong>，这是对方原话问的。❓ 「技术负责人」这个叫法按简历上的写法，别比简历大。❓ 距离和角度两个阈值是你当场说的，按实际。</p>
+<p class="q"><a id="q3"></a><strong>3. 35 款车型：一套 SDK，还是每款定制，还是一个基线 SDK（08:22，当时 50"）</strong><br />
+问题：对方问的是复用方式，你答的是交付形态（APK 不是 SDK）和引擎主线版本数（两个）。「不提供 SDK」这句是对的，但应该一句带过，后面接「那 35 个车型的代码怎么共用」。结果他换了个问法又问了一遍。<br />
+更好：一句纠正概念，三句讲复用。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>我们对车厂交付的是完整的 APK，不单独给 SDK，所以准确说是「一套基线工程出 35 个车型的包」。引擎是公共的，我在的这段时间用过两个引擎主线版本，大概两年换一代。上层的业务和 UI 大部分也是公共的，车型差异分两种处理：差异小的，比如同一款车的油车和电车，用 flavor 加配置区分；差异大的，比如轿车和 SUV、或者车厂有大的定制需求，从基线拉车型分支，公共修复再合回去。</p>
+</blockquote>
+<p>核实：❓ 「公共部分占多大」如果你有印象可以加一个比例，没有就别编。❓ 分支合回基线的方式（cherry-pick 还是定期合并）按实际，被追问概率高。</p>
+<p class="q"><a id="q4"></a><strong>4. 是不是不同车型对应不同的 HMI 分支（09:42，当时 45"）</strong><br />
+问题：这题答得可以——引擎版本定了以后往上拉分支，差异大拉分支、差异小用 flavor，例子也给了（油车电车、SUV 和轿车、伊兰特）。只是第 3 题没答到，这题成了补答。把第 3 题按上面的口述答，这题就只需要补一句。<br />
+口述（<strong>20 秒</strong>）：</p>
+<blockquote>
+<p>对，差异大的车型有自己的分支，但不是每个车型一个。能用 flavor 和配置解决的都留在基线上，只有界面结构或者业务逻辑差得多的才拉分支。分支多了以后最大的成本是公共缺陷要修好几遍，所以我们的原则是能不拉就不拉。</p>
+</blockquote>
+<p>核实：❓ 「能不拉就不拉」和「公共缺陷修好几遍」是我按常理补的，是不是你们当时的实际情况你定；不是就删掉后两句。</p>
+<p class="q"><a id="q5"></a><strong>5. 不同车型分辨率不一样：一个分辨率一套 HMI，还是一套代码适配多个（12:22 重问，当时 1'25"）</strong><br />
+问题：(1) 开口是「我们这边没有遇到过，一般都是同一个车型分油电、屏幕是一样的」。35 个车型屏幕全一样不太可信，对方大概率也不信。(2) 之后推的方案是「创建不同的 module，按尺寸用资源去配置」，方向沾边但没有一个准确的词（资源限定符、dimens、overlay 都没出现）。(3) 这是 11-11 复习时标出来的最弱项。<br />
+更好：一套代码，差异靠资源和配置；再补一句地图特有的。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>是一套 HMI 代码适配多个分辨率，不会一个分辨率写一套。做法分三层。第一层是布局本身：用约束布局，尺寸全部走 dimens，不写死像素。第二层是资源：按屏幕宽度和密度放不同的资源目录，系统按当前屏幕自己选；车型之间的差异值放在 flavor 各自的资源目录里覆盖基线。第三层是地图特有的：屏幕尺寸变了以后，底图上的可视区域要跟着变——左边的导航面板占掉多少宽度、车标应该落在屏幕的什么位置、全览路线时四周留多少边距，这些是按车型配置下发给引擎的，不然车标会被面板挡住。只有当屏幕形态差别很大，比如横屏变竖屏、界面结构都不一样的时候，才会单独做一套布局。</p>
+</blockquote>
+<p>核实：❓ <strong>这段是标准做法，哪些是你们项目真用的要你自己对一遍</strong>，尤其第三层（可视区域 / 车标偏移按车型配置）。✅ 资源限定符（sw<N>dp、w<N>dp、land、各密度目录）和 flavor 的 source set 资源覆盖是 Android 的标准机制。⚠️ 车机上还有一种做法是运行时资源覆盖（RRO），由系统侧按车型换应用资源，你们用没用过按实际，没用过别提。</p>
+<p class="q"><a id="q6"></a><strong>6. HUD、仪表的投屏怎么做（12:57，当时 3'00"）</strong><br />
+问题：(1) 内容大部分是对的，也和你之前定的口径一致（副屏用 Presentation 放 SurfaceView 和少量 Java View；仪表在 QNX 上，只传极简数据，由 QNX 侧自己渲染）。(2) 3 分钟太长：两种副屏方案、仪表、特斯拉、HUD 的两种情况、方案评估，六段内容平铺。(3) <strong>「特斯拉跟百度合作时用共享内存」这句以后别说</strong>——你说这是印象中的，来源说不清，对方要是追一句「你怎么知道的」就接不住。(4) 最后那句评估（都走 Android 的话，地图一崩仪表和 HUD 全断）是亮点，应该留。<br />
+更好：按屏分三句，各说一个做法，最后留评估。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>分三种屏说。副屏在 Android 这一侧，我们用的是 Presentation：从 DisplayManager 拿到副屏的 Display，继承 Presentation 设自己的布局，里面放一个承载底图的 SurfaceView 和两三个上层的 View，引擎为它单独出一路画面。另一种做法是启动 Activity 时指定副屏的 displayId，我们没用，因为副屏只显示一个缩略图，不需要一整个 Activity。仪表不在 Android 上，是 QNX 那一侧的，所以不是「投屏」，而是我们把转向、距离、限速这些极简数据传过去，仪表自己用它的渲染核画。HUD 要看它挂在哪个系统上：挂在 Android 上就和副屏一样处理，不在 Android 上就和仪表一样只传数据。我们当时评估过全部走 Android 出图的方案，没有采用，原因是内存和负载高，而且地图进程一崩，仪表和 HUD 上的导航信息会一起断。</p>
+</blockquote>
+<p>核实：❓ 「引擎为副屏单独出一路画面」按实际（是第二个渲染实例，还是同一实例画两个 Surface）。❓ 你们项目到底有没有 HUD，没有就把 HUD 那两句改成「HUD 我们项目没有，我的理解是……」。✅ Presentation、DisplayManager.getDisplays、ActivityOptions.setLaunchDisplayId 都是标准 API。</p>
+<p class="q"><a id="q7"></a><strong>7. 桌面上的导航卡片，你们做过吗（17:31，当时 40"）</strong><br />
+问题：见结论第 1 条。你说这块不知道，下面是该知道的内容。<br />
+先把题目听懂：桌面（Launcher）是一个进程，地图是另一个进程。卡片要在 Launcher 的界面里显示一小块<strong>实时底图</strong>，上面还有车标、路线、转向信息，并且镜头、比例尺可以和中控主图不一样。所以难点是两件事：<strong>跨进程把画面放进别人的窗口里</strong>，以及<strong>引擎要多出一路独立的画面</strong>。<br />
+常见做法四种：<br />
+- <strong>AppWidget / RemoteViews</strong>：只支持 TextView、ImageView、ProgressBar 这一小批控件，不支持 SurfaceView ✅。只能做没有底图的信息卡片（转向图标、距离、路名）；硬要显示底图只能定时推截图，帧率低，而且图片要过 Binder，有大小限制。<br />
+- <strong>Launcher 把 Surface 传给地图</strong>：Launcher 的卡片里放一个 SurfaceView，Surface 创建后通过 AIDL 传给地图进程（Surface 本身可以跨进程传 ✅），引擎拿它建一个渲染目标，直接往里画。老版本上最常见，缺点是触摸事件要 Launcher 自己转发，卡片里的文字图标也得引擎画或者 Launcher 另外拿数据画。<br />
+- <strong>SurfaceControlViewHost</strong>（Android 11 起 ✅）：反过来，地图进程把一整棵 View 树（底图加上面的 Java View）打包成一个 SurfacePackage 传给 Launcher，Launcher 的 SurfaceView 调 setChildSurfacePackage 把它嵌进来。好处是卡片内容完全由地图自己画，触摸也能直接到地图进程。<br />
+- <strong>把地图的一个 Activity 嵌进 Launcher</strong>：AAOS 原生的 CarLauncher 首页那块地图就是这么做的，早期叫 ActivityView，后来换成 TaskView ⚠️（具体哪个版本换的我没核）。车厂定制的系统里所谓「系统侧做了分屏」多半是这一类。<br />
+不管哪种，引擎侧都要为卡片单独开一个地图视图：独立的镜头和比例尺，底图数据缓存共用；桌面不可见时停止渲染，可见时也可以降帧率。<br />
+口述（<strong>60 秒</strong>，按「没做过」讲）：</p>
+<blockquote>
+<p>桌面卡片不是我做的，我说一下我了解的做法。难点是桌面和地图是两个进程，卡片里要显示实时底图，所以普通的桌面小部件不行，RemoteViews 不支持 SurfaceView，只能做没有底图的转向信息卡片。带底图的有三种做法。一种是桌面在卡片里放一个 SurfaceView，把 Surface 通过 AIDL 传给地图进程，引擎直接往里画。第二种是 Android 11 以后的 SurfaceControlViewHost，地图把自己的一棵 View 树打包传给桌面嵌进去，触摸也能直接到地图。第三种是把地图的一个 Activity 整个嵌进桌面，原生车机桌面就是这个思路。不管哪种，引擎都要为卡片单独开一个地图视图，镜头和比例尺独立，数据缓存和主图共用，桌面不可见的时候要停渲染。</p>
+</blockquote>
+<p>核实：❓ 如果你回忆起现代项目里其实有卡片、只是别人做的，把第一句改成「卡片是系统侧同事做的」并问清当时用的哪种。✅ RemoteViews 不支持 SurfaceView；Surface 实现了 Parcelable；SurfaceControlViewHost / SurfacePackage / SurfaceView.setChildSurfacePackage 是 API 30 加的。⚠️ ActivityView → TaskView 的版本，以及 CarLauncher 现在用的具体类名，要讲细就去 android15 源码的 packages/apps/Car/Launcher 核，不核就只说「把 Activity 嵌进桌面」。</p>
+<p class="q"><a id="q8"></a><strong>8. SurfaceView、TextureView、GLSurfaceView 的区别，怎么选（19:04，当时 1'20"）</strong><br />
+问题：(1) TextureView：「虽然说它用的还是……我忘了它拿的是……最终要交给普通 View 的渲染机制，按垂直信号一帧一帧处理」——意思沾边，但关键词（没有独立 Surface、多一次合成、可以当普通 View 做动画）一个没出。(2) GLSurfaceView：说对了「帮忙封装了渲染线程」，后半句乱了。(3) SurfaceView 自己的特点（独立图层、不走 View 的绘制流程）一句没讲，三个里漏了最基础的一个。(4) 没有回答「怎么选」的判断标准。<br />
+更好：一个一句定义，再给选择标准，最后说自己用的。<br />
+口述（<strong>70 秒</strong>）：</p>
+<blockquote>
+<p>SurfaceView 有自己独立的 Surface，是一个单独的图层，直接交给 SurfaceFlinger 合成，不走 View 那套测量布局绘制，所以可以在自己的线程里画，不占主线程，适合全屏、高帧率、长时间渲染。GLSurfaceView 是 SurfaceView 的子类，多做的事情是帮你管 OpenGL 的环境：它内部有一个 GL 线程，负责创建 EGL 的上下文和 Surface，每一帧回调 onDrawFrame，画完由它来交换缓冲区；还能设成按需渲染，不调 requestRender 就不画。TextureView 没有独立图层，内容先进一个 SurfaceTexture，再作为一张纹理跟着 View 树一起由应用的渲染线程合成，所以它能像普通 View 一样做平移、缩放、透明度、圆角，代价是多一次合成，延迟和内存都高一些，而且必须开硬件加速。选的话：主图这种全屏常驻的用 SurfaceView 这一系；需要动画、圆角或者嵌在列表里的小窗才用 TextureView。我们主图用的是 GLSurfaceView，在 onDrawFrame 里通过 JNI 调引擎画一帧。</p>
+</blockquote>
+<p>核实：❓ <strong>最后一句是按「你们用 GLSurfaceView」推出来的标准用法，是不是你们的实际写法你要确认</strong>：引擎是在 onDrawFrame 回调里被调用、由 GLSurfaceView 交换缓冲区；还是引擎在 native 里有自己的渲染线程、自己建 EGL、自己 swap。如果是后者，那用的其实是普通 SurfaceView 的用法（11-11 你定的就是这版），和「用的是 GLSurfaceView」对不上。两种都能讲，但一场面试里只能出现一种——今天第 8 题说的是前者，第 9 题说的是后者。✅ 三者的机制是我确定的。⚠️ SurfaceView 做动画时位置不同步的问题在 Android 7 以后改善了，版本我没核，口述里没放。</p>
+<p class="q"><a id="q9"></a><strong>9. 系统深浅色切换时，底图样式和 Android View 不同步，遇到过吗（21:03，当时 1'40"）</strong><br />
+问题：答偏，见结论第 2 条。<br />
+题目在问什么：系统从浅色切到深色，Android 这一侧的 View 换资源很快，下一帧就是深色了；底图要换成夜间样式，得通知引擎重新加载样式、重建渲染数据，会慢几帧甚至几百毫秒。于是出现「面板已经黑了、底图还是白的」，或者反过来，或者中间闪一下。<br />
+该答的内容：<br />
+- <strong>为什么不同步</strong>：两条路径。View 侧在主线程，配置变化后同步换资源；底图侧要跨 JNI 通知引擎，引擎在自己的线程里换样式、重新生成瓦片的渲染数据，异步完成。<br />
+- <strong>触发源要统一</strong>：车上的日夜模式可能来自大灯信号、光感、日出日落时间、用户手动设置。如果系统主题和地图各听各的，本身就会不一致。应该只认一个来源，地图内部由一个地方统一决定「现在是日间还是夜间」，再同时通知 View 侧和引擎侧。<br />
+- <strong>怎么对齐</strong>：一是让慢的先走——先让引擎切样式，等引擎回调「新样式第一帧已经画出来」再切 View 侧；二是切换期间盖一层过渡（淡入淡出），把时间差遮住；三是两套样式预加载，缩短引擎侧耗时。<br />
+- <strong>两个坑</strong>：隧道口、地库口附近信号来回跳，要做防抖；如果 Activity 因为配置变化被重建，Surface 会销毁重建、底图黑一下，所以地图的 Activity 一般声明自己处理这个配置变化，不重建。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>这个不同步的原因是两边走的路径不一样。Android 的 View 在主线程，配置一变下一帧就换成深色资源了；底图要通过 JNI 通知引擎换夜间样式，引擎在自己的线程里重新加载样式、重建渲染数据，是异步的，会慢几帧到几百毫秒。处理上我会做三件事。第一，触发源只认一个，由地图内部一个地方统一决定日夜状态，再同时通知界面和引擎，不让两边各听各的。第二，让慢的一方先走：先让引擎切，等引擎回调新样式的第一帧画出来了，再切上层界面，或者切换期间加一个很短的过渡把时间差盖住。第三，地图的 Activity 自己处理这个配置变化，不让它重建，否则 Surface 重建底图会黑一下。另外隧道口这种来回跳的场景要加防抖。</p>
+</blockquote>
+<p>核实：❓ <strong>这整段是通用做法，不是你说过的项目事实。</strong> 你们项目里日夜模式的触发源是什么、有没有出过不同步、当时怎么处理的，想起来就换成真实的；想不起来，开头加一句「这个现象我们有，具体当时的处理我记不清了，我说一下我的思路」。✅ 配置变化不重建靠 manifest 里 configChanges 声明 uiMode，然后在 onConfigurationChanged 里处理。⚠️ 「引擎回调新样式首帧」是不是你们引擎有的接口我不知道。</p>
+<p class="q"><a id="q10"></a><strong>10. 出隧道 GPS 恢复，车标往前跳或往后跳，方案是什么（23:15，当时 2'05"）</strong><br />
+问题：(1) 方向对：隧道里靠惯导，出来时 GNSS 刚恢复不能直接信，按可信度给权重，逐步收敛，收敛后再判断要不要偏航重算。(2) 2 分钟里有效内容大约 40 秒，「嗯 / 呃」密度全场第二高，听得出是边想边说。(3) 漏了对方问的现象本身——<strong>为什么会往前跳或往后跳</strong>，以及界面上怎么不让它跳。(4) 你说这段是印象中的。<br />
+更好：先解释跳的原因，再分定位层和显示层各说一个办法。<br />
+口述（<strong>70 秒</strong>）：</p>
+<blockquote>
+<p>跳的原因是两个位置源在出隧道的那一刻对不上。隧道里没有卫星信号，位置是惯导用轮速和陀螺仪推算的，隧道越长累积误差越大，推算位置可能比真实位置靠前或者靠后。出隧道的瞬间 GNSS 恢复，如果直接换成 GNSS 的位置，车标就会往前或往后跳一下；而且刚恢复的那几秒卫星数少、精度本身也差，可能还会再跳。处理分两层。定位这一层不是一恢复就切换，而是看 GNSS 的质量，卫星数、精度因子、和惯导给的速度航向是否一致，质量够了再逐步提高它的权重，让位置平滑地收敛过去。显示这一层，车标是绑在路线上的，导航中只允许沿路线往前走，不允许回退；位置差比较大的时候用一小段动画追过去，不直接瞬移。收敛以后如果发现推算期间绑错了路，再走正常的偏航判断和重算。这部分的融合算法在引擎里，我说的是我对它的理解。</p>
+</blockquote>
+<p>核实：❓ 最后一句必须留——你确认了这是印象不是项目事实。❓ 「车标不允许回退」「动画追赶」是上层还是引擎做的、你们有没有做，按实际。✅ 惯导（DR）靠轮速 + 陀螺仪 / 加速度计推算、误差随时间累积；GNSS 质量常用卫星数、HDOP 判断；融合一般用卡尔曼滤波。轮速 20 Hz 是你之前报的数字，这里没用。</p>
+<p class="q"><a id="q11"></a><strong>11. 网络不好时瓦片不更新 / TLS 握手超时，怎么排查，怎么抛给其他团队（26:05，当时 6'05"）</strong><br />
+问题：内容是全场最好的，问题只有两个。(1) 时长 6 分钟。(2) 顺序是按你当时排查的时间线讲的，结论（专用 PDN 正常、普通 PDN 被释放、系统没感知）在第 5 分钟才出现，对方要一直听到最后才知道答案。中间「现代去跟百度争取人力预算」这段和技术无关，可以删。<br />
+更好：先给结论，再给三步证据，最后说怎么移交。<br />
+口述（<strong>2 分钟</strong>）：</p>
+<blockquote>
+<p>这个问题我们遇到过，最后定位到不在地图，是系统侧的网络状态没更新。我按排查顺序说三步。第一步先证明应用层没问题：我们网络库里挂了事件监听，看到的是连接超时，不是业务错误；再抓包看，那段时间重连的 TCP 握手和 TLS 握手全部失败，说明请求根本没出去。第二步证明不是地图一个应用的问题：把抓包里同一时间段所有应用的请求都统计了一遍，发现预装的几个应用是正常的，普通应用全部超时。这一步是关键，因为系统侧一直回复网络正常，有了这个对比他们才没法说是应用的问题。第三步拉系统和 modem 的同事一起看日志，沿着数据出去的路径一段一段对：车上建了两条数据连接，一条是车厂和运营商合作的专用连接，给预装应用用，一条是普通连接；专用的那条正常，普通的那条被基站释放了，但系统侧只在连接建立的时候验证过一次网络可用，之后没有再更新，所以界面上信号是满的，数据实际出不去。移交的时候我给的是三样东西：抓包文件、按应用统计的成功失败对比、出问题的时间点，对方可以直接对自己的日志。应用侧我们也加了兜底：连续超时以后主动向系统报告网络不可用，触发系统重新验证一次。</p>
+</blockquote>
+<p>核实：✅ 向系统报告用的是 ConnectivityManager.reportNetworkConnectivity，系统收到后会重新做一次网络验证（转写是「report 可能 network company」，按这个还原）。⚠️ 「系统只在建链时验证一次」是你们当时的结论；原生 Android 10 以后有数据停滞检测，会在特定条件下重新验证，对方如果懂这块可能会问「为什么没触发」，你要么知道原因，要么说「车厂定制的系统当时这块没有生效，具体原因是系统侧同事给的结论」❓。✅ 数据路径 socket → fwmark 打标 → 策略路由选网络 → rmnet 网卡 → modem，这个你当场说了，2 分钟版本里省掉了，被追问再讲。❓ 事件监听是 OkHttp 的 EventListener，抓包工具是 Wireshark（转写「resha / reshrk」），按实际。</p>
+<p class="q"><a id="q12"></a><strong>12. 在线、离线的切换策略：什么时候在线变离线，什么时候变回来（33:02，当时 1'05"）</strong><br />
+问题：(1) 触发条件答了两个：系统接口判断没网、请求超时。可以。(2) <strong>后半句和 11-11 的口径不一样</strong>：今天说「提示走倒计时让他确认，没有的话可能直接取消，告知不能使用」；11-11 定的是「不点的话倒计时到了自动离线重算」。(3) 「整体切换、不混用」这条你 11-10 定过的口径今天也说了（算路、导航、底图都走离线），这句是对的。(4) 7 个「可能」。<br />
+更好：条件 → 交互 → 一致性，三句。<br />
+口述（<strong>40 秒</strong>，按 11-11 口径）：</p>
+<blockquote>
+<p>默认走在线。在线变离线有两个触发条件：一是系统直接告诉我们没有网络，二是有网但在线算路超时或者服务端报错。触发以后面板上弹一张带倒计时的提示卡片，用户点了就立即用离线数据重算；不点的话倒计时结束自动重算。切的时候是整体切换，算路、导航、底图一起回到离线数据，不会出现路线是在线算的、底图是离线的这种混用状态。如果本地没有这个区域的离线数据，才会提示无法规划。</p>
+</blockquote>
+<p>核实：❓ <strong>「不点自动重算」还是「不点就取消」，你定一个</strong>，定了告诉我，我改这段。❓ 「没有离线数据才提示无法规划」是我为了把两个说法接起来加的，是不是实际逻辑你定。</p>
+<p class="q"><a id="q13"></a><strong>13. 离线转在线怎么做（34:40，当时 1'15"）</strong><br />
+问题：(1) 分了三种状态讲（巡航、算路中、导航中），这个拆法是对的。(2) 「算路是原子操作，发起时是离线就全程离线，不会中途切」——这句好。(3) 巡航态说的是「提示网络已连接，倒计时结束后拉瓦片」，导航态说到一半散了（「不是地图，是车机……当前的起点，终点信息，偏好……」）。对方听完不满意，所以又举了一个具体场景（第 14 题）。<br />
+更好：三种状态一种一句。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>分三种状态。没在导航的时候最简单，网络恢复以后底图直接开始拉在线瓦片，用户基本无感。正在算路的时候不切，一次算路是一个整体，发起时是离线就用离线算完，不会算到一半换数据源。导航过程中最谨慎：网络恢复以后我们不会自动把路线换掉，因为在线和离线算出来的路线可能不一样，突然换路用户会懵；做法是后台用当前位置、终点和用户设的偏好先算一条在线路线，算成功了再提示用户可以切换，由用户决定。</p>
+</blockquote>
+<p>核实：❓ 你说这部分是印象中的，项目细节忘了——那导航中这一句前面加「我记得当时的做法是」。❓ 巡航态拉在线瓦片前有没有提示，按实际。</p>
+<p class="q"><a id="q14"></a><strong>14. 场景：偏远地区自动切了离线，回到市区网络好了，怎么找到时机切回或提示；检测机制是什么（36:10，当时 1'10"）</strong><br />
+问题：答得不错，对方复述并确认了。两点可以更好：(1) 他问了「检测机制」，你讲的是检测之后做什么，没讲怎么知道网络恢复了、怎么避免网络时好时坏反复提示。(2) 「提示显示 5 分钟或者几分钟，产品来定」说得比较虚。<br />
+更好：补上检测和防抖，其余保留。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>分三步。第一步是检测：注册系统的网络回调，等网络不只是连上、而是被系统验证为可用，并且稳定保持一段时间，才认为恢复了，避免信号时好时坏的时候反复触发。第二步是验证：认为恢复以后不直接提示，先在后台用当前位置、终点和用户的偏好发一次在线算路，算成功了才说明在线服务真的可用；这一步界面上没有任何变化。第三步是提示：算成功以后在侧边给一个不打断导航的提示，告诉用户可以切回在线，用户点了才切，不点就一直保持离线，提示过一段时间自己消失。切换的时机交给用户，是因为我们不知道他当前是不是正在路口附近，自动换路线风险大。</p>
+</blockquote>
+<p>核实：❓ 第一步（验证可用 + 稳定一段时间）是我补的标准做法，你们当时是不是这么做的按实际；第二、三步是你当场说的。✅ 网络回调是 ConnectivityManager.registerNetworkCallback，看 NetworkCapabilities 里的 NET_CAPABILITY_VALIDATED。</p>
+<p class="q"><a id="q15"></a><strong>15. 用过 vibe coding 吗；拿到一个需求，怎么让 AI 帮你完成（38:50，当时 2'25"，未讲完）</strong><br />
+问题：(1) 内容和你平时的工作流一致：需求评估和拆分的 Skill → 补充信息、确认 → 开发的 Skill（里面写好边界约束、协程的线程切换规则、哪些必须在主线程）→ review 的 Skill（起子 agent，因为同一个会话会带着前面的上下文）→ 测试用例。子 agent 那句解释得很好。(2) 没有总述，一上来就是「首先需求过来的时候有测试用例……」，对方要听完才知道一共几步。(3) 全场「可能」最密的一段（7 次），把确定的流程说成了不确定的。(4) 讲到测试那步掉线，没讲完。<br />
+更好：先一句总述，再按步骤讲，人工卡点单独说。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>用，上一个项目团队里已经是日常的开发方式了。我们不是直接把需求丢给 AI，而是用几个 Skill 把流程固定下来，一个总的 Skill 管顺序，下面串五步。第一步需求拆分：读需求文档和测试用例文档，评估改动范围，大的需求拆成小的。第二步补约束：它扫描要改哪些文件、缺哪些信息，这一步需要人来补充和确认。第三步编码：编码用的 Skill 里提前写好了我们的规范，比如模块的边界、协程里哪些操作必须切回主线程。第四步 review：单独起一个子 agent 来做，不在同一个会话里，因为同一个会话带着前面写代码的上下文，容易顺着自己的思路觉得没问题。第五步按测试用例文档生成单测并执行。人的工作集中在两个地方：第二步确认范围，和最后看 review 结论决定合不合。</p>
+</blockquote>
+<p>核实：❓ 步骤按你 11-22 说的版本整理的（总控 Skill + 需求拆分 / 约束补全 / 编码前确认 / 修改 / review / 单测），今天你讲的顺序基本一致。❓ 有效果数字（比如一个需求从几天到几天）就加一句，没有就别编。</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>按「下一场导航岗一定还会碰到」排序，每条都是 30 分钟内能做完的动作：</p>
+<ol>
+<li><strong>今天或明天上午给对接的人发一条消息。</strong> 面试是掉线结束的，没有收尾。两句话就够：「昨天面试最后网络断了，AI 那个问题我没讲完，不确定面试官那边是否还有问题；需要的话我随时可以补一段。」这场题目这么对口，别因为掉线不了了之。</li>
+<li><strong>桌面卡片：把第 7 题口述念两遍，然后跑一个 demo。</strong> 你的习惯是不懂的东西写个 demo（BLE、JNI 都这么做的）。最小的一步：给 Claude Code 写一句任务——在 AndroidTest 里建两个模块，一个当桌面、一个当地图，地图进程用 SurfaceControlViewHost 把一个带 SurfaceView 的布局嵌进桌面进程的卡片里。今天只写这句任务，不用跑。</li>
+<li><strong>多车型适配写成五行。</strong> 11-11 标为最弱项，今天被问到了，答的是「没遇到过」。五行分别是：布局怎么写、资源怎么分、flavor 管什么、分支管什么、地图特有的可视区域和车标位置怎么配。第 3、4、5 题的口述已经是这五行的内容，你要做的是把里面的 ❓ 对着记忆改成真实的。</li>
+<li><strong>底图容器的口径改掉，并且只留一种。</strong> 你确认用的是 GLSurfaceView。那么要回忆一件事：引擎是在 onDrawFrame 里被调用的，还是 native 里有自己的渲染线程。回答我之后，我把受影响的地方列一张对照表给你（11-11 复盘里有 2 行提到 SurfaceView，口径和现在的可能不一致），你看过再决定改不改，我不会直接动旧文件。</li>
+<li><strong>主题同步：第 9 题口述念两遍，然后花两分钟回忆一件事</strong>——现代项目里日夜模式是谁触发的（大灯？光感？时间？系统设置？）。想起来就填进口述第一句。</li>
+<li><strong>导航岗版自我介绍的第一句抄在看得见的地方</strong>：「我做了十一年 Android，和这个岗位最相关的是在百度做的车机地图，两年九个月，35 个车型。」11-24 的复盘建议过把车载版第一句贴在屏幕边上，今天第一句还是信贷——如果便签贴了没用，换一个做法：开场前对着便签出声念一遍。</li>
+<li><strong>网络排查案例压到 2 分钟。</strong> 第 11 题口述就是 2 分钟版，结论放在第一句。对着计时念一遍，超了就删第三步里的细节。</li>
+<li><strong>在线切离线「不点会怎样」定一版</strong>，告诉我是自动重算还是取消，我改第 12 题。</li>
+<li><strong>面试的网络环境做一个备份。</strong> 今天两次通话问题。下场之前：手机热点提前开好放在手边，掉线 10 秒内切过去；能用网线就用网线。</li>
+</ol>
+<p>和前几场的交叉：</p>
+<ul>
+<li><strong>导航方向这是第三场</strong>（09-03、11-11、今天）。09-03 被追的是「你到底做了啥」，11-11 被追的是引擎原理（算路、图层、碰撞），今天被追的是集成侧的做法（多屏、卡片、容器、主题）。三场问的层次不一样，但共同点是：<strong>问到「你们当时具体怎么做的」，你的回答里「印象中 / 我理解」的比例高</strong>。这个项目结束一年多了，靠回忆补不回来的部分，统一用「当时的细节我记不清了，现在让我做我会……」开头，比现场猜一个要稳。</li>
+<li><strong>多车型适配</strong>：11-11 复习时自称「不会」→ 今天答「没遇到过」。第二次。</li>
+<li><strong>惯导</strong>：11-04 只讲场景没讲原理 → 今天讲到了融合和收敛。有进步，但还是说不出「为什么会跳」。</li>
+<li><strong>长答题</strong>：11-06 性能题和网络题各超 5 分钟，11-17 晚启动优化 6'20"，今天网络题 6'05"。同一个案例，同一个问题。</li>
+<li><strong>car service / audio</strong>：今天没被问。但自我介绍里又带了 audio，你说参考意义不大，那就从所有版本的自我介绍里删掉这半句。昨天复盘文末的问题 1 我按「audio 你没有独立负责，只是 car service 里碰到的音频相关处理」理解，问题 2（PIP）和问题 3（自研还是基于原生改）你今天没答，还挂着。</li>
+<li><strong>「可能」</strong>：0.14（11-24 下午第一场）→ 0.41（第二场）→ 0.51（今天）。连续两场回升，仍然集中在内容没定稿的段落。</li>
+<li><strong>自我介绍信贷开头</strong>：按记录至少第九次。</li>
+</ul>
+<hr />
+<h2>文末：三个要你回答的问题（答了我再改对应的口述）</h2>
+<ol>
+<li><strong>GLSurfaceView 的用法</strong>：引擎是在 onDrawFrame 回调里被 JNI 调用、由 GLSurfaceView 交换缓冲区；还是引擎在 native 里自己有渲染线程、自己建 EGL、自己 swap？（影响第 8、9 题和 11-11 的旧口径）</li>
+<li><strong>在线算路失败弹了倒计时卡片，用户不点</strong>：到时间自动离线重算（11-11 的说法），还是取消并提示不能使用（今天的说法）？</li>
+<li><strong>带的三个人各自负责什么模块</strong>？（第 2 题口述里空着）</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li><strong>录音边界</strong>：41:33 之后转写只有 41:45 一句「这就很尴尬了」，到 42:04 结束。「对方掉线」是按这句话和你的确认写的；到底是哪一端断的，录音判断不了，文中没有归因。</li>
+<li><strong>题目数</strong>：38:50「用过 vibe coding 吗」（你答了 8 秒）和 39:07「拿到需求怎么让 AI 完成」合并为第 15 题；10:48 第一次问多屏（对方没听到你的回答）和 12:22 重问合并为第 5 题；12:22 那次对方一口气问了两件事，拆成第 5、6 题。所以是 15 问。</li>
+<li><strong>第 9 题判「答偏」的依据</strong>：对方原话是「系统的主题切换，地图引擎把底图的切换跟 Android 的 View 的切换不同步」，你答的是 buffer 未释放导致渲染卡住。你事后确认是听成了渲染不同步，所以这条是确定的，不是我的推断。</li>
+<li><strong>第 7 题 RemoteViews</strong>：「不支持 SurfaceView」是我的记忆，把握高（RemoteViews 只允许一份固定的控件白名单），但这次没查源码。四种做法里，SurfaceControlViewHost 的 API 名和版本（API 30）我确定；ActivityView / TaskView 的版本边界不确定，已标 ⚠️，口述里只说「把 Activity 嵌进桌面」。</li>
+<li><strong>第 8 题与第 9 题互相矛盾</strong>：这是我对照两段转写发现的（20:28「把 SurfaceView 交给 native……上层通过 GL renderer」，22:37「引擎拿到 buffer 渲染，然后去做 swap buffer」）。也可能你们的实际情况是我没列出的第三种写法，所以列成了文末问题 1，没有判哪句错。</li>
+<li><strong>第 11 题「Android 10 以后有数据停滞检测」</strong>：版本号是记忆，不确定（也可能更早或分两个版本加入），已放在 ⚠️ 里，口述正文没有出现。</li>
+<li><strong>第 5、9 题口述</strong>：都是通用做法，不是你说过的项目事实，两处都在核实栏第一句写明了。第 4 题后两句、第 12 题最后一句、第 14 题第一步同样是我补的，各自标了 ❓。</li>
+<li><strong>初稿改掉的两处</strong>：第 1 题口述原来写「之后做了两年海外信贷」，按简历日期（2024.11–2026.07）是一年八个月，改成「一年多」；结论第 6 条原来写「11-06、11-17 两场都写过同一个案例超 5 分钟」，核对记录后 11-17 超时的是启动优化不是网络案例，改成只引 11-06。</li>
+<li><strong>「至少第九次信贷开头」</strong>：按昨天第二场复盘里的「第八次」顺延，那份复盘自己也注明序号可能差一两次。</li>
+<li><strong>「7 月以来最对口的一场」</strong>：是按各场复盘记录里的题目分布做的判断（其余场次都有大段和履历无关的题），不是逐场重读后的排名。</li>
+<li><strong>表达统计</strong>：区间 02:20–41:50，含面试官的话（他的提问普遍较长），所以全场密度比你实际的略低。分段密度按答题时间段切，面试官占比低；「印象中的段落填充词更密」这个结论不受影响。和 11-24 两场的对比口径相同（都含面试官）。</li>
+<li><strong>转写还原</strong>：「ca service」→ car service ✅；「行村」→ 信恒创 ✅；「QN叉 / QI叉 / QY插」→ QNX ✅；「DNI / GI」→ JNI ✅；「flor」→ flavor ✅；「present」→ Presentation ✅；「口view的方法」→ setContentView ⚠️；「remmoive view」→ RemoteViews ✅；「texual view / tact view」→ TextureView ✅；「GL瑟 view / GL Service View」→ GLSurfaceView ✅；「s buffer / swe buffer」→ swap buffers ✅；「servurfacelink」→ SurfaceFlinger ✅；「resha / reshrk」→ Wireshark ✅；「model / modom / modern」→ modem ✅；「RMnet」→ rmnet ✅；「connect activity 这个监控」→ ConnectivityService 的网络验证 ⚠️；「report 可能 network company」→ reportNetworkConnectivity ⚠️；「OK是TP 里面的 invent listener」→ OkHttp 的 EventListener ✅；「偏横 / 偏袒 / 先横」→ 偏航 ✅；「偏号」→ 偏好 ✅；「罐到 / 关导 / 换倒」→ 惯导 ✅；「微星素 / 微像数」→ 卫星数 ✅；「呼叫」→ 副驾 ✅；「合声器」→ 合成器 ⚠️；「web 盒里」→ vibe coding ⚠️；「诺企亚」→ 起亚 ⚠️；「通过 sunet 也就资源去配置」没还原（可能是 source set ⚠️），没有采用。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

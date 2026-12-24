@@ -1,0 +1,606 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-12-04 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1202.html'>← 1202</a><span class='note'>面试复盘-20261204-11问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-12-04 面试 · 11 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261204-1558.m4a，总长 25:35，00:32 接通，25:35 正常结束。转写：transcript_20261204_1558.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+岗位：面试官 00:35 自述「我们这边是本田技研，岗位是安卓架构开发工程师」；你说实际是广汽本田的外包岗，base 广州。JD：精通 Java/Kotlin、深入理解 AOSP 系统架构、智能座舱 AOSP 项目经验；业务是设计系统架构方案、定义各层接口、座舱性能架构和存储架构、管理基线版本、协调跨团队技术课题。一位面试官（技术），HR 未参加。<br />
+时长标注是口述建议时长；✅ = 确定，⚠️ = 凭记忆、要核实，❓ = 你自己的事实，填不出来就别说。<br />
+<strong>这次核实范围</strong>：PMS 安装流程、签名校验、开机扫描（第 7 题和文末专节）全部对过你本机 <code>/Volumes/MYSSD/androidsource/android15</code> 的源码，写了文件名和方法名的都是读到的。另外核了两个数：CarService 的 Binder 线程上限、bootchart 的开关。<strong>其余题（WMS/SurfaceFlinger、启动优化、SOA、多进程）是记忆，没有读源码</strong>。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p><strong>25 分钟、8 道技术题，面试官按清单一题一题过，除了 PMS 那题纠正了你一次，全场没有追问，也没有任何评价，结果我判断不了。</strong> 按题算：2 道稳（为什么自研 car service、内存泄漏），2 道流程讲对了但没答到问的那个点（WMS 和 SurfaceFlinger 的职责边界、整车启动慢怎么排查），2 道答浅（SOME/IP 协议栈谁来做、要不要拆多进程），2 道空（PMS 安装时怎么校验签名、SOA）。</p>
+<p><strong>这场最该看清的一件事：这是架构岗，8 道题里有 4 道问的是「你怎么判断」</strong>——协议栈谁来干合理、两个模块的职责边界在哪、什么时候拆进程、怎么看 SOA。这 4 道你都答成了「我做过的流程是什么样」。流程你是熟的，缺的是每题开头那一句判断。</p>
+<p><strong>先说变好的：</strong></p>
+<ul>
+<li><strong>「为什么不用原生 CarService」第一次答得有头有尾（03:08）</strong>。先纠正前提（「说是自研，其实是在原生基础上扩展修改」），再讲同步 get 占满 Binder 线程的问题和你们的改法，2 分半没被打断。11 月有多场在这题上被追问到说乱。口径和 11-20 定的那版一致。</li>
+<li><strong>你说的「CarService 开了 31 个 Binder 线程」是对的</strong> ✅。我查了源码：<code>packages/services/Car/service-builtin/.../CarService.java</code> 里 <code>MAX_BINDER_THREADS = 31</code>，注释写着和 system_server 一样。</li>
+<li><strong>bootchart 今天说出来了（20:12、20:41）</strong>。11-03 那场这是「不知道」。</li>
+<li><strong>反问问得好（23:35）</strong>：纵向问了在哪一层、会不会涉及 native，横向问了偏系统应用还是 framework，三句话把岗位范围问清楚了。11-23 你说每次反问都不知道问什么。</li>
+<li><strong>PMS 那题被纠正后，你当场承认听错了（18:09）</strong>，没有硬撑。而且你随口说的那句「签名应该也是在解析前面去做的」方向是对的，见第 7 题。</li>
+</ul>
+<p><strong>硬伤按严重度：</strong></p>
+<ol>
+<li><strong>PMS 安装时怎么校验签名（16:39，第 7 题）：听成了权限，讲了 1 分钟开机扫描，被纠正后说「没接过这个流程」。</strong> 详见第 7 题和文末专节。这题不难，是没准备过。</li>
+<li><strong>SOA（21:19，第 9 题）：「不好意思我不清楚，这是个什么概念」。</strong> 这句话出现在架构岗面试里很伤，而且 15 分钟前你自己刚说过 SOME/IP（06:27）。SOME/IP 就是车上做 SOA 用的通信协议，名字里的 O 就是 service-Oriented。你有这块的边，没把两个词连起来。面试官解释后你类比到了地图的 AI 原子指令，偏了。</li>
+<li><strong>WMS 和 SurfaceFlinger 的关系与职责边界（10:44，第 5 题）：讲了 3 分 50 秒流程，没有一句话说边界。</strong> 另有三处事实问题：说 SurfaceFlinger「是系统的一个应用」（它是 init 拉起的 native 系统服务 ✅）；说两者「通过 DMS 建立交互」（WMS 是通过 SurfaceControl 的事务直接和 SurfaceFlinger 通信的 ✅）；说「WMS 做事件分发」（分发是 InputDispatcher 做的，WMS 提供窗口信息 ✅）。</li>
+<li><strong>SOME/IP、TCP 协议栈谁来做合理（05:55，第 3 题）：问的是架构上的归属，你答的是「什么场景会用 socket」。</strong> 「谁来干」这半句没有回答。</li>
+<li><strong>要不要拆多进程（15:03，第 6 题）：沉默 7 秒后只给了两条（内存、功能独立），没讲代价。</strong> 架构题的答案是「收益和代价各是什么、我按什么标准判断」。</li>
+<li><strong>整车启动慢怎么排查（18:49，第 8 题）：开口第一句是「我接触最多的是应用里的启动优化」。</strong> 后面分段的思路是对的，但没说出系统自带的分段时间点（<code>boot_progress_*</code> 事件），而这正好和上一题的 PMS 扫描连着。</li>
+<li><strong>内存泄漏（07:14，第 4 题）3 分 05 秒，偏长</strong>；「MAT 是推断，我们用弱引用队列可以直接确定」这句不准：弱引用队列只能确定对象没被回收，引用链还是要靠 dump 分析。</li>
+<li><strong>自我介绍里蓝牙又说成「我这边负责的 BLE」（02:31）。</strong> 11-30 你定的说法是「接触过」。</li>
+</ol>
+<p><strong>表达统计</strong>（全文约 7,160 字，含面试官）：这个 122 / 嗯 107 / 的话 72 / 呃 69 / 然后 62 / 就是 39 / 对 37 / 可能 24 / 其实 20 / 相当于 17 / 应该 9。每百字：「嗯」1.50（12-02 是 1.60，降）；「呃」0.96（0.77，升）；「可能」0.34（0.29，略升）；「相当于」0.24（0.13，升）。没有被打断；被纠正 1 次（PMS）；开口前长沉默 2 次（多进程 7 秒、WMS 约 4 秒）。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>面试官反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00:35</td>
+<td>自我介绍和过往经历</td>
+<td>1'56"</td>
+<td>「好的，感谢」，直接问 car service</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02:53</td>
+<td>20–21 年做的自研车载业务替代 car service，为什么有原生的还要开发第二套</td>
+<td>2'35"</td>
+<td>「了解」</td>
+</tr>
+<tr>
+<td>3</td>
+<td>05:55</td>
+<td>SOME/IP 或 TCP 这种协议栈的编写有什么经验；从架构角度，谁来干这个事合理</td>
+<td>55"</td>
+<td>「了解」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>07:14</td>
+<td>怎么看待内存泄漏，项目里遇到过吗</td>
+<td>3'05"</td>
+<td>没有回应，换题</td>
+</tr>
+<tr>
+<td>5</td>
+<td>10:44</td>
+<td>WMS 和 SurfaceFlinger 的关系、职责边界</td>
+<td>3'50"</td>
+<td>没有回应，换题</td>
+</tr>
+<tr>
+<td>6</td>
+<td>15:03</td>
+<td>APP 架构设计阶段，怎么判断要不要把某块功能拆成独立进程</td>
+<td>1'15"（含 7 秒沉默）</td>
+<td>没有回应，换题</td>
+</tr>
+<tr>
+<td>7</td>
+<td>16:39</td>
+<td>PMS 在应用安装流程里怎么校验包的签名</td>
+<td>1'05" + 30"</td>
+<td>18:06 纠正「签名校验」；「好的好的，没关系」</td>
+</tr>
+<tr>
+<td>8</td>
+<td>18:49</td>
+<td>做过系统级性能优化吗；车机启动很慢、20 多秒才进桌面，按什么流程排查</td>
+<td>1'45"</td>
+<td>「了解」</td>
+</tr>
+<tr>
+<td>9</td>
+<td>21:19</td>
+<td>行业里流行的 SOA（基于服务的架构）有了解吗，怎么看这个趋势</td>
+<td>「不清楚」+ 1'20"</td>
+<td>解释了一遍概念；听完没有回应</td>
+</tr>
+<tr>
+<td>10</td>
+<td>23:18</td>
+<td>现在是已经离职了吧；有入职新公司吗</td>
+<td>15"</td>
+<td>「好的」</td>
+</tr>
+<tr>
+<td>11</td>
+<td>23:35</td>
+<td>反问</td>
+<td>1'45"</td>
+<td>逐条回答</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（00:35，当时 1'56"）</strong><br />
+问题：(1) 顺序是你定的时间顺序，不动。问题在比例：这个岗位是座舱 AOSP 架构，car service 是你唯一对口的经历，放在第四段、讲了 50 秒，其中 20 秒给了蓝牙。(2) 蓝牙说的是「我这边负责的 BLE」，和 11-30 定的「接触过」不一样。(3) 脱敏那台定制手机讲的是「编译刷机」，对这个岗位更有用的一句是「改 framework、预置特权应用」❓。(4) 这场面试官的 8 道题几乎是照着你说过的词出的：car service → 协议栈 → 百度 → 内存泄漏 → framework → WMS、PMS、启动。说出口的词会被当成目录，这点和 12-02 一样。<br />
+更好：顺序不变，信贷一句，脱敏手机强调基于源码改系统，car service 讲清三层和你负责的两块。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>上一家做了两件事，一是海外信贷应用的开发、发版和线上维护；二是基于 AOSP 源码做了一台电话短信脱敏的定制手机，系统的修改、编译、刷机是我做的。再往前在百度做车机地图，一块是和车机系统各模块的交互，车给地图提供定位、轮速这些信号，地图给车提供坡度、曲率、转向信息；另一块是 JNI 这层的封装，把引擎的 so 接口桥接给上层，回调注册和异常处理都在这层；还有验收阶段的性能问题分析。再往前做的是车控服务，在原生 CarService 的基础上做扩展：对下对接 VHAL 拿车辆信号，VHAL 再通过 socket 和 QNX 通信；对上给各个应用提供统一接口。我负责信号这条链路和按键事件的分发管理，蓝牙接触过一些。最早做过两年 VoIP。</p>
+</blockquote>
+<p>核实：❓「系统的修改」按你实际改过的范围说，只编译刷机就说编译刷机。✅ 蓝牙：你 12-04 确认以「接触过」为准。</p>
+<p class="q"><a id="q2"></a><strong>2. 为什么有原生 CarService 还要做第二套（02:53，当时 2'35"）</strong><br />
+问题：(1) 内容是这场最好的一段，口径和 11-20 一致。(2) 面试官问的是「为什么」，你先讲了 1 分 50 秒机制，理由散在里面。架构岗想先听到一句「原生的哪一点不满足」。(3) 最后那句「普通应用也要访问空调这种签名权限，所以再做一层封装」要小心：听起来像是绕过权限。得补一句权限是怎么收口的。(4) 「50 到 100 毫秒」你 12-04 确认是当时实测的，可以直接报这个数。<br />
+更好：先一句定性，再讲问题、改法、结果。<br />
+口述（<strong>100 秒</strong>）：</p>
+<blockquote>
+<p>先说明一下，不是另起一套，是在原生 CarService 的基础上做扩展。原生不满足的主要是一点：读车辆属性的 get 是同步 Binder 调用。我们的链路很长，CarService 到 VHAL，VHAL 通过 socket 到 QNX，再到 MCU，我们实测一次读真实值要 50 到 100 毫秒。这段时间 CarService 的一个 Binder 线程一直被占着。CarService 一共 31 个 Binder 线程，并发读一多，线程全在等底层返回，MCU 回来的数据反而没有线程处理。我们的改法是在给应用的 SDK 里封一层：应用调 get 的时候，SDK 生成一个请求 ID，把调用线程挂起；Binder 调用到 CarService 只回一个确认就返回，不占线程；等 MCU 的结果回来，CarService 通过 oneway 回调带着请求 ID 回到应用，SDK 找到对应的请求，填上值，唤醒线程。对应用来说还是同步拿到结果，对 CarService 来说 Binder 线程不再被长时间占用。另外做了一层接口封装，把各车型的信号差异收在服务里，上层应用用统一的接口。</p>
+</blockquote>
+<p>核实：✅ 31 个线程（见结论）。⚠️ 可能被追问「为什么不用异步接口」：原生的 <code>CarPropertyManager.getPropertiesAsync</code> 我记得是 Android 14 才加的，你们 20–21 年的版本没有；这句说之前在 developer.android.com 查一下 API level。❓ 权限那段我从口述里拿掉了，被问到再说，并且要能说清「谁能调、怎么校验」。</p>
+<p class="q"><a id="q3"></a><strong>3. SOME/IP、TCP 协议栈谁来做合理（05:55，当时 55"）</strong><br />
+问题：(1) 题目有两半：你有什么经验；从架构角度谁来干合理。你答了前一半的一部分，后一半没答。(2) 「QNX 和 VHAL 交互时会用 SOME/IP，但我们是自定义 socket 协议帧」——这句是实话，可以更直接：没写过 SOME/IP 栈。(3) 最后跳到「共享内存传图像」，离题了。<br />
+更好：先说经验边界，再给归属判断和理由。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>经验上，我做过的是自定义协议：Android 和 QNX 之间走 TCP socket，自己定义帧格式，做解析、心跳和断线重连。SOME/IP 的协议栈我没有写过。从架构上，我认为协议栈不应该放在应用层，也不应该每个模块各写一份，应该由 native 层的一个通信中间件统一来做，放在 HAL 这一层或者 HAL 下面。理由有三个：第一，连接、序列化、服务发现这些是公共能力，写一份才能保证行为一致；第二，它跨系统，Android、QNX、MCU 几边要对同一份接口定义，由一个团队维护才不会对不上；第三，上层不该感知底下走的是 SOME/IP 还是 socket，应用看到的应该是车辆属性或者一个 AIDL 服务，这样以后换协议，上层不用动。具体协议栈一般不自己从零写，用成熟的开源或者供应商实现。</p>
+</blockquote>
+<p>核实：✅ SOME/IP 是 AUTOSAR 里的服务化通信协议，跑在以太网的 UDP/TCP 上，带服务发现。⚠️ 开源实现常见的是 vsomeip，说名字之前自己查一下。❓「心跳和断线重连」是你 11-05 的口径。</p>
+<p class="q"><a id="q4"></a><strong>4. 怎么看待内存泄漏（07:14，当时 3'05"）</strong><br />
+问题：(1) 内容全：线下 LeakCanary、线上监控、弱引用加引用队列的原理、native 这一侧。(2) 3 分钟偏长，对方问的是「怎么看待」，想听的是态度加方法。(3) 「MAT 是推断，我们线上用弱引用队列可以直接确定」不准。弱引用队列能确定的是「这个对象该回收却没回收」，谁在引用它还是要 dump 堆去分析引用链。(4) native 段说得急，工具名没说清。<br />
+更好：一句态度，Java 和 native 各三句。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>内存泄漏我的看法是：上线前尽量拦，上线后要能发现。地图是长时间运行的应用，泄漏一点点累积，跑几个小时就会出问题，所以两头都要做。Java 这边，线下用 LeakCanary，原理是页面销毁以后用弱引用加引用队列盯着它，几秒后还没进队列、手动触发一次 GC 仍然没进，就认为泄漏，然后 dump 堆找引用链。线上不能直接用它，dump 会卡住应用，所以我们把「发现」和「分析」拆开：线上只做监控，除了 Activity 和 Fragment，自己的一些长生命周期对象也注册进去；内存占用超过阈值时抓一次快照传回后台，后台再分析引用链。native 这边占用更大，地图引擎和图形内存都在 native。先用 dumpsys meminfo 看是哪一类内存在涨，再从 smaps 定位到是哪个 so 的映射在涨，最后用 hook malloc 和 free 的方式记录分配堆栈，找到分配了没释放的地方。</p>
+</blockquote>
+<p>核实：✅ LeakCanary 的检测方式（弱引用 + 引用队列 + 触发 GC + dump 后分析）。❓「线上抓快照回传」「hook malloc」是你项目里真做过的再说；转写里的工具名（「Wpo memory」「inho」）我还原成 dumpsys meminfo 和 inline hook，不对的话告诉我。</p>
+<p class="q"><a id="q5"></a><strong>5. WMS 和 SurfaceFlinger 的关系与职责边界（10:44，当时 3'50"）</strong><br />
+问题：(1) 问的是「关系和边界」，你讲的是三条流程（窗口添加、输入事件、屏幕管理），每条都大体对，但全程没有一句「WMS 管什么、SurfaceFlinger 管什么」。(2) 三处事实问题见结论第 3 条。(3) 3 分 50 秒是全场最长，对方听完没有任何回应。<br />
+更好：第一句给边界，第二句给两者之间的接口，然后再举流程。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>一句话：WMS 决定窗口应该是什么样，SurfaceFlinger 负责把它画到屏幕上。WMS 在 system_server 里，管的是策略和状态：有哪些窗口，每个窗口在哪个屏、多大、谁在上面、可不可见，还有焦点、动画、转场。SurfaceFlinger 是 init 启动的 native 服务，管的是合成：它手里是一棵 layer 树，每个 layer 有自己的 buffer 和位置、层级这些属性，每个 VSync 把可见的 layer 通过硬件合成器或者 GPU 合成，送到屏幕。两者之间的接口是 SurfaceControl 和事务：WMS 给每个窗口建一个 SurfaceControl，对应 SurfaceFlinger 里的一个 layer；窗口的位置、大小、层级、显示隐藏变了，WMS 把修改放进一个事务提交给 SurfaceFlinger。应用这边，relayoutWindow 的时候从 WMS 拿到这个 SurfaceControl，之后每一帧画出来的 buffer 是应用直接交给 SurfaceFlinger 的，不经过 WMS。所以边界很清楚：窗口的属性走 WMS，图像内容不走 WMS。</p>
+</blockquote>
+<p>核实：✅ SurfaceFlinger 是 native 服务进程；✅ 应用在 relayoutWindow 时拿到 SurfaceControl；✅ buffer 不经过 WMS。⚠️ 被追问输入：InputDispatcher 需要知道窗口的位置和层级，新版本里这份窗口信息是经 SurfaceFlinger 同步给 InputDispatcher 的（我记得是 Android 12 起），这句没核源码，拿不准就只说「WMS 提供窗口信息，InputDispatcher 做分发」。</p>
+<p class="q"><a id="q6"></a><strong>6. 怎么判断要不要拆成独立进程（15:03，当时 1'15"）</strong><br />
+问题：(1) 沉默 7 秒后给了两条：Java 堆有上限、功能独立（举了 VoIP）。方向没错，但只有收益没有代价，也没有判断标准。(2) 结尾是「我能想到的就是两个方面」。<br />
+更好：先说默认不拆，再说四个拆的理由和代价，最后一个例子。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>我的默认答案是不拆，拆是有代价的。会让我拆的有四种情况。第一是稳定性隔离：这块容易崩，比如 native 库或者 WebView，放在独立进程里崩了不会带走主界面。第二是内存：单个进程的 Java 堆有上限，图片、地图这种吃内存的放出去，主进程压力小，独立进程退出时内存也能整块还回去。第三是生命周期不一样：比如通话、播放、推送，界面退出以后它还得活着。第四是安全隔离：处理不可信数据的逻辑放到权限更少的进程里。代价也有四条：进程间通信要设计接口，调用变慢、要处理对方进程死亡；Application 会在每个进程各初始化一次；数据要同步，SharedPreferences 这类不能跨进程直接用；总内存和启动时间其实是增加的。所以我的判断标准是：有没有上面四个理由之一，而且这块和主流程的交互足够少。之前做 VoIP 的时候，通话这块就是独立进程，因为界面关了通话不能断，它和主界面之间只有几个控制接口。</p>
+</blockquote>
+<p>核实：✅ 都是通用结论。❓ VoIP 那段是你今天自己举的例子（16:03），按实际。</p>
+<p class="q"><a id="q7"></a><strong>7. PMS 在安装流程里怎么校验签名（16:39，当时 1'05" + 30"）</strong><br />
+问题：(1) 听成了「权限」，前 1 分钟讲的是开机扫描：读 packages.xml、扫系统应用、多线程解析清单、生成 PackageSetting、扫 data 目录。这段内容本身大体是对的 ✅（专节第四部分逐条对了源码），但不是答案。(2) 被纠正后说「安装的话我不清楚……没有接过这个流程」。(3) <strong>你中间那句「签名应该也是在解析前面去做的」方向是对的</strong>：证书就是在解析 APK 的时候取出来的。你离答案只差两句。(4) 另外，开机扫描和安装是有关系的，后半段是同一套代码，这个关系本来可以拿来救场，见专节。<br />
+更好：两句话讲清「校验的是哪两件事」，再按安装顺序说在哪几步做。<br />
+口述（<strong>2 分钟</strong>，文末专节有更长的版本）：</p>
+<blockquote>
+<p>签名校验其实是两件事。第一件是这个 APK 自己：内容有没有被改过，是谁签的。第二件是和设备上已有的东西比：如果是覆盖安装，新包的证书和老包的对不对得上。<br />
+第一件发生在解析阶段。安装走的是 PackageInstaller 的 session，APK 写进临时目录、提交以后，session 会解析 APK，这时调 ApkSignatureVerifier。它按 v4、v3、v2、v1 的顺序找签名，找到高版本的就用高版本。v2 以上是对整个 APK 文件做校验：签名块放在 ZIP 的中央目录前面，里面有内容摘要、签名和证书，系统先用证书里的公钥验签名，再把 APK 分块算摘要和签名块里的比，对不上就是被改过，直接安装失败。v1 是老的 JAR 签名，逐个文件验。校验通过后得到证书，存在 SigningDetails 里。多个 split 的话，每个 split 的证书必须和 base 完全一样。这里不验证证书链，Android 的证书是自签名的，只认「是不是同一个证书」。<br />
+第二件发生在 PMS 真正安装的时候，流程是 prepare、scan、reconcile、commit 四步，比对主要在 reconcile。如果已经装了同名的包，就拿新证书和 PackageSetting 里存的老证书比：相同就过；不同的话看新包有没有密钥轮换记录，老证书在记录里并且被授权才行，否则报 INSTALL_FAILED_UPDATE_INCOMPATIBLE。如果声明了 sharedUserId，还要和这个共享 UID 现有的证书对得上。都通过以后在 commit 阶段把证书写进 PackageSetting、落到 packages.xml，后面 signature 级权限的授予也是拿这份证书去比。</p>
+</blockquote>
+<p>核实：✅ 全部对过源码，位置见专节。</p>
+<p class="q"><a id="q8"></a><strong>8. 车机启动 20 多秒才进桌面，怎么排查（18:49，当时 1'45"）</strong><br />
+问题：(1) 第一句「我接触最多的是应用里的启动优化」先把自己放低了。可以直接说思路。(2) 分段思路是对的：bootloader、kernel、init、zygote、system_server、应用；bootchart 管 Android 起来之后，之前要靠串口日志。(3) 缺的是「怎么量」：系统本身就打了一串启动进度事件，不用自己加时间戳。(4) 缺的是「量完以后常见的慢点是什么」。<br />
+更好：先量、再分段定位、再说常见原因。<br />
+口述（<strong>2 分钟</strong>）：</p>
+<blockquote>
+<p>我会先量再查，把 20 多秒拆成几段，看时间花在哪一段。上电到 kernel 这段看串口日志的时间戳；kernel 到 init 看内核日志；Android 这部分系统自己打了启动进度事件，用 logcat 看 events 缓冲区里 boot_progress 开头的那一串，zygote 开始、预加载结束、system_server 启动、PMS 开始扫描和扫描结束、AMS 就绪、到开机动画结束，每个点都有时间，一眼能看出哪一段长。每个 native 服务启动的时刻还可以看 ro.boottime 开头的属性。要看进程级的 CPU 和 IO 占用，就开 bootchart。定位到某一段以后再往下：如果是 zygote 预加载慢，看预加载的类和资源是不是太多；如果是 PMS 扫描慢，看预装应用数量、解析缓存有没有生效，升级后第一次开机会重新扫描和编译，本来就慢；如果是 system_server 起服务慢，抓开机阶段的 trace 看哪个服务的初始化耗时长，能延后的延后；如果是到桌面这段慢，看 Launcher 和开机就拉起的常驻应用是不是在抢 CPU。车机还有两点：一是有 hypervisor 的话，QNX 先起、Android 后起，要先分清时间是花在 Android 之前还是之后；二是倒车影像这种有法规时限的功能通常不等 Android，走单独的快速通路，不算在这 20 秒里优化。</p>
+</blockquote>
+<p>核实：✅ <code>boot_progress_pms_start</code>、<code>boot_progress_pms_system_scan_start</code>、<code>boot_progress_pms_scan_end</code>、<code>boot_progress_pms_ready</code> 这四个我在 PackageManagerService.java 里看到了，<code>boot_progress_pms_data_scan_start</code> 在 InitAppsHelper.java 里；✅ bootchart 的开关是 <code>/data/bootchart/enabled</code> 这个文件存在才生效（system/core/init/README.md）。⚠️ 其余事件名（<code>boot_progress_start</code>、<code>preload_start/end</code>、<code>system_run</code>、<code>ams_ready</code>、<code>enable_screen</code>）和 <code>ro.boottime.*</code> 是记忆，面试前在车机或模拟器上 <code>adb logcat -b events -d | grep boot_progress</code> 跑一次，亲眼看一遍。⚠️ 最后「倒车影像走单独的快速通路」是行业通用做法的记忆，你没做过就不说这句。</p>
+<p class="q"><a id="q9"></a><strong>9. SOA 怎么看（21:19，当时「不清楚」+ 1'20"）</strong><br />
+问题：(1) 直接说了「我不清楚，这是什么概念」。(2) 对方解释后（把命令式下发包装成服务，订阅和发布），你类比到地图的 AI 原子指令：拆提示词、看命中率、触发模块。这个类比对方大概率没听懂，而且离车很远。(3) 你其实有三样东西可以接：刚说过的 SOME/IP；car service「对上统一接口加订阅回调」；地图给车机提供坡度曲率、车机给地图提供信号，这本身就是服务接口。<br />
+更好：承认没在项目里用这个词，然后用自己做过的东西接上。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>SOA 这个词我们当时项目里没这么叫，但做的事情是接近的。我的理解是：以前车上是面向信号的，每个功能直接依赖具体的 CAN 信号，信号矩阵一改，上面跟着改；SOA 是把车的能力，比如空调、车窗、座椅，封装成一个个服务，服务有明确的接口定义，使用方通过服务发现找到它，用请求响应或者订阅通知来用它，不关心它在哪个控制器上、底下走什么总线。通信上常见的是 SOME/IP 或者 DDS。好处是软硬件解耦：换硬件、换车型，接口不变上层就不用动；新功能可以通过组合已有服务来做，适合 OTA。我之前做车控服务，对上给应用提供统一接口和订阅回调，把各车型的信号差异收在服务里，思路是一致的，只是范围只在 Android 这一侧。落到 Android 架构上，我认为要想清楚的是服务接口定义在哪一层：是全部映射成 VHAL 的属性，还是在 VHAL 旁边再放一层服务化的中间件给上层用。这个我想听听咱们现在的做法。</p>
+</blockquote>
+<p>核实：✅ SOME/IP 全称 Scalable service-Oriented MiddlewarE over IP。⚠️ DDS 是另一种常见的车载服务化通信中间件，说之前查一下，拿不准只说 SOME/IP。</p>
+<p class="q"><a id="q10"></a><strong>10. 现在离职了吗、有没有入职新公司（23:18，当时 15"）</strong><br />
+问题：答的是「有 offer，但是没去，还没接」。事实清楚，没问题。可以多半句给对方一个时间预期。<br />
+口述（<strong>15 秒</strong>）：</p>
+<blockquote>
+<p>已经离职了。手上有 offer，还没有接，这周还在比较，所以咱们这边如果有后续，时间上我可以配合。</p>
+</blockquote>
+<p>核实：❓ 时间按实际。</p>
+<p class="q"><a id="q11"></a><strong>11. 反问（23:35，当时 1'45"）</strong><br />
+问题：(1) 三问问得清楚，得到的信息是：做车载 Android，主要是 APP 到 framework，最多到 HAL 层的对接；HAL 和硬件抽象封装由硬件团队负责；native 会有一些但比较少；目标是做一个软硬分离的 Android 架构；横向偏 framework ⚠️（25:11 转写不清）。(2) 最后一句你自己总结「也就是可能涉及到 AMS、PMS 这些」，对方没有接。(3) 没问的三件事：这是外包岗，人在哪办公、归谁管；下一步是什么；Android 基线是哪个版本。<br />
+更好：保留你那三问，再补两问。<br />
+口述（<strong>45 秒</strong>，在你原来三问之后加）：</p>
+<blockquote>
+<p>还有两个问题。第一，咱们现在的基线是 Android 哪个版本，架构这块是从头设计，还是在现有量产项目上演进？第二，这个岗位日常是和本田这边的团队一起办公吗，后面的面试流程大概是怎样的？</p>
+</blockquote>
+<p>核实：❓ 外包相关的问题你自己判断问不问，放在 HR 环节问也可以。</p>
+<hr />
+<h2>专节：PMS 安装流程、签名校验、开机扫描</h2>
+<p>配图（同目录）：</p>
+<p><img alt="PMS 安装与签名校验流程" src="PMS安装与签名校验流程-20261204.svg" /></p>
+<blockquote>
+<p>源码基准：你本机 <code>/Volumes/MYSSD/androidsource/android15</code>。下面所有路径省略前缀 <code>frameworks/base/</code>。<code>pm/</code> 指 <code>services/core/java/com/android/server/pm/</code>。行号是这份源码里的，换分支会变。<br />
+说明一处版本差异：你这份源码里 <code>installPackagesTraced</code> 已经拆成 <code>prepareInstallPackages / scanInstallPackages / reconcileInstallPackages / commitInstallPackages</code> 四个方法；网上很多文章写的是一个大方法 <code>installPackagesLI</code>，是更早的写法，逻辑一样。</p>
+</blockquote>
+<h3>一、口述版（先背这个，30 秒）</h3>
+<blockquote>
+<p>签名校验是两件事。第一件，APK 自己有没有被改过、是谁签的：在解析 APK 的时候由 ApkSignatureVerifier 做，按 v4、v3、v2、v1 找签名，验完得到证书。第二件，这个证书和设备上已有的对不对得上：在 PMS 安装的 reconcile 阶段，拿新证书和 PackageSetting 里存的老证书比，覆盖安装必须是同一个证书或者有合法的密钥轮换，共享 UID 也要对得上，不然报 INSTALL_FAILED_UPDATE_INCOMPATIBLE。通过以后证书在 commit 阶段写进 packages.xml。</p>
+</blockquote>
+<h3>二、心智模型</h3>
+<p>把安装想成进小区：</p>
+<ul>
+<li><strong>第一关看证件本身</strong>：证件是不是真的、有没有涂改。对应「APK 完整性 + 取出证书」。这一关不关心你是谁，只关心东西没被动过。</li>
+<li><strong>第二关查登记簿</strong>：这个门牌号（包名）以前登记的是不是同一个人。对应「和已装的同名包、共享 UID 比证书」。登记簿就是 <code>packages.xml</code>，在内存里是 <code>PackageSetting</code>。</li>
+<li><strong>Android 不查「证件是哪个机关发的」</strong>：APK 的证书是开发者自签名的，系统不验证证书链，也不看有效期。它只认一件事：前后是不是同一个证书。所以签名的作用是「证明更新来自同一个开发者」，不是「证明开发者是谁」。</li>
+</ul>
+<p>另一个要记的结构：<strong>PMS 处理一个包永远是四步：解析准备（prepare）→ 扫描（scan）→ 调和（reconcile）→ 提交（commit）</strong>。安装和开机扫描只是入口不同，后面是同一套。</p>
+<h3>三、安装流程（按时间顺序，标 ★ 的是签名相关）</h3>
+<p><strong>阶段 A：客户端到 session</strong></p>
+<ol>
+<li>发起方（系统的 PackageInstaller 应用、<code>adb install</code>、应用商店）调 <code>PackageInstaller.createSession</code>，system_server 里 <code>PackageInstallerService</code> 建一个 <code>PackageInstallerSession</code>。</li>
+<li>通过 session 把 APK 写进临时目录 <code>/data/app/vmdl&lt;sessionId&gt;.tmp</code>（代码里叫 <code>stageDir</code>）。</li>
+<li>调 <code>session.commit()</code>。目录名 ✅：<code>PackageInstallerService.isStageName</code>（1221 行）判断的就是以 <code>vmdl</code> 开头、<code>.tmp</code> 结尾。⚠️ 第 1–2 步的方法细节我没逐行读。</li>
+</ol>
+<p><strong>阶段 B：PackageInstallerSession 内部</strong>（<code>pm/PackageInstallerSession.java</code>）</p>
+<ol start="4">
+<li><code>commit()</code>（2134 行）→ <code>markAsSealed</code> → <code>sealLocked</code>：封存，之后不能再往里写文件。然后给自己的 Handler 发消息：<code>MSG_ON_SESSION_SEALED</code> → <code>MSG_STREAM_VALIDATE_AND_COMMIT</code> → <code>MSG_INSTALL</code>。</li>
+<li>★ <strong>签名点 1</strong>：<code>handleStreamValidateAndCommit</code> → <code>streamValidateAndCommit</code> → <code>validateApkInstallLocked</code>（3417 行）。<br />
+   - 对每个新加的 APK 调 <code>ApkLiteParseUtils.parseApkLite(…, PARSE_COLLECT_CERTIFICATES)</code>（1611 行）。<br />
+   - <code>parseApkLiteInner</code> 里：<code>skipVerify = (flags &amp; PARSE_IS_SYSTEM_DIR) != 0</code>，安装时没有这个标记，所以是完整校验；调 <code>FrameworkParsingPackageUtils.getSigningDetails</code> → <code>ApkSignatureVerifier.verify</code>。<br />
+   - 结果存进 session 的 <code>mSigningDetails</code>。<br />
+   - <code>assertApkConsistentLocked</code>（4058 行）：每个 APK 的包名、versionCode 必须一致，<code>mSigningDetails.signaturesMatchExactly(apk.getSigningDetails())</code> 不成立就抛 <code>INSTALL_FAILED_INVALID_APK</code>，消息是 "signatures are inconsistent"。<br />
+   - 如果是在已装应用上追加 split（<code>MODE_INHERIT_EXISTING</code>）：取已装 base 的证书（<code>unsafeGetCertsWithoutVerification</code>，只取不验），必须和新 split 完全一致。</li>
+<li><code>handleInstall</code>（2790 行）：需要用户确认就先发确认 Intent，等用户点了再回来。</li>
+<li><code>verify()</code>（2838 行）→ <code>parseApkAndExtractNativeLibraries</code> → <code>verifyNonStaged</code> → <code>PackageSessionVerifier.verify</code> → <code>verifyAPK</code> → <code>VerifyingSession.verifyStage</code> → <code>handleStartVerify</code>（<code>pm/VerifyingSession.java</code> 182 行）：<br />
+   - <code>verifyReplacingVersionCode</code>：降级检查。<br />
+   - <code>sendApkVerificationRequest</code>：发 <code>ACTION_PACKAGE_NEEDS_VERIFICATION</code> 广播给系统配置的 Package Verifier，等它放行；还有 integrity 校验。<br />
+   - 需要的话 <code>sendEnableRollbackRequest</code>。<br />
+   - <strong>注意：这一步名字叫 verify，但它不是签名校验。</strong></li>
+<li>验证通过 → <code>onVerificationComplete</code> → <code>install()</code> → <code>installNonStaged</code> → <code>createInstallingSession</code>（3168 行），把 <code>mSigningDetails</code> 一起传给 <code>InstallingSession</code>。</li>
+</ol>
+<p><strong>阶段 C：InstallingSession</strong>（<code>pm/InstallingSession.java</code>）</p>
+<ol start="9">
+<li><code>installStage()</code>（446 行）→ 投递到 PMS 的 Handler 线程 → <code>start()</code> → <code>handleStartCopy</code>（239 行，决定安装位置、检查空间）→ <code>handleReturnCode</code> → <code>processPendingInstall</code>（284 行）→ <code>copyApk</code>（session 安装的文件已经在 stageDir 里，不用再拷）→ <code>processInstallRequests</code> → <code>processApkInstallRequests</code> → <code>mPm.installPackagesTraced</code>。</li>
+</ol>
+<p><strong>阶段 D：InstallPackageHelper 四步</strong>（<code>pm/InstallPackageHelper.java</code>，<code>installPackagesTraced</code> 在 1010 行）</p>
+<ol start="10">
+<li><strong>Prepare</strong>：<code>prepareInstallPackages</code> → <code>preparePackageLI</code>（1235 行）<ul>
+<li><code>PackageParser2.parsePackage</code> 完整解析 AndroidManifest，得到 <code>ParsedPackage</code>。</li>
+<li>targetSdk 太低的拦截（<code>INSTALL_FAILED_DEPRECATED_SDK_VERSION</code>）。</li>
+<li>★ <strong>签名点 2</strong>：<code>request.getSigningDetails() != SigningDetails.UNKNOWN</code> 就直接用 session 传过来的；否则调 <code>ParsingPackageUtils.getSigningDetails(input, parsedPackage, false /*skipVerify*/)</code> 再验一次。</li>
+<li>★ <strong>签名预检</strong>（1495 行附近，注释原话是 Quick validity check … we'll check this again later when scanning）：如果已装同名包，先比一次。老包用了 upgrade-key-set 就走 <code>KeySetManagerService.checkUpgradeKeySetLocked</code>，否则走 <code>PackageManagerServiceUtils.verifySignatures</code>。不过直接抛 <code>PrepareFailure(INSTALL_FAILED_UPDATE_INCOMPATIBLE)</code>。为什么要预检：后面要处理权限重定义，先确认是同一个开发者。</li>
+<li>★ 权限定义冲突：新包要定义一个已经被别的包定义过的权限，用 <code>doesSignatureMatchForPermissions</code> 比两边证书，不一致报 <code>INSTALL_FAILED_DUPLICATE_PERMISSION</code>。</li>
+<li><code>derivePackageAbi</code>（确定 ABI、so 目录）。</li>
+<li><code>doRenameLI</code>：把 <code>vmdl&lt;id&gt;.tmp</code> 改名成正式目录（<code>PackageManagerServiceUtils.getNextCodePath</code> 生成，形如 <code>/data/app/~~随机串/包名-随机串</code>）。</li>
+<li><code>setUpFsVerity</code>、<code>freezePackageForInstall</code>（冻结并杀掉老进程）。</li>
+<li>覆盖安装的其它限制：sharedUserId 不能变（<code>INSTALL_FAILED_UID_CHANGED</code>）、persistent 应用不能这样更新等。</li>
+</ul>
+</li>
+<li><strong>Scan</strong>：<code>scanInstallPackages</code> → <code>scanPackageTracedLI</code> → <code>scanPackageNewLI</code><ul>
+<li>生成或更新 <code>PackageSetting</code>，结果放在 <code>ScanResult</code> 里，这时还没改 PMS 的全局数据。</li>
+<li><code>optimisticallyRegisterAppId</code>：预登记 appId（也就是 UID）。</li>
+</ul>
+</li>
+<li>★ <strong>Reconcile（签名点 3，真正的身份比对）</strong>：<code>reconcileInstallPackages</code> → <code>ReconcilePackageUtils.reconcilePackages</code>（<code>pm/ReconcilePackageUtils.java</code> 150 行起）<ul>
+<li>取 <code>signatureCheckPs</code>（已有的 PackageSetting）和它的 <code>SharedUserSetting</code>。</li>
+<li><code>ksms.shouldCheckUpgradeKeySetLocked(...)</code> 为真 → <code>checkUpgradeKeySetLocked</code>：新包的公钥集合要包含老包声明的某个 upgrade key set。</li>
+<li>否则 → <code>PackageManagerServiceUtils.verifySignatures(signatureCheckPs, sharedUserSetting, disabledPkgSetting, signingDetails, compareCompat, compareRecover, isRollback)</code>。</li>
+<li>失败抛 <code>ReconcileFailure</code>，整个安装失败。</li>
+<li>额外一条：非预装应用带了平台签名、又要加入共享 UID，要查 SystemConfig 里的白名单，不在就报 <code>INSTALL_PARSE_FAILED_BAD_SHARED_USER_ID</code>。</li>
+<li>共享 UID 的证书记录（lineage）在这里合并更新。</li>
+</ul>
+</li>
+<li><strong>Commit</strong>：<code>commitInstallPackages</code> → <code>commitPackagesLocked</code>（2256 行）<ul>
+<li>覆盖安装先删老包的代码（保留数据）。</li>
+<li><code>commitReconciledScanResultLocked</code>（259 行）：★ <code>pkgSetting.setSigningDetails(reconciledPkg.mSigningDetails)</code>；KeySet 数据更新；<code>commitPackageSettings</code> 把包加入 <code>mPackages</code>、登记四大组件。</li>
+<li><code>updateSettingsLI</code>：更新安装状态并写 <code>packages.xml</code>。</li>
+<li><code>executePostCommitStepsLIF</code>（2609 行）：<code>prepareAppDataPostCommitLIF</code>（让 installd 建数据目录）、<code>DexOptHelper.performDexoptIfNeeded</code>（预编译）。</li>
+</ul>
+</li>
+<li><strong>收尾</strong>：<code>restoreAndPostInstall</code> → <code>POST_INSTALL</code> 消息（<code>pm/PackageHandler.java</code>）→ <code>handlePackagePostInstall</code>（2882 行）：发 <code>PACKAGE_ADDED</code> / <code>PACKAGE_REPLACED</code> 广播，<code>notifyInstallObserver</code> 回调发起方。⚠️ 广播的具体发送在 <code>BroadcastHelper</code> 里，我只确认了文件，没逐行读。</li>
+<li>★ <strong>签名点 4（commit 阶段内）</strong>：signature 级权限的授予。Android 15 实际生效的是新权限实现 <code>services/permission/java/com/android/server/permission/access/permission/AppIdPermissionPolicy.kt</code> 的 <code>shouldGrantPermissionBySignature</code>（1168 行）：申请方的证书和定义这个权限的包、或者平台包（<code>android</code>）的证书比，要有共同签名者并带 <code>PERMISSION</code> 能力，通过才授予。触发点是 commit 里的 <code>mPm.mPermissionManager.onPackageAdded</code>（<code>InstallPackageHelper.java</code> 645 行）。（12-04 晚更正：初版这里写的是 <code>PermissionManagerServiceImpl</code>，那是旧实现；<code>PermissionManager.USE_ACCESS_CHECKING_SERVICE = SdkLevel.isAtLeastV()</code>，Android 15 上走的是新实现。两边判断逻辑的注释一致。）</li>
+</ol>
+<h3>四、签名校验的源码细节</h3>
+<p><strong>4.1 第一件事：APK 完整性 + 取证书</strong>（<code>core/java/android/util/apk/ApkSignatureVerifier.java</code>）</p>
+<ul>
+<li>入口：<code>ParsingPackageUtils.getSigningDetails</code>（<code>core/java/com/android/internal/pm/pkg/parsing/ParsingPackageUtils.java</code> 3270 行）。</li>
+<li>先定最低签名版本：<code>getMinimumSignatureSchemeVersionForTargetSdk</code>，targetSdk ≥ R（30）必须 v2 及以上，否则 v1 也行；static shared library 强制 v2。</li>
+<li><code>skipVerify</code> 为 true → <code>unsafeGetCertsWithoutVerification</code>（只取证书）；否则 <code>verify</code>（完整校验）。</li>
+<li>多个 APK 时，后面的和第一个不一致 → <code>INSTALL_PARSE_FAILED_INCONSISTENT_CERTIFICATES</code>。</li>
+<li><code>verifySignaturesInternal</code>：先试 v4；抛 <code>SignatureNotFoundException</code> 才往下 → <code>verifyV3AndBelowSignatures</code>：v3 → v2 → v1。</li>
+<li><strong>找到某个版本的签名但验证不过，不会降级，直接失败</strong>（<code>INSTALL_PARSE_FAILED_NO_CERTIFICATES</code>）。只有「没有这个版本的签名」才降级。</li>
+<li>各版本做了什么：</li>
+<li><strong>v1（JAR 签名）</strong>：<code>verifyV1Signature</code>，用 <code>StrictJarFile</code>。先从 <code>AndroidManifest.xml</code> 这个条目取证书；完整校验时遍历所有条目（跳过 <code>META-INF/</code>），每个都读一遍来触发摘要校验，并要求每个条目的证书都和第一个一致。✅ 源码。原理（⚠️ 通用知识，不在这个文件里）：<code>META-INF/MANIFEST.MF</code> 记每个文件的摘要，<code>CERT.SF</code> 记对 MANIFEST 的摘要，<code>CERT.RSA</code> 是对 SF 的签名加证书。弱点是只保护文件内容、不保护 ZIP 结构，而且要逐个文件解压，慢。</li>
+<li><strong>v2</strong>：<code>ApkSignatureSchemeV2Verifier</code>。签名放在 APK Signing Block 里，这个块在 ZIP 的 Central Directory 前面（块 ID <code>0x7109871a</code>）。校验两步：用签名者公钥验「被签数据」的签名；再对 APK 内容按 1MB 分块算摘要，和被签数据里的摘要比（<code>ApkSigningBlockUtils.verifyIntegrityFor1MbChunkBasedAlgorithm</code>，<code>CHUNK_SIZE_BYTES = 1024 * 1024</code>）。保护的是整个文件（除了签名块自己），改任何一个字节都会失败。</li>
+<li><strong>v3</strong>：结构和 v2 一样（块 ID <code>0xf05368c0</code>，另有 v3.1 的 <code>0x1b93ad61</code>），多了两样：签名者适用的 SDK 范围；<strong>proof-of-rotation</strong>，也就是密钥轮换记录，一条从最早的证书到当前证书的链，每个旧证书带一组能力标记。这个记录被读成 <code>SigningDetails</code> 里的 <code>pastSigningCertificates</code>。</li>
+<li><strong>v4</strong>：给增量安装用，签名在 APK 旁边的 <code>.idsig</code> 文件里。<code>verifyV4Signature</code> 里要求必须同时有 v2 或 v3，并且证书和摘要与 v4 的一致。</li>
+<li>防剥离：v2 里有 <code>STRIPPING_PROTECTION_ATTR_ID</code>，防止有人把 v3 签名删掉让系统降级用 v2；<code>StrictJarFile</code> 的第三个参数注释写的是 "reject APK with stripped v2 signatures"。</li>
+<li>产物：<code>SigningDetails</code>（<code>core/java/android/content/pm/SigningDetails.java</code>）：当前签名证书数组、签名方案版本、历史证书（轮换记录）。</li>
+</ul>
+<p><strong>4.2 第二件事：和已有的比</strong>（<code>pm/PackageManagerServiceUtils.java</code>，<code>verifySignatures</code> 在 545 行）</p>
+<p>对已装的同名包：</p>
+<pre><code>match = 新.checkCapability(老, INSTALLED_DATA)
+     || 老.checkCapability(新, ROLLBACK)
+</code></pre>
+<ul>
+<li><code>SigningDetails.checkCapability(oldDetails, flags)</code>（625 行）：老包是多签名 → 必须完全相同；否则看老证书是不是新包的当前证书，或者在新包的轮换记录里并且被授予了对应能力。</li>
+<li>能力标记（<code>CertCapabilities</code>）：<code>INSTALLED_DATA = 1</code>（可以继承老数据）、<code>SHARED_USER_ID = 2</code>、<code>PERMISSION = 4</code>、<code>ROLLBACK = 8</code>、<code>AUTH = 16</code>。</li>
+<li>还不匹配时的几条兜底：<code>compareCompat</code>（老系统存的是证书链格式，做一次迁移比对）、<code>compareRecover</code>、<code>isRollback</code>（回滚安装，只要新证书是老包的祖先或本身）。</li>
+<li>开了 <code>extendVbChainToUpdatedApk</code> 这个 flag 时：更新过的系统应用还要和 <code>/system</code> 上那份的证书对得上（<code>matchSignatureInSystem</code>）。</li>
+<li>都不行 → <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>，消息 "signatures do not match newer version"。</li>
+</ul>
+<p>对 sharedUserId：</p>
+<ul>
+<li><code>canJoinSharedUserId</code>（669 行）：新包和共享 UID 现有证书，任一方是另一方的当前证书或在其轮换记录里且有 <code>SHARED_USER_ID</code> 能力。全新安装比更新更严。</li>
+<li>不行 → <code>INSTALL_FAILED_SHARED_USER_INCOMPATIBLE</code>。</li>
+<li>另外要求两边的轮换记录有共同祖先（<code>hasCommonAncestor</code>）。</li>
+</ul>
+<p>KeySet（<code>pm/KeySetManagerService.java</code> 358、380 行）：老包在 Manifest 里声明了 upgrade-key-set、不是共享 UID、不是开机扫描 → 新包的公钥集合 <code>containsAll</code> 某个升级 KeySet 就通过。这是比密钥轮换更早的一套换签名机制。</p>
+<h3>五、开机扫描，以及它和安装的关系</h3>
+<p><strong>你面试时说的那段，逐句对源码：</strong></p>
+<table>
+<thead>
+<tr>
+<th>你说的（17:00–17:50）</th>
+<th>源码</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SystemServer 启动时走 PMS 初始化</td>
+<td><code>PackageManagerService</code> 构造函数，开头打 <code>BOOT_PROGRESS_PMS_START</code>（1986 行）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>先拿 packages.xml 看状态</td>
+<td><code>mSettings.readLPw(...)</code>（2189 行），返回值决定 <code>mFirstBoot</code></td>
+<td>✅ 在扫描之前</td>
+</tr>
+<tr>
+<td>扫描系统应用</td>
+<td><code>mInitAppsHelper.initSystemApps</code>（2285 行）→ <code>scanSystemDirs</code>（<code>pm/InitAppsHelper.java</code> 317 行）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>多线程解析清单文件</td>
+<td><code>ParallelPackageParser</code>：<code>MAX_THREADS = 4</code>，线程名 <code>package-parsing-thread</code>，结果队列容量 30</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>生成 PackageSetting</td>
+<td><code>scanPackageNewLI</code> 生成，<code>commitReconciledScanResultLocked</code> 落地</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>接着扫描 data 目录</td>
+<td><code>initNonSystemApps</code>（2287 行）→ 扫 <code>mPm.getAppInstallDir()</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>更新权限</td>
+<td>扫描结束后 <code>mPermissionManager.onStorageVolumeMounted</code>（2370 行）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>看 dex 有没有做预编译</td>
+<td>构造函数的扫描段（1980–2480 行）里和 dexopt 有关的只有一处 <code>DexOptHelper.requestCopyPreoptedFiles()</code>，没有逐个包检查编译状态的逻辑；开机后的编译是另外的流程 ⚠️</td>
+<td>这句建议别说</td>
+</tr>
+</tbody>
+</table>
+<p><strong>完整顺序</strong>（<code>PackageManagerService</code> 构造函数）：</p>
+<ol>
+<li><code>SystemConfig.getInstance()</code>：读 <code>/system/etc/permissions</code> 等目录下的权限、feature、白名单配置。</li>
+<li>预置共享 UID：<code>mSettings.addSharedUserLPw("android.uid.system", …)</code>，还有 phone、log、nfc、bluetooth、shell 等（2043 行起）。</li>
+<li><code>mSettings.readLPw</code>：读 <code>packages.xml</code>，得到上次每个包的路径、版本、证书、权限状态。</li>
+<li><code>BOOT_PROGRESS_PMS_SYSTEM_SCAN_START</code>；准备解析缓存 <code>preparePackageParserCache</code>（2275 行）。</li>
+<li><code>initSystemApps</code>：扫 APEX → <code>scanSystemDirs</code>：<br />
+   - 先各分区的 overlay 目录；<br />
+   - 再 <code>/system/framework</code>，扫完 <code>mPm.mPackages</code> 里必须有 <code>android</code> 这个包，否则抛 "Failed to load frameworks package"；<br />
+   - 再各分区的 <code>priv-app</code>，然后 <code>app</code>；<br />
+   - 标记是 <code>PARSE_IS_SYSTEM_DIR</code> + <code>SCAN_AS_SYSTEM</code>。</li>
+<li><code>initNonSystemApps</code>：打 <code>BOOT_PROGRESS_PMS_DATA_SCAN_START</code>（<code>InitAppsHelper.java</code> 254 行），扫 <code>/data/app</code>；然后 <code>fixSystemPackages</code>，处理「系统应用在 data 里有更新版本」的各种情况。</li>
+<li>更新共享库、权限；<code>BOOT_PROGRESS_PMS_SCAN_END</code>；写回设置；<code>BOOT_PROGRESS_PMS_READY</code>。</li>
+</ol>
+<p><strong>每个目录怎么扫</strong>：<code>InstallPackageHelper.installPackagesFromDir</code>（3650 行）</p>
+<ul>
+<li>把目录下每个 APK 或子目录提交给 <code>ParallelPackageParser</code> 并行解析（<code>PackageParser2.parsePackage(file, flags, useCaches)</code>，有 <code>PackageCacher</code> 缓存，APK 没变就直接用缓存结果）。</li>
+<li>主流程逐个取结果 → <code>addForInitLI</code>（3824 行）：</li>
+<li><code>scanPackageForInitLI</code>（4087 行）：先处理 <code>/system</code> 和 <code>/data</code> 两份的关系（谁版本高用谁，另一份标成 disabled）；然后取证书；然后 <code>scanPackageNewLI</code>。</li>
+<li><code>ReconcilePackageUtils.reconcilePackages(...)</code>。</li>
+<li><code>commitReconciledScanResultLocked(...)</code>。</li>
+<li>解析或扫描失败：data 分区的包直接删掉（注释 "Delete invalid userdata apps"）；系统分区的只打日志。</li>
+</ul>
+<p><strong>开机时签名怎么处理</strong>：<code>ScanPackageUtils.collectCertificatesLI</code>（<code>pm/ScanPackageUtils.java</code> 995 行）</p>
+<ul>
+<li>如果 <code>PackageSetting</code> 存在、路径没变、最后修改时间没变、不需要格式迁移、也没被强制 → <strong>直接复用 <code>packages.xml</code> 里存的证书</strong>，不读 APK。注释原话 "reuse the existing cached signing data if the package appears to be unchanged"。</li>
+<li>否则重新取：<code>ParsingPackageUtils.getSigningDetails(input, parsedPackage, skipVerify)</code>，其中 <code>skipVerify = scanSystemPartition</code>。</li>
+<li>系统分区：只取证书、不校验内容。源码注释 "systemDir APKs are already trusted, save time by not verifying"。信任的来源是系统分区只读、有启动时校验。</li>
+<li><code>/data</code> 分区：完整校验。</li>
+<li>什么时候强制重新取（<code>forceCollect</code>）：扫系统分区且系统刚升级（<code>isUpgrade</code>）；或者扫 data 时这个包在「必须和系统版本签名一致」的名单里。</li>
+</ul>
+<p><strong>两条入口的关系</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>安装</th>
+<th>开机扫描</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入口</td>
+<td>PackageInstallerSession → InstallingSession</td>
+<td>PMS 构造函数 → InitAppsHelper</td>
+</tr>
+<tr>
+<td>解析</td>
+<td><code>PackageParser2.parsePackage</code>，不用缓存</td>
+<td>同一个方法，带缓存，4 线程并行</td>
+</tr>
+<tr>
+<td>取签名</td>
+<td>完整校验</td>
+<td>没变就用 packages.xml 里的；系统分区跳过内容校验</td>
+</tr>
+<tr>
+<td>scan</td>
+<td><code>scanPackageNewLI</code></td>
+<td>同一个</td>
+</tr>
+<tr>
+<td>reconcile</td>
+<td><code>ReconcilePackageUtils.reconcilePackages</code></td>
+<td>同一个</td>
+</tr>
+<tr>
+<td>签名不匹配</td>
+<td>安装失败</td>
+<td>系统包：记告警、保留数据继续；data 包：这个包不可用</td>
+</tr>
+<tr>
+<td>commit</td>
+<td><code>commitReconciledScanResultLocked</code></td>
+<td>同一个</td>
+</tr>
+<tr>
+<td>只有它有</td>
+<td>session、用户确认、verifier、改名、dexopt、广播</td>
+<td>处理 system/data 版本关系、overlay、APEX</td>
+</tr>
+</tbody>
+</table>
+<p>所以面试时如果先讲了开机扫描，可以这样接回来：「开机扫描和安装后半段是同一套，都是解析、scan、reconcile、commit。区别是开机时证书默认用缓存、系统分区不重新验内容；安装时证书是在 session 阶段完整校验出来的。」</p>
+<h3>六、⚠ 面试陷阱</h3>
+<ol>
+<li><strong>把 verify 当成签名校验。</strong> <code>VerifyingSession</code> 那一步是给 Package Verifier 发广播、做降级检查，和签名无关。签名校验在它之前（session 解析时）和之后（reconcile）。</li>
+<li><strong>说「系统会验证证书是否可信 / 是否过期」。</strong> 不会。APK 证书自签名，只比「是不是同一个」。</li>
+<li><strong>说「v1、v2、v3 都要验一遍」。</strong> 不是。从高到低找，找到一个就用它，验不过直接失败，不降级。</li>
+<li><strong>说「签名校验在 PMS 里」然后讲不出类名。</strong> 第一件事不在 PMS 的类里，在 <code>android.util.apk.ApkSignatureVerifier</code>，由解析流程调用；第二件事在 <code>pm/ReconcilePackageUtils</code> 和 <code>pm/PackageManagerServiceUtils</code>。</li>
+<li><strong>说「系统应用不校验签名」。</strong> 准确说法是：系统分区的 APK 在取证书时跳过内容完整性校验（<code>skipVerify</code>），证书照样要取，reconcile 照样要过，只是不匹配时不失败。</li>
+<li><strong>混淆签名和权限。</strong> 你今天就是这个。两者的关系只有一处：signature 级权限的授予要比证书。</li>
+<li><strong>说覆盖安装「包名相同就能覆盖」。</strong> 包名相同且证书对得上才行，这正是签名机制的主要作用。</li>
+</ol>
+<h3>七、🔬 资深加分点</h3>
+<ol>
+<li><strong>为什么要有 v2</strong>：v1 只保护 ZIP 里每个文件的内容，不保护 ZIP 的结构，出过「在 APK 前面拼一段 dex，签名仍然有效」的漏洞（Janus，⚠️ 编号 CVE-2017-13156，说之前查一下）；而且 v1 要解压每个文件，慢。v2 把整个文件当字节流保护。</li>
+<li><strong>密钥轮换（v3）的能力标记</strong>：轮换后可以对旧密钥逐项收回能力。比如旧密钥泄露了，新版本可以声明旧密钥不再有 <code>SHARED_USER_ID</code> 和 <code>PERMISSION</code> 能力，这样用旧密钥签的包就不能再和它共享 UID、不能再拿它定义的 signature 权限。</li>
+<li><strong>两处校验的设计原因</strong>：session 阶段先验，是为了尽早失败、不占 PMS 的安装锁；reconcile 再比，是因为那时拿着 <code>mLock</code>，看到的 <code>PackageSetting</code> 是一致的，防止两个安装并发时比的是过期数据。prepare 里还有一次预检，源码注释说明了原因：要在处理权限重定义之前先确认。</li>
+<li><strong>开机为什么敢用缓存的证书</strong>：判断依据是路径和修改时间没变；<code>/data/app</code> 目录普通应用写不了，能改它的只有 system 和 root。系统分区则靠只读挂载加启动校验。这是性能和安全的取舍，也是开机优化的一个点（和第 8 题连起来）。</li>
+<li><strong>车机上的实际意义</strong>：预装应用用平台证书签名并共享 <code>android.uid.system</code>，所以第三方包即使包名相同也覆盖不了；OTA 换签名时，系统包签名不匹配不会导致开不了机（reconcile 里对系统包是告警并保留数据），但共享 UID 里各包签名互相不一致在新设备上是致命错误（源码里直接抛 <code>IllegalStateException</code>）。</li>
+<li><strong>平台签名的非预装应用</strong>：reconcile 里专门有一段，非预装应用带平台签名又要加入共享 UID，要过白名单。这是防止平台密钥泄露后被拿来装提权应用。</li>
+</ol>
+<h3>八、追问链自测</h3>
+<ol>
+<li><strong>问：签名校验具体是哪个类做的？</strong> 答：APK 自身的校验是 <code>ApkSignatureVerifier</code>，在解析阶段被调用；和已装包的比对是 <code>PackageManagerServiceUtils.verifySignatures</code>，在 <code>ReconcilePackageUtils.reconcilePackages</code> 里调。</li>
+<li><strong>问：一个 APK 同时有 v1 和 v2 签名，系统怎么选？</strong> 答：从高版本往低找，找到 v2 就只用 v2，v1 不看。如果 v2 存在但验不过，直接失败，不会退回 v1。</li>
+<li><strong>问：覆盖安装时新旧签名不一样，一定失败吗？</strong> 答：不一定。新包用 v3 签名并带了轮换记录，老证书在记录里而且有继承数据的能力，就可以。另外老包声明过 upgrade-key-set 的走 KeySet 规则。都不满足才是 <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>。</li>
+<li><strong>问：系统应用开机时每次都校验签名吗？</strong> 答：不是。APK 路径和修改时间没变就直接用 <code>packages.xml</code> 里存的证书。变了才重新取，系统分区重新取的时候也只取证书、不校验内容。</li>
+<li><strong>问：sharedUserId 和签名什么关系？</strong> 答：要加入一个共享 UID，证书必须和这个 UID 里现有包的证书一致，或者有带对应能力的轮换关系，否则 <code>INSTALL_FAILED_SHARED_USER_INCOMPATIBLE</code>。因为共享 UID 意味着共享数据和权限。</li>
+<li><strong>问：安装失败报 <code>INSTALL_PARSE_FAILED_NO_CERTIFICATES</code>，可能是什么原因？</strong> 答：解析阶段没拿到合法签名。常见三种：没签名；targetSdk 30 以上但只有 v1 签名；有签名但内容被改过导致验证失败。</li>
+</ol>
+<h3>九、口述自测串词（约 2 分钟，可以直接说）</h3>
+<blockquote>
+<p>应用安装时的签名校验，我分两件事讲。<br />
+第一件是 APK 自身：内容有没有被改、是谁签的。它发生在解析阶段。安装是通过 PackageInstaller 的 session 进来的，APK 写进一个临时目录，提交以后 session 被封存，然后解析这些 APK，解析时带一个收集证书的标记，会调到 ApkSignatureVerifier。它按 v4、v3、v2、v1 从高到低找签名，找到哪个用哪个，找到了但验不过就直接失败，不会降级。v2 和 v3 的签名在 ZIP 中央目录前面的签名块里，校验是先用公钥验签名，再把 APK 按 1MB 分块算摘要和签名块里的比，所以改任何一个字节都过不了。v1 是 JAR 签名，逐个文件验。验完得到一个 SigningDetails，里面是证书，v3 的话还带密钥轮换的历史。如果有多个 split，每个 split 的证书要和 base 完全一致。这里系统不验证证书链，证书是自签名的，只关心是不是同一个。<br />
+第二件是和设备上已有的比，发生在 PMS 里。PMS 装一个包分四步：prepare、scan、reconcile、commit。prepare 里完整解析 Manifest，如果已经装了同名包会先做一次预检；真正的比对在 reconcile：拿新包的证书和 PackageSetting 里存的老证书比，相同就过，不同就看新包的轮换记录里有没有老证书并且授权了，否则报 INSTALL_FAILED_UPDATE_INCOMPATIBLE。声明了 sharedUserId 的还要和共享 UID 现有的证书对得上。通过以后在 commit 把证书写进 PackageSetting，落到 packages.xml，之后 signature 级权限的授予就拿这份证书去比。<br />
+开机扫描和这个是同一套后半段，区别是开机时如果 APK 没变就直接用 packages.xml 里缓存的证书，系统分区重新取证书时也不校验内容，因为系统分区本身是受信任的。</p>
+</blockquote>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>按「不管去哪家都会再碰到」排序，每条 30 分钟内能做完：</p>
+<ol>
+<li><strong>PMS 签名校验：先背专节第一部分的 30 秒口述。</strong> 最小的一步：现在合上文档，说出「两件事分别是什么、分别在哪个阶段」。说得出来再看流程图，把四个签名点指一遍。</li>
+<li><strong>SOA 口述（第 9 题）念两遍。</strong> 这个词在座舱架构岗几乎必问。你有 SOME/IP 和 car service 两个支点，不用现学。</li>
+<li><strong>「架构判断题」的开头句式，三道各写一句</strong>：协议栈谁来做（第 3 题）、WMS 和 SurfaceFlinger 的边界（第 5 题）、拆不拆进程（第 6 题）。只写第一句话，每句不超过 30 个字。这三题的问题都是没有第一句。</li>
+<li><strong>在车机或模拟器上跑一次 <code>adb logcat -b events -d | grep boot_progress</code></strong>，把输出存下来。第 8 题和 PMS 开机扫描都用得上，亲眼看过一次比背事件名可靠。</li>
+<li><strong>WMS / SurfaceFlinger 三个事实改口</strong>：SurfaceFlinger 是 native 服务，不是应用；WMS 通过 SurfaceControl 的事务和它通信；事件分发是 InputDispatcher 做的。</li>
+<li><strong>自我介绍里蓝牙那句固定用「接触过」</strong>（12-04 已定），今天说成了「负责」，开口前过一遍。</li>
+</ol>
+<p>和前几场的交叉：</p>
+<ul>
+<li><strong>car service「为什么自研」</strong>：11 月多场被追问到说乱 → 今天第一次讲顺，口径是 11-20 那版。稳住这一版，不要再改。</li>
+<li><strong>bootchart</strong>：11-03「不知道」→ 今天说出来了。</li>
+<li><strong>签名</strong>：11-16 你为分期锁机岗要过「权限等级 / 应用等级 / 签名」的知识点文档（当时是贴在对话里的）。今天被问签名时说的是权限。和 12-02 的 JNI 是同一个模式：材料看过，没有闭卷说过。</li>
+<li><strong>「偏应用」</strong>：今天面试官没有这样定性，但你自己说了两次（19:06「我接触最多的是应用里的启动优化」、18:33「没有接过这个流程」）。</li>
+<li><strong>时长</strong>：内存泄漏 3'05"、WMS 3'50"。11-06、11-25、12-02 都提过单题超 3 分钟的问题。今天这两题对方听完都没有回应。</li>
+<li><strong>和岗位的关系</strong>：面试官说这个岗位主要是 APP 到 framework，目标是软硬分离的 Android 架构，也就是定义层与层之间的接口。今天 4 道判断题正是这个岗位每天要做的决定。你 12-04 说过对「架构」没什么概念，纳闷外包为什么要求这么高；从这 8 道题看，他们确实是按架构岗的要求在问。</li>
+</ul>
+<hr />
+<h2>文末：四个问题和你的回答（12-04 17:28）</h2>
+<ol>
+<li><strong>这场有没有后续？</strong> 你的回答：不知道。对方结尾只说「今天先这样」。如果有二面，WMS、PMS、SOA 这三题很可能被换个问法再问。</li>
+<li><strong>蓝牙口径</strong>：以「接触过」为准。第 1 题口述就是这么写的。</li>
+<li><strong>「一个信号 50 到 100 毫秒」</strong>：当时实测的。第 2 题口述已改成直接报这个数。</li>
+<li><strong>并进真题汇总</strong>：已并入 <code>Claude outputs/面试真题汇总-HTML</code>（场次 1204）。</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li><strong>题数</strong>：按面试官发问切成 11 题（8 道技术 + 自我介绍 + 离职状态 + 反问）。第 8 题中间面试官补充了条件（19:19「20 多秒才进桌面」），算同一题。</li>
+<li><strong>源码核实范围</strong>（本机 android15）：<code>ApkSignatureVerifier.java</code>（全文）、<code>ParsingPackageUtils.getSigningDetails</code>、<code>ApkLiteParseUtils.parseApkLiteInner</code>、<code>PackageInstallerSession</code>（commit / seal / validateApkInstallLocked / assertApkConsistentLocked / handleInstall / verify / createInstallingSession）、<code>VerifyingSession.handleStartVerify</code>、<code>InstallingSession</code>（方法列表）、<code>InstallPackageHelper</code>（installPackagesTraced 及四个子方法、preparePackageLI 的签名段、installPackagesFromDir、addForInitLI、scanPackageForInitLI 的注释和关键调用）、<code>ReconcilePackageUtils.reconcilePackages</code> 的签名段、<code>PackageManagerServiceUtils.verifySignatures / canJoinSharedUserId / compareSignatureArrays</code>、<code>KeySetManagerService</code> 两个方法、<code>ScanPackageUtils.collectCertificatesLI</code>、<code>InitAppsHelper</code>（方法列表）、<code>PackageManagerService</code> 构造函数里的关键调用行、<code>ParallelPackageParser</code> 常量、<code>SigningDetails.checkCapability</code> 和能力常量。</li>
+<li><strong>没有读、凭记忆写的</strong>：session 创建和写文件的方法细节（阶段 A，目录名除外）；v1 签名的 MANIFEST.MF / CERT.SF / CERT.RSA 结构；v2 签名块的内部字段；Janus 漏洞编号；<code>BroadcastHelper</code> 发广播的细节；signature 权限授予初版引用了旧实现的类名，12-04 晚已按 Android 15 的新实现改正（见专节第 15 步）。这些在文中都标了 ⚠️ 或写明了。</li>
+<li><strong>写的过程中改掉的两处</strong>：</li>
+<li>我原本的判断是「CarService 是普通应用进程，Binder 线程默认上限 15，你说的 31 是 system_server 的值」。查源码后发现 CarService 自己把上限设成了 31（<code>BinderInternal.setMaxThreads(MAX_BINDER_THREADS)</code>），你说的是对的，写成了亮点。</li>
+<li>流程图第 ③ 步原来写的是「完整性校验」，容易和 APK 自身的完整性校验混淆，改成了「给 Package Verifier 发广播等它放行」。</li>
+<li><strong>和我记忆不一样、以源码为准的三处</strong>：开机扫描并不是「不管签名」，而是默认复用缓存证书、reconcile 照样过；prepare 阶段不一定重新验签，session 带了结果就直接用；<code>installPackagesLI</code> 这个方法名在你这份源码里已经没有了，拆成了四个方法。</li>
+<li><strong>你说的「看 dex 有没有预编译」</strong>：我在 PMS 构造函数 1980–2480 行里搜了 dexopt，只有 <code>requestCopyPreoptedFiles()</code> 一处，没有逐包检查；但没有通读整个构造函数，所以标的是 ⚠️，不是「你说错了」。</li>
+<li><strong>行号</strong>：都是这份源码里的。<code>PackageManagerService.java</code> 的几个行号（1986、2189、2285、2287、2370）来自 grep 结果；<code>InstallPackageHelper.java</code> 的方法起始行来自方法列表。</li>
+<li><strong>面试官身份</strong>：「本田技研」是 00:35 的转写原文；「广汽本田外包」是你说的。两者我都写了，没有合并成一个结论。</li>
+<li><strong>第 11 题「偏 framework」</strong>：25:11 转写是「关迎我」，按上下文和你紧接着说的「AMS、PMS 这些」还原为 framework，标了 ⚠️。</li>
+<li><strong>表达统计</strong>：区间为全文，含面试官，和 12-02 口径相同。答题时长按转写时间戳人工切，误差 ±5 秒。</li>
+<li><strong>薪资</strong>：按 11-04 定的规则，文档里不写数字。</li>
+<li><strong>转写还原</strong>：「vivo号 / V heart / 约ha / V哈 / vi hard」→ VHAL ✅；「Q叉 / QN叉 / QN插」→ QNX ✅；「GNI 的方钟」→ JNI 的封装 ✅；「标E」→ BLE ✅；「接典蓝牙」→ 经典蓝牙 ✅；「ban suite / 班的所 / 绑」→ Binder ✅；「131 个现场」→ 31 个线程 ✅（源码印证）；「圈码」→ 确认码（ACK）⚠️；「3IP / sMIP / smerIP」→ SOME/IP ✅；「立刻看待 / 看到语」→ LeakCanary ✅；「若已经对列」→ 弱引用队列 ✅；「Wpo memory」→ dumpsys meminfo ⚠️；「Sm」→ smaps ⚠️；「inho」→ inline hook ⚠️；「WS / DWS」→ WMS ✅；「service finger / servicelink / service频客」→ SurfaceFlinger ✅；「艾 to display」→ addToDisplay ✅；「realto window」→ relayoutWindow ✅；「service controltrol」→ SurfaceControl ✅；「USquest lot」→ requestLayout ✅；「log stack」→ layerStack ⚠️；「display connect / display content container」→ DisplayContent ✅；「VIP 虚拟电话」→ VoIP ✅；「Ct server」→ SystemServer ✅；「package点叉l」→ packages.xml ✅；「page setting」→ PackageSetting ✅；「DXOPD」→ dexopt ✅；「packageint」→ PackageInstaller ⚠️；「不toload / 不道」→ bootloader ✅；「but chart / bo chart」→ bootchart ✅；「雨炮的 for重 / prophoto」→ Perfetto / method trace ⚠️；「优赛横创」→ 你上一家公司名，按原样未展开；「浩层」→ HAL 层 ✅；「关迎我」→ framework ⚠️。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

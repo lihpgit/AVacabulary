@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面试模拟 · 性能优化 11 问</title>
+<style>
+  :root{--ink:#1f2328;--muted:#57606a;--line:#d0d7de;--soft:#f6f8fa;--blue:#0969da;--red:#cf222e;--green:#1a7f37;--amber:#9a6700;--purple:#8250df}
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:0 16px 80px;max-width:1000px;color:var(--ink);font:15px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  h1{font-size:26px;margin:32px 0 6px;line-height:1.3}
+  h2{font-size:21px;margin:48px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:16px;margin:22px 0 6px;color:var(--blue)}
+  .sub{color:var(--muted);margin:0 0 20px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--soft);padding:1px 5px;border-radius:4px}
+  table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+  th{background:var(--soft)}
+  .box{border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--soft);padding:10px 14px;margin:12px 0;border-radius:4px}
+  .say{border-left-color:var(--green)}
+  .say::before{content:"🗣 口述答案";font-weight:600;color:var(--green);display:block;margin-bottom:4px}
+  .trap{border-left-color:var(--red)}
+  .trap::before{content:"⚠ 陷阱 / 别这么说";font-weight:600;color:var(--red);display:block;margin-bottom:4px}
+  .follow{border-left-color:var(--purple)}
+  .follow::before{content:"🔁 追问点";font-weight:600;color:var(--purple);display:block;margin-bottom:4px}
+  .point{border-left-color:var(--amber)}
+  .point::before{content:"🎯 考点";font-weight:600;color:var(--amber);display:block;margin-bottom:4px}
+  .q{font-size:15px;background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:6px;margin:8px 0 12px}
+  .q b{color:var(--red)}
+  .tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+  .small{font-size:13px;color:var(--muted)}
+  .toc{columns:2;column-gap:28px;font-size:14px}
+  .toc a{color:var(--blue);text-decoration:none}
+  svg{max-width:100%;height:auto;display:block;margin:12px auto}
+  .svgwrap{border:1px solid var(--line);border-radius:6px;padding:8px;background:#fff}
+</style>
+</head>
+<body>
+
+<h1>面试模拟 · 性能优化 11 问</h1>
+<p class="sub">2026-10-25 语音模拟整理｜前 10 问启动优化、第 11 问卡顿｜每问：考点 → 口述答案（30–60 秒）→ 追问点 → 陷阱｜术语保留英文｜明天从第 12 问继续</p>
+
+<div class="box">
+<b>先读这一段，它比 11 个答案都重要。</b>这轮暴露的核心问题不是知识点，是答法：一想到"启动"就把 GC、Binder、锁、RenderThread 全倒出来，结果互相打架。改法只有一条——<b>按证据链答，不按知识点答</b>：主线程 thread_state 的颜色决定走哪一个分支，一次只走一个，走到哪一片叶子才说那片叶子。GC、Binder、锁都不是独立话题，它们挂在不同颜色下面。另外一条口头禁令：<b>不说"有可能是 A、有可能是 B"</b>，说"我看到了什么、名字是什么、所以是什么"。面试官要追，他会问"你们当时碰到的是什么"，你答一个具体的。
+</div>
+
+<h2 id="toc">目录</h2>
+<div class="toc">
+<a href="#tree">0. 总纲：四色证据树</a><br>
+<a href="#q1">Q1 启动时间怎么定义、怎么量</a><br>
+<a href="#q2">Q2 线上先暴露还是线下？第一步用什么工具、为什么</a><br>
+<a href="#q3">Q3 trace 打开后固定哪几条轨道、怎么分"自己慢"还是"等别人"</a><br>
+<a href="#q4">Q4 SDK 初始化 400ms：怎么优化、怎么证明没挪到别处</a><br>
+<a href="#q5">Q5 Sleeping 分支真实案例：Lottie × AssetManager 锁</a><br>
+<a href="#q6">Q6 防劣化：靠人盯还是有机制</a><br>
+<a href="#q7">Q7 没有单点可砍的启动慢怎么优化</a><br>
+<a href="#q8">Q8 实验室快了、线上 P90 不动</a><br>
+<a href="#q9">Q9 binder transaction 180ms：对端是谁、在干什么、能做什么</a><br>
+<a href="#q10">Q10 Runnable 碎段 300ms：CPU 被谁抢、小核怎么判</a><br>
+<a href="#q11">Q11 滑动一顿：主线程 / RenderThread / SurfaceFlinger 怎么分</a><br>
+<a href="#fix">附：自检修正记录</a><br>
+</div>
+
+<h2 id="tree">0. 总纲：四色证据树（Q3/Q5/Q9/Q10/Q11 全靠它）</h2>
+<div class="svgwrap">
+<svg viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="12">
+  <rect x="330" y="20" width="300" height="40" rx="6" fill="#f6f8fa" stroke="#1f2328"/>
+  <text x="480" y="45" text-anchor="middle" font-size="13" font-weight="600">主线程 thread_state 在这段时间里是什么颜色？</text>
+  <g stroke="#57606a"><line x1="480" y1="60" x2="120" y2="110"/><line x1="480" y1="60" x2="360" y2="110"/><line x1="480" y1="60" x2="600" y2="110"/><line x1="480" y1="60" x2="840" y2="110"/></g>
+  <rect x="30" y="110" width="180" height="36" rx="5" fill="#1a7f37"/><text x="120" y="133" text-anchor="middle" fill="#fff" font-weight="600">Running 深绿</text>
+  <rect x="270" y="110" width="180" height="36" rx="5" fill="#9be89b"/><text x="360" y="133" text-anchor="middle" font-weight="600">Runnable 浅绿</text>
+  <rect x="510" y="110" width="180" height="36" rx="5" fill="#fff" stroke="#57606a"/><text x="600" y="133" text-anchor="middle" font-weight="600">Sleeping 白/空</text>
+  <rect x="750" y="110" width="180" height="36" rx="5" fill="#f0883e"/><text x="840" y="133" text-anchor="middle" fill="#fff" font-weight="600">Uninterruptible 橙</text>
+  <g font-size="11.5" fill="#1f2328">
+    <text x="120" y="170" text-anchor="middle">自己在干活</text>
+    <text x="120" y="190" text-anchor="middle">→ 读最长 slice 的名字</text>
+    <text x="120" y="208" text-anchor="middle">业务方法 / inflate /</text>
+    <text x="120" y="226" text-anchor="middle">类加载 / loadLibrary /</text>
+    <text x="120" y="244" text-anchor="middle">Alloc GC（启动期少见）</text>
+    <text x="360" y="170" text-anchor="middle">想跑没核</text>
+    <text x="360" y="190" text-anchor="middle">→ 框选 CPU 轨道聚合</text>
+    <text x="360" y="208" text-anchor="middle">自己的线程池并发太多？</text>
+    <text x="360" y="226" text-anchor="middle">别的进程 / dex2oat？</text>
+    <text x="360" y="244" text-anchor="middle">落在小核？cgroup 对不对？</text>
+    <text x="600" y="170" text-anchor="middle">在等人</text>
+    <text x="600" y="190" text-anchor="middle">→ 点 slice 看等的是什么</text>
+    <text x="600" y="208" text-anchor="middle">binder transaction → 跟 flow</text>
+    <text x="600" y="226" text-anchor="middle">Lock contention → 读 owner tid</text>
+    <text x="600" y="244" text-anchor="middle">Future.get / await → 等子线程</text>
+    <text x="840" y="170" text-anchor="middle">内核里等</text>
+    <text x="840" y="190" text-anchor="middle">→ 看 Blocked function</text>
+    <text x="840" y="208" text-anchor="middle">读 dex / so / SP 落盘</text>
+    <text x="840" y="226" text-anchor="middle">缺页、驱动 ioctl</text>
+    <text x="840" y="244" text-anchor="middle">需 sched_blocked_reason</text>
+  </g>
+  <text x="480" y="300" text-anchor="middle" fill="#57606a" font-size="11.5">先框选整个区间看四种状态各占多少 ms，只往占比大的那一支钻；GC / Binder / 锁不是并列话题，是叶子。</text>
+</svg>
+</div>
+<div class="box trap">启动题里不主动提内存。Alloc GC 启动期本来就少见（堆是空的，很难分配到不够），你总想带它是因为内存那套刚复习完还热着。面试官问"内存问题怎么排"时再整套搬出来。</div>
+
+<!-- Q1 -->
+<h2 id="q1">Q1 你们当时怎么定义"启动时间"？从哪个点到哪个点，用什么量？</h2>
+<div class="box point">分得清 TTID / TTFD；知道起点是系统记的、终点是自己报的；知道单次测量、线下基准、线上分位三层工具各管什么。</div>
+<div class="box say">
+我们看的是 TTFD，不是首帧的 TTID。起点是系统记的：点击图标后 <code>ActivityTaskManager</code> 收到 startActivity 那一刻；终点是我们在首页核心数据绑定并绘制完成时调 <code>reportFullyDrawn()</code>，系统拿当前时间减起点，打一行 <code>Fully drawn +xxx ms</code>。TTID 不用我们打，首帧上屏系统自动打 <code>Displayed</code>，<code>am start -W</code> 的 TotalTime 也是它。<br>
+量分三层：快速确认用 <code>am start -W</code>，单次；线下用 Macrobenchmark 的 <code>StartupTimingMetric</code>，冷温热分开，跑十次取中位数做基线；线上自己埋点，冷启动用 <code>SystemClock.elapsedRealtime()</code> 减 <code>Process.getStartElapsedRealtime()</code>，在调 <code>reportFullyDrawn</code> 的同一行取，按机型档位看 P50 / P90。
+</div>
+<div class="box follow">
+<b>TTID / TTFD 全名？</b>Time To Initial Display / Time To Full Display。Initial 是有画面，Full 是有内容能用。<br>
+<b>reportFullyDrawn 在哪调？</b>不是探测"最后一次更新"，是产品定义"核心内容"——比如首页 feed 第一页 <code>submitList</code> 之后那次 <code>doOnPreDraw</code> 里调一次，后面的刷新不管；多任务用 androidx.activity 的 <code>FullyDrawnReporter</code>（addReporter/removeReporter 配对，全部 remove 完自动报），Compose 用 <code>ReportDrawnWhen</code>。<code>onCreate</code> 里 <code>view.post</code> 调出来的基本等于 TTID。<br>
+<b>它没返回值怎么拿时间？</b>差值是系统算的，结果在 logcat 和 trace 里，Macrobenchmark 的 <code>timeToFullDisplayMs</code> 从 trace 读；线上自己做差。<br>
+<b>线上四段怎么分？</b>同一个起点，再打 <code>attachBaseContext</code> 进入、<code>Application.onCreate</code> 结束、首个 <code>Activity.onCreate</code> 进入三个点，一条上报里四段：Application 段、Activity 创建段、首帧段、数据段。P90 涨了直接看哪段涨。
+</div>
+<div class="box trap">"首帧起来以后 view.post 调 reportFullyDrawn"——这是 TTID 的时机。<code>Process.getStartElapsedRealtime()</code> 只对冷启动成立（温/热启动进程起点可能是十分钟前）。报警别定死绝对阈值，按机型分桶看版本间分位数变化。</div>
+
+<!-- Q2 -->
+<h2 id="q2">Q2 启动慢是线上先暴露还是线下跑出来的？第一步拿什么工具定位，为什么是它？</h2>
+<div class="box point">线上线下分工；"先粗分段再上 trace"的顺序；为什么选 System Trace 而不是方法采样。</div>
+<div class="box say">
+线上埋点先暴露，某版本 P90 变长；线下 Macrobenchmark 固定机型跑十次冷启动中位数复现。第一步不是开 trace，是看线上四段埋点，先知道哪一段长；然后只对那一段抓 System Trace（Perfetto，或 Android Studio Profiler 的 startup 录制，底层一样）。选 trace 而不是 CPU Profiler 的方法采样，两个原因：启动是可复现的，trace 能看到主线程之外的东西——Binder 在等谁、锁被谁持着、CPU 被谁抢、GC 和 JIT 线程在干什么，方法采样只看得到自己的代码；而且 method tracing 本身会把启动拖慢好几倍，数据失真。
+</div>
+<div class="box follow"><b>Macrobenchmark 底层是什么？</b>自动化的仪器测试，每遍杀进程、清状态、录 Perfetto、拉起、等首帧、解析出 timeToInitialDisplay / timeToFullDisplay，跑 N 遍给中位数，trace 文件也留着。<b>它测不了什么？</b>要自己拉起应用，测不了"开机被编排器拉起"这种场景——所以空调项目我们写了 adb 一连上就开录的脚本。</div>
+
+<!-- Q3 -->
+<h2 id="q3">Q3 trace 打开了，先固定哪几条轨道？怎么判断主线程是自己干活慢还是在等别人？</h2>
+<div class="box point">四色证据树的完整版。这是整轮的核心题，必须顺口。</div>
+<div class="box say">
+固定三组轨道：主线程的 slice 行和 thread_state 行；CPU 核心轨道；再按需加 RenderThread、HeapTaskDaemon、binder 线程。然后框选整个启动区间，底部聚合表看 Running、Runnable、Sleeping、Uninterruptible 各占多少毫秒，只往占比大的那一支钻。<br>
+Running 占满是自己在干活，找最长 slice 读名字——是业务方法，还是 <code>inflate</code>、类加载、<code>loadLibrary</code> 这类系统开销，手段完全不同。Sleeping 是在等人，点 slice 看等的是什么：<code>binder transaction</code> 跟 flow 箭头到服务端，启动期常见等 PMS、等 ContentProvider；<code>Lock contention on a monitor lock (owner tid: N)</code> 直接给持锁线程；<code>Future.get</code>、<code>CountDownLatch.await</code> 是等自己的子线程。Runnable 大片是 CPU 被抢，切 CPU 轨道框选看核上是谁，启动期常见是自己线程池并发开太多把主线程挤掉。Uninterruptible 是 IO 或缺页，要在 ftrace 里加 <code>sched/sched_blocked_reason</code> 才有 Blocked function，启动期常见读 dex、so、SharedPreferences 落盘。
+</div>
+<div class="box follow"><b>attachBaseContext 到 Application.onCreate 之间长？</b>九成是 ContentProvider 自动初始化，第三方 SDK 最爱这么干，trace 里 <code>installContentProviders</code> ⚠️（slice 具体名按实测）下面一串 provider 的 onCreate；解法是手动初始化或 App Startup 统一调度。<b>Perfetto 颜色？</b>Running 深绿、Runnable 浅绿、Sleeping 白/空白、Uninterruptible 橙（带 (IO) 就是在等块设备）。</div>
+<div class="box trap">"看各个方法调度"太虚；"有可能是耗时、有可能是 GC"是在背清单。Running 分支不需要猜，slice 名字写在那里，读它。</div>
+
+<!-- Q4 -->
+<h2 id="q4">Q4 Running 分支：Application.onCreate 里三个第三方 SDK 初始化加起来 400ms。怎么优化？优化完怎么证明真的快了，而且没把问题挪到别处？</h2>
+<div class="box point">延迟 / 异步 / 按依赖排序三板斧 + 异步前提 + 兜底；证明分"快了多少"和"没挪走"两层。</div>
+<div class="box say">
+优化三步：先按业务分级，首屏不依赖的延迟到首帧之后，用 <code>IdleHandler</code> 或 <code>doOnPreDraw</code> 再 post；能异步的挪子线程，但先看文档和源码确认线程安全、有没有要求主线程 init（有些推送 SDK 内部 Handler 默认绑当前线程）；剩下必须在前面的按依赖关系进启动任务调度器（DAG），能并行的并行。延迟的 SDK 要留兜底：用户先点到用它的功能时同步等或排队，不然是把崩溃挪到别处。<br>
+证明分两层。第一层是启动本身：同一机型同一配置 Macrobenchmark 十次冷启动 <code>timeToFullDisplayMs</code> 中位数从多少到多少，线上下个版本 P50 / P90 降多少。第二层证明没挪走，三个数持平：首页 jank 率（SDK 挪到首帧后空闲执行可能卡滑动，看 <code>FrameTimingMetric</code> 或线上 FrameMetrics）；启动区间 CPU 总占用（trace 框选 CPU by process，挪到子线程不是消失，并发太多反而把主线程挤成 Runnable 就是负优化）；延迟 SDK 对应功能的首次调用耗时和报错率。优化前 <code>Application.onCreate</code> 的 slice 400ms、优化后多少、这三个数持平，才算闭环。
+</div>
+<div class="box trap">功能侧别说"测试同学验收"，说线上报错率，是你自己在闭环。证明的第一句永远是数字，没有"快了多少"后面三条都是空的。</div>
+
+<!-- Q5 -->
+<h2 id="q5">Q5 启动期碰到过 Sleeping 分支的问题吗？等的是谁，怎么看出来的，怎么解的？</h2>
+<div class="box point">一个真实案例胜过五个可能。证据链：现象 → slice 名 → owner tid → 锁的来源 → 解法。</div>
+<div class="box say">
+碰到过。主线程 <code>setContentView</code> inflate 时出现一段段 Sleeping，上面的 slice 是 <code>Lock contention on a monitor lock (owner tid: N)</code>，跳到那个 tid 是 Lottie 的加载线程，正在 <code>AssetManager</code> 里读 assets 下的动画 JSON。翻源码：<code>AssetManager</code> 的 <code>open</code>、<code>getResourceValue</code>，连 <code>AssetInputStream.read</code> 都是 <code>synchronized (this)</code>，一个进程的 Resources 共享同一个 AssetManager，所以后台线程每读一次 JSON 都拿锁，主线程 inflate 每取一个 <code>@drawable</code>、<code>@dimen</code> 也要这把锁，两边打架。解法：把动画加载挪到首帧之后，避开 inflate 高峰；composition 加缓存（<code>fromAsset</code> 带 cacheKey），第二次启动不读盘；启动页必须的动画可以放 files 目录用 <code>FileInputStream</code> 读，绕开这把锁。
+</div>
+<div class="box follow"><b>锁和 Binder 在 Sleeping 分支里怎么区分？</b>Binder 跟 flow 箭头，锁读 owner tid。<b>这个案例在 demo trace 里也有：</b>S1 的 Lottie 锁车队，主线程 <code>getResourceText</code> 等 <code>AssetManager.open</code>，waiters=6。</div>
+
+<!-- Q6 -->
+<h2 id="q6">Q6 优化做完数字也证明了，三个版本后又慢回去。怎么防劣化——靠人盯，还是合代码时就能拦住？</h2>
+<div class="box point">资深和高级的分水岭："能不能让它不再坏"。三层：线上报警、CI 门禁、静态拦截，加 Baseline Profile 定期重生成。</div>
+<div class="box say">
+防劣化三层。线上按版本画 P50 / P90 曲线，灰度期比上个版本涨超过一个比例自动报警，这是兜底但是事后的。合入前把 Macrobenchmark 跑进 CI：固定几台真机（自建设备农场或 Firebase Test Lab，机型系统版本固定），每个 MR 或每晚跑十次冷启动，中位数和主干基线比，超阈值阻塞合入，MR 里贴前后数字，主干合入后更新基线，劣化能精确到哪个 MR。静态层面不用跑就能拦：自定义 Lint 或编译期扫 Manifest 合并结果里新增的 ContentProvider，新加一个走审批；启动任务必须注册进启动框架，直接往 <code>Application.onCreate</code> 写初始化的 Lint 报错；debug 包开 <code>StrictMode</code>，主线程 IO 和网络直接崩；APK 体积、dex 数、so 数在 CI 有阈值。另外 Baseline Profile 的生成也挂在 CI 定期跑，不然热点路径一变 profile 过期、AOT 覆盖率掉，启动慢回去而且看代码看不出来。
+</div>
+<div class="box trap">没全做过就别硬说全做过。可以说"我们做了线上报警和 CI 门禁，静态拦截是规划里下一步要补的"。</div>
+
+<!-- Q7 -->
+<h2 id="q7">Q7 Running 分支但没有显眼的大 slice——onCreate 里全是几毫秒的小块，类加载、verifyClass、inflate，没有一行业务代码能改。怎么优化、怎么验证？</h2>
+<div class="box point">没有业务代码可改时往运行时和加载层下手：Baseline Profile、Startup Profile、inflate 手段；验证要先确认 profile 真装上了。</div>
+<div class="box say">
+没有单点可砍，说明耗时在运行时层面。主手段是 Baseline Profile：那堆 <code>verifyClass</code>、类加载、方法第一次跑走解释器再 JIT 的小块，本质是启动路径没被 AOT。Baseline Profile 把启动期跑到的类和方法列成清单打进 APK，安装时 dex2oat 按清单预编译，verifyClass 也在安装期做掉；用 Macrobenchmark 的 <code>BaselineProfileRule</code> 跑一遍启动自动收集，Android 9 以上生效。配 Startup Profile 做 dex 布局：启动用到的类散在十几个 dex 里，每读一个一次缺页，R8 按它把启动类排到同一个 dex 前面，AGP 8.2 以上配置。inflate 那块：层级压扁、非首屏 <code>ViewStub</code>、列表 item 用 <code>AsyncLayoutInflater</code> 子线程预 inflate，再激进用 X2C 编译期把 XML 转成代码绕过反射；类加载可以在 onCreate 开后台线程提前 <code>Class.forName</code> 首页要用的类。<br>
+验证三步：先 <code>adb shell dumpsys package dexopt 包名</code> 确认状态是 <code>speed-profile</code> 而不是 verify / quicken，很多人加了没生效就卡在这；Macrobenchmark 用 <code>CompilationMode.None</code> 和 <code>CompilationMode.Partial</code> 各跑一组，差值就是 profile 的收益；trace 里优化前 onCreate 下面一片 verifyClass、JIT 线程一片 <code>JIT compiling</code>，优化后基本消失。
+</div>
+<div class="box follow"><b>空调项目的对应：</b>生产包是 quicken（有 vdex 无机器码），给平台的建议就是 speed-profile 预编译；开发机 data 安装那次 1.2s VerifyClass 是 adb install 遮蔽预装包造成的假象。</div>
+
+<!-- Q8 -->
+<h2 id="q8">Q8 实验室冷启动中位数 1.2s 压到 800ms，线上 P50 降了、P90 几乎没动。怎么解释，怎么查？<span class="tag">车机/Tier1 岗问到概率较低，按"能说两分钟"准备</span></h2>
+<div class="box point">实验室数据和线上分布是两回事；P50 是典型设备典型状态，P90 是尾部。</div>
+<div class="box say">
+P50 代表典型设备典型状态，正好是实验室那台机的情况，优化的是 CPU 执行路径，在 P50 上兑现了。P90 是尾部，尾部慢的原因往往和 CPU 执行无关：低端机 IO 慢、page cache 冷，trace 里是 Uninterruptible 不是 Running，Baseline Profile 帮不上；Android 9 以下没有 profile 生效；安装或升级后头几次启动 dex2oat 还没按 profile 跑完；启动时后台正忙，主线程大段 Runnable；启动来源不同，通知、深链拉起的路径和桌面冷启不是一条。查法是切分：线上按设备档位、系统版本、启动来源、是否首次启动、可用内存切开，看 P90 集中在哪群人，再看那群人的四段埋点哪段撑大，然后实验室换对应档位的低端机、加后台负载或清 page cache 复现，这时看 Uninterruptible 和 Runnable。
+</div>
+
+<!-- Q9 -->
+<h2 id="q9">Q9 Sleeping 分支：Activity.onCreate 里一段 binder transaction 180ms。怎么确定对端是哪个进程哪个线程、它在干什么？对端是 system_server 你能做什么？</h2>
+<div class="box point">Binder 在 Perfetto 里一步到位（flow 箭头）；对端 reply 下面还是四色树；"能做什么"分自己发的 / 框架发的 / 车机上找系统侧。</div>
+<div class="box say">
+点主线程那个 <code>binder transaction</code> slice，详情里有 flow 箭头，跟过去落在另一个进程的 <code>binder reply</code> 上，那条轨道名就是对端线程，比如 system_server 的某个 Binder 线程；参数里有目标进程、线程和事务 code。新版本对端轨道上有 AIDL 生成的 slice 直接写接口和方法名 ⚠️（Android 11/12 起，按实测），老版本拿 code 去 AIDL Stub 的 TRANSACTION 常量查。<br>
+它 180ms 在干什么，看对端 reply 期间的 thread_state 和子 slice，还是那棵树：Running 是服务端逻辑本身重；Sleeping 九成是 <code>Lock contention</code>，system_server 里 AMS、WindowManager、PackageManager 几把大锁，owner tid 指向谁谁在拖你，常见是同时有安装、dexopt；对端 reply 里又发了 binder 就继续跟 flow；还有一种：对端 reply 很短但开始时间比我的 transaction 晚了一百多毫秒，中间空白——不是对端慢，是它的 binder 线程池满了，我在排队。<br>
+能做什么分两类：自己代码触发的，比如启动期 <code>getInstalledPackages</code>、同步 <code>getRunningAppProcesses</code>、onCreate 里注册一堆 receiver，能缓存缓存、能延后延后、能挪子线程挪；框架自动发的，比如生命周期上报、addWindow、注册 VSync，改不了调用本身，就少给它添堵。车机上我们自己就是系统的一部分，拿 trace 里的 owner tid 和锁名直接找 system_server 或 CarService 的同学，这是证据不是甩锅。车机特有的坑：<code>Car.createCar</code> 同步等 CarService 就绪，主线程就是一段长 binder，用带回调的异步版本，UI 先出来再等 Car 服务。
+</div>
+<div class="box trap">"wait by process"这个词不存在；"追到 binder 驱动"是绕远路；"不要在主线程做 binder 请求"太泛（框架发的你管不了）；"binder 风暴只能靠系统解决"等于把球踢了——你面的就是车机岗。</div>
+
+<!-- Q10 -->
+<h2 id="q10">Q10 Runnable 分支：主线程 slice 都不长，但状态条到处是 Runnable 碎段，加起来 300ms。怎么确定 CPU 被谁抢？自己进程的线程和别的进程各怎么处理？怎么判断主线程被调到小核？</h2>
+<div class="box point">宏观框选聚合，不逐核看；分两类处理；小核看 cpu 编号 + cpu_capacity + 频率。</div>
+<div class="box say">
+不逐核看，框选那 300ms 把所有 CPU 轨道一起选中，底部聚合表按线程或按进程排，谁 CPU 时间排前面谁在抢；要细看就点一个 Runnable 碎段，同一时刻 CPU 轨道上跑的那个 slice 就是直接顶掉我的。<br>
+自己进程的线程抢的，典型是启动框架把十几个初始化任务丢进无上限线程池，或 OkHttp、图片库、埋点各开各的池，几十个线程和主线程平级抢。处理：启动期线程池限并发到核数减一或更少；非紧急任务 <code>THREAD_PRIORITY_BACKGROUND</code>，CFS 下 nice 大的时间片少，主线程自然优先；关键线程如 RenderThread 用 <code>setThreadPriority</code> 保级；再狠一点启动期收掉非必要线程首帧后再放。验证是同窗口再聚合，子线程占比降、主线程 Runnable 总时长降。<br>
+别的进程抢的，手机上常见刚开机、dexopt、其他 App 后台同步，车机上是 SystemUI、导航、语音这些常驻大户。应用层改不了对方，能做：重活往后挪避开峰值；确认自己进程启动时在 <code>top-app</code> cgroup 而不是 background（trace 里看进程 cgroup 或 <code>cat /proc/pid/cgroup</code>）；车机上拿 trace 推系统侧给关键 App 启动阶段做调度组保障或 CPU boost。<br>
+小核：主线程每段 Running 都标着跑在哪个 CPU，看 cpu 字段；大小核编号查 <code>/sys/devices/system/cpu/cpuX/cpu_capacity</code>，数值小的是小核；大段 Running 都落在小核而且 CPU 频率轨道显示没拉满，就是被调到小核。常见原因是还在 background 组，或者 Running 段太碎被调度器当成轻负载；处理是确认 cgroup，以及让启动期主线程有连续的 Running 段。
+</div>
+
+<!-- Q11 -->
+<h2 id="q11">Q11 首页列表滑动偶尔一顿，线上掉帧率涨了。拿到滑动 trace，怎么判断是主线程、RenderThread 还是 SurfaceFlinger 的问题？三种各长什么样、往哪查？</h2>
+<div class="box point">先看 jank type 再看线程；"最长 slice"会骗人（doFrame 短但开始晚）；三种形态各自的 slice 名。</div>
+<div class="box say">
+先不看线程，先点 Actual Timeline 上那个 jank 帧看 jank type，Perfetto 已经替我归因了：<code>App Deadline Missed</code> 是应用没在截止前交 buffer，查主线程和 RenderThread；<code>SurfaceFlinger CPU/GPU Deadline Missed</code>、<code>SurfaceFlinger Scheduling</code> 是合成慢，应用两边都在时限内；<code>Buffer Stuffing</code> 是前几帧欠的债，这一帧不慢但显示晚；<code>Prediction Error</code>、<code>Unknown Jank</code> 一般是系统时序抖。<br>
+主线程的问题：<code>Choreographer#doFrame</code> 超过一个 VSync 周期，点开看 input、animation、traversal 下的 measure / layout / draw，列表滑动常见 <code>RV OnBindView</code> 里做格式化或同步取图、<code>RV CreateView</code> 在 inflate 新 item 类型；再往下回到四色树。还有一种容易漏：doFrame 本身短但开始晚，前面一个 Handler 消息或广播回调把 VSync 回调挤后了，要看 Expected 和 Actual 的起点差，不是看 doFrame 长度。<br>
+RenderThread 的问题：doFrame 正常结束，<code>DrawFrame</code> 拖长。<code>syncFrameState</code> 长是在上传纹理，典型是大 Bitmap 第一次显示传 GPU、图片没按 View 尺寸解码；<code>flush drawing commands</code> 或 <code>eglSwapBuffers</code> 长是 GPU 真画得慢，过度绘制、大面积 alpha、saveLayer 离屏；<code>dequeueBuffer</code> 在 Sleeping 是三块 buffer 都没被 SurfaceFlinger 还回来，表面在 RenderThread，根因在下游。<br>
+SurfaceFlinger 的问题：应用两边都在时限内，SF 的 <code>onMessageRefresh</code> / <code>composite</code> 超了。两类原因：图层太多或有圆角、旋转、半透明这类 HWC 搞不定的属性退到 GPU 合成，SF 的 RenderEngine 线程忙起来；或整机 CPU 被抢，SF 自己也 Runnable。应用侧能做的是减图层、别给整窗口加圆角或 alpha；超出就拿 trace 找系统侧，车机上 SF 压力常来自多屏和导航常驻层。<br>
+验证：同场景再抓，比 Actual Timeline 红帧数和 jank type 分布，线上 FrameMetrics 掉帧率回落。
+</div>
+<div class="box follow"><b>demo trace 里的实物：</b>第一帧 jank 是 RenderThread 的 <code>shader_compile → cache miss → driver_compile_shader</code> 24ms，主线程 <code>postAndWait</code> 22ms 只是下一帧在等它——"先看 token 落在哪个线程最长"。</div>
+
+<h2>各题一句话记忆卡</h2>
+<table>
+<tr><th style="width:8%">题</th><th>一句话</th></tr>
+<tr><td>Q1</td><td>TTFD 不是 TTID；起点系统记、终点自己报 reportFullyDrawn；线上冷启 elapsedRealtime − getStartElapsedRealtime，四段埋点</td></tr>
+<tr><td>Q2</td><td>线上四段先指哪段长，线下 Macrobenchmark 复现，再对那段抓 trace；选 trace 因为要看跨线程和系统侧、方法采样失真</td></tr>
+<tr><td>Q3</td><td>三组轨道、四种颜色、只往占比大的一支钻；Running 读名字、Sleeping 看等谁、Runnable 看谁抢、Uninterruptible 看 IO</td></tr>
+<tr><td>Q4</td><td>延迟 / 异步（先确认能异步）/ DAG + 兜底；证明 = 启动数字 + jank 率、CPU 总量、功能报错率三个持平</td></tr>
+<tr><td>Q5</td><td>Lottie 读 assets 和主线程 inflate 抢 AssetManager 的 synchronized(this)；owner tid 指过去；挪首帧后 + 缓存</td></tr>
+<tr><td>Q6</td><td>线上 P90 报警 → CI Macrobenchmark 门禁比基线 → Lint 拦 ContentProvider / StrictMode / 包体积阈值 → Baseline Profile 定期重生成</td></tr>
+<tr><td>Q7</td><td>Baseline Profile + Startup Profile + inflate 手段；先 dumpsys package dexopt 确认 speed-profile，再 CompilationMode None vs Partial</td></tr>
+<tr><td>Q8</td><td>P50 是实验室那台机，P90 是尾部（低端机 IO、老版本、首启未编译、后台抢核、启动来源）；按维度切分再复现</td></tr>
+<tr><td>Q9</td><td>跟 flow 到 binder reply 看对端；对端 Running / Lock contention owner / reply 开始晚是排队；自己发的延后缓存、框架发的少添堵、车机找系统侧</td></tr>
+<tr><td>Q10</td><td>框选 CPU 聚合不逐核；自己线程限并发降优先级、别的进程避峰确认 top-app；小核看 cpu 编号 + cpu_capacity + 频率</td></tr>
+<tr><td>Q11</td><td>先 jank type；主线程看 doFrame 长还是开始晚；RenderThread 看 syncFrameState / swapBuffers / dequeueBuffer；SF 看 GPU 合成或被抢</td></tr>
+</table>
+
+<h2 id="fix">附：自检修正记录（语音里说错或说模糊、已在正文改正）</h2>
+<table>
+<tr><th style="width:8%">题</th><th>语音原话</th><th>修正</th></tr>
+<tr><td>Q3</td><td>"灰色 Sleeping、蓝色 Runnable"</td><td>Perfetto 实际配色：Running 深绿、Runnable 浅绿、Sleeping 白/空白、Uninterruptible 橙。本次 demo 截图可对照</td></tr>
+<tr><td>Q3</td><td>"trace 里能看到一串 installProvider"</td><td>slice 具体名未核实，改为 <code>installContentProviders</code> ⚠️ 按实测；结论（provider 自动初始化）不变</td></tr>
+<tr><td>Q7</td><td>"官方数据冷启动快 20% 到 30%"</td><td>Google 文档说法是"约 30%"量级，保留为量级表述，不当精确数字说</td></tr>
+<tr><td>Q9</td><td>"Android 12 以上对端轨道有 AIDL 方法名"</td><td>AIDL 自动 trace 起始版本按记忆是 Android 11/12，标 ⚠️，口述说"新版本"</td></tr>
+<tr><td>Q10</td><td>"CPU 0 到 3 小核、4 到 6 中核、7 大核"</td><td>这是常见 8 核布局，不是定律；以 <code>cpu_capacity</code> 为准，口述加"具体查 cpu_capacity"</td></tr>
+<tr><td>Q11</td><td>"SurfaceFlinger CPU Deadline Missed 或 Scheduling"</td><td>补全为 CPU / GPU Deadline Missed、Scheduling 三种；另补 Dropped Frame（蓝）这一类</td></tr>
+<tr><td>通用</td><td>多处"有可能是 A、有可能是 B"</td><td>全部改为"读 slice 名 / 看 owner tid / 跟 flow"的动作描述；可能性清单只在追问点里出现</td></tr>
+<tr><td>通用</td><td>Q1 语音里一度把 reportFullyDrawn 听成 report for drawing</td><td>方法名 <code>Activity.reportFullyDrawn()</code>，API 19，无参数，无返回值</td></tr>
+</table>
+<p class="small">未在本文件里展开、明天可能接着问的方向：第 12 问起进内存（抖动 / 大对象 / 泄漏的监控-定位-优化-量化四步，已在今天上午语音里过了两遍，口述在《perfetto-看图指南》里）。</p>
+
+</body>
+</html>

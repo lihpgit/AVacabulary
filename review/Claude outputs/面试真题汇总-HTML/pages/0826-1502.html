@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-08-26 15:02 场 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='0812.html'>← 0812</a><a href='0826-1648.html'>0826-1648 →</a><span class='note'>面试复盘-20260826-1502-12问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-08-26（15:02 场）面试 · 12 问与重答口述稿（HR 面）</h1>
+<blockquote>
+<p>来源：录音机-20260826-1502.m4a，总长 26:10，录音完整（从接通到道别）。转写：transcript_20260826_1502.txt/.srt/.json（SenseVoice 离线，无说话人分离）。<br />
+一位面试官，HR。岗位「客户端架构师」，base 成都，公司是 toB 定制化终端厂商（客群是政府、公安、军队、港务、能源、公共交通、医疗、卫星等，国内海外都有，无 toC 产品；软件业务部研发 60 多人，岗位在其中，为多个项目服务）。流程：技术一面（已过）→ 本场 HR 面 → 两轮复盘后用人主管决定是否三面。HR 开头明说本场只了解三件事：基本信息、履历变化、对岗位的想法与预期，<strong>不谈薪</strong>。<br />
+同一天 16:48 还有另一家公司的技术面（见 面试复盘-20260826-1648-N问口述.md），两场无关。<br />
+这场<strong>没有技术题</strong>。时长标注是口述建议时长；❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>HR 面没有被动句之外的问题，但被动句贯穿全场。HR 问了三轮「为什么」——为什么换城市、为什么从百度到信贷、为什么离开信贷——你给的三个答案分别是「一面面试官有顾虑所以我解释一下」「我的 +1 +2 和下属全部被撤掉」「今年政策以后行业停摆、项目砍了」。HR 自己做的总结是：<strong>「所以您相当于是被动离职了」</strong>（13:21）、<strong>「所以您是考虑换一个赛道」</strong>（09:53）、<strong>「又是金融赛道，但您想转赛道」</strong>（14:52）——三句都是她替你归纳的，而且三句都对。她还在结尾处花了 4 分钟纠正你对公司背景的误解，并在薪资预期上两次提示「成都跟北京没法比」「跟红利行业没法比」「岗位有预算，你可以再考虑考虑」。</p>
+<p><strong>这场的核心问题按严重度排：</strong></p>
+<p><strong>1. 自我介绍 6 分 15 秒，是 12 场里最长的一次。</strong> HR 说了「从哪方面着手都可以」，你从信贷讲到百度三层架构、路测分工、再讲到两家公司的组织形态，HR 在 07:35 用「您 15 年毕业嘛，工作 11 年了，经历蛮丰富」把你截住。HR 面的自我介绍是 60 秒的事：谁、做什么、为什么来这里。</p>
+<p><strong>2. 「为什么来成都」这题答成了「为什么离开信贷」（08:17–11:24，3 分钟）。</strong> HR 的问题是「岗位在成都，你怎么考虑」，你讲了政策停摆、技术栈扩展失败、北京也有 offer 但不想去、同乡去成渝的多、上海杭州车厂多——最后变成「成都、重庆、上海、杭州都可以」。对 HR 这等于「成都不是目标，只是备选之一」。11-03 面武汉时「哪里都在面」是同一个毛病。</p>
+<p><strong>3. 公司背景答错被纠正（17:01）。</strong> 你说「华为和成都政府合资的平台」，HR 用 4 分钟讲了前身、股东变化、客群、业务特点。HR 面前花 10 分钟查公开信息是最低成本的准备，这一题丢的是「你有没有认真对待这个机会」的分。</p>
+<p><strong>4. 薪资预期没有留口（21:45）。</strong> HR 开头已说「今天不谈薪」，你还是报了上家数字和期望涨幅。HR 的回应是两次「没法比」加一次「可以再考虑考虑」——这是在明确告诉你超预算了。HR 面说薪资的正确方式是口径不是数字。</p>
+<p><strong>做对的事（别丢）：</strong> 「我这个岗位也是 toB 的」（21:42）对齐一句很好；反问「架构师对应一个项目还是为多个项目服务」（25:17）问到了岗位实质，HR 认真答了；对 HR 介绍业务时的回应「这些属于敏感行业」「看甲方标准定验收」说明听懂了。</p>
+<p><strong>表达统计</strong>（全文 7264 字，含 HR 发言约 40%）：嗯 120 / 对 87 / 就是 76 / 呃 72 / 的话 47 / 然后 36 / 可能 31 / 相当于 22。「相当于」22 次集中在你的 6 分钟自我介绍里。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:25</td>
+<td>HR 说明本场目的：基本信息 / 履历变化 / 岗位想法与预期；不谈薪</td>
+<td>—</td>
+<td>「从哪方面着手都可以」</td>
+</tr>
+<tr>
+<td>01:17</td>
+<td>自我介绍</td>
+<td><strong>6'15"</strong></td>
+<td>「15 年毕业，工作 11 年了，经历蛮丰富」（打断）</td>
+</tr>
+<tr>
+<td>07:35</td>
+<td>哪里人？现在在老家？</td>
+<td>15"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>07:56</td>
+<td>上家工作地点？在北京定居了吗？成家了吗？</td>
+<td>20"</td>
+<td>转到岗位地点</td>
+</tr>
+<tr>
+<td>08:17</td>
+<td>岗位在成都，您怎么考虑？为什么换赛道、换城市？</td>
+<td><strong>3'</strong></td>
+<td>「所以您是考虑换一个赛道」</td>
+</tr>
+<tr>
+<td>11:24</td>
+<td>家属做什么？（随迁可行性）</td>
+<td>55"</td>
+<td>「家属的工作自由度要高很多」</td>
+</tr>
+<tr>
+<td>12:20</td>
+<td>百度为什么去了信贷公司？→ 组织调整？→ 被动离职？→ 有补偿吗？</td>
+<td>1'25"</td>
+<td>「所以您相当于是被动离职了」</td>
+</tr>
+<tr>
+<td>13:46</td>
+<td>前面工作地点也都在北京？</td>
+<td>30"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>14:19</td>
+<td>还在职吗？→ 空窗期</td>
+<td>15"</td>
+<td>「目前是空窗期」</td>
+</tr>
+<tr>
+<td>14:36</td>
+<td>北京有 offer，是什么类型的企业？</td>
+<td>1'10"</td>
+<td>「又是金融赛道，但您想转赛道」</td>
+</tr>
+<tr>
+<td>15:46</td>
+<td>家属会陪您来成都吗？</td>
+<td>1'15"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>17:01</td>
+<td>对我们公司有了解吗？</td>
+<td>25"（然后 HR 讲了 4'）</td>
+<td>纠正：前身、股东、客群、业务特点</td>
+</tr>
+<tr>
+<td>21:45</td>
+<td>来成都，薪资上怎么考虑？→ 公积金怎么交？</td>
+<td>40"</td>
+<td><strong>「成都跟北京没法比」「跟红利行业没法比」「可以再考虑考虑，岗位有预算」</strong></td>
+</tr>
+<tr>
+<td>23:06</td>
+<td>空窗期，谈妥随时可以入职？</td>
+<td>5"</td>
+<td>「其他我没什么特别要了解的」</td>
+</tr>
+<tr>
+<td>23:22</td>
+<td>反问：这是 HR 面吗？流程？架构师对应几个项目？</td>
+<td>2'40"</td>
+<td>「有第三轮会尽快通知，可能就这两天」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（01:17，当时 6'15"）</strong><br />
+当时：信贷开头（账号关联排查、应用行为检测工具、印尼 0→1、活体转化率）→ 百度车机地图（现代定制、路测验收、小度/账号系统）→ 三层架构 → 路测分工 → 信贷公司扁平化 vs 百度 7 人 + 1 PL 的组织形态 → 自己在百度负责技术风险、进度、问题分发、跨模块协调。6 分钟，HR 打断。HR 面不需要三层架构，需要「我是谁、我要什么」。<br />
+答（60 秒，HR 版）：</p>
+<blockquote>
+<p>我是李海鹏，Android 开发十一年，方向是车机系统应用和性能。最长的一段在百度做车机地图，给现代定制，带 3 个人交付了 35 个车型、156 个验收节点；更早在信恒创给通用做车机，自研了一套 car service。最近两年做海外信贷 App，补的是业务和合规这一面。我现在的目标很明确：回到车机或者系统类的 toB 项目上，做技术负责人这一层——既写核心模块，也管技术风险和跨团队协调，这两件事在百度那个项目上我都做过。贵司这个岗位是 toB 定制终端上的客户端架构，我觉得是对口的。</p>
+</blockquote>
+<p>（HR 面的自我介绍只做三件事：定位一句、两段经历各一句、为什么来一句。不讲架构，不讲转化率。）</p>
+<p class="q"><a id="q2"></a><strong>2. 哪里人？现在在老家？（07:35，当时 15"）</strong><br />
+当时：「山西的，这两天在老家」。够了。<br />
+答（10 秒）：</p>
+<blockquote>
+<p>山西运城人。离职后这段时间在老家，面试随时可以到现场 ❓。</p>
+</blockquote>
+<p class="q"><a id="q3"></a><strong>3. 家庭情况：定居 / 成家 / 家属工作 / 是否随迁（07:56、11:24、15:46 三处，合计约 2'30"）</strong><br />
+当时：三处分开被问，你如实答了婚姻、家属职业、家属工作形态、家属的态度和原籍。HR 问这些是在评估「换城市会不会反悔」，她要的只是一个结论，不是细节。本文按规则不复述这些内容。<br />
+答（20 秒，一句口径，三处都用它）：</p>
+<blockquote>
+<p>已婚，没有孩子，目前在北京没有定居，所以换城市没有房子和学校的牵绊。家里对去成都是支持的，会一起过去，这个我们已经商量定了，不是我单方面的想法。</p>
+</blockquote>
+<p>（家属职业、工作形态、原籍这些不需要主动讲；HR 追问再一句话带过。）</p>
+<p class="q"><a id="q4"></a><strong>4. 岗位在成都，您怎么考虑？为什么换赛道、换城市？（08:17，当时 3'）</strong><br />
+当时：从「一面面试官有顾虑」开始，讲信贷政策停摆、本想扩展合规方向的技术栈但撑不住职业方向、回技术侧做地图或音视频、北京有 offer 但是短周期红利、老家去成渝的人多、上海杭州车厂多更活跃。3 分钟，最后落点是「成渝或上海杭州」。HR 听到的是「成都是备选之一」。<br />
+答（45 秒，先城市再赛道，城市要有目标感）：</p>
+<blockquote>
+<p>先说城市。我选城市是跟着方向走的：我要做的是车机和系统类的项目，这类岗位集中在成都、上海、武汉、合肥这几个地方，北京反而少。成都是我的首选之一，一是产业在，二是从山西回家比北京方便、生活成本也低，家里支持一起过去，所以不是备选，是主动想来。<br />
+再说赛道。信贷受政策影响收缩是事实，但我离开它不是因为没得选——这两年我在信贷补的是业务和合规能力，补完之后更确定我的长板在系统层和性能，所以回到 toB 的系统类项目是我原本就要走的路，只是时间点被政策提前了。</p>
+</blockquote>
+<p>（「成都是首选之一、不是备选」必须说出来；「时间点被政策提前了」把被动变主动。）</p>
+<p class="q"><a id="q5"></a><strong>5. 百度为什么去了信贷公司？→ 被动离职？有补偿吗？（12:20，当时 1'25"）</strong><br />
+当时：「车机地图和手机地图合并，车机部门边缘化，我的 +1 +2 和下面所有人全部撤掉」→ HR：「组织结构调整」「所以您相当于是被动离职了」→ 你：「被动离职，对」→ 追问补偿，你答了。两处问题：一是「被动离职」这个词是 HR 说的、你接了，二是补偿细节不该展开。<br />
+答（35 秒）：</p>
+<blockquote>
+<p>那次是百度把车机地图并入手机地图，车机团队整体撤了，我们这一层是岗位没有了，和个人表现无关。我没有去争手机地图那边的位置，因为手机地图的核心是引擎算法，我的方向是车机系统集成，留下也是边缘。离职是协商的、手续干净 ❓，这个在背调里都能查到。去信贷是我在那个节点主动选的，想补业务和合规这一面。</p>
+</blockquote>
+<p>（补偿相关的追问一句「协商离职、手续正常」带过，不展开数字和形式。）</p>
+<p class="q"><a id="q6"></a><strong>6. 前面的工作地点也都在北京？（13:46，当时 30"）</strong><br />
+当时：「一直在北京，但出差一直在烟台，车机地图要去车厂，一次驻场一个月」。可以，顺带说明了能接受出差，是加分信息，保留。<br />
+答（15 秒）：</p>
+<blockquote>
+<p>公司一直在北京，但百度那四年经常驻场车厂，一次一个月左右，所以出差和异地协作对我不是问题。</p>
+</blockquote>
+<p class="q"><a id="q7"></a><strong>7. 还在职吗？空窗期（14:19，当时 15"）</strong><br />
+当时：「已离职，7 月中旬」→ HR：「目前是空窗期」→「对」。又是被 HR 定性。<br />
+答（25 秒）：</p>
+<blockquote>
+<p>7 月中旬离职的。这段时间我做了两件事：一是把系统层的知识重新系统地过了一遍——Binder、启动流程、渲染管线、ART 这些，信贷两年用得少；二是只投车机和系统方向的岗位，没有广撒网。所以空窗是刻意留出来的，不是找不到。</p>
+</blockquote>
+<p>（11-02、11-03 两场空窗题都答成「休息、复习」，这个版本从本文起定稿。）</p>
+<p class="q"><a id="q8"></a><strong>8. 北京有 offer，是什么类型的企业？（14:36，当时 1'10"）</strong><br />
+当时：讲了两个方向（海外金融、短剧出海），还分析了牌照风险和「短周期红利」。HR 的总结是「又是金融赛道，但您想转赛道」。信息给多了——HR 听到的是「他在北京有选择，成都是对比项」。<br />
+答（25 秒）：</p>
+<blockquote>
+<p>北京有两个 offer，一个是金融方向、一个是内容出海方向，我都没接，原因是和我要走的系统层方向不符，短期收入高但不积累。这也是我为什么坚持只看车机和 toB 系统类岗位的原因。</p>
+</blockquote>
+<p>（不说公司名、不分析对方行业，一句「方向不符」够了。）</p>
+<p class="q"><a id="q9"></a><strong>9. 对我们公司有了解吗？（17:01，当时 25"，之后 HR 讲了 4'）</strong><br />
+当时：「朋友做手机批发，制裁后拿的手机都是你们的；听说是华为和成都政府合资的平台」——股东结构说错，HR 用 4 分钟纠正（前身是华为与诺基亚合资，诺基亚退出后由华为和成都高投接手，还有其他股东；客群政府军警能源交通医疗卫星；稳定、无爆发增长、人员稳定；无 toC；举例执法记录仪、公安专网）。<br />
+答（40 秒，面前查三件事：股东 / 客群 / 产品线，说事实 + 一句匹配）：</p>
+<blockquote>
+<p>面试前查过。贵司前身是华为和诺基亚的合资公司，现在的主要股东是华为和成都高投；客户以政府、公安、军队、能源、交通这些行业为主，做的是专网通信和定制终端，国内海外都有，没有 toC 产品；大家能直接看到的产品比如执法记录仪。我理解这类业务的特点是客户定制化重、交付周期按项目走、对稳定性和安全性的要求高于迭代速度——这和我在车机做主机厂定制项目的节奏是一样的，35 个车型 156 个验收节点就是按甲方标准逐项交付出来的。</p>
+</blockquote>
+<p>（事实部分以 HR 当场说的为准 ✅；股东信息以后面试前再核一遍官网 ⚠️。）</p>
+<p class="q"><a id="q10"></a><strong>10. 来成都，薪资上怎么考虑？→ 公积金怎么交？（21:45，当时 40"）</strong><br />
+当时：报了上家数字和期望涨幅，补了公积金比例。HR 回「成都跟北京没法比」「跟红利行业没法比」「今天不谈薪，预期可以再考虑考虑，岗位有预算」。HR 已经说了不谈薪，这题不该给数字。<br />
+答（20 秒，只给口径）：</p>
+<blockquote>
+<p>薪资我会按成都的市场和这个岗位的预算来看，不会拿北京或者金融行业的标准对比。我更看重的是岗位本身和团队的稳定性，具体数字到谈薪环节再说。</p>
+</blockquote>
+<p>（公积金比例、上家数字都不在 HR 面说。如果 HR 坚持要一个范围，答「以岗位预算为准，可以在您方便的时候告诉我这个岗位的区间」。）</p>
+<p class="q"><a id="q11"></a><strong>11. 空窗期，谈妥随时可以入职？（23:06，当时 5"）</strong><br />
+当时：「对」。够了，可以加半句。<br />
+答（10 秒）：</p>
+<blockquote>
+<p>可以，一周内能到成都到岗 ❓。</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. 反问环节（23:22，当时 2'40"）</strong><br />
+当时：先问「这是 HR 面吗？跟我理解的 HR 面不一样」——HR 解释了三轮流程；再问「架构师是对应一个项目的高级工程师，还是为多个项目服务？」——HR 答「软件业务部研发 60 多人，往下细分很细，应该是几个项目，是否并行不一定，一个项目不可能做很多年」。第二问是好问题，第一问暴露了没弄清流程。<br />
+答（两个问题，40 秒）：</p>
+<blockquote>
+<p>这个岗位在软件业务部，架构师是服务多个项目的——那这些项目之间技术栈差别大不大？比如终端的 Android 版本、是否有定制 ROM、客户端和专网通信模块的边界在哪，这决定了架构师的工作是统一框架还是逐项目适配。<br />
+另外想了解一下团队现在最缺的是哪一块：是客户端框架本身，还是和硬件、系统层的对接？</p>
+</blockquote>
+<p>（面试流程这类问题 HR 面之前就该问清楚，不要拿来当反问。）</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>这场和 0808 主管面是 12 场里动机题最密集的两场。加上 11-02、11-03 两场的「空窗」「城市」题，被动叙事这一条从 8 月到 11 月没有改掉。<strong>以下几道题的口述版本以本文档和 0808 那份为准，11 月的面试直接复用：</strong></p>
+<ol>
+<li><strong>HR 版自我介绍 60 秒</strong>（Q1）——定位一句、两段经历各一句、为什么来一句。这场 6 分 15 秒是 12 场最长，11-03 那场录到的部分也是信贷开头。</li>
+<li><strong>为什么考虑 X 城市</strong>（Q4）——「城市跟着方向走 + 这里是首选之一 + 家里支持」。11-03 面武汉答的「哪里都在面」、本场答的「成渝或上海杭州都可以」，是同一个错误。</li>
+<li><strong>空窗期为什么</strong>（Q7）——「系统地补系统层 + 只投一个方向」。11-02、11-03 都答成「休息、复习」。</li>
+<li><strong>百度为什么离开</strong>（Q5）——「岗位没有了 + 我没去争 + 协商离职」，不接 HR 的「被动离职」这个词。</li>
+<li><strong>薪资只给口径</strong>（Q10）——HR 面不报数字。这场报了数字被两次「没法比」。</li>
+<li><strong>面前查公司 10 分钟</strong>（Q9）——股东、客群、产品线三件事。这场答错被纠正 4 分钟。</li>
+<li><strong>家庭情况一句口径</strong>（Q3）——结论不讲细节。</li>
+</ol>
+<p>和 11-03 的「五个不知道」（系统属性前缀、SystemUI/Launcher 时序、Compose 动机、分屏、火焰图/bootchart）无交集——这场没有技术题。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>公司名在转写里出现了，按你 11-04 确认的规则本文不写公司名，只写业务特征；Q9 口述里的事实以 HR 当场陈述为准 ✅。</li>
+<li>本场 HR 一人 ✅，开头自称「人力资源这个环节」。</li>
+<li>「技术一面已过」是 HR 原话「跟技术侧主管做了交流」加流程说明推断的 ✅。</li>
+<li>按规则，薪资数字、公积金比例、家属职业与原籍、离职补偿形式、北京 offer 的具体公司在本文全部不写；「当时：」里也只写到「如实答了」。Q8 里「金融方向、内容出海方向」是方向描述不是公司名，保留。</li>
+<li>Q3 把 07:56、11:24、15:46 三处合并为一题，因为 HR 三次问的是同一件事（随迁可行性）；问题数 12 按合并后计。</li>
+<li>Q5 口述里「协商离职、手续干净」标 ❓，以你的实际离职形式为准；背调能查到的是离职证明和社保记录，不含补偿细节。</li>
+<li>Q7 口述的「刻意留出来的空窗」版本与 11-03 那份 Q2 保持同一故事（10 月开始投、拿过 offer 没接、原因是偏项目管理）；8 月这场时点不同，不要把 10 月以后的事放进 8 月的口述里——如果拿这一版去 11 月用，加上「10 月开始投」那句。</li>
+<li>转写里「一信/仪系/仪杏」为上家公司名的发音错字，均为同一家 ✅。</li>
+<li>「烟台」为转写原文，驻场地点以你记忆为准 ⚠️（现代车厂相关的驻场地也可能是别处）。</li>
+<li>表达统计含 HR 发言（约 40%），你本人的密度比表中数字高；「对」87 次里相当部分是 HR 的「对对对」。</li>
+<li>时间线「当时答题时长」按转写时间戳估算，误差 ±10 秒。</li>
+<li>本文把「下一步」一节替换为「这场暴露的、至今还没补的」，按你 11-04 确认的方案执行。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

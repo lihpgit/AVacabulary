@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-08-04 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='0803.html'>← 0803</a><a href='0806.html'>0806 →</a><span class='note'>面试复盘-20260804-18问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-08-04 面试 · 18 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20260804-1005.m4a，总长 67:24，录音从「你在易信负责这三个项目」处开始，自我介绍已过、没录到；01:05:48 面试结束，之后约一分钟是你和旁边人的闲聊（「大概率说不准…报的跟宜信差不多…这家压薪」），不计入。转写：transcript_20260804_1005.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官，全程一个声线、自称「我这边只是先问一下」。对方业务：同为海外多国放贷（「咱们做了好几个国家」「一个人平均负责 3 到 4 个国家」「一个国家有好多个包」「人脸也自研了一把，也在用外边的」「风控是独立部门，合规决策权在研发这边」），流程「一般两面，两三面」。你 8 月记忆里「海外信贷 App 一面过、二面挂」大概率就是这家。<br />
+面试官像是研发负责人而不是纯技术面试官：67 分钟里技术硬题只有三道（启动流程、启动优化、场景题），其余全是合规、政策、业务流程。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去源码或官方文档核实（给了路径），❓ = 你自己的事实或数字，填不出来就别说，口述里用「大概 / 以文档为准」。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>面试官给了三句定性的话：<strong>「这个可能涉及咱们技术面比较少，涉及的是业务」</strong>（27:54，转化率归因题）、<strong>「不是，就说你个人」</strong>（54:09，突出点题你又讲成了流程）、<strong>「你刚才说的那个太激进了，直接把应用做简化…你把这个都重构了」</strong>（59:16，场景题）。结尾「没啥问题，沟通也比较充分」是客气话。你面完自己的判断是「大概率说不准」，并把原因归到薪资——我不同意，这场的核心问题按严重度排：</p>
+<p><strong>1. 场景题答成了方案题，被三次拉回「你要排查」（55:38–01:01:35，近 6 分钟，全场最长）。</strong> 题目是「Google 审核员反馈包打不开、没给机型信息，怎么办」。你的第一反应是「做业务简化、只留 Application + Activity + H5 的壳发上去看能不能过」，面试官连问三次「不是，你要排查」「怎么排查」「你这还要调 App 里边的」，你才补出 CDN 按地区下发、审核在美国、兼容性这三条——而这三条正是他事后告诉你的真实原因（CDN 地区下发、打包崩溃、兼容性、生产/测试环境打错）。也就是说知识你有，但第一反应是「绕过问题」而不是「定位问题」。这和 11-02 那场「AI 提效场景题答偏」是同一类毛病：<strong>听到场景先给方案，不先问信息、不先分层</strong>。</p>
+<p><strong>2. 技术含量被埋在合规叙事里（04:40–34:02，近 30 分钟）。</strong> 账号关联、风险检测、短信政策、埋点、转化率、OCR 上传、禁用权限——每一题你都在讲「流程是怎样的」，面试官两次把它定性为业务不是技术。这不是题目的问题，是讲法的问题：同一个账号关联案例，讲成「十几个节点一个一个捋」是运营；讲成「归因到设备指纹 + 网络环境两个变量，从流程上杜绝复发」是工程。每题留一个能被追问的技术钩子，其他的收掉。</p>
+<p><strong>3. 两道硬题都有结构性缺口。</strong> 启动流程（34:55）：只点了 AMS 和 Zygote，PMS 解析 Intent、WMS 的 starting window 一句没提，setContentView 处说成「创建 ViewRootImpl」（应为 DecorView，ViewRootImpl 在 onResume 后 addView 时才建）；启动优化（38:48）：7 分钟里 6 分钟在讲 RenderThread、dequeueBuffer、SurfaceFlinger 锁——那是卡顿不是启动，真正的启动阶段（进程创建 → ContentProvider → Application.onCreate → 首帧）、测量方法（am start -W、Perfetto 启动 trace）、Baseline Profile、延迟初始化 DAG，几乎没碰。面试官听完只说「行好的」，直接切 AI。</p>
+<p><strong>4. 三处「记不清」落在自己简历写的东西上。</strong> 「端侧 AI」被追问「不就是 ML Kit？」你答不出用的是哪个工具包（17:36「反正我记不清楚那个叫什么」，最后承认「就是个 demo」）；「构建 MCP」被追问「你构建过什么 MCP？」你改口「是使用蓝湖的 MCP」（49:24）——简历措辞和实际不符，这条 11-02 复盘里同样指出过；Advance 的图片尺寸、压缩阈值、一天几次都是「忘了」「大概 1024」「比如一兆」。<strong>自己简历上的每个词都要能讲 60 秒。</strong></p>
+<p><strong>5. 偏题两处。</strong> 「最近金融政策有什么变化」你答「16KB 页大小适配」——那是 Android 平台要求不是金融政策（32:17）；「你的突出点」你先讲了一分钟「运营比我更懂牌照」，被打断「就说你个人」。</p>
+<p><strong>做对的事（别丢）：</strong> 听不懂就确认（25:23「解决什么？完成完成」、56:13「审核人员指的是 Google 的审核？」）；账号关联题的框架「应用 + 账号两个根源 → 节点拆解」是对的，只是收尾没落到根因；转化率归因的漏斗拆法（进页 → 点权限 → 拍照 → 预览成功）讲清楚了；AI 使用讲的是真实工作流（skill 约束先分析再写、自检内存抖动、让它报不确定度），没有吹；被纠正后能接住（场景题后半段补出 CDN/美国 IP）；反问问的是「合规决策权在研发还是风控」，这是对口的问题，面试官答「当然在这边」后你还接了一句「我们当时就是产研风控平级、都不担责才踩雷」——这句是加分的。</p>
+<p><strong>表达统计</strong>（面试正文 15527 字，含面试官；面试官话少，约占五分之一）：<strong>嗯 234</strong>（每百字 1.51，本场最高）/ 呃 160 / 就是 115 / 然后 106 / 对 98 / 的话 96 / 可能 93 / 比如说 56 / 其实 48 / 相当于 13。「嗯」「呃」合计 394 次，平均每 40 个字一个——这场是思考停顿型卡顿，不是口头禅型。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:04</td>
+<td>三个项目是 3 个 App 还是 3 个国家？→ 负责几个？→ 印尼是 OJK 牌照？</td>
+<td>2'40"</td>
+<td>「行，明白」</td>
+</tr>
+<tr>
+<td>02:48</td>
+<td>单独负责还是多人协作？你在里面主要做什么？</td>
+<td>1'50"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>04:40</td>
+<td>多国账号关联问题怎么解决的？→ 这个流程是你自己做的？</td>
+<td>4'</td>
+<td>「你做了这个流程」</td>
+</tr>
+<tr>
+<td>08:47</td>
+<td>风险检查工具是什么？→ 是你搞的？→ 现在怎么用？→ 效果？→ 能检测出什么？（问了两遍）→ 必须人工点一遍 APK？</td>
+<td><strong>6'40"</strong></td>
+<td>连追 6 问</td>
+</tr>
+<tr>
+<td>15:48</td>
+<td>简历上的「端侧 AI」是什么？→ 这不就是 Google 的工具包？→ 和 ML Kit 有啥区别？</td>
+<td>3'15"</td>
+<td>「理解理解…就是个 demo」</td>
+</tr>
+<tr>
+<td>19:06</td>
+<td>你们的包获取短信吗？→ 怎么跟政策？→ 原来获取过短信？墨西哥呢？→ 风控要什么数据？</td>
+<td>4'</td>
+<td>—</td>
+</tr>
+<tr>
+<td>23:10</td>
+<td>行为数据埋点怎么做？→ 用什么埋点框架？</td>
+<td>1'40"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>25:18</td>
+<td>简历「转化率下降归因」解决了什么？</td>
+<td>2'40"</td>
+<td><strong>「涉及技术面比较少，涉及的是业务」</strong></td>
+</tr>
+<tr>
+<td>28:10</td>
+<td>OCR 用的是 Advance？上传限制？→ 图片大小？→ 怎么传？→ 压缩吗？→ 压到多大？</td>
+<td>2'30"</td>
+<td>「行」</td>
+</tr>
+<tr>
+<td>30:49</td>
+<td>金融政策禁用的权限列表知道吗？→ 最近有什么政策变化？</td>
+<td>3'</td>
+<td>「行」</td>
+</tr>
+<tr>
+<td>34:05</td>
+<td>原生还是跨平台？</td>
+<td>35"</td>
+<td>「行，明白」</td>
+</tr>
+<tr>
+<td>34:55</td>
+<td>App 启动经过哪些服务？</td>
+<td><strong>3'50"</strong></td>
+<td>直接下一题</td>
+</tr>
+<tr>
+<td>38:48</td>
+<td>App 启动优化怎么做？</td>
+<td><strong>7'20"</strong></td>
+<td>「行好的」</td>
+</tr>
+<tr>
+<td>46:16</td>
+<td>怎么使用 AI？→ AI 跑偏怎么处理？→ 简历写「构建 MCP」，你构建过什么？</td>
+<td>3'15"</td>
+<td>「啊，你这是使用」</td>
+</tr>
+<tr>
+<td>49:41</td>
+<td>反问（你插话问）：一人负责几个国家？活体/OCR 自研？合规决策权在谁？</td>
+<td>2'50"</td>
+<td>「当然在这边」</td>
+</tr>
+<tr>
+<td>52:40</td>
+<td>你在海外金融上有什么突出的点？→ 不是，就说你个人</td>
+<td>3'</td>
+<td><strong>「不是不是，就你个人就可以」</strong></td>
+</tr>
+<tr>
+<td>55:38</td>
+<td>场景题：Google 审核员反馈包打不开、无机型信息，怎么排查？→ 不是，你要排查 ×3 → 兼容性怎么排？→（你反问真实原因 → 一国多包一牌照？）</td>
+<td><strong>8'30"</strong></td>
+<td><strong>「太激进了，你把这个都重构了」</strong></td>
+</tr>
+<tr>
+<td>01:04:30</td>
+<td>期望薪资？→ 几面？</td>
+<td>1'15"</td>
+<td>「其他的你跟 HR 聊」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 三个项目是 3 个 App 还是 3 个国家？负责几个？印尼是 OJK 牌照？（00:04，当时 2'40"）</strong><br />
+当时：墨西哥无牌照小批量试水、多个马甲包；菲律宾牌照被冒用、被金融局警告，换名重构重发；印尼去年上线至今；「主要是印尼，另外菲律宾新牌照新账号的创建评估」；OJK「是的」。信息都对，但两分四十秒才说完一个「3 个国家 3 个 App」。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>三个国家、三个 App，一国一包。时间线上：菲律宾和墨西哥是我从 0 到 1 做的，印尼是 2025 年中接手的——接手时大概 230 万注册、4 万 DAU ❓，之后主要精力在印尼。墨西哥是没牌照的小规模试水，后来停了；菲律宾第一版上线后发现牌照被别人冒用过、有监管记录，下架风险高，拿到新牌照后换包名重构重发，就是 zada 这个项目；印尼是 OJK 持牌，一直在运营。</p>
+</blockquote>
+<p>（230 万 / 4 万是你以前给过的数 ❓，自我介绍不放数字是你 9 月的决定，但被直接问到项目规模时可以说。）</p>
+<p class="q"><a id="q2"></a><strong>2. 单独负责还是协作？你主要做什么？（02:48，当时 1'50"）</strong><br />
+当时：「两个人协作，一两个月出一个包」「菲律宾催收出问题丢了牌照，我被调到印尼，账号维护和 Google 政策我负责比较多」「同事没做过金融，被标恶意应用时我来沟通解决」。可以，但「我负责比较多点吧」太软。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>开发上是两人一组，一个包一到两个月，因为海外包随时可能下架、要能快速重出。我在组里的分工是两块：一是 Android 端的授信链路——OCR、活体、信息采集、提现这些核心节点，这几块页面是我用 Compose 新写的，老页面是 XML，两套并存；二是整个海外线的 Google Play 合规和账号这一摊是我牵头：账号关联、恶意应用标记、政策对照、发版前自检。后面这块是因为我刚来时这类问题已经持续一年多，leader 让我调研，我把流程定下来之后就一直由我负责。</p>
+</blockquote>
+<p class="q"><a id="q3"></a><strong>3. 多国账号关联问题怎么解决的？流程是你自己做的？（04:40，当时 4'）</strong><br />
+当时：「两个根源：应用和账号 → 应用侧产品照搬国内方案违规；账号侧多人用、投放第三方授权登录、共享网络/设备、脏 IP（VPN/VPS、欺诈 IP 库）→ 十几个节点一个一个捋」；「墨西哥欺诈度 23/100，测完当天被下架」。框架对，但四分钟没有一句落到「最后是什么原因、改了什么、之后没再发生」。<br />
+答（75 秒，这是你的主打案例，要讲成工程不是运营）：</p>
+<blockquote>
+<p>现象是多个国家的开发者账号陆续被判「关联」，一个账号出事连带封其他的，持续了一年多。我接手后先把它拆成两个变量：Google 判关联只看两件事——<strong>设备指纹</strong>和<strong>网络环境</strong>，其他都是这两个的下游。<br />
+然后沿着账号的生命周期列节点：注册、登录、绑定支付、上传 APK、投放授权，每个节点谁在操作、用什么设备、走什么网络。查出来的根因有两类：一是网络，运营和投放同事在共享的办公网甚至 VPN 节点上登录多个账号，而这些出口 IP 在欺诈评分库里本身就是脏的；二是设备，一台发版机的浏览器指纹登过几个国家的账号。墨西哥那个账号我们用评分平台测，欺诈分 23 分（0–100）❓，测完当天就被下架了，算是反向验证。<br />
+解法不是技术改造而是把变量隔离：每个国家一套独立的发版设备和独立的静态出口，账号只在这套环境上登录，投放走的第三方授权也绑到这个环境；再把这些写成发版前 checklist。之后一年多没再出现关联封号。这件事公司给了我个人奖。</p>
+</blockquote>
+<p>（「设备指纹 + 网络环境」是你记忆文档里核实过的归因 ✅；「23 分」❓；个人奖 ✅ 简历里有。）</p>
+<p class="q"><a id="q4"></a><strong>4. 风险检查工具是什么？你搞的？怎么用？效果？能检测什么？（08:47，当时 6'40"，六连追问）</strong><br />
+当时：先讲了一个你自己都说「没什么用」的代码重复度 AI 检测，再讲 root 手机 + LSPosed hook 高风险 API 打调用栈、对照数据同意节点出报表；「国内有原型用 Xposed 过时了，我用 LSPosed 重搭」；效果「印尼和菲律宾没出事」。六分四十秒，面试官问了两遍「能检测出什么」，说明第一遍没听懂。<br />
+诊断：你 9 月已经决定 <strong>Magisk/LSPosed 工具在面试里不讲</strong>（细节经不住追问，且和岗位相关性低）。但这场是对方主动问「风险检查工具是什么」，不能不答——答法是把重心放在「发版前合规自检流程」上，hook 工具一句带过，不展开实现。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>它是发版前的合规自检流程，解决的问题是：Google 金融政策要求敏感数据只能在用户同意数据声明之后、在真正使用的位置才能获取，但产品需求经常从国内搬过来，会在登录前就拿模糊定位、应用列表这类数据，审核机器一扫就标恶意应用。<br />
+流程分三步。第一步，把 Play Console 里我们声明的数据安全表和权限列表拉出来，作为「允许集」。第二步，在一台调试机上跑一遍完整的放贷流程，用一个 hook 工具把敏感 API 的每次调用和调用栈记下来，按时间戳对到业务节点上——同意前、登录后、授信中。第三步，出一张对照表：哪个节点调了哪个 API、是否在允许集里、是否在声明的位置。不合规的直接给到对应开发改调用时机。<br />
+它每次发版前都跑，一次大概半天 ❓。效果是接手之后印尼和菲律宾的包没再因为数据合规被打回。它检测的是「调用时机和位置」，不检测代码重复——代码重复那条我们也试过，混淆后没意义，放弃了。</p>
+</blockquote>
+<p>（hook 实现细节如果被追：「基于 root 机上的 hook 框架，拦几十个 API 的入口打栈」一句到此为止，不展开 Magisk/LSPosed 怎么搭 ✅ 这是你定的边界。）</p>
+<p class="q"><a id="q5"></a><strong>5. 简历上的「端侧 AI」是什么？和 ML Kit 的区别？（15:48，当时 3'15"）</strong><br />
+当时：「自学，基于 Google 图片分类的端侧模型看耗时和算子数；活体检测端侧引导（人脸不全、光照）基于开源模型调研」→ 被追「不就是 Google 的工具包？」→「MLK…UE…反正我记不清叫什么」→「就是个 demo」→「差别不大，Google 封装更完整」。自己简历上写的词，答不出用的是哪个 SDK。<br />
+答（50 秒，诚实但要把三层说清）：</p>
+<blockquote>
+<p>两件事，都是调研级不是上线项目，我说清楚边界。第一件是跑通 TFLite 的推理链路：拿 Google 的图片分类示例模型，在手机上测推理耗时、看模型的算子数和量化前后的差别，目的是搞清楚端侧模型在我们的低端机上大概什么成本。第二件是活体检测的端侧引导：我们活体是第三方 SDK 按次收费，很多失败是「人脸没在框里」「背光」这类前置问题，我用 ML Kit 的 Face Detection 做了个 demo，拿人脸框、欧拉角、眼睛开合度在拍之前做提示，想减少无效调用。<br />
+和 ML Kit 的关系：ML Kit 是 Google 封装好的任务级 SDK，模型和推理都在里面，调 API 就行；TFLite 是运行时，你自己带模型、自己做前后处理。我两个都碰了：引导用 ML Kit，耗时测试用 TFLite。没有上线，公司当时在收缩。</p>
+</blockquote>
+<p>（ML Kit Face Detection 能给人脸框、landmark、欧拉角、眼睛开合概率 ✅；TFLite 现已更名 LiteRT ✅ 可顺带提一句显示在更新。简历上「端侧 AI」四个字建议改成「TFLite/ML Kit 端侧推理调研」，别留给面试官猜。）</p>
+<p class="q"><a id="q6"></a><strong>6. 你们的包获取短信吗？怎么跟政策？获取过吗？风控要什么？（19:06 + 21:29，当时合计 4'）</strong><br />
+当时：「菲律宾获取短信；政策好像更新了不能拿了，我离职时正好有需求提到，具体不清楚」；「墨西哥没有，因为获取过被下架过」；「印尼拿应用列表；风控想要通讯录被拒了」；跟政策是「订阅 Google 的政策邮件，更新时做对比」。信息都对，就是碎。<br />
+答（70 秒；2026-11-19 按印尼项目代码校准，替换原答）：</p>
+<blockquote>
+<p>分国家说。墨西哥早期拿过短信，被下架过一次，之后不拿。菲律宾的包在拿短信，Google 对金融类拿短信一直在收紧，我离职前菲律宾正在评估去掉。印尼从一开始就不拿短信。<br />
+印尼风控实际拿的是四样：设备指纹，接的同盾；粗略定位；广告 ID；还有已安装应用的信息。应用这块我们没申请查询全部应用的权限，是本地放一份关注的包名清单，运行时按包名逐个查装没装。通讯录风控提过，我们拒了，紧急联系人是调系统的联系人选择器让用户自己选，不申请读通讯录权限。同盾 SDK 里读手机信息、应用列表、精确定位、传感器、WiFi 这几个模块我们也都裁掉了。<br />
+原则是风控提需求，研发做合规判断。应用清单这个做法我自己的看法是有政策风险，Google 看的是用途不是实现方式，如果重做我会把清单收敛到少量和风控强相关的应用，或者不采。<br />
+跟政策两条线：订阅 Play Console 的政策邮件，每次更新对照权限和数据声明；审核打回的理由逐条归档。</p>
+</blockquote>
+<p>（核实：✅ 代码确定——同盾裁掉五个模块（base/build.gradle 的 exclude）、联系人走 ActivityResultContracts.PickContact、源码 Manifest 无短信和通讯录权限、包名清单碰撞（PermissionAppInfoUtil + assets/permission.txt，依赖 base Manifest 的 queries 声明）。原答里「印尼走 QUERY_ALL_PACKAGES 声明」与代码不符，已删。墨西哥、菲律宾两句是你原话，这个仓库验证不了。⚠️「Google 看用途不看实现」是 11-19 语音里查政策后的结论，写入时没重新核原文。❓ 第三段「我的看法」讲不讲你定：对持牌机构是加分，但等于主动说前东家有风险做法；不想讲就停在「都裁掉了」。）</p>
+<p class="q"><a id="q7"></a><strong>7. 行为数据埋点怎么做？埋点框架？（23:10，当时 1'40"）</strong><br />
+当时：「每个需求对应埋点，风控根据 OCR/活体失败数据驱动优化」；「没有框架，直接 HTTP 一个节点一个请求上传」；「海外超时失败是个问题，但内部认为风险不大，没做持久化」。最后一句是诚实的短板。<br />
+答（60 秒；2026-11-19 按印尼项目代码校准，替换原答）：</p>
+<blockquote>
+<p>埋点是自研的，没用三方，数据直接进自己的库给风控和产品看漏斗。事件分七类：页面进入、离开、点击、输入、弹窗、滑动，还有一类记关键结果，比如 OCR 识别结果、活体结果、带失败原因。每条带设备、版本、网络、用户、页面、耗时这些公共字段。有一条硬规则，用户没同意隐私声明之前一条不发。授信这条链路的埋点后来是我重新梳理重构的。<br />
+短板也很明确：一个事件一个请求，不落盘、不批量、不重试，弱网和进程被杀会丢，而且丢多少自己不知道。只有活体结果这一类我后来单独做了本地持久化加重传。<br />
+如果重做是四层：统一采集入口；每条带唯一 ID 和会话内自增序号；先落本地数据库；按条数、时间、退后台、启动四个时机批量发，失败指数退避，服务端按 ID 去重。有了序号，丢失率就能量出来。</p>
+</blockquote>
+<p>（核实：✅ 代码确定——七类 event_code（page_view / click / page_leave / identify / popup / move / input）、隐私声明开关（PermissionStatementHelper）、一事件一 POST 且 onError 为空（EventTrackingUtil）、活体结果持久化重传（SaveLiveness，启动时在 WelcomeActivity 补传）；「授信埋点重构」对应 2025-09-22 的提交。原答里「技术埋点含崩溃」与代码不符：仓库里没有崩溃采集（无 UncaughtExceptionHandler、无 Crashlytics），已删。❓ 崩溃当时靠什么看：11-17 你说的是 Play Vitals，按那个讲。）</p>
+<p class="q"><a id="q8"></a><strong>8. 简历「转化率下降归因」解决了什么？（25:18，当时 2'40"）</strong><br />
+当时：授信六七个节点，OCR 流失最高；90% 掉到 86–87；抓 OCR 页各节点（进页 → 点权限 → 拍照 → 预览成功率）；节点都稳就归到用户意向、节假日。面试官：「涉及技术面比较少，涉及的是业务」。<br />
+答（60 秒，这题要换一个讲法——它是数据分析方法题，不是业务题）：</p>
+<blockquote>
+<p>这题的技术点是归因方法。现象：印尼 OCR 节点完成率从稳定的 90% 掉到 86、87，持续了两天。先排除版本：那两周没发版、崩溃率没变。然后把 OCR 这一步拆成四个子节点——进入 OCR 页、点击拍照授权、完成拍照、上传成功——按天看每个子节点的转化。结果掉的是「进页 → 点击」这一段，而「拍照 → 上传」是平的。这说明不是 SDK、不是网络、不是机型兼容，是用户进了页面不愿意继续。<br />
+再交叉外部变量：对了一下印尼日历，那两天是大节日。外推：节假日用户不仅不愿意上传证件，还款意愿也会掉。所以推动了两件事：还款日自动跳过节假日，节前发节日券。<br />
+方法上就是漏斗分段 + 控制变量 + 外部交叉，和排查性能问题是一个思路：先定位到哪一段，再找这一段的变量。</p>
+</blockquote>
+<p>（这是你记忆里核实过的案例 ✅；数字 90 → 86–87 是你当场说的，保留。）</p>
+<p>（2026-11-19 对照代码：四个子节点和埋点页面一一对应——KTP 页 DelegateBT0 → 拍照页 TakePictureCP → 预览页 PrePictureCP → OCR 结果事件，可以放心讲；原口述不改。）</p>
+<p class="q"><a id="q9"></a><strong>9. OCR 是 Advance？上传限制、图片大小、怎么传、压缩、压到多大？（28:10，当时 2'30"）</strong><br />
+当时：「一天 3 次或 6 次」「1024×1024 吧」「Base64」「一直没压，低端机超时才做质量压缩、去透明通道」「Advance 给个阈值比如一兆」。五个数字四个「忘了」。<br />
+答（60 秒；2026-11-19 按印尼项目代码校准，替换原答）：</p>
+<blockquote>
+<p>活体是 Advance 的 SDK。身份证这边是我们自己用 CameraX 拍，传到自己后端，由后端做识别 ❓。<br />
+具体参数：按 1080P 拍，缩到长边 1280，JPEG 质量从 100 往下降，压到 1 兆以内，转 Base64 放在 JSON 里走统一的加密通道。次数限制是后端下发的，每次拍之前先查剩余次数。<br />
+这里踩过坑：最早一版没压缩，原图直接传，低端机加弱网超时和内存问题都出来了，后面两三个月里我调了好几轮压缩参数才稳定。<br />
+现在看还有三个问题没解决：解码是整张读进内存再缩，没做采样；Base64 膨胀三分之一，加密通道又编了一次，实际流量是原图的 1.8 倍；图片在内存里同时有好几份。如果重做，解码前先采样，上传改成文件流直传二进制，或者后端发预签名地址直传对象存储。</p>
+</blockquote>
+<p>（核实：✅ 代码确定——ImageCapture 目标 1920×1080、scale 到长边 ≤1280、质量循环压到 ≤1,024,000 字节、Base64 放 imgBase64 字段、剩余次数接口 ocrGetLicense（TakePictureCP / BitmapUtil / YNCameraViewModel）。原答里「inSampleSize 采样」「按机型分档」代码里没有，已挪到「如果重做」；分片上传、HARDWARE bitmap 也不是当时做的（11-19 本人确认归为优化点），而且 HARDWARE 读不了像素、API 26 才有，不能用在上传链路。「最早没压缩」来自提交记录：05-16 做上传，06-03 设尺寸阈值，07-21 才有「ocr图片压缩」，08-06/07 连改三次参数，没逐个看 diff。Base64 膨胀 33% ✅，两次约 1.78 倍。❓ 后端的 OCR 是不是调 Advance，客户端看不到，不知道就说「后端对接识别服务」。）</p>
+<p class="q"><a id="q10"></a><strong>10. 金融政策禁用的权限列表？最近政策有什么变化？（30:49，当时 3'）</strong><br />
+当时：「没记住，对比的时候才看；通讯录、打电话、精确定位」；最近变化答了「16KB 页大小适配」——那是平台要求不是金融政策；菲律宾收紧「不清楚细节」。<br />
+答（60 秒，把两类政策分开）：</p>
+<blockquote>
+<p>先说我们自己的包：印尼包源码里最终只申请了七个权限——网络、网络状态、WiFi 状态、广告 ID、相机、粗略定位、通知。<br />
+个人贷款政策明文禁止的敏感权限，我记得的有：READ_EXTERNAL_STORAGE 和 READ_MEDIA_IMAGES/VIDEO，也就是相册；READ_CONTACTS；ACCESS_FINE_LOCATION；READ_PHONE_NUMBERS；通话记录和短信走的是另一条权限政策，金融类不在允许用途里，实际上也拿不到。还有一条是必须提交金融功能声明，附当地牌照——印尼是 OJK，菲律宾是 SEC 的 CA ⚠️。<br />
+最近的变化我分两类说，因为经常被混在一起。金融政策这条线，2025 年主要是各国持牌声明收紧、以及对「贷款广告和 App 内利率披露」的要求 ⚠️。另一条是平台政策，和金融无关但也会卡发版：2025 年 11 月起 target Android 15 以上的新包和更新必须支持 16KB 页大小，所有带 so 的 SDK 要重编——这条我们是在印尼先碰到的。两条线的来源不同，一个看 Play 政策中心的金融服务页，一个看 Android 开发者的目标 SDK 要求页。</p>
+</blockquote>
+<p>（禁用权限列表 ⚠️ 核 Google Play 政策中心「个人贷款」条目的 Prohibited permissions 段；16KB 自 2025-11-01 ✅；「利率披露」那条 ⚠️ 不确定就只说前半句。）</p>
+<p>（2026-11-19 对照代码：七个权限是 INTERNET / ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE / AD_ID / CAMERA / ACCESS_COARSE_LOCATION / POST_NOTIFICATIONS，来自 app 源码 Manifest；三方 SDK 合并进来的权限没看。）</p>
+<p class="q"><a id="q11"></a><strong>11. 原生还是跨平台？（34:05，当时 35"）</strong><br />
+当时：「原生；集成了 H5，重要节点原生」。够了，补一句理由。<br />
+答（25 秒）：</p>
+<blockquote>
+<p>正式包全原生，Kotlin + Compose。马甲包是 H5 加原生壳。原生的原因有两个：授信链路里相机、活体 SDK、设备信息采集都是原生 API，跨平台还是要写桥；二是审核机扫包时，原生包的行为更可解释。H5 只放活动页和协议页这类不涉及敏感数据的页面。</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. App 启动经过哪些服务？（34:55，当时 3'50"）</strong><br />
+当时：startActivity → AMS（权限、Intent 解析、pause 调用方）→ 进程不存在 socket 通知 Zygote fork → ActivityThread.main、Looper → ApplicationThread attach → bindApplication → Application.onCreate → 反射创建 Activity → attach → onCreate → setContentView「创建 ViewRootImpl」；总结「涉及 AMS 和 Zygote」。骨架是对的，三个缺口：没提 PMS（Intent 解析是它做的）、没提 WMS（starting window、Surface）、setContentView 处说错了对象。<br />
+答（90 秒，按服务数，而不是按步骤背）：</p>
+<blockquote>
+<p>点图标到首帧，经过四个系统服务加一个进程工厂。<br />
+第一是 <strong>ATMS</strong>，Android 10 以后 Activity 管理从 AMS 拆出来的：Launcher 的 startActivity 经 Instrumentation 走 Binder 到 ATMS，ActivityStarter 做权限检查、算启动模式和 Task。第二是 <strong>PMS</strong>，ATMS 调它 resolveIntent 把 Intent 解析成具体的 ActivityInfo。第三是 <strong>WMS</strong>，这时候目标进程还没有，WMS 先按主题给它加一个 starting window——就是闪屏，所以用户先看到的是 WMS 画的窗口不是应用画的。然后 ATMS pause Launcher，发现目标进程不存在，让 AMS 通过 ZygoteProcess 走 socket 让 <strong>Zygote</strong> fork 出新进程。<br />
+新进程里 ActivityThread.main 起主线程 Looper，attach 回 AMS，AMS 回调 bindApplication：这里先 attachBaseContext，再初始化所有 ContentProvider，再 Application.onCreate——所以 SDK 塞在 ContentProvider 里初始化会在 onCreate 之前跑。接着 ATMS 用 ClientTransaction 发 LaunchActivityItem，主线程反射 new Activity、attach 创建 PhoneWindow、onCreate 里 setContentView 建的是 DecorView，这时候还没有 ViewRootImpl。到 ResumeActivityItem，onResume 之后 WindowManager.addView 才创建 ViewRootImpl，通过 Session 向 WMS addWindow 拿到 Surface，performTraversals 出第一帧，第四个服务 <strong>SurfaceFlinger</strong> 合成上屏，WMS 收到首帧绘制完成才把 starting window 撕掉。<br />
+所以答案是 ATMS/AMS、PMS、WMS、SurfaceFlinger，加 Zygote。</p>
+</blockquote>
+<p>（ATMS 拆分自 Android 10 ✅ 你的记忆文档里纠正过社区的 11 说法；ContentProvider 在 Application.onCreate 之前 ✅ 在 handleBindApplication 的 installContentProviders；ViewRootImpl 在 addView 时创建 ✅。）</p>
+<p class="q"><a id="q13"></a><strong>13. App 启动优化怎么做？（38:48，当时 7'20"）</strong><br />
+当时：前六分钟讲主线程插桩 → 硬件加速 DisplayList → RenderThread → dequeueBuffer → fence → SurfaceFlinger → Binder 锁和 SF 共用——这是卡顿排查，不是启动；最后一分钟才说「多 SDK 初始化异步、状态机按优先级、没完成前界面占位」。面试官「行好的」直接切题。<br />
+诊断：这是本场最大的知识缺口。启动优化是一套独立的方法，分「怎么量 → 分哪几段 → 每段的手段」。<br />
+答（100 秒）：</p>
+<blockquote>
+<p>启动优化先说怎么量，不量就不知道改了有没有用。三个工具：<code>am start -W</code> 给 TotalTime，也就是从 ATMS 收到请求到首帧；Perfetto 抓启动 trace，看进程创建、bindApplication、Activity 创建、首帧每段多长；Macrobenchmark 的 StartupTimingMetric 在 CI 里跑多次取中位数，区分 timeToInitialDisplay 和 timeToFullDisplay——后者需要应用在数据真正可用时调 reportFullyDrawn。<br />
+然后按阶段分，每段的手段不一样。<strong>进程创建到 Application</strong>：fork 和类加载的时间我们控制不了多少，能做的是 Baseline Profile——把启动路径上的类和方法预编译，Android 9 以后通过 ProfileInstaller 装上去，冷启动一般能省 20% 到 30% ⚠️。<strong>Application 阶段</strong>：先把 ContentProvider 自动初始化的 SDK 收掉，用 App Startup 的 Initializer 或者干脆手动初始化，因为每个 Provider 都在 onCreate 之前串行跑；然后把 SDK 初始化拆成有依赖关系的任务图，必须在首帧前的放主线程，其他的丢到线程池，有依赖的用 CountDownLatch 或者协程 await 卡住依赖点——我们当时就是这么做的，只是手写状态机，没用现成的框架。<strong>Activity 阶段</strong>：主题里设 windowBackground 当闪屏，首屏布局压层级、能延迟的用 ViewStub 或者 Compose 的懒组合，首帧前不做同步 IO，SharedPreferences 换 MMKV。<strong>首帧到可用</strong>：首屏数据预取放到 Application 阶段并行发出去，首帧出来时数据大概率已经回来了。<br />
+排查思路上要分清：启动慢看的是主线程上的阻塞和串行 IO，卡顿才看 RenderThread 和 SurfaceFlinger——我刚才讲的那一套是卡顿的，不是启动的。</p>
+</blockquote>
+<p>（Baseline Profile 的收益数字 ⚠️ 官方给的是「up to 30%」量级，别说死；ProfileInstaller 的最低版本 ⚠️ 去 developer.android.com/topic/performance/baselineprofiles 核。最后一句自我纠偏是故意的——下次被问启动时先说这句，防止再滑到渲染管线。）</p>
+<p class="q"><a id="q14"></a><strong>14. 怎么使用 AI？跑偏怎么处理？简历写「构建 MCP」？（46:16，当时 3'15"）</strong><br />
+当时：Claude Code + skill 约束（先分析再写、自检内存泄漏抖动、测试点）；蓝湖 MCP 用过没做完整 UI 开发；「主要当学习工具」；跑偏「让它按百分比报不确定度再校准」；MCP「是使用，不是构建」。内容真实，就是「学习工具」四个字把自己说小了，以及简历措辞问题。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>日常用 Claude Code，公司报销的。用法上我把固定流程写成 skill 文件：接到需求先让它分析影响面、列出风险点，确认后再写；写完按 checklist 自检——生命周期、内存抖动、泄漏、线程切换；再生成测试要点给 QA 参考。UI 这块接过蓝湖的 MCP server，让它读设计稿生成 Compose 布局，可用但适配工作量还在，没有做成完整的 UI 流水线——我是 MCP 的使用方，没有自己写 server，简历这个词我会改。<br />
+跑偏主要是长会话的上下文问题，二十来轮之后它会忘前面的约束。我的做法是任务拆小、一个任务一个会话，关键决策写进文件而不是靠对话记住；还有一条是让它对版本相关的结论标不确定度，我只核不确定的那部分。它最大的价值在读陌生源码和框架的速度，排查问题时它能把节点列全，但哪个节点可疑还是靠经验判断。</p>
+</blockquote>
+<p>（和这家的对口场景：一人 3–4 个国家、一国多包，大量重复的合规适配和马甲包生成，正是 AI 流水线的用武之地——可以主动提一句。）</p>
+<p class="q"><a id="q15"></a><strong>15. 反问（49:41，当时 2'50"）</strong><br />
+当时：你插话问了三个问题：一人负责几个国家（3–4 个，一国多包）；活体/OCR 是否自研（人脸「自研了一把」也用外边）；合规决策权在谁（「当然在这边」）。你接了一句「我们当时就是产研风控平级、都不担责才踩雷」——这句好。后面 01:01:48 你又请教了场景题的真实原因和一国多包一牌照的问题。<br />
+答（下次反问这三条，30 秒）：</p>
+<blockquote>
+<p>一个人同时负责三四个国家，政策差异怎么管理——有没有统一的合规 checklist，还是靠每个人自己跟？<br />
+自研人脸和第三方并行用，是在做替换还是做兜底？端侧这块有没有打算做？<br />
+包打不开被打回那类问题，现在有没有发版前的审核环境复现流程？</p>
+</blockquote>
+<p>（第三条是把场景题反过来问——既显示你听懂了，也探一下对方流程的成熟度。）</p>
+<p class="q"><a id="q16"></a><strong>16. 你在海外金融上的突出点？不是，就说你个人（52:40，当时 3'）</strong><br />
+当时：先讲「业务薄、合规重」，再讲「牌照干净度、冒用、协调 Google 下架」，又绕到「做运营的比我更懂牌照」——被打断「就说你个人」；之后「账号关联持续一年我来后解决了」「整体流程和技术分析上擅长」。<br />
+答（45 秒，三点，每点一句证据）：</p>
+<blockquote>
+<p>三点。第一，合规问题的工程化：账号关联这个问题在公司存在一年多，我接手后归因到设备指纹和网络环境两个变量，建了隔离流程，之后没再发生，这是有结果的。第二，数据驱动的归因：OCR 转化率那次，按子节点拆漏斗定位到用户意向而不是技术问题，推动了还款日避节假日，这是能影响业务决策的。第三，系统层的深度：我是从车机和 framework 过来的，信贷项目里催收手机那套 Telecom 和 Telephony 的号码脱敏是我改源码编译刷机做的，这是纯做业务的 Android 开发一般不碰的。<br />
+一句话：合规我能做成流程，问题我能归到根因，底层我能下得去。</p>
+</blockquote>
+<p class="q"><a id="q17"></a><strong>17. 场景题：Google 审核员反馈包打不开、无机型信息，怎么排查？（55:38，当时 8'30" 含后续请教）</strong><br />
+当时：第一反应 AB 面初始化出错、兼容性 → 主方案「业务简化，只留 Application + Activity + H5 的壳发上去」→ 被三次纠正「不是，你要排查」→ 补出「站审核员角度看设备和网络；CDN 按地区下发，审核在美国，请求失败崩溃；猜审核设备做兼容；用通用 API」→ 面试官「太激进了，你把这个都重构了」「行，明白」。之后你请教真实原因，他说：CDN 地区下发、打包时的崩溃、兼容性、生产/测试环境打错。<br />
+诊断：知识你全有（三条真实原因你后半段都说到了），错在<strong>第一反应是绕过而不是定位</strong>。「换成壳包试试能不能过」在面试官听来是「他不知道怎么排查，所以赌一把」。排查题的通用骨架是：先拿信息 → 分层列假设 → 复现 → 修复 + 防复发。<br />
+答（120 秒）：</p>
+<blockquote>
+<p>先拿信息，不猜。三个来源：一是审核邮件本身，有没有截图、拒审理由的分类，Google 的「功能不可用」类拒审通常附一张截图或一句现象；二是 Play Console 的 pre-launch report，审核机型大多在那个池子里，崩溃和 ANR 会直接列出来，带设备和系统版本；三是我们自己的后台：审核时段内，有没有来自美国出口 IP 的请求打到服务端，首个接口是成功还是失败。这三步十分钟，基本能把问题分到一层。<br />
+然后按层列假设。<strong>网络层</strong>：CDN 或风控按地区分发，只放了印尼的出口，审核机在美国，首屏接口被拒或超时，而我们的启动流程把接口失败当致命错误，直接白屏或崩溃——这是海外包最常见的一类。<strong>应用层</strong>：首启初始化崩溃，比如某个 SDK 在没有网络或者没有特定权限时抛异常；马甲包的 AB 面开关在审核环境下走错分支；隐私弹窗或权限拒绝后流程卡死。<strong>包本身</strong>：打包时生产和测试环境配错、签名或 so 架构不匹配——这个可以直接从 Console 下载 Google 处理后的分发包装到真机验证。<strong>兼容层</strong>：审核机型和系统版本，比如 Android 15 的 16KB 页、或者 targetSdk 升级带来的行为变化。<br />
+复现：美国节点的代理 + 一台全新安装的中低端机 + 从 Console 下载的分发包，三个条件凑齐基本能复现。<br />
+修复之外要防复发：首启的网络请求失败不能致命，要有降级和重试；关键 SDK 初始化加 try/catch 和超时；启动埋点里首个 HTTP 请求的结果要上报，这样下次审核时段的失败我们自己先看到；发版前把「美国 IP 全新安装」加进自测项。<br />
+把应用简化成壳去试，是所有手段都用完之后的最后一招，而且它只能告诉你「能过」，告诉不了你「为什么之前不过」。</p>
+</blockquote>
+<p>（面试官说的四个真实原因全部被这个骨架覆盖 ✅；pre-launch report 的机型池 ⚠️ 不是所有审核机型都在里面，口述里说「大多」就够了。）</p>
+<p class="q"><a id="q18"></a><strong>18. 期望薪资？几面？（01:04:30，当时 1'15"）</strong><br />
+当时：报了具体数字，又补了一段「不知道加班和福利，可能有浮动，承认行情不好」；几面「两三面」。数字这里不写；补的那段把自己说弱了。<br />
+答（15 秒）：</p>
+<blockquote>
+<p>期望按上一份的水平加合理涨幅，具体数字我们到 HR 环节结合职级、社保公积金基数和加班情况一起谈，我这边是有弹性的。</p>
+</blockquote>
+<p>（不要在技术面上自己先讲「行情不好」，那是对方该说的话。）</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>对照 11-02 / 11-03 两场复盘定位的问题，这场（8 月初）已经有的、到 11 月还在的：</p>
+<table>
+<thead>
+<tr>
+<th>本场暴露的点</th>
+<th>11-02 / 11-03 是否还在</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场景题先给方案不先定位（Q17「做简化」被三次拉回）</td>
+<td>11-02 AI 提效场景题答偏；11-03 性能案例「偏系统」</td>
+<td><strong>反复项，三场。</strong> 排查类问题固定开场：「先拿信息，不猜」</td>
+</tr>
+<tr>
+<td>启动优化讲成渲染管线（Q13，6 分钟跑偏）</td>
+<td>11-03 性能案例从网络讲到系统</td>
+<td><strong>反复项</strong>：一被问性能就滑到 RenderThread/SurfaceFlinger。Q13 末句的自我纠偏要练成反射</td>
+</tr>
+<tr>
+<td>简历措辞与实际不符：「构建 MCP」实为使用；「端侧 AI」答不出 SDK 名</td>
+<td>11-02 指出同一条</td>
+<td><strong>反复项</strong>。简历改两处：「使用蓝湖 MCP server 生成 Compose 布局」「TFLite/ML Kit 端侧推理调研（未上线）」</td>
+</tr>
+<tr>
+<td>启动流程漏 PMS、WMS，setContentView 处对象说错（Q12）</td>
+<td>11-03 Launcher 启动题也是「骨架对、服务名虚」</td>
+<td><strong>反复项</strong>：按「服务数」而不是「步骤数」记</td>
+</tr>
+<tr>
+<td>合规案例讲成运营流程、没落根因（Q3、Q4、Q16）</td>
+<td>11-02/11-03 自我介绍信贷开头、被归「应用层」</td>
+<td>同源：信贷经历的讲法没有「工程化」。Q3 的「两个变量 + 隔离 + 一年未复发」是定稿版</td>
+</tr>
+<tr>
+<td>金融政策和平台政策混讲（Q10「16KB」）</td>
+<td>未再被问</td>
+<td>本场独有，Q10 已分开</td>
+</tr>
+<tr>
+<td>埋点无持久化（Q7）</td>
+<td>未再被问</td>
+<td>本场独有，Q7 已给补救方案，照实说</td>
+</tr>
+<tr>
+<td>期望薪资后自己补「行情不好」（Q18）</td>
+<td>11-03 直接报数，没补话 ✅</td>
+<td>已改掉</td>
+</tr>
+<tr>
+<td>11-03 的五个「不知道」（系统属性前缀、SystemUI/Launcher 时序、Compose 动机、分屏、火焰图/bootchart）</td>
+<td>—</td>
+<td>本场没被问到，不是这场的问题；但 Q13 启动优化缺口和它们同属「30 分钟能补的 framework 基础」</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本场独有、必须补的一张卡：启动优化方法卡</strong>——测量三件（am start -W / Perfetto 启动 trace / Macrobenchmark）、阶段四段（进程创建 / Application / Activity / 首帧到可用）、每段两个手段。两分钟能背完，Q13 就是卡面。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>问题数：转写里可切出 19 处提问，我把 01:05:37「几面」并入 Q18，01:01:39–01:04:14 你请教真实原因和牌照问题并入 Q17 的「当时」部分，最终 18 问。</li>
+<li>「当时答题时长」按转写时间戳估算，误差 ±15 秒；Q6 中间 00:20:12–00:21:26 有 74 秒空白（面试官翻资料或打字），计入了 Q6 时长。</li>
+<li>场次性质「一面」：面试官说「我这边只是先问一下」「一般两三面」，你面后闲聊说「他就一面」——判断为一面 ✅；「一面过、二面挂」是你 8 月记忆里对海外信贷机会的描述，对应到这家是推断 ⚠️，不影响口述内容。</li>
+<li>Q3 口述里「设备指纹 + 网络环境」的归因来自你记忆文档已核实的内容 ✅，不是你这场说的（这场你说的是「十几个节点一个一个捋」）；「欺诈分 23/100」是你当场说的 ❓ 平台名不明。</li>
+<li>Q4 我没有写 Magisk/LSPosed 的实现，按你 9 月的决定处理 ✅；但面试官追了六次「能检测什么」，说明「检测调用时机和位置」这一句必须第一时间说出来，我把它放到了口述第一段。</li>
+<li>Q5 「ML Kit Face Detection 给人脸框、欧拉角、眼睛开合度」✅；你当时实际用的是哪个 SDK 做的 demo ❓，口述按「引导用 ML Kit、耗时测试用 TFLite」写，如果实际不是，改成实际的。</li>
+<li>Q6 「个人贷款不在 SMS/Call Log 政策允许用途里」⚠️，「印尼应用列表可按风控用途声明」❓。</li>
+<li>Q9 Base64 膨胀约 33% ✅；「JPEG 没有 alpha 所以去透明通道这步对 JPEG 无意义」✅——你当时说的「去透明通道」如果指的是 Bitmap 配置 ARGB_8888 → RGB_565 减内存，那是另一回事，口述里没有混。</li>
+<li>Q10 禁用权限列表 ⚠️（我按记忆列的是 READ_EXTERNAL_STORAGE / READ_MEDIA_* / READ_CONTACTS / ACCESS_FINE_LOCATION / READ_PHONE_NUMBERS，核 Play 政策中心个人贷款条目）；16KB 自 2025-11-01 对 target Android 15+ 的新包和更新生效 ✅；「利率披露要求」⚠️ 不确定，口述里已标。</li>
+<li>Q12 ATMS 拆分自 Android 10 ✅（你的记忆文档纠正过社区的 Android 11 说法）；ContentProvider 初始化在 Application.onCreate 之前 ✅；starting window 由 WMS 加、首帧后移除 ✅；「SurfaceFlinger 算一个服务」是我为了凑「四个服务」的说法，严格说它是 native 守护进程不是 system_server 里的服务，面试里这么说没问题。</li>
+<li>Q13 Baseline Profile 收益「20%–30%」⚠️ 官方口径是 up to 30%；ProfileInstaller 最低支持版本 ⚠️；「Android 9 以后」是保守说法。</li>
+<li>Q17 「pre-launch report 覆盖大多审核机型」⚠️，我改成了「大多」而不是「全部」。</li>
+<li>Q18 按用户要求不写数字 ✅；你当场报的数和闲聊里的自评都没进文档。</li>
+<li>表达统计含面试官发言，未拆分；面试官话少，数字基本反映你自己。</li>
+<li>上一轮子代理给的问题清单我核对了一遍，它漏了 00:19:36「怎么跟政策」这个追问（并入 Q6）和 01:05:37「几面」（并入 Q18），其余一致。</li>
+</ul>
+<p><strong>2026-11-19 按印尼信贷项目代码（yxh-easycash-android）校准：</strong> 第 6、7、9 题的「答」和核实整段替换（原答分别与代码不符：QUERY_ALL_PACKAGES 声明、技术埋点含崩溃、inSampleSize 采样与机型分档）；第 2、10 题各加一句，第 8、10 题各加一条对照说明；其余 12 题与该项目代码无关，未动。「当时」一行全部保留。改前原文在同目录 面试复盘-20260804-18问口述.原版备份-20261119.md。</p><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

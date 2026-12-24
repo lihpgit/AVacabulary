@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-12-02 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1125.html'>← 1125</a><a href='1204.html'>1204 →</a><span class='note'>面试复盘-20261202-25问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-12-02 面试 · 25 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261202-1600.m4a，总长 52:19，开头没有等待，00:01 直接开始，52:10 正常结束。转写：transcript_20261202_1600.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+岗位：西安知象光电。<strong>方向更正（按你说的和面试官 48:30 的自述）</strong>：不是 Google Play 上那个手机端扫描 App，而是公司自己的<strong>扫描一体机</strong>——一台改过 AOSP 的 Android 设备，外加多个相机；岗位做上面的 APP 层：通过底层接口拿相机数据 → 交给算法层 → 拿回 3D 数据 → 3D 渲染显示 → 处理成 3D 模型 → 导出到 PC 或 3D 打印。这个应用不上市场，随硬件发。Play 上那个手机端 App 组里另有人做。一位面试官（技术），HR 未参加。<br />
+时长标注是口述建议时长；✅ = 我记忆确定，⚠️ = 要去源码/官方文档核实，❓ = 你自己的事实，填不出来就别说。<strong>这次会话我没有读源码也没有联网查，技术事实全部来自记忆。</strong></p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p><strong>基础题（Binder、事件分发、Handler、MVVM、卡顿分析）稳住了，两个项目案例都讲完整了；但这个岗位的核心 JNI/NDK 被连问 5 题，3 题错、1 题空、1 题答反后自己纠回来——而这 5 题的内容全在你 11-12 写的 JNIDEMO 里（静态/动态注册、结构体转对象、类型对应）。</strong> 面试官没有给评价，结尾只有「后续 HR 保持沟通」；结果我判断不了。能确定的是：他在 JNI 段两次替你把答案说了，还两次给你找台阶（「可能你们之前用的这种参数比较多」「因为太早了是吧」），这是「这块不行」的客气说法。</p>
+<p><strong>方向更正之后，回头看这三天的复习：</strong></p>
+<ul>
+<li>押中的：JNI/NDK（5 题）、实时流（场景题 3 问，就是「多相机数据边预览边保存」，这是他们每天在做的事）。</li>
+<li>没用上的：Google Play 合规、Firebase、蓝牙、Socket、渲染细节，一题没问。自我介绍里花在 Play 合规和转化率上的 20 秒对这个岗位没有信息量。</li>
+<li>没准备但被问到的：SystemUI、framework 源码接触面——这和「改过 AOSP 的一体机」直接相关。</li>
+</ul>
+<p><strong>先说变好的：</strong></p>
+<ul>
+<li><strong>SystemUI / persistent app / Launcher 的启动顺序今天答出来了（31:16）。</strong> 11-03 和 11-16 两场这组题都是空的。</li>
+<li><strong>「可能」每百字 0.29</strong>（11-25 是 0.51），降了。</li>
+<li><strong>网络案例 4 分半</strong>（11-25 是 6 分 05），短了一分半，结构也更清楚（应用层 → 抓包 → 对照组 → 串链路 → 定位到双 PDN）。但还是没压到 2 分钟。</li>
+<li><strong>Crashlytics + Analytics 关联定位</strong>那段是 11-30 / 12-01 刚准备的，今天用上了，讲得顺。</li>
+<li><strong>场景题先反问「保存是内存还是持久化」</strong>（43:41），对方明确回答了。先确认再答的习惯还在。</li>
+<li><strong>事件分发从 InputReader / InputDispatcher 讲起</strong>，3 分钟没被打断，对做定制设备的面试官是加分的。</li>
+<li>结尾主动追问「会不会涉及 native 开发」，对方答「native 侧开发还是比较多的」——这个信息对你选 offer 有用。</li>
+</ul>
+<p><strong>硬伤按严重度：</strong></p>
+<ol>
+<li><strong>「把一个 Java 对象传给 C++，属性怎么对上」——问了三遍没答出来（24:30–27:07，第 10 题）。</strong> 你先答局部引用 / 全局引用（答的是生命周期，不是怎么取字段），再答「传指针」，最后说「GetPrimitive……」。对方自己说了「JNI 层有它自己的匹配模式，是可以传类的」。正确答案就是 JNIDEMO 的「结构体转对象」那个示例：GetObjectClass → GetFieldID → GetIntField / GetObjectField。</li>
+<li><strong>对象在 JNI 里对应什么类型，答「jclass 吧，应该是 jclass」（27:47，第 11 题）——事实错。</strong> 是 jobject ✅；jclass 对应的是 Class 对象。前一问 int 的对应答了 jint，但接着说「JNI 里有有符号和无符号的区别」就停了，没说哪个是无符号。</li>
+<li><strong>动态注册和静态注册的加载时机说反了（22:31，第 9 题）。</strong> 你说「动态注册的方法相当于懒加载，调用的时候才加载」。懒查找的是静态注册 ✅。一分半之后（23:57）你自己说了「动态是加载 so 的时候就会提前报错」，方向纠回来了，但没有明说「我刚才说反了」，对方听到的是两句矛盾的话，最后是他替你总结的优点。</li>
+<li><strong>CMake「里面的内容我忘了，用到再查」（28:49，第 12 题）。</strong> 问题在于：CMake 是你自己在自我介绍里说出来的（02:40「通过 NDK CMake 去编译 so」）。自我介绍里的词被追问三句就空，比不提更伤。JNIDEMO 里就有一份 CMakeLists.txt。</li>
+<li><strong>多个第三方 so 依赖同一个公共 so、打包报重复（29:15，第 13 题）答「没接触过」，然后现场推了「把公共库提出来」。</strong> 推的方向不算错，但对方问的是「编译上怎么设置」，标准答案是一行 Gradle 配置（pickFirst）。</li>
+<li><strong>场景题第一版方案方向反了（43:58，第 22 题）。</strong> 「先持久化，再从文件读出来显示」——对一个每秒 20 多帧的实时预览，这等于把磁盘放在显示路径上。对方补了条件（2K、20 多帧、边预览边存）之后你改成「内存里开一个有上限的缓存池」，方向对了，但没有讲出「预览和保存是两条路径、策略不同」这句关键的话，也没有算数据量。</li>
+<li><strong>协程和线程的区别，问了两遍（18:55、20:44，第 8 题）。</strong> 第一遍你直接讲 Continuation 状态机讲了 1 分 40 秒，对方只好再问一次「整体的区别是什么」。原理是对的，顺序错了：先一句结论，再讲状态机。</li>
+<li><strong>ANR 时限答错（18:15，第 7 题）。</strong> Service 你说「前台 5 秒还是 10 秒，后台 20 多秒」，实际是前台 20 秒、后台 200 秒 ✅；广播你没给数字。另外「发 SIGQUIT 去杀进程」不对，SIGQUIT 是让进程 dump 堆栈，不是杀 ✅。</li>
+<li><strong>内存泄漏追问「底层原理」（16:33，第 6 题）</strong>，你答的是定义（长生命周期持有短生命周期），没说出 GC Root 可达性这个词。</li>
+<li><strong>反问时产品名没说对（49:42，第 25 题）。</strong> 你说在应用市场看到一个应用（转写是「IEPU」「RUPO……can」，听不清你具体说的什么 ❓），对方没听懂，问了两次「你指的是哪一个」，最后说「可能是其他家的，我们是 Revo Scan」。你 11-29 反编译的就是 RevoScan6。</li>
+<li><strong>结尾那句「我当时只做的是 JNI，因为没有机会接触 native 这块」（51:44）。</strong> 想做 native 的意愿表达了，这是好的；但紧跟在 JNI 五题之后说「只做的是 JNI」，等于把刚才没答好的那部分再确认了一遍。</li>
+</ol>
+<p><strong>表达统计</strong>（全程 00:01–52:10，全文约 14,350 字，含面试官）：这个 250 / 嗯 230 / 的话 128 / 呃 110 / 就是 91 / 对 89 / 然后 81 / 可能 41 / 其实 29 / 相当于 18 / 应该 15。每百字：「嗯」1.60（上一场 1.45，升）；「呃」0.77（1.08，降）；「可能」0.29（0.51，降）；「相当于」0.13（0.23，降）。分段看「嗯+呃」：Binder 最低（1.43），场景题 1.58、网络案例 1.65；最高是 Handler（3.19）、CMake（2.73）、自我介绍（2.63）。<strong>「应该」全场 15 次，8 次在 JNI 那 6 分钟里</strong>——「可能」降下去了，不确定的地方换成了「应该」。没有被打断过；被重问的有三处（协程 2 遍、Java 对象传 C++ 3 遍、EventBus 缺点 2 遍）。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>面试官反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00:01</td>
+<td>简单介绍一下</td>
+<td>3'06"</td>
+<td>「行」，直接要案例</td>
+</tr>
+<tr>
+<td>2</td>
+<td>03:13</td>
+<td>处理问题或用新技术上，有收获或印象深的，举一个具体案例</td>
+<td>4'30"</td>
+<td>追问两句（见下）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>08:11</td>
+<td>这个问题主要是排查难，解决其实比较简单？你的收获是什么，是不是只是把链路梳理了一遍</td>
+<td>20" + 40"</td>
+<td>「嗯，行」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>09:37</td>
+<td>再举一个性能优化的案例</td>
+<td>3'45"</td>
+<td>「省了一部分消耗」，换题</td>
+</tr>
+<tr>
+<td>5</td>
+<td>13:31</td>
+<td>界面出现卡顿，怎么分析</td>
+<td>2'00"</td>
+<td>「嗯嗯」</td>
+</tr>
+<tr>
+<td>6</td>
+<td>15:46</td>
+<td>内存泄漏的场景有哪些；底层是什么原理导致泄漏</td>
+<td>35" + 20"</td>
+<td>换题</td>
+</tr>
+<tr>
+<td>7</td>
+<td>17:06</td>
+<td>ANR 的产生机制；哪些场景有时间限制，各是多少</td>
+<td>47" + 23"</td>
+<td>「嗯」</td>
+</tr>
+<tr>
+<td>8</td>
+<td>18:39</td>
+<td>协程用过吗；协程和 Java 线程的区别、协程的优点（问了两遍）</td>
+<td>1'43" + 22"</td>
+<td>第一遍后重问「整体区别是什么」</td>
+</tr>
+<tr>
+<td>9</td>
+<td>21:25</td>
+<td>JNI 的两种注册方式；最大区别；动态注册的优点</td>
+<td>46" + 25" + 50"</td>
+<td>他自己总结了优点</td>
+</tr>
+<tr>
+<td>10</td>
+<td>24:30</td>
+<td>Java 的一个类对象（有很多属性）传到 C++，和 C++ 的类对接，怎么传（问了三遍）</td>
+<td>约 2'</td>
+<td>「JNI 层有它自己的匹配模式，是可以传类的」</td>
+</tr>
+<tr>
+<td>11</td>
+<td>27:09</td>
+<td>int 这些在 JNI 层怎么对应；对象对应 JNI 里什么类型</td>
+<td>20" + 5"</td>
+<td>「可能你们之前用的这种参数比较多，集合类的少一点是吧」</td>
+</tr>
+<tr>
+<td>12</td>
+<td>27:59</td>
+<td>CMake 了解吗；怎么把 .cpp 编成 .so，重要的几步</td>
+<td>20" + 35"</td>
+<td>「因为太早了是吧」</td>
+</tr>
+<tr>
+<td>13</td>
+<td>29:15</td>
+<td>多个第三方 so 又引用了同一个公共 so，Android Studio 报有多个相同的 so，编译上怎么设置</td>
+<td>30"</td>
+<td>「你的方案就是把它提出来作为公用库嘛」</td>
+</tr>
+<tr>
+<td>14</td>
+<td>30:18</td>
+<td>framework 源码接触过哪些</td>
+<td>15"</td>
+<td>接着问 SystemUI</td>
+</tr>
+<tr>
+<td>15</td>
+<td>30:41</td>
+<td>SystemUI 之前接触过没有</td>
+<td>1'00"</td>
+<td>「之前改动的比较少是吧」</td>
+</tr>
+<tr>
+<td>16</td>
+<td>31:45</td>
+<td>Android 有哪些跨进程通信方式</td>
+<td>15"</td>
+<td>接着问 Binder</td>
+</tr>
+<tr>
+<td>17</td>
+<td>32:10</td>
+<td>对 Binder 了解多少</td>
+<td>2'15"</td>
+<td>换题</td>
+</tr>
+<tr>
+<td>18</td>
+<td>34:37</td>
+<td>Handler 的运行机制；没人发消息时处于什么状态</td>
+<td>1'10" + 20"</td>
+<td>换题</td>
+</tr>
+<tr>
+<td>19</td>
+<td>36:22</td>
+<td>触摸事件分发机制；从上到下都没人消费，最后回到哪</td>
+<td>3'00" + 18"</td>
+<td>「走到 onTouchEvent 是吧」</td>
+</tr>
+<tr>
+<td>20</td>
+<td>40:06</td>
+<td>EventBus 用过没有；用多了有什么不好（问了两遍）</td>
+<td>25" + 20"</td>
+<td>换题</td>
+</tr>
+<tr>
+<td>21</td>
+<td>41:33</td>
+<td>MVVM 相对 MVP 的优点</td>
+<td>1'17"</td>
+<td>直接进场景题</td>
+</tr>
+<tr>
+<td>22</td>
+<td>43:02</td>
+<td>场景题：大量图像数据（byte 流，可转 Bitmap），要在界面显示，同时存成 PNG/JPEG，预览和保存要一致不能丢；追加条件：2K、每秒 20 多帧、不能有延时</td>
+<td>1'05" + 1'10"</td>
+<td>「这个可以保证，但如果要实时性……」</td>
+</tr>
+<tr>
+<td>23</td>
+<td>46:31</td>
+<td>预览准备用什么控件，频繁刷新图像哪个合适</td>
+<td>16"</td>
+<td>「嗯，预览没有问题」</td>
+</tr>
+<tr>
+<td>24</td>
+<td>47:20</td>
+<td>保存有没有什么策略，还是来一个存一个</td>
+<td>35"</td>
+<td>「你的意思是写缓存，然后再落盘、择机去做是吧」</td>
+</tr>
+<tr>
+<td>25</td>
+<td>48:21</td>
+<td>反问</td>
+<td>约 3'30"</td>
+<td>介绍了岗位；「native 侧开发还是比较多的」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 简单介绍一下（00:01，当时 3'06"）</strong><br />
+问题：(1) 顺序是你定的时间顺序，五段都讲了，这个不动。问题在比例：对这个岗位最有用的三样（JNI、GLSurfaceView、NDK 编译）加起来 1 分钟，信贷 + 脱敏 30 秒，蓝牙 40 秒，而蓝牙一题没被问。(2) <strong>你说出口的每个词都被当成了提问目录</strong>：JNI → 5 题；CMake → 2 题。这说明自我介绍起作用了，但 CMake 你接不住。规则：说出口的词，自己先问三句，答不上就删掉或者换成能接住的说法。(3) 方向更正后，脱敏那台定制手机的「AOSP 编译、刷机、预置特权应用」比 Play 合规更对口——他们做的就是改过 AOSP 的设备。(4) 结尾「最近的这个工作经历就这样」。<br />
+更好：顺序不变，砍 Play 合规和蓝牙细节，把脱敏手机里和 AOSP 相关的那句说实。<br />
+口述（<strong>100 秒</strong>）：</p>
+<blockquote>
+<p>上一家是做海外信贷应用的，我负责应用开发和发版，另外线上的崩溃和 ANR 是我在跟，用 Firebase 的 Crashlytics 加埋点定位到用户走到哪一步出的问题。后期做过一台电话短信脱敏的定制手机，基于 AOSP 改的，我负责预置的特权应用，系统的编译和刷机也是自己做。再往前在百度做车机地图，两年九个月。地图底层是引擎团队给的 so，我做的一块是 JNI 这一层的封装，把引擎接口桥接给 Java，回调注册和异常处理都在这层；另一块是底图，引擎在 native 用 OpenGL 画，上层用 GLSurfaceView 承载，什么时候刷新、什么时候暂停由上层按业务控制；还有就是地图和车机系统各模块的交互。再往前在信恒创做车控服务，负责车辆信号处理和按键输入事件的分发，蓝牙接触过一些。最早是做 VoIP，基于 linphone 这个开源协议栈改的，用 NDK 编成 so 集成进来，流程是 SIP 信令建立通话、RTP 传音频、RTCP 看网络质量切编解码。</p>
+</blockquote>
+<p>核实：❓「编译和刷机自己做」按实际。❓ CMake 这个词我从口述里拿掉了，换成「用 NDK 编成 so」；等第 12 题那五行你能闭卷说出来，再加回去。❓ 不想砍蓝牙就保留，但只留一句。</p>
+<p class="q"><a id="q2"></a><strong>2. 印象深的案例（03:13，当时 4'30"）</strong><br />
+问题：(1) 内容和 11-25 那场同一个案例，结构比上次好，但 4 分半还是长，而且结论（双 PDN、一条被释放系统没感知）在第 4 分钟才出来。(2) 对方听完的反应是「排查难，解决其实简单？」「收获是不是只是把链路梳理了一遍」——他没听出你做了什么判断，只听到一条长链路。(3) 中间那段 fwmark → 路由 → rmnet → modem → APN / PDN 讲了 40 秒，对应用层面试官是噪音。(4) 对这个岗位，地图缩放掉帧（GC）那个案例更贴近「实时数据 + 渲染」，可以作为备选。<br />
+更好：结论先说，链路只留三个节点。<br />
+口述（<strong>2 分钟</strong>）：</p>
+<blockquote>
+<p>讲一个跨模块的网络问题。现象是车在偏远地区，地图瓦片不更新。最后的原因是：车上有两条数据通道，一条是车厂跟运营商谈的专用通道给预装应用用，一条是普通通道；信号差的时候基站把普通通道释放了，但系统这边没感知，路由还指着那条死链路。排查分三步。第一步在应用层，用 OkHttp 的 EventListener 看请求卡在哪个阶段，先是读超时，后面连 connect 也超时，说明不是服务端慢，是包根本出不去。第二步是这个问题难的地方：系统的同事和 modem 的同事各自看都说正常。我用抓包统计了同一时间段所有应用的请求，发现预装应用是通的，只有普通应用超时——这个对照组把问题从「网络不好」变成了「有一条通道坏了」。第三步，拿着这个证据把应用、系统、modem 三边的日志按时间对齐，定位到普通那条 PDN 被释放后系统没有刷新。修复是系统侧加检测和重建；应用侧我们补了一个动作：连续失败时主动上报网络不可用，触发系统重新验证。</p>
+</blockquote>
+<p>核实：⚠️「主动上报」对应 ConnectivityManager.reportNetworkConnectivity，方法名你当场说的是这个方向，写进口述前在 developer.android.com 搜一下确认签名。❓ 抓包工具、「预装应用走专用通道」按实际。</p>
+<p class="q"><a id="q3"></a><strong>3. 排查难、解决是不是比较简单；你的收获是什么（08:11，当时 20" + 40"）</strong><br />
+问题：(1) 第一问你答的是「解决要系统侧修改」，等于同意了「解决简单、而且不是我解决的」。(2) 收获那句开头是「因为我是做应用侧的」，然后讲「超过知识边界要去查文档把流程串起来」——对方的问法里已经带着「只是梳理了一遍」的预设，你的回答正好落在这个预设里。<br />
+更好：承认修复不难，然后说清楚难点和你的判断是哪一步；收获讲方法，不讲「我学到了网络知识」。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>对，修复本身不复杂，难在定位：三个团队各自的日志都显示正常，问题卡在谁都不认领的缝里。我的作用是找到那个对照组——同一时刻预装应用能通、普通应用不通——有了这个证据，问题才从「偏远地区网络差」变成一个可以分给具体团队的缺陷。收获是一个方法：跨模块的问题先不争是谁的，先找一组「同条件下一个好一个坏」的对比，再把各层日志按时间对齐。后来排查车辆信号的问题我也是这么做的，给整条链路统一打请求 ID。</p>
+</blockquote>
+<p>核实：❓ 最后一句对应你说过的 car service 日志工具（按请求 ID 串链路），是你做过的再说。</p>
+<p class="q"><a id="q4"></a><strong>4. 性能优化案例（09:37，当时 3'45"）</strong><br />
+问题：(1) 内容是好的：低端机 OCR 拍照后 OOM / ANR，Vitals 发现、Crashlytics + Analytics 定位到节点、反推出 Base64 内存翻倍、改成落文件流式上传。(2) 3 分 45 秒，前 1 分半在讲「怎么发现和定位」，优化动作本身 1 分钟。对方问的是优化。(3) <strong>hardware bitmap：11-19 你定的口径是「不是当时做过的，归为优化点」</strong>。今天的说法是「这就有优化空间了……我可以用 hardware bitmap」，听起来介于做过和没做过之间。要么明说「这是我现在会加的」，要么不提。(4) 没有一个数字（崩溃率从多少到多少、图片多大）。<br />
+更好：一句现象、一句定位手段、三句原因和改法、一句结果。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>海外信贷应用，最低支持到 Android 7，低内存手机很多。上线后 Android Vitals 上崩溃和 ANR 明显偏高，集中在低版本、小内存的机型。我们接了 Crashlytics 和 Analytics，崩溃详情里能看到崩溃前的事件轨迹和当时的可用内存，定位到是身份证 OCR 拍照之后上传这一步。原因是当时上传用的是 Base64：原图读进内存是一份，转成 Base64 字符串又是一份，而且体积会膨胀三分之一，再拼进请求体又是一份，低端机直接 OOM。改法是拍完直接落文件，上传用文件流，图片数据不整块进内存。预览这边也跟着改了：不加载原图，按控件尺寸采样缩小以后再解码。改完以后这一类崩溃基本消失。【❓ 有数字就报一个】如果现在再做，预览图我会用 hardware bitmap，像素只放在显存里，Java 堆和 native 堆都不占。</p>
+</blockquote>
+<p>核实：✅ Base64 膨胀约 4/3。✅ Bitmap 像素从 Android 8 起在 native 堆。✅ hardware bitmap 是 API 26 引入，像素只在图形内存、不可直接读写像素。⚠️ Crashlytics 的事件轨迹（breadcrumb）需要同时接了 Analytics 才有，12-01 你在 firebasedemo 里已经亲眼看到，以你看到的为准。❓ 最后一句是「现在会做」，按 11-19 的口径写的。</p>
+<p class="q"><a id="q5"></a><strong>5. 界面卡顿怎么分析（13:31，当时 2'00"）</strong><br />
+问题：这题答得不错：Perfetto、预期与实际帧时间线、主线程 doFrame 的 measure / layout / draw、RenderThread 的 DrawFrame、dequeueBuffer、交换 buffer，再加地图缩放时大量对象触发 GC 的例子和线程状态。小问题：(1) 只讲了线下能复现的情况，开头说了「能复现是最好」但没讲不能复现怎么办。(2) 「Sleeping 就去找 GC 线程的锁」讲得含糊。<br />
+更好：按「先分是谁慢 → 再看为什么慢」讲，补一句线上。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>能复现的话我用 Perfetto 抓 trace。先看帧时间线，系统会标出每一帧的预期时间和实际时间，找到超时的那几帧。然后分是哪一段慢：一帧在应用侧分两段，主线程的 doFrame，里面是输入、动画、measure、layout、draw；然后是 RenderThread，把绘制指令同步过去，拿 buffer、发 GPU 指令、交换 buffer 给 SurfaceFlinger。定位到哪一段以后看线程状态：如果是 Running 但时间长，就是自己的代码慢，看具体方法；如果是 Runnable，是在等 CPU 调度，要看当时谁在抢；如果是 Sleeping，是在等锁或者等 IO，trace 里能看到是谁持有锁。我在地图上处理过一个：长时间导航以后缩放卡，原因是缩放时经纬度转屏幕坐标一次创建上千个临时对象，触发 GC，主线程分配内存时要等 GC。改法是对象复用。线上不能复现的，靠帧耗时的监控先圈定页面和机型，再回到线下复现。</p>
+</blockquote>
+<p>核实：⚠️ 帧时间线（Expected / Actual Timeline）是 Android 12 起才有，更早的版本看 Choreographer#doFrame 和 DrawFrame 的 slice 时长。✅ 线程状态三分法。❓ 地图案例按你的实际。</p>
+<p class="q"><a id="q6"></a><strong>6. 内存泄漏的场景；底层原理（15:46，当时 35" + 20"）</strong><br />
+问题：(1) 场景列了四个：静态变量持有 Activity、Handler 延迟消息、注册没反注册、文件没关。最后一个是资源（fd）泄漏，不是对象泄漏，放进来会被追问。(2) 追问「底层是什么原理」，你答的是定义。他想听的是 GC 为什么回收不了。(3) 对这个岗位，native 侧的泄漏更值得提一句。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>原理是 GC 用可达性分析判断对象能不能回收：从 GC Root 出发，能沿引用链走到的对象都不回收。GC Root 包括静态变量、活着的线程的栈、JNI 的全局引用这些。泄漏就是一个该死的对象，还被某个 GC Root 间接引用着。常见的几种都是这个模式：静态变量或单例持有 Activity；Handler 的延迟消息，引用链是主线程的 MessageQueue 持有 Message，Message 持有 Handler，Handler 是内部类持有 Activity；注册了监听没反注册，被注册方生命周期更长；还有线程或协程没取消。带 native 代码的话还有两种：JNI 里 NewGlobalRef 之后没有 Delete，Java 对象永远回收不了；以及 native 堆自己 malloc 没 free，这种 Java 的工具看不到，要看 native 内存。</p>
+</blockquote>
+<p>核实：✅ 可达性分析与 GC Root。✅ Handler 引用链。</p>
+<p class="q"><a id="q7"></a><strong>7. ANR 的产生机制；哪些有时间限制（17:06，当时 47" + 23"）</strong><br />
+问题：(1) 机制讲的是「AMS 发延时消息，完成了就移除，没移除就触发」，这个模型对 Service 和广播是对的，但你把 Activity 启动也放进去了；用户最常见的输入 ANR 不是这个机制，是 InputDispatcher 发现窗口迟迟不回应。(2) 时限：Service 前后台都说错，广播没说数字，只有输入 5 秒是对的。(3) 「发 SIGQUIT 去杀进程」不对。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>ANR 是系统发现应用在规定时间内没完成该做的事。有两种触发方式。一种是 Service、广播、ContentProvider：系统进程通知应用之前先发一个延时消息，应用处理完回来报告，系统把消息移除；到时间没移除就判定 ANR。时限是：Service 前台 20 秒、后台 200 秒；广播前台 10 秒、后台 60 秒；ContentProvider 发布 10 秒。另一种是输入事件：InputDispatcher 把事件发给窗口后等应用回执，5 秒内没回执，后面又有新事件要发，就报 ANR。触发以后系统给相关进程发 SIGQUIT，让它们把线程堆栈 dump 到 traces 文件，然后弹窗或者直接结束进程。</p>
+</blockquote>
+<p>核实：✅ 四组时限数字（AOSP 默认值，厂商可改）。✅ SIGQUIT 是 dump 堆栈。⚠️ Activity 生命周期本身没有单独的超时 ANR，这是我的记忆，把握较高但没查源码。</p>
+<p class="q"><a id="q8"></a><strong>8. 协程和线程的区别、协程的优点（18:39，当时 1'43" + 22"）</strong><br />
+问题：对方问「区别」，你答「原理」。状态机、COROUTINE_SUSPENDED、resumeWith 这些都是对的，但放错了位置，他只好再问一遍。第二遍你答到了「不阻塞、不占用线程、不创建线程」，方向对，但说得散。中间还有一句「它整体还是阻塞」，容易被听成说错。<br />
+更好：三句结论，原理放最后一句当证据。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>最大的区别是谁来调度。线程是操作系统调度的，一个线程有自己的栈，大约一兆，切换要进内核，阻塞的时候这个线程就干不了别的。协程是语言层面的，跑在线程上；它挂起的时候不阻塞线程，只是把当前执行到哪一步存成一个对象放在堆上，线程腾出来去跑别的协程，等结果回来再从那一步接着走。所以一个线程上可以跑成千上万个协程。带来的好处两个：一是异步代码可以按顺序写，不用嵌套回调；二是结构化并发，协程挂在作用域下面，页面关了作用域一取消，下面的协程全部取消，不容易泄漏。实现上，编译器把 suspend 函数编成一个状态机，每个挂起点是一个状态，挂起时返回一个特殊标记，恢复时调 resumeWith 回到对应的状态。</p>
+</blockquote>
+<p>核实：✅ 状态机 / COROUTINE_SUSPENDED / resumeWith。⚠️ 线程栈「大约一兆」是 ART 的默认量级，说「大约」即可。</p>
+<p class="q"><a id="q9"></a><strong>9. JNI 两种注册方式；最大区别；动态注册的优点（21:25，当时共约 2'）</strong><br />
+问题：(1) 静态按 Java_包名_类名_方法名、动态用 RegisterNatives，这两句对。(2) <strong>加载时机说反了</strong>（动态说成懒加载）。(3) 静态注册名字对不上，你说报「NoSuchMethod」，实际是 UnsatisfiedLinkError。(4) 动态的优点你后来说到了「加载 so 的时候就能提前报错」，这是对的而且是好点，但对方要的那句最简单的——「不用遵守那一长串命名规则」——你没说，是他说的。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>静态注册是按名字约定：native 函数名必须是 Java 下划线包名下划线类名下划线方法名，第一次调用这个 native 方法的时候，虚拟机按这个名字去 so 的符号表里找，找到就绑定。动态注册是在 JNI_OnLoad 里，自己准备一张表，每一项是 Java 方法名、方法签名、C 函数指针，调 RegisterNatives 一次性绑好。区别主要三点。第一，命名：静态的函数名又长又和包名类名绑死，Java 那边一改名 native 就得跟着改；动态的 C 函数随便起名。第二，时机：静态是第一次调用才查找，写错了要等调到那个方法才报 UnsatisfiedLinkError；动态是加载 so 时就绑定，签名写错当场就报，问题暴露得早。第三，动态注册不需要导出那些符号，可以把函数隐藏起来。我自己的习惯是接口少用静态，接口多、或者要做 SDK 的用动态。</p>
+</blockquote>
+<p>核实：✅ 两种方式与时机。⚠️ RegisterNatives 找不到对应 Java 方法时抛 NoSuchMethodError——你当场说的那个异常名其实属于动态注册这边；在 JNIDEMO 里把签名故意写错跑一次就能确认。</p>
+<p class="q"><a id="q10"></a><strong>10. Java 的类对象传到 C++，属性怎么对接（24:30，问了三遍，当时约 2'）</strong><br />
+问题：这是全场最伤的一题，也是他们日常写得最多的代码（相机参数、扫描配置、帧信息都是这样传）。你的三次回答：局部引用 / 全局引用（答的是对象能活多久）→「传指针」→「GetPrimitive……」。都没碰到「用字段 ID 取值」。对方已经把题拆到「类里有年龄、性别两个属性」这么细了。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>native 方法的参数直接声明成这个类，JNI 层收到的是一个 jobject。取属性分三步：先用 GetObjectClass 拿到它的 jclass；再用 GetFieldID，传字段名和类型签名，比如年龄是 int，签名就是大写的 I，姓名是 String，签名是 L java/lang/String 分号，拿到字段 ID；最后按类型取值，int 用 GetIntField，String 用 GetObjectField 拿到 jstring，再用 GetStringUTFChars 转成 C 字符串，用完要 Release。取出来填进 C++ 的结构体就对接上了。反方向，C++ 的结构体传回 Java：FindClass 找到类，GetMethodID 拿构造方法，方法名是尖括号 init，然后 NewObject 创建对象，或者创建完用 SetIntField 一个个填。两个注意点：字段 ID 可以缓存，不用每次调都查；传进来的 jobject 是局部引用，只在这次调用里有效，要存起来给别的线程用得转成全局引用。</p>
+</blockquote>
+<p>核实：✅ 全部 API 名。对应 JNIDEMO 的「结构体转对象」示例，打开那个文件对一遍。</p>
+<p class="q"><a id="q11"></a><strong>11. int 这些怎么对应；对象对应什么类型（27:09，当时 20" + 5"）</strong><br />
+问题：int → jint 对；「有符号无符号」开了头没说完；对象答成 jclass，错。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>基本类型一一对应，前面加个 j：boolean 是 jboolean，byte 是 jbyte，char 是 jchar，short、int、long、float、double 对应 jshort、jint、jlong、jfloat、jdouble。要注意宽度和符号：jint 固定 32 位，jlong 固定 64 位，不能直接当成 C 的 long 用；jboolean 是无符号 8 位，jchar 是无符号 16 位，jbyte 是有符号的，所以 Java 的 byte 数组到了 C 这边当成 unsigned char 用的时候要留意符号。引用类型：所有对象都是 jobject，它下面有几个子类型，String 是 jstring，Class 对象是 jclass，数组是 jintArray、jbyteArray、jobjectArray 这些。</p>
+</blockquote>
+<p>核实：✅。你 11-30 回忆过项目里遇到「有符号 / 无符号对不上」，就是 jbyte 这一类，下次可以接一句自己的例子 ❓。</p>
+<p class="q"><a id="q12"></a><strong>12. CMake；怎么把 .cpp 编成 .so（27:59，当时 20" + 35"）</strong><br />
+问题：答了「CMakeLists 只是做配置，里面的内容我忘了，编译是通过 NDK」「用到了再查」。两句都是实话，但「用到再查」在核心技能上不能说。<br />
+口述（<strong>50 秒</strong>）：</p>
+<blockquote>
+<p>CMakeLists.txt 里主要是五件事。第一，声明 CMake 最低版本和工程名。第二，add_library，写库名、类型 SHARED、源文件列表，这一句决定了产出一个 so。第三，头文件路径，target_include_directories。第四，依赖的库：系统的比如 log 用 find_library 找；别人给的预编译 so，用 add_library 加 IMPORTED，再用 set_target_properties 指到具体 abi 目录下的文件。第五，target_link_libraries 把它们链到一起。然后在 build.gradle 的 externalNativeBuild 里指向这个文件，再配 abiFilters 要出哪些架构。构建的时候 Gradle 调 CMake，用 NDK 自带的工具链，每个 abi 各编一遍：编译、链接、去符号，最后打进 APK 的 lib 目录。</p>
+</blockquote>
+<p>核实：✅ 五个命令名。打开 JNIDEMO 的 CMakeLists.txt 对一遍，哪一行对应哪一件事。</p>
+<p class="q"><a id="q13"></a><strong>13. 多个第三方 so 依赖同一个公共 so，报重复（29:15，当时 30"）</strong><br />
+问题：先说「没接触过」，再推了「把公共库提出来大家共用」。思路没错，但没回答「怎么设置」。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>这个报错是打包阶段的：两个 AAR 里各带了一份同名的 so，最常见的是 libc++_shared.so，合并的时候路径冲突。处理是在 build.gradle 的 packaging 配置里对这个路径加 pickFirst，告诉打包只取第一份。但这只是让它能打出包，前提是这几份是兼容的：C++ 运行时一个进程里只能有一份，如果几家 SDK 用的 NDK 版本差得远，取到旧的那份可能运行时崩，所以稳妥的做法是确认版本，保留最新的那一份。如果公共库是我们自己能控制的，就像你说的，单独抽成一个模块，其他模块只依赖不打包。</p>
+</blockquote>
+<p>核实：⚠️ 配置写法随 AGP 版本变过（老的是 packagingOptions { pickFirst '路径' }，新的是 packaging { jniLibs { pickFirsts += '路径' } }），用之前看当前 AGP 文档。✅ 冲突最常见的是 libc++_shared.so。</p>
+<p class="q"><a id="q14"></a><strong>14. framework 源码接触过哪些（30:18，当时 15"）</strong><br />
+问题：答了 PMS、WMS、AMS、IMS 四个名字，没有一句「因为什么事看的」。名字谁都能报。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>看得比较多的是四块，都是因为项目里用到。AMS 这边是启动流程，做车控服务的时候要定它在开机过程里什么时候起来。输入这块，InputReader 到 InputDispatcher 再到窗口，因为我们要把方向盘按键注入进去分发。PMS 是做定制手机预置特权应用，要配权限白名单和签名。WMS 看得少一些，主要是多屏显示的时候。</p>
+</blockquote>
+<p>核实：❓ 每一条都按你真做过的留，没做过的删。</p>
+<p class="q"><a id="q15"></a><strong>15. SystemUI 接触过没有（30:41，当时 1'00"）</strong><br />
+问题：(1) 第一句「是个系统进程，这个我们不涉及」，然后讲了 50 秒启动顺序。顺序本身讲对了，但对方问的是接触过没有。(2) <strong>你今天说 car service 定制以后放在 persistent app 里启动</strong>；11-07 你的口径是「有的车厂在 startOtherServices 里启动，有的在 launcher 里 bindService」。又多了一个版本 ❓。(3) 一体机这种设备，SystemUI 和 Launcher 基本一定会改（隐藏状态栏导航栏、开机直接进扫描应用），这题不是随便问的。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>SystemUI 的代码我没改过。我了解的是它管什么、什么时候起来：它是一个常驻的系统应用，跑在自己的进程里，状态栏、导航栏、通知面板、音量条这些都是它的。启动顺序上，系统服务都就绪以后，AMS 的 systemReady 里先拉起 SystemUI，再启动 persistent 的应用，最后启动桌面。我们当时关心这个顺序，是因为车控服务要赶在桌面之前就绪。像咱们一体机这种设备，我猜会涉及隐藏状态栏导航栏、开机直接进应用这类定制，这部分我可以上手。</p>
+</blockquote>
+<p>核实：⚠️ systemReady 里三者的先后是我的记忆（和你今天说的一致），没查源码；核实位置是 ActivityManagerService.systemReady 和 SystemServer 里的 startSystemUi。❓ car service 的启动方式三个版本定一个，见文末问题。</p>
+<p class="q"><a id="q16"></a><strong>16. 跨进程通信方式（31:45，当时 15"）</strong><br />
+问题：答了 socket、Binder（AIDL）、共享内存，够用。可以每个带半句用途。<br />
+口述（<strong>25 秒</strong>）：</p>
+<blockquote>
+<p>最常用的是 Binder，AIDL、Messenger、ContentProvider、广播底下都是它，适合方法调用这种小数据。大块数据用共享内存，比如图像帧，Binder 只传一个文件描述符过去。还有 socket，系统里输入事件给应用用的就是一对 socket，和 native 进程或者别的系统通信也常用。另外还有管道和文件。</p>
+</blockquote>
+<p>核实：✅。</p>
+<p class="q"><a id="q17"></a><strong>17. 对 Binder 了解多少（32:10，当时 2'15"）</strong><br />
+问题：整体是对的，是全场填充词最少的一段。两处要修：(1) 「copy_from_user」说了两次，第二次像是又拷了一遍到服务端，听起来成了两次拷贝。(2) 开头没有一句总述，直接进了细节。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>Binder 是 Android 主要的跨进程调用机制，特点是只拷贝一次，而且带调用方的身份。一次拷贝是这样来的：进程启动时打开 binder 驱动并做 mmap，驱动给它分一块接收缓冲区，这块物理内存同时映射到内核和这个进程的用户空间。发起调用时，驱动用 copy_from_user 把客户端的数据拷进服务端的这块缓冲区，服务端因为映射过，直接就能读到，不用再拷第二次。调用流程：客户端拿到的是一个代理对象，底下是 BpBinder，里面存着一个 handle；调方法时把参数写进 Parcel，经 IPCThreadState 的 transact，用 ioctl 进驱动；驱动按 handle 找到目标进程里的 Binder 实体，把数据放进它的缓冲区，从它的 Binder 线程池里唤醒一个空闲线程，同时把调用方线程挂起。服务端这个线程把数据交给 Stub 的 onTransact，按方法编号分发到真正的实现，结果写进 reply，再经驱动回去，唤醒调用方。如果是 oneway，调用方不挂起，发完就返回。</p>
+</blockquote>
+<p>核实：✅ 整体流程。✅ 应用进程 mmap 大小是 1M 减 8K。</p>
+<p class="q"><a id="q18"></a><strong>18. Handler 的运行机制；没消息时什么状态（34:37，当时 1'10" + 20"）</strong><br />
+问题：这是全场填充词最密的一段（嗯 + 呃每百字 3.19），开头三句都没说完整。内容：线程隔离、拿 Looper 和 MessageQueue、别的线程 post 进队列、loop 取出来执行——骨架对，但「Message 怎么找回 Handler」和「按时间排序」没说；ThreadLocal 这个词没说出来，说的是「线程隔离」。第二问 nativePollOnce / nativeWake 答对了，缺「epoll」和「不占 CPU」。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>Handler 是线程间传消息的机制，四个角色：Handler 负责发和处理，Message 是消息，MessageQueue 是按执行时间排序的队列，Looper 负责循环取。每个线程最多一个 Looper，存在 ThreadLocal 里；Handler 创建时绑定一个 Looper，也就绑定了那个线程的队列。别的线程调 Handler 发消息，消息的 target 字段指向这个 Handler，按时间插进队列。Looper 所在的线程一直在循环里取消息，取到以后调 target 的 dispatchMessage，所以处理一定发生在 Looper 的线程上，这就完成了线程切换。队列里没消息的时候，线程阻塞在 nativePollOnce，底下是 epoll 在等一个文件描述符，线程是休眠的，不占 CPU；有新消息入队时调 nativeWake 往这个描述符写一下，线程就醒了。主线程平时就是这个状态，所以死循环不会卡死。</p>
+</blockquote>
+<p>核实：✅。</p>
+<p class="q"><a id="q19"></a><strong>19. 触摸事件分发；都没人消费回到哪（36:22，当时 3'00" + 18"）</strong><br />
+问题：这段内容对，从 input 驱动讲到 View.onTouchEvent，对方没有打断。小修：(1) InputDispatcher 找的是目标窗口，不是「最顶层的 view」。(2) 3 分钟偏长，Activity → PhoneWindow → DecorView 来回那段可以压成一句。(3) 追问答对了（回到 Activity 的 onTouchEvent），可以补一句后续事件。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>分两段，系统侧和应用侧。系统侧：触摸屏产生的原始事件在 /dev/input 下，system_server 里的 InputReader 线程读出来、加工成触摸事件，交给 InputDispatcher 线程；InputDispatcher 根据窗口信息找到触摸点下面的那个窗口，通过事先建好的一对 socket 把事件发给应用进程。应用侧：主线程从 socket 收到事件，进 ViewRootImpl，交给 DecorView；DecorView 先交给 Activity 的 dispatchTouchEvent，Activity 再经 Window 传回 DecorView，从这开始按 View 树往下。ViewGroup 的 dispatchTouchEvent 里先问 onInterceptTouchEvent 要不要拦截，不拦就找到触摸点下的子 View 往下传；到了 View，先看有没有设置 OnTouchListener，它返回 true 就结束，否则走 onTouchEvent，点击事件就是在这里识别的。如果一层层都没人消费，事件会原路往上，每一层的 onTouchEvent 都有机会，最后到 Activity 的 onTouchEvent。而且 DOWN 没人消费的话，这一串后面的 MOVE 和 UP 就不再往下发了。应用处理完会给 InputDispatcher 回执，回执超过 5 秒就是输入 ANR。</p>
+</blockquote>
+<p>核实：✅ 应用侧链路。⚠️ 新版本里 InputDispatcher 的窗口信息来源从 WMS 改成经 SurfaceFlinger 同步（大约 Android 12），口述里只说「根据窗口信息」。</p>
+<p class="q"><a id="q20"></a><strong>20. EventBus 用过没有；用多了有什么不好（40:06，当时 25" + 20"）</strong><br />
+问题：第一遍答的是原理层（运行时反射解析注解、遍历变慢），对方说「不从原理上，从使用上」；第二遍答了注册反注册泄漏和粘性事件难管。他最想听的那条——事件一多，谁发的谁收的查不清——没说到。<br />
+口述（<strong>35 秒</strong>）：</p>
+<blockquote>
+<p>用过。用多了最大的问题是可维护性：发送方和接收方完全解耦，好处是方便，坏处是从代码上看不出调用关系，一个事件谁发的、有几个地方在收，只能全局搜事件类；事件类越来越多，逻辑散在各处，出了问题很难跟。其次是注册和反注册要成对，漏了就泄漏或者收到不该收的事件；粘性事件用完不清掉，后面的页面会收到旧数据。所以新代码里我们换成了 ViewModel 加 Flow 或 LiveData，数据从哪来、谁在观察，是能点进去看的。</p>
+</blockquote>
+<p>核实：❓ 最后一句按你项目的实际。</p>
+<p class="q"><a id="q21"></a><strong>21. MVVM 相对 MVP 的优点（41:33，当时 1'17"）</strong><br />
+问题：答到了核心：Presenter 持有 View，对生命周期不敏感，容易泄漏或者更新已销毁的界面；ViewModel + LiveData 感知生命周期。可以补两点：不用写一堆 View 接口；屏幕旋转 ViewModel 不重建。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>MVP 里 Presenter 直接持有 View 的接口，拿到数据就调 View 的方法去更新。问题有三个：一是 Presenter 不知道界面还在不在，异步结果回来时界面可能已经销毁了，要么崩要么泄漏，得手动解绑；二是每个页面要定义一套 View 接口，样板代码多；三是屏幕旋转 Presenter 跟着重建，状态要自己保存。MVVM 把方向反过来：ViewModel 不持有 View，只暴露可观察的数据，界面自己去订阅。LiveData 或者配合生命周期收集的 Flow 只在界面活跃时才通知，销毁时自动解除订阅；ViewModel 在配置变更时不销毁，数据还在。</p>
+</blockquote>
+<p>核实：✅。</p>
+<p class="q"><a id="q22"></a><strong>22. 场景题：图像数据边预览边保存，2K、每秒 20 多帧，要一致、不能丢、不能有延时（43:02，当时 1'05" + 1'10"）</strong><br />
+问题：(1) 先反问「保存在内存还是持久化」，这一步是对的。(2) 第一版「先存文件，再读文件显示」方向反了。(3) 第二版「内存里开一个有上限的缓存池，一边读一边写」方向对了，但太粗：没说预览和保存是两个消费者、没说各自能不能丢、没算数据量。(4) 这道题和你 11 月底被问的「缓存队列」是同一个东西——同一个概念两场面试里出现了两次。<br />
+更好：先算账，再说「一个生产者、两个消费者、两种策略」。<br />
+口述（<strong>2 分钟</strong>）：</p>
+<blockquote>
+<p>我先算一下量：2000 乘 1000 的图，按每像素 4 字节是 8 兆一帧，每秒 20 帧就是 160 兆每秒的原始数据。这个量说明两件事：不能每帧新分配内存，也不能指望每帧实时压成 PNG 写盘。设计上是一个生产者、两个消费者。采集线程收到一帧，放进一块从缓冲池里借来的内存，带上帧序号和时间戳，然后分给两条路径，两条路径的策略不一样。预览这条路要的是实时，可以丢帧：只保留最新的一帧，渲染线程来取的时候旧的没画完就直接被新的覆盖，这样预览永远不积压、没有延时。保存这条路要的是完整，不能丢：放进一个有上限的队列，后面一个或几个写线程按顺序消费。同一帧的内存两边共用，用引用计数，两边都用完才还回池里，这样预览和保存看到的一定是同一份数据，序号也对得上。关键在保存这边追不追得上：PNG 压缩很慢，一个线程肯定跟不上 20 帧，所以采集期间我会先存原始数据或者用快的压缩，顺序追加写，结束以后再转成 PNG；如果必须边采边出图，就多线程压缩，各帧独立，最后按序号命名。队列有上限，快满的时候不能悄悄丢，要么反压让采集降速，要么明确提示用户。缓冲池用 native 内存，不放在 Java 堆上，避免每秒一百多兆的分配引起 GC。</p>
+</blockquote>
+<p>核实：✅ 8MB / 160MB/s 是按 RGBA 四字节算的，实际相机出的可能是灰度或 YUV，会小一些，先问清格式。⚠️「PNG 一个线程跟不上」是量级判断，没有实测数字，面试里说「我的估计是跟不上，要实测」。❓ 这是我给的设计，不是你做过的项目，按「我会这样设计」讲。</p>
+<p class="q"><a id="q23"></a><strong>23. 预览用什么控件（46:31，当时 16"）</strong><br />
+问题：一开始听成「三方 SDK」，对方重说后答了 SurfaceView，理由是不参与普通 View 的绘制流程。答案和理由都对，对方说「预览没有问题」。可以多说半句怎么把帧画上去。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>用 SurfaceView。它有自己独立的 Surface，可以在单独的线程里画，不走主线程的 measure、layout、draw，每秒 20 多帧的刷新不会和界面其他部分互相拖累。画的方式有两种：简单的是拿到 Surface 直接把像素拷进去，在 native 里用 ANativeWindow 锁住缓冲区写；如果图像还要缩放、旋转或者叠加别的内容，就用 OpenGL，把每帧当纹理更新，这时候可以直接用 GLSurfaceView。TextureView 也能做，好处是可以像普通 View 一样做动画和变换，但它要多一次合成，延时和功耗都高一些，纯预览不选它。</p>
+</blockquote>
+<p>核实：✅ 三者区别。和 11-25 第 8 题是同一组知识。</p>
+<p class="q"><a id="q24"></a><strong>24. 保存有什么策略（47:20，当时 35"）</strong><br />
+问题：你答的是参考 MMKV 用内存映射，写盘交给系统，对方总结成「写缓存，再落盘，择机去做」并接受了。这个思路可以，但要知道它的边界：mmap 省的是每次 write 的系统调用和一次拷贝，不会让磁盘变快；生产速度长期大于写盘速度的话，脏页会越积越多。<br />
+口述（<strong>50 秒</strong>）：</p>
+<blockquote>
+<p>三层。第一层，解耦：保存不在采集线程上做，帧进队列，由独立的写线程消费。第二层，写得快：采集期间不做重的压缩，原始数据顺序追加写到一个大文件里，旁边记一份索引，每帧的偏移和序号；顺序写比每帧开一个小文件快很多。写的方式可以用 mmap，像 MMKV 那样把文件映射进内存，写内存就等于写文件，由系统在后台刷盘，省掉每帧的系统调用和一次拷贝。第三层，兜底：mmap 不会让磁盘变快，如果产生的速度一直比落盘快，内存里的脏页会涨，所以队列要有上限，还要监控积压的帧数，到阈值就降帧率或者提示。采集结束以后，再把原始文件离线转成 PNG 或 JPEG。</p>
+</blockquote>
+<p>核实：⚠️ MMKV 用 mmap ✅；「顺序写比小文件快很多」是通用结论，具体倍数没有数字。</p>
+<p class="q"><a id="q25"></a><strong>25. 反问（48:21，约 3'30"）</strong><br />
+问题：(1) 第一问「岗位内容」问得对，换来了全场最有价值的信息（一体机、APP 层、相机 → 算法 → 3D 渲染 → 导出）。(2) 第二问产品名说不清，来回四句对方才明白你指什么，最后被纠正「我们是 Revo Scan」。(3) 你自己总结了一句「相当于基于 AOSP 做修改」，对方确认了——这句是加分的。(4) 对方已经在收尾了，你又追问 native 开发的机会，问到了「native 侧开发比较多」；但后面跟的「我当时只做的是 JNI，没有机会接触 native」不用说。(5) 没问流程（还有几轮、多久有结果），没问团队。<br />
+更好：三个问题，都从他刚说的话里接。<br />
+口述（<strong>三个问题，各一句</strong>）：</p>
+<blockquote>
+<p>第一个，您刚才说相机数据交给算法层、再拿回来渲染——APP 和算法之间的 JNI 接口这一层，是 APP 这边的人负责，还是算法那边提供封装好的？第二个，3D 显示这块现在用的是 OpenGL ES 自己写，还是有现成的渲染引擎？第三个，一体机的系统是基于哪个 Android 版本改的，APP 是作为系统应用预置的吗？</p>
+</blockquote>
+<p>最后补一句意愿（<strong>15 秒</strong>）：</p>
+<blockquote>
+<p>我之前做的是 JNI 封装和上层，native 这一侧一直想往里做，这也是我看这个岗位的主要原因。</p>
+</blockquote>
+<p>核实：❓ 产品名：面试前把公司产品名、App 名各念一遍。流程问题留给 HR。</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>按「不管去哪家都会再碰到」排序，每条 30 分钟内能做完：</p>
+<ol>
+<li><strong>JNI 三题闭卷手写一遍。</strong> 不看 JNIDEMO，在纸上或空文件里写：(a) 一个带 int 和 String 两个字段的 Java 对象传进 native，取出两个字段；(b) 动态注册的那张表和 JNI_OnLoad；(c) 八个基本类型加 jobject / jstring / jclass 的对应表。写完再打开 demo 对。今天的问题不是没学过，是「看过」和「能说出来」之间差一次闭卷。最小的一步：现在只写 (a) 的三行 API 名。</li>
+<li><strong>CMakeLists 五件事。</strong> 打开 JNIDEMO 的 CMakeLists.txt，在每一行后面用自己的话写注释，然后合上念第 12 题口述一遍。</li>
+<li><strong>pickFirst 记一句话</strong>：「打包阶段同名 so 冲突，packaging 里 pickFirst，前提是版本兼容」。</li>
+<li><strong>ANR 四组数字写在一张卡上</strong>：Service 20 / 200，广播 10 / 60，输入 5，Provider 10。</li>
+<li><strong>场景题口述（第 22 题）念两遍。</strong> 这类「数据流 + 缓冲 + 两个消费者」的题两场里出现了两次，音视频、相机、传感器方向都会问。</li>
+<li><strong>自我介绍过一遍「三问检查」</strong>：把你会说出口的专有名词列出来（CMake、NDK、linphone、GATT、RTCP、GLSurfaceView……），每个词自己追问三句，接不住的换说法或删掉。</li>
+<li><strong>car service 启动方式定一版</strong>（见文末问题 1）。</li>
+</ol>
+<p>和前几场的交叉：</p>
+<ul>
+<li><strong>SystemUI / Launcher 启动时序</strong>：11-03、11-16 两场空 → 今天答出顺序。补上了。</li>
+<li><strong>JNI</strong>：11-11 地图岗之后你判断「JNI 很重要要深度复习」→ 11-12 写了 JNIDEMO → 11-28 定为知象岗三大重点之一 → 今天 5 题里 3 错 1 空。<strong>材料是够的，缺的是输出练习。</strong> 你定的复习方式是「先读口述，不懂再问」，今天说明读懂不等于能说。</li>
+<li><strong>网络案例时长</strong>：11-06 超 5 分钟 → 11-25 6'05" → 今天 4'30"。在降，目标 2 分钟。</li>
+<li><strong>「可能」</strong>：0.41 → 0.51 → 0.29。降了，但 JNI 段冒出 8 个「应该」。</li>
+<li><strong>hardware bitmap 口径</strong>：11-19 定为「没做过，归优化点」，今天说得模糊。</li>
+<li><strong>「偏应用」定性</strong>：今天没有被这样说，但你自己说了两次（08:57「因为我是做应用侧」、51:44「只做的是 JNI」）。</li>
+<li><strong>和你今天在谈的 offer 的关系</strong>：你对另一家说的诉求是想接触 native / HAL，今天对知象也说了「想做 native 这个方向」。两边说的是同一件事，那今天这 5 道 JNI 题就是这个方向的入门题——不管最后去哪家，第 1、2 条都值得这周做完。</li>
+</ul>
+<hr />
+<h2>文末：三个要你回答的问题（答了我再改对应的口述）</h2>
+<ol>
+<li><strong>自研 car service 怎么启动</strong>：今天说「定制以后放在 persistent app 里启动」；11-07 说的是「有的车厂在 startOtherServices 里、有的在 launcher 里 bindService」。是三种都有，还是今天说的才是准的？</li>
+<li><strong>反问时你说的那个应用名是什么</strong>？（转写成「IEPU」「RUPO……can」，我还原不出来。）</li>
+<li><strong>知象这边后续</strong>：对方说「后续 HR 保持沟通」。你手里已经有别的 offer，如果知象在你的选项里，要不要把这场的结果等一等再回复另外几家？这个只有你能定。</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li><strong>题目数</strong>：追问并入主问题的有——03 题的两句追问合成一题；06 题（场景 + 原理）、07 题（机制 + 时限）、09 题（三问）、11 题（基本类型 + 对象类型）、12 题（两问）、18 题、19 题、20 题各自合并；场景题拆成 22（设计，含追加条件）、23（控件）、24（保存策略）三题，因为对方是分三次问的、你也是分三次答的。合计 25 问。</li>
+<li><strong>「3 题错、1 题空、1 题答反后纠回」的对应</strong>：错 = 第 10 题（没答出）、第 11 题（jclass）、第 13 题（先说没接触过，答的不是所问）；空 = 第 12 题（CMake 忘了）；答反后纠回 = 第 9 题。第 13 题算「错」偏严，你推的方向本身合理，初稿写的是「4 题没答上」，改成了现在的分法并在这里说明。</li>
+<li><strong>第 9 题「说反了」的依据</strong>：22:31「动态注册的方法，它就会相当于懒加载，native 方法只有它调用的时候才会加载」；23:57「（动态）在加载的时候就会报错……提前报错」。两句都是转写原文，矛盾是确定的；你当时心里指的是哪个，我判断不了。</li>
+<li><strong>第 10 题你最后说的 API</strong>：转写是「GE……primitive V」，我按 GetPrimitiveArrayCritical 理解，⚠️ 不确定；不管是哪个，都不是取对象字段的 API，结论不受影响。25:38 的「D8伏」可能是 DirectByteBuffer ⚠️，没有采用。</li>
+<li><strong>面试官「给台阶」的判断</strong>：依据是 27:50「可能你们之前用的这种参数比较多，像这种集合类的少一点是吧」和 29:09「因为太早了是吧」两句原话。「这是不行的客气说法」是我的解读，不是他说的；全场没有任何明确评价。</li>
+<li><strong>方向更正</strong>：48:30–51:06 面试官原话是「一体机，上面是一个安卓设备，外加我们自己的一些硬件设备……主要还是做 APP 层」「谷歌市场……目前我们团队里有人去做」。「改过 AOSP」是你当场总结、对方回了「对」，后半句转写不清（「也麻烦」），所以写成「对方确认」把握是中等。</li>
+<li><strong>Service 时限</strong>：初稿只写了「前台 20 秒」，核对后补了后台 200 秒和 Provider 10 秒；这些是 AOSP 默认值的记忆，没查源码。</li>
+<li><strong>第 15 题启动顺序</strong>：你说的顺序（SystemUI → persistent → home）和我的记忆一致，但我两处都标了 ⚠️，因为这是凭记忆对的，不是查出来的。</li>
+<li><strong>第 4 题</strong>：初稿口述里把 hardware bitmap 写成了已做的优化，对照 11-19 你的口径后改成了「如果现在再做」。</li>
+<li><strong>第 1 题</strong>：按你 11-30 定的规则没有加「做了十一年」的定位句，顺序保持时间顺序；CMake 一词是我主动拿掉的，理由写在核实栏。</li>
+<li><strong>表达统计</strong>：区间为全程，含面试官（这场他的提问普遍较短，除了场景题和岗位介绍），和 11-25 的口径相同。「应该」此前各场没有统计过，所以只报了本场数字，没有做跨场对比。</li>
+<li><strong>答题时长</strong>：按转写时间戳人工切的，误差 ±5 秒。</li>
+<li><strong>转写还原</strong>：「GNI / GI / DI」→ JNI ✅；「Gserv view」→ GLSurfaceView ✅；「新航村」→ 信恒创 ✅；「咖serv」→ car service ✅；「HRFP / AR to DP」→ HFP / A2DP ✅；「标E」→ BLE ✅；「VIP」→ VoIP ✅；「拎放」→ linphone ✅；「NDKsmic / smi / c make点test」→ NDK CMake / CMake / CMakeLists.txt ✅；「系和协议」→ SIP ✅；「AOKTP 的 inventation」→ OkHttp 的 EventListener ✅；「SSRO手」→ SSL 握手 ✅；「re」→ Wireshark ⚠️；「FW mark」→ fwmark ✅；「arMnet」→ rmnet ✅；「reportn worker」→ reportNetworkConnectivity ⚠️；「安roidworktic / android verticaltic」→ Android Vitals ✅；「hel beat map」→ hardware bitmap ✅；「proportto」→ Perfetto ✅；「没玩 lot」→ measure / layout ✅；「dequire buffer」→ dequeueBuffer ✅；「西格能」→ SIGQUIT ✅；「workeen supen」→ COROUTINE_SUSPENDED ✅；「review 方法」→ resumeWith ✅；「regist例位」→ RegisterNatives ✅；「findommost」→ FindClass ⚠️；「no search 放的」→ NoSuchMethod ✅；「new global与否」→ NewGlobalRef ✅；「Gin / Gclass」→ jint / jclass ✅；「li波点晒」没还原（可能是 libc++_shared ⚠️），没有采用；「sstarboard on的同管」→ Stub.onTransact ✅；「MPCs 的 untractect」→ IPCThreadState 的 transact ✅；「随lo」→ myLooper ⚠️；「native po / native week」→ nativePollOnce / nativeWake ✅；「180%用过」→ EventBus 用过 ✅；「基建的两个项目」→ 最近的两个项目 ⚠️；「色会碎釉」→ SurfaceView ✅；「re stand」→ Revo Scan ✅（与你 11-29 下载的 RevoScan6 对应）；「EOSP」→ AOSP ✅；「IEPU / RUPO呃can」没还原，列为文末问题 2。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

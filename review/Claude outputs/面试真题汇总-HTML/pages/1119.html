@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-11-19 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1117-1927.html'>← 1117-1927</a><a href='1124.html'>1124 →</a><span class='note'>面试复盘-20261119-15问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-11-19 面试 · 15 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261119-1501.m4a，总长 30:33。录音从你的自我介绍开始。25:39 面试官说「也差不多了，我这边问完了」转入反问，30:23 结束。<strong>全程没有评价性的话。</strong> 转写：transcript_20261119_1501.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官。按他反问环节的自述：母公司是做大模型的，这是它下面做硬件终端的子公司，在 Android 手机上落地 AI agent；岗位两块内容——常规的 Android 系统应用/预置应用开发，以及 App 把能力开放给 agent（他举了 MCP、A2A 这类协议）。公司名转写不清（你问的是「××千里和阶跃星辰是一个公司吗」，他答「对，就是它下面的」）❓。他自己说了两次「车机这块我不太了解」「VoIP 我也是猜的」——<strong>他是手机系统应用背景，不是车机背景。</strong><br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去源码/官方文档核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p><strong>这场比 11-16、11-17 两场好，卡住的只有一处，就是你自己点名的那处：oneway。</strong> 而且卡的原因不是不懂 oneway，是<strong>你把「get 请求做成了 oneway」这个说法摆上桌之后，说不出它换来了什么</strong>。</p>
+<p>先把那 5 分钟（11:12–16:27）还原一下，因为它是一条连续的追问链，一环没接住，后面三环都在补：</p>
+<ol>
+<li>11:30「oneway 是什么」——答了「调用方不挂起、驱动收下请求交给服务端」，37 秒，及格。</li>
+<li>12:16「你这个场景为什么要异步」——你答「set 发起后不想等它改完；尤其是 get，耗时 100 多毫秒，所以 get 调完直接走异步，从回调里按请求 ID 对上，再改 car service 里缓存的值」。</li>
+<li><strong>13:14 他的反问是全场最准的一句</strong>：「你改成异步，本身也拿不到那个值啊；往下走的逻辑如果依赖这个值，你还是得等它回调——而且延迟也就 100 多毫秒。」</li>
+<li>13:36 你的回答：「不想让这个线程一直占着」（他替你补了半句「因为它不做其他事情是吧」）→「上层调用太频繁」→「解析放在 car service 里，Java 应用负担已经很重」→「后期线程占用太多扛不住」。<strong>方向是对的，但四句话是四个理由，没有一句正面回答他的质疑</strong>：他问的是「调用方反正要等，异步图什么」，正确的第一句是「<strong>您说得对，等还是要等，oneway 不让它更快，是让等的时候不占线程</strong>」。这句没说出来，后面全是在绕。</li>
+<li>14:37 他换角度：「你这里没用线程池吗」——你说了 15 个 binder 线程把数据交给工作线程池，又说「不想让线程池里每个线程占用时间太长」。还是同一个意思，还是没点破「线程池只是换了个线程去等」。</li>
+<li>15:21 他<strong>自己给了一个总结</strong>：「是上层很多请求，你做了一下组合，到 Binder 服务端只占一个 binder 线程，对吧？」你答「对，这个意思」。<strong>这个总结和你讲的不是一回事</strong>（你没有合并请求），你认了。等于这道题最后落在面试官脑子里的版本是他猜的，不是你讲的。</li>
+<li>15:56「回调怎么保证不丢、不乱、对得上」——你只答了一句「生成一个请求 ID 给下面」，16 秒。这题本来是把前面全捞回来的机会：超时、对端死亡、乱序覆盖，一个没提。</li>
+</ol>
+<p>量化一下卡的程度：Telecom 链路那段（你最顺的一段）1014 字里「嗯+呃」15 次；oneway 这段 1403 字里 40 次，<strong>填充词密度翻了一倍</strong>（1.48 → 2.85 每百字）。</p>
+<p><strong>还有一个比卡壳更要紧的问题，是口径冲突。</strong> 你以前六场讲 oneway，口径一直是「<strong>回调上行用 oneway，get/set 下行是同步的</strong>」（10-23 你原话「下发是同步的」；10-26「同步下发有返回，readException 判」；11-02 复盘第 14 题也是按这个写的口述）。今天变成了「get 是 oneway + 请求 ID」。面试官开口是「你这里也<strong>写到</strong>……加了 oneway 异步」——说明简历上有这么一条。<strong>到底哪个是真的，必须定死 ❓</strong>。下面第 7、8 题的口述是按一种能把两边都说通的读法写的（上层 get 同步读缓存；car service → VehicleService 这一跳是 oneway + requestId），你确认后再背。</p>
+<p><strong>其余硬伤按严重度：</strong></p>
+<ol>
+<li><strong>性能工具题只答了内存（第 11 题）</strong>——他问的是「线下 debug 和线上各用哪些工具，定位卡顿、内存、启动」，一个 2×3 的清单题。你 3 分 45 秒只讲内存一条线，卡顿和启动的工具一个没报。他听完说了句「内存的是吧」，8 秒沉默换题。内容本身（Debug.getRuntimeStat、Perfetto ring buffer + trigger、Alloc GC、主线程状态）是好的，题答偏了。</li>
+<li><strong>号码缓存安全（第 4 题）</strong>——开口第一句「我们对安全这块做得不多」；他把「MMKV 有加密能力」递到嘴边你没接，回了句「对，但是其实……没 root 也访问不到」；然后主动列了一串没做的（bootloader 校验、刷机校验）。这个岗位就是做手机系统应用的，这题是他最在行的，你答成了自我否定。</li>
+<li><strong>「为什么不用原生 CarService」没有正面答（第 5 题）</strong>——2 分 42 秒，前 40 秒在介绍原生 CarService 是什么，然后讲 AIDL 已定、MCU 话语权小。最直接的那个理由（当时 Tier1 交付的是 AOSP 不是 AAOS）没说。另外这段又把 VehicleService 叫成了「vehicle HAL / VHAL」，11-06 那场就是这个叫法被追了十次；这场面试官不懂车机，没追。</li>
+<li><strong>VoIP 难点选了一个站不住的（第 12–14 题）</strong>——把「用 traceroute 看哪一跳失败」当技术难点讲，被连追两问「打电话时来得及吗」「选路不应该是服务端给最优节点吗」。你最后那句「我们排查是为了确定节点为什么漂移，给服务端一个分析的证据」救回来了，但 GSLB 这个词没说出来（「GPI 还叫什么」）。简历里真正能讲的三个点——动态码率/编解码切换、网络切换时 DNS 刷新、音频路由——只碰了第一个。</li>
+<li><strong>priv-app 那题让面试官替你答了（第 3 题）</strong>——你只说了「加白名单」四个字；他自己总结「权限不需要动态申请、系统预置」，你说「对」。这个总结不严谨（priv-app 白名单管的是 privileged 权限，不是运行时权限），你认了。</li>
+<li><strong>反问方向偏了（第 15 题）</strong>——问了量化剪枝、模型训练、模型部署三连，他两次说「这块我不了解，我们不是做模型的」。岗位是「系统应用 + App 给 agent 开放能力」，你那台催收手机（特权应用 + 改 Telecom）正好是对口经验，反问里一句没往这上面靠。</li>
+</ol>
+<p><strong>做对的事（别丢）：</strong><br />
+- <strong>第 2 题 Telecom 链路是全场最好的回答</strong>：特权应用（系统签名 + priv-app + 白名单）→ placeCall → Telecom 进程里的 CallsManager 封装 Call 对象 → Telephony 的 ConnectionService → modem；在封装 Call 的地方把号码换成工单信息，所以通话界面、通话记录、通知这些跨进程来拿 Call 的地方看到的都是工单；来电在 IncomingCallFilter 加一层过滤直接拒接再上报。类名、进程、拦截点都对，3 分钟没被打断。<strong>（顺带解决了 10 月留下的一个 ❓：之前转写成「cost manager」的那个类就是 CallsManager。）</strong><br />
+- <strong>「ServiceLoader + 动态代理」说的是全称，没再说 SPI</strong>——11-17 晚那场的撞车点，这场改掉了。<br />
+- <strong>「可能」每百字 0.28</strong>（11-17 晚是 0.77）——降回 11-11 的水平。25 次里 10 次在 VoIP 那段。<br />
+- 自我介绍 1 分 16 秒，三段讲完。<br />
+- 反问环节没有再说「一直在应用层」「认可度低」这类话。<br />
+- 第 13 题「那是来不及的，我说的是前期建联失败时的分析」——被质疑时直接认、直接澄清，这个反应是对的。</p>
+<p><strong>表达统计</strong>（全文 8791 字，含面试官）：这个 185 / 嗯 123 / 然后 86 / 就是 79 / 呃 76 / 「的话」56 / 其实 28 / 相当于 27 / 可能 25。「嗯」每百字 1.40（11-17 晚 1.28，略升）；「呃」0.86；「可能」0.28（大降）；「相当于」0.31（持平）。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>面试官反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00:00</td>
+<td>自我介绍</td>
+<td>1'16"</td>
+<td>「接着聊一下你那个项目」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>01:19</td>
+<td>催收手机：业务 APP、framework、系统服务各做了什么，讲一下链路</td>
+<td>3'16"</td>
+<td>中途插了第 3 题，之后没追链路</td>
+</tr>
+<tr>
+<td>3</td>
+<td>02:44</td>
+<td>priv-app 有什么特别？权限是加了白名单吗？</td>
+<td>4 个字</td>
+<td>他自己总结「不需要动态申请、系统预置」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>05:08</td>
+<td>真实号码缓存怎么做的？怎么保证安全？</td>
+<td>2'00"</td>
+<td>06:27 打断：「等一下，网络切换清理是啥意思」</td>
+</tr>
+<tr>
+<td>5</td>
+<td>07:46</td>
+<td>自研服务架构；为什么要代替原生 CarService，原来的为什么不能直接用</td>
+<td>2'42"</td>
+<td>没追（自述不了解车机）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>11:12</td>
+<td>Binder 的 oneway 是什么作用</td>
+<td>37"</td>
+<td>追场景</td>
+</tr>
+<tr>
+<td>7</td>
+<td>12:07</td>
+<td>你这个场景为什么要做成异步</td>
+<td>58"</td>
+<td>追「为啥」</td>
+</tr>
+<tr>
+<td>8</td>
+<td>13:14</td>
+<td><strong>异步你也拿不到值，逻辑还是得等回调；延迟才 100 多毫秒，为什么要这么做</strong></td>
+<td>1'00"</td>
+<td>替你补「因为它不做其他事情是吧」</td>
+</tr>
+<tr>
+<td>9</td>
+<td>14:37</td>
+<td>没有用线程池吗</td>
+<td>38"</td>
+<td><strong>他自己总结「组合请求、只占一个 binder 线程」，你答「对」</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>15:56</td>
+<td>改成异步后回调怎么对应，怎么保证不丢、不乱</td>
+<td>16"</td>
+<td>「嗯」，换题</td>
+</tr>
+<tr>
+<td>11</td>
+<td>16:29</td>
+<td>性能：线下 debug 和线上各用哪些工具定位卡顿、内存、启动</td>
+<td><strong>3'45"</strong></td>
+<td>「内存的是吧」，8 秒沉默</td>
+</tr>
+<tr>
+<td>12</td>
+<td>20:47</td>
+<td>VoIP 客户端有什么技术难点</td>
+<td>2'13"</td>
+<td>追 traceroute</td>
+</tr>
+<tr>
+<td>13</td>
+<td>23:14</td>
+<td>路由探测就是 traceroute 吧？正在打电话时来得及吗</td>
+<td>35"</td>
+<td>「哦这样子」</td>
+</tr>
+<tr>
+<td>14</td>
+<td>24:14</td>
+<td>选路不应该是服务端给你一个最优节点吗</td>
+<td>48"</td>
+<td>「是这样，也差不多了」</td>
+</tr>
+<tr>
+<td>15</td>
+<td>25:39</td>
+<td>反问：岗位内容 / 和母公司关系 / 端云分工 / 量化剪枝 / 岗位涉及模型部署吗 / 几轮</td>
+<td>4'37"</td>
+<td>两次「这块我不了解」；技术面应该两轮</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（00:00，当时 1'16"）</strong><br />
+问题：长度合适，顺序是「信贷 → 地图 → car service」。这场有点特殊：岗位是手机系统应用，你最对口的恰好是上一段里的催收手机（AOSP 定制 + 特权应用），所以从上一段讲起是对的——但你开口的标签是「做信贷的一个项目」「海外信贷应用开发维护」，系统定制是「另一方面」带出来的。同一段经历，标签贴反了。另外「DBC 文件」说成了「DPC」（转写如此，可能是口误也可能是识别错）。<br />
+更好：按岗位调开头。对手机系统岗，第一句就是「改 AOSP、做特权应用」；信贷业务一句带过。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>我做了十一年 Android，最近三段经历分别在系统定制、车机应用和车机服务三个层面。最近一段是基于 AOSP 给公司内部定制了一台催收专用手机：做了一个系统签名的特权应用，改了 Telecom 和短信这两条链路，让催收员打电话、发短信的全过程都看不到借款人的真实号码；同期也负责公司海外信贷 App 的开发。再往前在百度做车机地图，负责地图和车机各模块的交互、对 C++ 引擎的 JNI 封装，还有路测验收。更早做过一套自研的 car service，功能对标原生 CarService，用 ServiceLoader 加动态代理按车厂加载信号解析，对上提供统一的 AIDL 接口。整体上我熟的是从应用到 framework、系统服务这一段。</p>
+</blockquote>
+<p>核实：❓ 这是针对「手机系统应用」这类岗位的开头；车机岗还是用 11-17 晚第 1 题那个版本。</p>
+<p class="q"><a id="q2"></a><strong>2. 催收手机的链路：业务 APP、framework、系统服务各做了什么（01:19，当时 3'16"）</strong><br />
+问题：内容是对的，也是全场最好的一段。两个小毛病：(1) 开头从业务目的讲起，花了 15 秒才进到「做了什么」；他问的是「分别做了什么」，是要一个分层清单，你给的是一条叙事线，听的人要自己归类。(2) 短信那条只说了一句「通过 SmsManager 发送」，没说拦在哪。<br />
+更好：先报三层各一句，再走去电、来电两条链路。<br />
+口述（<strong>100 秒</strong>）：</p>
+<blockquote>
+<p>目标是催收员用这台手机打电话发短信，全程只能看到工单，看不到真实号码。分三层。应用层两个应用：一个特权应用，系统签名、放在 priv-app 下，负责从服务端拉号码和工单的对应关系并缓存，真实号码只存在于它内部；一个催收 UI 应用，普通权限，只展示工单、拨打次数、短信模板，它发起拨号时传的是工单 ID。framework 层改的是 Telecom。去电：UI 应用通过特权应用调 TelecomManager.placeCall，进到 Telecom 进程，CallsManager 会创建一个 Call 对象，再通过 ConnectionService 交给 Telephony 进程去拨号。我们的拦截点就在 Call 对象这里——往下给 Telephony 的是真实号码，往上给通话界面、通话记录、通知的，是替换成工单信息之后的。因为这三个地方都是跨进程从 Telecom 拿 Call 的信息，改这一个出口就都盖住了。来电：Telephony 的 ConnectionService 把连接报给 Telecom，CallsManager 在响铃前会过一串来电过滤器，我们加了一个过滤器直接拒接，把来电信息交给特权应用上报服务端，由服务端统一处理回拨。短信同理，发送入口收在特权应用里，UI 应用只传工单 ID 和模板 ID。</p>
+</blockquote>
+<p>核实：⚠️ 去电路径记忆是 TelecomServiceImpl.placeCall → UserCallIntentProcessor → CallIntentProcessor → CallsManager.startOutgoingCall（创建 Call）→ ConnectionServiceWrapper.createConnection → TelephonyConnectionService；给通话界面的数据出口是 InCallController + ParcelableCallUtils.toParcelableCall；通话记录由 CallLogManager 写。类名按你改的那个版本去 packages/services/Telecomm 下核一遍，面试里说到「CallsManager、Call 对象、ConnectionService、来电过滤器」这个粒度就够，不要往下报方法名。⚠️ 来电过滤器在新版本里是 IncomingCallFilterGraph，老版本是 IncomingCallFilter，你们基于哪个 Android 版本 ❓。❓ 「UI 应用传的是工单 ID、通过特权应用发起」「短信入口也收在特权应用」是我按你讲的结构补全的，和实际不一致就改。<br />
+🔬 加分点（他要是追「不改 framework 行不行」）：来电拒接有公开方案——CallScreeningService 可以不改系统就拒掉来电 ✅；但「把号码在通话界面和通话记录里换掉」没有公开 API，所以必须改 Telecom。</p>
+<p class="q"><a id="q3"></a><strong>3. priv-app 有什么特别？权限是加了白名单？（02:44，当时只答了「加白名单」）</strong><br />
+问题：四个字。他后面那句总结「权限不需要动态申请、系统预置」其实不准确，你答了「对」。这是 11-16 你专门要过文档的知识点（权限等级/应用等级/签名），而且这家就是做手机系统应用的——这题是送分题，该多说 30 秒。<br />
+更好：把「目录给资格、白名单给权限、签名是另一条线、运行时权限是第四件事」四句说清。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>priv-app 这个目录本身不给权限，给的是资格：权限的保护级别里有一档是 signature 或 privileged，只有装在 priv-app 下的应用才有资格申请 privileged 这一档。从 Android 8 开始光放进目录还不够，要在 etc/permissions 下的 privapp-permissions 白名单 xml 里按包名逐条声明，漏了的话，在强制模式下系统开机会起不来。我们那个应用另外用的是平台签名，所以 signature 级别的权限直接就有，这是和 priv-app 并行的另一条线。至于运行时权限，就是 dangerous 那一类，priv-app 并不会自动拿到，要预授权得另外配默认授权。我们用到的主要是打电话、发短信相关的那几个。</p>
+</blockquote>
+<p>核实：✅ privapp-permissions 白名单自 Android 8.0；✅ <code>ro.control_privapp_permissions=enforce</code> 时缺白名单 system_server 启动失败。⚠️ 运行时权限的默认授予：记忆是 DefaultPermissionGrantPolicy 对「平台签名 + privileged + persistent」的应用会默认授予其运行时权限，另有 etc/default-permissions/*.xml 这条配置路径——没逐行核，面试里说到「要另外配默认授权」为止。❓ 你们那个特权应用的运行时权限实际是怎么拿到的（弹窗点的 / default-permissions / 别的），想不起来就不展开。</p>
+<p class="q"><a id="q4"></a><strong>4. 真实号码的缓存怎么做的，怎么保证安全（05:08，当时 2'00"）</strong><br />
+问题：三处。(1) 第一句「我们对安全这块做得不多」——还没讲做了什么先给自己定性。(2) 他递话「MMKV 那个组件是有加密能力的吧」，你答「对，但是其实……没 root 也访问不到」——等于说「有但我们没用」，而且用「访问不到」把话题关了。(3) 结尾主动列没做的：「没有涉及 bootloader 校验、刷机校验，这块没有做限制」。实际上你做了的东西不少（号码不出系统进程、私有目录、离开内网即清、关开发者选项），只是没按一个框架摆出来。<br />
+更好：先讲防谁（威胁模型），再按「存哪 / 谁能读 / 存多久 / 设备本身」四层摆做了的，最后一句讲现在会补什么。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>先说防的是谁：这台手机是公司发给催收员的，要防的是拿着手机的内部人，不是外部攻击者。所以第一条原则是真实号码不出系统进程——只在特权应用和 Telecom 里出现，催收员能操作的 UI 应用里从头到尾只有工单 ID，这是最主要的一层。在这个前提下缓存有三层保护。存储：放在特权应用的私有目录里，用 MMKV；系统没有 root，编译时把开发者选项和 adb 关掉了，正常手段读不到这个目录。存续时间：缓存绑定公司内网，监听到网络切换就全部清空，手机带出办公室数据就没了。访问：只有特权应用自己读，别的应用拿号码这条路不存在。当时没做到位的我也清楚：MMKV 的加密没有配合硬件密钥用；刷机用的设备 bootloader 是解锁的。现在让我做，会补两件事——密钥放 AndroidKeyStore，由 TEE 保管、导不出来；号码尽量只放内存、不落盘。设备侧锁 bootloader、打开 verified boot，防止刷第三方 recovery 去读分区。</p>
+</blockquote>
+<p>核实：✅ MMKV 支持 cryptKey（AES）；✅ AndroidKeyStore 的密钥可以由 TEE/StrongBox 保管、不可导出。❓ 你们的 MMKV 当时开没开加密——你当场没明确说，口述按「没配硬件密钥」写的；如果连 cryptKey 都没设，这句改成「当时没开 MMKV 的加密」。❓ 「bootloader 是解锁的」是我从「fastboot 刷 img + LineageOS」推的，按实际说。❓ 网络切换是怎么判的（监听 ConnectivityManager 的回调？判 SSID？判内网地址可达？），他 06:27 打断问的就是这个，下次要能一句说清。❓ 编出来的是 user 版本还是 userdebug——如果是 userdebug，「没有 root」这句不能说。</p>
+<p class="q"><a id="q5"></a><strong>5. 为什么要代替原生 CarService，原来的为什么不能直接用（07:46，当时 2'42"）</strong><br />
+问题：(1) 没有正面回答「为什么不能直接用」。你讲的三条（上层 AIDL 接口已定、MCU 话语权小、要适配多种信号）是「为什么适配层放在 car service」，不是「为什么不用原生的」。(2) 前 40 秒在给他介绍原生 CarService 的属性表、权限表、采样率——他已经说了自己不了解车机，这段对他是负担。(3) 又把 VehicleService 叫成「vehicle HAL」「VHAL」，还说了「QNX 做 SPI 解析」——这场没人追，下一场车机面试官会追。<br />
+更好：第一句给原因，第二句给约束，再用 30 秒讲链路；叫法固定成 VehicleService。<br />
+口述（<strong>70 秒</strong>）：</p>
+<blockquote>
+<p>不是原生的不好，是那个项目里没有原生的可用。2020 年硬件平台和 BSP 是 Tier1 交付的，交付的系统是 AOSP，不是 Android Automotive，镜像里没有 CarService 和 VHAL 这一套。再加两个约束：上层应用已经有一套在用的 AIDL 接口，不想让应用跟着改；MCU 和 QNX 那一侧不归我们改，而不同车厂、不同硬件上来的 CAN 信号格式不一样。所以我们在 Android 侧自己做了一层，定位和原生 CarService 一样——对上给应用统一的接口，对下屏蔽硬件差异。链路是：MCU 的信号经 QNX 到 Android 侧一个 native 进程，我们叫 VehicleService，它只负责和 QNX 建 socket 连接、心跳、重连、透传；它通过 AIDL 把数据给 car service；car service 按车厂用 ServiceLoader 加载对应的解析包，解析完转成统一的接口给上层。代价是解析放在 Java 侧比较重，这是在「下面改不动」的前提下做的取舍。</p>
+</blockquote>
+<p>核实：❓ 「交付的是 AOSP 不是 AAOS」是你 7 月核实过的口径，和 /Volumes/MYSSD/androidsource/Android15CarService/00_自研方案口径.md 对一下再用（那份我这次没读到）。❓ QNX 解不解 DBC，11-18 留的那个待定项还在。<strong>叫法：以后只说 VehicleService，不说 VHAL。</strong> 如果对方懂车机并追「代价」，接 11-17 晚第 4 题的三层防御（约束 / 代价 / 现在怎么设计）。</p>
+<p class="q"><a id="q6"></a><strong>6. Binder 的 oneway 是什么作用（11:12，当时 37"）</strong><br />
+问题：及格。说出了「调用方线程不挂起、驱动收下后交给服务端、调用方继续执行」。没说代价（没有返回值、拿不到异常）和两个性质（同一对象上串行、缓冲配额减半）。这是你第七场被问 oneway，前六场的复盘每份都写了这段口述。<br />
+更好：定义一句、代价一句、性质一句。<br />
+口述（<strong>35 秒</strong>）：</p>
+<blockquote>
+<p>oneway 是 AIDL 里的异步调用。普通的 Binder 调用，调用方线程会挂起，等服务端执行完把 reply 送回来才继续；加了 oneway，调用方把数据交给驱动就返回，不等服务端执行。代价是它没有返回值，不能有 out 参数，服务端抛异常调用方也收不到，要结果只能另外传一个回调接口过去。还有两个性质：发往同一个 Binder 对象的 oneway 调用，在服务端是排队一个一个执行的，不会并发；oneway 能用的缓冲区只有普通调用的一半，发得太快会失败。</p>
+</blockquote>
+<p>核实：✅ 无返回值 / 不能有 out / 异常不回传；✅ 同进程内调 oneway 是直接本地调用、不异步。⚠️ 「同一 Binder 对象上串行」（驱动里的 async_todo 队列）和「一半配额」（binder_alloc 的 free_async_space）是记忆，10 月以来几份复盘都标着 ⚠️ 没逐行核。</p>
+<p class="q"><a id="q7"></a><strong>7. 你这个场景为什么要做成异步（12:07，当时 58"）</strong><br />
+问题：你把 set 和 get 混在一句里讲，然后重点落在「get 耗时 100 多毫秒」。这句话直接引出了第 8 题的质疑——<strong>你自己把「慢」当成理由报出来，对方自然会说「100 毫秒也不算慢」</strong>。真正的理由是线程，不是耗时。<br />
+更好：先分清哪些调用是同步的、哪些是 oneway 的，再说 oneway 用在哪一跳、为什么。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>先分清楚哪里是 oneway。对上层应用，读信号绝大多数是同步的：车身信号是 MCU 周期上报的，car service 里维护一份缓存，应用来读就是读缓存，立刻返回。oneway 用在两个地方。一是 car service 回调应用：信号变化要通知十几个订阅方，回调接口是 oneway 的，哪个应用处理慢或者卡住了，都不会拖住 car service 的线程，也不影响给别人发。二是 car service 往下到 VehicleService 这一跳：设置类的请求，还有缓存里没有、需要去底下查一次的请求，这一跳要经过 socket 到 QNX 再回来，来回 100 多毫秒。这一跳我们做成 oneway 加请求 ID——发出去就返回，结果从回调里带着同一个 ID 回来，car service 更新缓存，再通知调用方。</p>
+</blockquote>
+<p>核实：❓ <strong>这一段是按「上层 get 读缓存 + 向下一跳 oneway」这个读法写的，依据是你当场 13:03 那句「拿到以后再对 car service 里缓存的值做修改」，以及你 10 月以来一直说的「下发是同步的、回调是 oneway」。但你今天 12:42 说的是「get 请求调完以后直接走异步」——上层应用调 get 的那个 AIDL 方法本身是不是 oneway、应用是立刻拿到缓存值还是只能等回调，你要给我一个确定的说法。</strong> 简历上那条 oneway 具体怎么写的也告诉我，口述要和简历一字不冲突。</p>
+<p class="q"><a id="q8"></a><strong>8. 异步你也拿不到值，逻辑依赖它还是得等回调；延迟才 100 多毫秒，为什么要这么做（13:14，当时 1'00"）——你说差点接不上的那题</strong><br />
+问题：他的质疑分两半，都成立：(a) 异步不会让调用方更早拿到值；(b) 100 多毫秒不算长。你的回答里有正确的那句——「不想让这个线程一直占着」——但它是夹在「调用太频繁」「解析已经很重」「后期扛不住」中间说出来的，而且没有先承认他说得对。一个质疑过来，先接住再转，比直接辩解强得多。另外「100 多毫秒」是你自己报的数，你得能解释为什么 100 毫秒对一个线程来说是长的。<br />
+更好：三步——先认（等还是要等）；再给出换来的东西（等的时候不占线程），用线程池上限把「100 毫秒」换算成「每秒能处理多少个」；最后给一个对方能验证的旁证（原生也这么设计）。<br />
+口述（<strong>70 秒，这段要背到能脱口</strong>）：</p>
+<blockquote>
+<p>您说得对，对单个调用方来说，异步不会让它更早拿到值，该等的 100 多毫秒一毫秒也少不了。oneway 换来的不是快，是等的这段时间不占线程。我算一下：car service 是一个进程，Binder 线程池默认上限是 16 个线程。如果往下查这一跳是同步的，每个请求都要有一个线程陪着挂 100 多毫秒，16 个线程一秒钟最多只能处理一百来个请求；开机的时候十几个应用同时来查各自的信号，线程池一下就占满了，这时候哪怕是一个读缓存的、本来一微秒就能返回的调用，也得排在后面等线程，调用方要是在主线程上，界面就卡了。做成 oneway 加请求 ID，线程把请求发出去就还回池子，在途的请求只是表里的一条记录，回调回来按 ID 找到它。所以等还是那么久，但等的成本从占一个线程变成占一条记录，在途请求的数量不再受线程数限制。原生 AAOS 后来的 AIDL 版 VHAL 也是这么设计的：取值请求带 request ID 发下去，结果从 callback 回来。</p>
+</blockquote>
+<p>核实：✅ Binder 线程池默认上限：ProcessState 里 DEFAULT_MAX_BINDER_THREADS = 15，加上主 binder 线程共 16（你当场说 15，说 15 或 16 都能解释，说「十几个」最安全）。算术：16 线程 ÷ 0.1x 秒 ≈ 每秒一百来个，✅。⚠️ 原生 AIDL VHAL（Android 13 起）的 IVehicle.getValues(callback, requests) 是带 requestId 的异步请求、结果走 IVehicleCallback.onGetValues——这是记忆，去你那套 Android15CarService/02_VHAL通信 文档里核一下再说出口；核不了就把最后一句删掉，前面的论证不依赖它。❓ 「开机时十几个应用同时查」是你当场说的场景（「十几个应用可能同时去查」）；「100 多毫秒」是你报的数，被问怎么量的要答得出来。<br />
+⚠ 面试陷阱：别再用「get 耗时 100 多毫秒」当理由开头。耗时是对方最容易反驳的点（「才 100 毫秒」），线程才是理由。<br />
+🔬 加分点：同步调用还有一个 oneway 没有的风险——如果下面那个进程卡住或者死锁，同步调用方会一直挂着，car service 的线程会被一个个拖进去；oneway 加超时，最坏也就是这条记录超时失败。</p>
+<p class="q"><a id="q9"></a><strong>9. 没有用线程池吗（14:37，当时 38"）</strong><br />
+问题：你答了「15 个 binder 线程把数据交给专门的工作线程池」「不想让线程池里每个线程占用时间太长」——意思对，但没说破「线程池和 oneway 各解决什么」。然后他给了一个错的总结（「把请求组合起来、只占一个 binder 线程」），你说「对，这个意思」。<strong>对方替你总结的时候，是你最后一次纠正他理解的机会；认了，这题在他那儿的结论就是他猜的那个版本。</strong><br />
+更好：一句话分清两者，然后礼貌地纠正他的总结。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>有线程池，两个是叠加用的，解决的不是一件事。Binder 线程收到应用的请求，不在自己身上干活，丢给工作线程池，这样 Binder 线程马上就能接下一个调用——线程池解决的是不占 Binder 线程。但如果工作线程往下是同步调用，它自己还是要挂 100 多毫秒，等于只是换了个线程去等，池子有多大，并发上限就是多少。往下这一跳用 oneway，工作线程发完也立刻空出来——oneway 解决的是谁都不用等。另外补充一下您刚才的总结：我们没有把请求合并，每个请求还是独立的一条，各带各的请求 ID；只是它们在途的时候不占线程。</p>
+</blockquote>
+<p>核实：✅ 逻辑自洽。⚠️ 他说的「只占一个 binder 线程」歪打正着有一半是对的：发往同一个 Binder 对象的 oneway 在服务端串行执行，所以 VehicleService 那边同一时刻确实只有一个线程在处理这些 oneway 请求——想显得更懂可以补这一句，但前提是第 6 题那个 ⚠️ 核过。❓ 工作线程池的存在是你当场说的。</p>
+<p class="q"><a id="q10"></a><strong>10. 回调怎么保证不丢、不乱、对得上（15:56，当时 16"）</strong><br />
+问题：只答了「对得上」的一半（生成请求 ID），「不丢」「不乱」没碰，16 秒就停了。他问的三个词是三个子问题，这是标准的「异步请求-响应」设计题，也是把第 8 题捞回来的最后机会。<br />
+更好：按他的三个词分三段，每段一个机制。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>三件事分开说。对得上：car service 发请求时生成一个自增的请求 ID，把这个 ID 和这次请求的上下文——是哪个信号、哪个调用方在等——存进一张并发的表里；回调带着同一个 ID 回来，按 ID 查表、取出、移除。不丢：oneway 没有返回值，对面没回来我是不知道的，所以每条记录都带超时，到时间没回来就按超时失败处理、通知调用方，并把记录清掉，不然表会一直涨；另外对 VehicleService 做了死亡监听，它一死，表里所有在途的请求统一置失败，等它重新起来后重新建连接、重新注册回调。不乱：同一个 Binder 对象上的 oneway 回调在我们这边是按顺序一个一个到的；再加一层保险，缓存里每个信号带时间戳，回来的值比缓存里的旧就不覆盖，所以即使两个查询的结果先后颠倒，缓存里留下的也是最新的。</p>
+</blockquote>
+<p>核实：❓ <strong>这一段大部分是「应该怎么做」，不是你说过的事实。</strong> 你当场只说了请求 ID；心跳 + 重连 + 重连后重新注册回调是你 11-05 口述过的 ✅；「超时清理」「linkToDeath 后在途请求统一置失败」「时间戳防旧值覆盖」你没说过。做过的直接说；没做的把那一句改成「这一点当时没做，现在我会加」——这种说法在这类设计题里不减分。⚠️ 「同一 Binder 对象上 oneway 按序到达」同第 6 题。</p>
+<p class="q"><a id="q11"></a><strong>11. 性能：线下 debug 和线上各用哪些工具，定位卡顿、内存、启动（16:29，当时 3'45"）</strong><br />
+问题：题目是清单题，你答成了案例题，而且只答了三分之一。他明确列了「卡顿、内存、启动」和「线下、线上」，你从「内存问题的话，线上我们……」开始，3 分 45 秒全在内存上，没有回到卡顿和启动。讲完他说「内存的是吧」然后沉默 8 秒——他在等另外两个。内容本身有干货：Runtime 算占用率、Debug.getRuntimeStat 取 GC 次数、超阈值 dump 上传、Perfetto ring buffer 加 trigger、看 heap size 锯齿、dumpsys meminfo 分 Java/native/graphics、看主线程状态、Alloc GC——但「可能还得」「应该是……吧」这种不确定的口气有好几处（「应该是 ring buffer 吧」「getRuntimeStat 这个方法吧，应该是会……」）。<br />
+更好：30 秒先把 2×3 的表报完，再问他想听哪一格；他不选就讲内存这个案例，90 秒。<br />
+口述（<strong>清单 40 秒 + 案例 80 秒</strong>）：</p>
+<blockquote>
+<p>我按线下、线上分开说。线下：卡顿主要用 Perfetto，看主线程每一帧的耗时和线程状态，再配合 CPU Profiler 的火焰图找具体方法；内存用 Android Studio 的 Memory Profiler 看分配和 dump，dumpsys meminfo 看 Java、native、图形各占多少，泄漏用 LeakCanary；启动用 am start -W 量总时长，Perfetto 切阶段，系统级的开机时序用 bootchart。线上不能挂这些工具，靠自己埋：卡顿是监控主线程消息的处理耗时，超阈值抓堆栈；内存是定时采样占用率和 GC 次数，超阈值 dump；启动是在 Application、首个 Activity、首帧几个点打点上报。<br />
+展开讲一个我做过的，内存抖动导致的卡顿。线上的监控是两个指标：用 Runtime 的 totalMemory 减 freeMemory 定时算 Java 堆占用；用 Debug.getRuntimeStat 取 GC 次数和阻塞 GC 的次数。短时间内 GC 次数涨得很快、占用率来回锯齿，就判定有抖动并记下时间点——抖动的难点就是发生的时刻不好抓。然后线下复现：Perfetto 开 ring buffer 模式一直录，配一个 trigger，条件命中了才把缓冲区落盘，这样拿到的正好是出问题前后那一段。看 trace 先看 heap size 是不是锯齿，再看卡的那几帧主线程在干什么：如果主线程是 Running 状态而且在做 GC，那就是分配速度超过了后台回收速度，分配线程被迫自己停下来做 GC，这种最好定位；如果主线程是在等，再去看是不是被并发 GC 的暂停阶段卡住。最后用 Profiler 录分配，按分配次数排序，找到调用栈去改。</p>
+</blockquote>
+<p>核实：✅ Debug.getRuntimeStat 的 key：art.gc.gc-count、art.gc.gc-time、art.gc.bytes-allocated、art.gc.blocking-gc-count、art.gc.blocking-gc-time（API 23 起）。✅ 「分配触发、在分配线程上执行的 GC」在 ART 里叫 GC for alloc（kGcCauseForAlloc），是阻塞当前线程的。⚠️ Perfetto 的 ring buffer + trigger：配置里是 buffers 的 fill_policy: RING_BUFFER 加 trigger_config（STOP_TRACING），触发方式按你当时实际用的说（trigger_perfetto 命令或别的）❓。❓ 线下/线上清单里的工具，只报你真用过的：LeakCanary、bootchart、主线程消息耗时监控这三样你要是没亲手用过，就说「了解这个思路」或者删掉——你 7 月说过工作里真正用过的诊断工具不多，这份清单别报成一串没摸过的名字。<br />
+⚠ 面试陷阱：这是你 11-06、11-09、11-17 晚之后第四次性能题超时。这次 3'45" 比上次 6'20" 短，但问题换了形态——不是讲太长，是没听完题目要几样东西。听到「哪些工具」「卡顿、内存、启动」这种并列，先数清楚几项，一项一句过完再展开。</p>
+<p class="q"><a id="q12"></a><strong>12. VoIP 客户端有什么技术难点（20:47，当时 2'13"）</strong><br />
+问题：(1) 开口「这个……这个比……这个是相当于一个 SIP 电话」，前 20 秒在介绍业务（跟运营商签约、SIP 注册、RTP 通话），没进难点。(2) 讲了两个点：弱网下用 RTCP 检测质量、切编解码；建联失败时用 traceroute 看路由。第二个不是「客户端的技术难点」，是一次排查手段，所以被追。(3) 中间插了一段「改 linphone 的 C 代码、打 so、集成」——这是工作方式，不是难点。(4) 这段「可能」10 次，全场最密。<br />
+更好：直接报两个难点，每个「现象 → 机制 → 我做了什么」。用简历里你真做过的：动态码率/编解码切换、网络切换时 DNS 刷新。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>这是一个面向北美用户的网络电话，信令走 SIP，媒体走 RTP，协议栈用的是开源的 linphone，我们在它上面做定制。难点主要两个。第一个是弱网下的通话质量。通话过程中两端会周期性地交换 RTCP 报告，里面有丢包率、抖动和往返时延，我们根据这几个指标动态调整：网络变差时降码率，差到一定程度切到更省带宽的编解码，恢复后再切回来。难在切换的阈值和时机——切得太勤，声音会一段一段地变，切得太慢，用户已经听不清了。第二个是网络切换时的连接恢复。手机从 Wi-Fi 切到蜂窝，本机 IP 变了，原来的 SIP 注册和媒体通道都失效，要重新注册、重新协商媒体；我们踩过的一个具体问题是切网后 DNS 解析结果还是旧的，连的是上一个网络下解析出来的服务器地址，所以在网络切换的回调里加了 DNS 刷新再重连。另外做过一些连接质量的排查，比如北美用户注册超时，用 traceroute 定位到是被调度到了很远的节点，这个是配合服务端解决的。</p>
+</blockquote>
+<p>核实：✅ RTCP 接收报告里有 fraction lost、jitter，RTT 由 LSR/DLSR 算。❓ 你们实际切换的是哪几种编解码、阈值是多少——你当场说的是「采样率/编解码切换」，具体名字（Opus / G.729 / iLBC……）想得起来就报一个，想不起来就说「窄带和宽带编解码之间切」。❓ 「切网后 DNS 是旧的」是按你简历里「网络切换时 DNS 刷新」这一条展开的，细节按实际改。口径照旧：协议栈是 linphone，不说自研。</p>
+<p class="q"><a id="q13"></a><strong>13. 路由探测就是 traceroute 吧？正在打电话时来得及吗（23:14，当时 35"）</strong><br />
+问题：反应是对的——直接说「那是来不及的，我说的是前期建联都成功不了的时候」。但后半句乱了（「它成功以后……应该不确定的吧，这个下发就是不确定的了」）。一句话的事，说了 35 秒。<br />
+更好：一句划清——这是离线排查手段，不是运行时机制。<br />
+口述（<strong>20 秒</strong>）：</p>
+<blockquote>
+<p>来不及，也不是那么用的。traceroute 是线下排查手段，不是通话中的机制：只在某个地区的用户反复出现注册超时或者建联特别慢的时候，我们拿它确认数据包走到了哪、哪一跳开始延迟明显变大，作为证据给服务端和网络侧。通话中的质量判断靠的是 RTCP 报告，那个是实时的。</p>
+</blockquote>
+<p>核实：✅。</p>
+<p class="q"><a id="q14"></a><strong>14. 选路不应该是服务端给你一个最优节点吗（24:14，当时 48"）</strong><br />
+问题：方向答对了（「基于请求 IP 发离你最近的服务器地址」「我们排查是确定节点为什么漂移，给服务端一个证据」），收尾那句很好。问题是术语没说出来：「应该叫 GPI 还叫什么」。他是在给你台阶（「我也是猜的」「不一定是你们这么做的」），你前面铺垫了 15 秒才进正题。<br />
+更好：先同意，报出机制的名字，再说清客户端在里面的角色。<br />
+口述（<strong>35 秒</strong>）：</p>
+<blockquote>
+<p>对，选节点本来就是服务端的事，客户端不选路。通常的做法是全局负载均衡：客户端拿域名去解析，调度系统根据来源 IP 所在的地区和各节点的负载，返回一个就近的接入点地址；SIP 这边一般是通过 DNS 的 SRV 记录拿到服务器列表和优先级。我们客户端做的只有两件事：解析结果不长期缓存，网络一变就重新解析；以及出问题时提供证据——比如某地用户被调度到了很远的节点，我们用 traceroute 把路径抓出来交给服务端，他们去查调度策略。</p>
+</blockquote>
+<p>核实：✅ GSLB / 基于 DNS 的就近调度是通用做法；✅ SIP 用 DNS NAPTR/SRV 定位服务器（RFC 3263）。❓ 你们的服务端实际是不是这么调度的你不确定——所以口述用的是「通常的做法」，别说成「我们服务端是……」。</p>
+<p class="q"><a id="q15"></a><strong>15. 反问（25:39，当时 4'37"）</strong><br />
+问题：第一个问题（岗位内容是什么）问得对，他答得也实：常规系统应用/预置应用开发 + App 把能力开放给 agent。接下来你连问了三个模型侧的问题——端云怎么分工、量化剪枝是不是也要做、岗位会不会涉及模型部署和联调——他两次说「这块我就不了解了，我们不是做模型这块的」。你在向一个做系统应用的人展示你对模型侧的兴趣，而他刚告诉你岗位是做系统应用的。<strong>你手里有一段和这个岗位几乎一一对应的经历（特权应用 + 改 framework + 预置），反问里没用。</strong> 好的地方：没有自我贬低的话；问了面试轮次。<br />
+更好：问 App 侧和 agent 怎么对接（这是他的地盘），顺手把自己的对口经验挂上去。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>两个问题。第一个，您提到 App 要把能力开放给 agent，我想了解对接的方式：是每个应用按统一的协议声明自己的能力、由 agent 来调用，还是系统层有一个统一的服务做分发？这部分是应用团队各自做，还是有一个框架团队统一做？第二个，这些系统应用和预置应用会用到多少系统级的权限、要不要动 framework？我问这个是因为我上一段正好做过类似的事——系统签名的特权应用加上改 Telecom，我想知道这边的工作在系统里会走到多深。</p>
+</blockquote>
+<p>核实：❓ 岗位信息他已经给了（系统应用/预置应用 + agent 能力对接，技术面大概两轮），二面不用再问「岗位内容是什么」。</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>按「下一场一定还会碰到」排序，每条都是 30 分钟内能做完的动作：</p>
+<ol>
+<li><strong>先定死 oneway 的事实，再背第 8 题。</strong> 两个问题回答我：(a) 上层应用调 get，是同步拿到缓存值，还是 AIDL 方法本身就是 oneway、只能等回调？(b) 简历上那条 oneway 原文是什么？定了之后，第 7、8、9、10 四题的口述连起来念一遍（约 4 分钟），这是一条完整的追问链。<strong>这是第七场被问 oneway</strong>：前六场问的都是「是什么 / 用在哪」，这场第一次追到「凭什么」。以前的口述只准备到定义和代价，没准备「线程 vs 耗时」这一层。</li>
+<li><strong>「被质疑先接住」练一句话。</strong> 第 8 题的开头「您说得对，等还是要等」——把它当成固定句式。这场的 13:36、11-17 晚的三句否定、11-16 的「偏应用」，都是质疑来了直接进入辩解或默认。练法：把第 8 题和 11-17 晚第 4 题各念三遍，只练第一句。</li>
+<li><strong>对方替你总结时，不对就纠正。</strong> 这场两次（第 3 题「不需要动态申请」、第 9 题「组合请求」）、11-16 一次（「为了节省上层开发成本」），你都答了「对」。固定句式：「大方向是的，有一点补充——」。</li>
+<li><strong>清单题先数数。</strong> 第 11 题：听到并列的几项，先一项一句过完，再问对方想听哪个。第 11 题口述的前 40 秒单独练。</li>
+<li><strong>号码安全那题按「防谁 → 存哪 / 谁能读 / 存多久 / 设备」背一遍</strong>（第 4 题），并把四个 ❓ 填上（MMKV 加密开没开、bootloader 状态、网络切换怎么判、user 还是 userdebug）。这家如果有二面，这题大概率会被深挖，因为这是他们的本行。</li>
+<li><strong>VoIP 难点换成简历上真做过的两个</strong>（第 12 题）：动态码率/编解码切换、切网 DNS 刷新。traceroute 降级成「另外做过的排查」。</li>
+<li><strong>VehicleService 不叫 VHAL</strong>（第 5 题）。11-06 被追十次的那个叫法这场又出现了，只是没人追。</li>
+<li><strong>priv-app 四句话</strong>（第 3 题）：目录给资格、白名单给权限、签名是另一条线、运行时权限另配。11-16 要过的那份「权限等级/应用等级/签名」文档翻出来对一下。</li>
+</ol>
+<p>和前几场的交叉：<br />
+- 11-16、11-17 晚两场的结论是「定位和底层 JD 不匹配」。<strong>这场是反过来的</strong>：岗位是手机系统应用 + 预置应用，你的催收手机经历（特权应用、改 Telecom、自己编系统刷机）是对口的，面试官在这段上没有任何否定，第 2 题讲完他是顺着往下问权限和安全的。从投递方向看，「手机/终端厂的系统应用、预置应用、framework 定制」这一档比 BSP/HAL 那一档更接得住你现在的经历。<br />
+- 性能题超时：11-06（5 分钟）、11-09（近 5 分钟）、11-17 晚（6'20"）、这场（3'45" 但只答了三分之一）。长度在收，但「答对方问的那几样」还没做到。<br />
+- 「可能」：11-17 晚 0.77 → 这场 0.28，这条在变好。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li><strong>你问的那句的还原</strong>：语音输入的「采取了完位，为什么 get 强调需要采取完位」= 「用了 oneway，为什么 get 请求需要用 oneway」，对应录音 12:07–14:37（第 7、8 题），面试官原话核对过：12:07「这个场景是什么样的，为什么要做这种异步的方式」，13:14「那为啥要这样呢……你即使改成异步，本身也拿不到那个值啊……还是得等它回调给你之后才能做事情」，13:40「延迟也不高嘛，大概也就 100 多毫秒」。</li>
+<li><strong>口径冲突是查出来的，不是印象</strong>：检索了目录下之前所有复盘里的 oneway 段落——0730（「用于监听回调」）、1023（「信号上行……oneway 发给我们；下发是同步的」）、1026（「同步下发有返回……回调是 oneway」）、1030（答成「做回调」）、1102（第 14 题口述写的是「get/set 是同步 Binder 调用」）、1103。今天的「get 是 oneway」和它们不一致。第 7 题口述取的是能同时兼容两边的读法，并标了 ❓。</li>
+<li><strong>第 8 题的算术</strong>：按你报的「100 多毫秒」，每个线程每秒处理不到 10 个，16 个线程合计一百来个；口述里只说「一百来个」，不报精确数（100 毫秒整才是 160，你报的是「100 多」）。</li>
+<li><strong>第 8 题最后一句（原生 AIDL VHAL 也是 requestId + callback）</strong>：这是我的记忆，没有在这次会话里查源码，标了 ⚠️ 并写了「核不了就删，论证不依赖它」。</li>
+<li><strong>第 9 题面试官的总结</strong>：没有写成「他的总结是错的」。「只占一个 binder 线程」对 oneway 来说有一半成立（同一 Binder 对象上串行），和你讲的不一致的是「组合请求」那半句，所以写的是「歪打正着有一半是对的」并标 ⚠️。</li>
+<li><strong>第 10 题</strong>：超时清理、死亡后统一置失败、时间戳防覆盖，这三点是我按标准做法补的，不是转写里你说过的，已整段标 ❓ 并给了「当时没做、现在会加」的替换说法。</li>
+<li><strong>第 4 题的「bootloader 解锁」「没有 root」</strong>：前者是从你 10 月说的 fastboot 刷机流程推的，后者是你当场说的「没有 root 的话访问不到」；LineageOS 默认常见的是 userdebug 构建，这和「没有 root」可能冲突，所以单列了一个 ❓ 让你确认构建类型。</li>
+<li><strong>第 3 题运行时权限默认授予</strong>：DefaultPermissionGrantPolicy 的条件是记忆，标 ⚠️，口述里只说到「要另外配默认授权」，没把条件说进去。</li>
+<li><strong>第 5 题「交付的是 AOSP 不是 AAOS」</strong>：来源是你 7 月核实过的履历口径，不是这场录音；这场你没说这个理由。Android15CarService/00_自研方案口径.md 这次没有读（不在本次接入的目录里），所以标了 ❓ 要你对一下。</li>
+<li><strong>第 11 题工具清单</strong>：LeakCanary、bootchart、主线程消息监控我不确定你是否都亲手用过（bootchart 你 11-17 晚讲过用法），标了 ❓，要求只报用过的。</li>
+<li><strong>转写还原</strong>：「cos 对象 / cos manager」→ Call 对象 / CallsManager ✅（上下文是 Telecom 进程里封装通话对象、来电过滤）；「ta mentioned policeco」→ TelecomManager.placeCall ✅；「机器 run state」→ Debug.getRuntimeStat ⚠️（上下文是「会打出 GC 次数、分配的内存」，对得上）；「当 po memory」→ dumpsys meminfo ⚠️（上下文是「看 Java 内存、native、图像内存大小」）；「俄罗克 GC」→ Alloc GC ✅；「拎缝」→ linphone ✅（和履历一致）；「GPI」→ 你想说的应是 GSLB ⚠️；「DPC 文件」→ DBC；「view heart / VVha」→ 你说的是 vehicle HAL；「DQ 路之类」没还原出来，没有采用。</li>
+<li><strong>公司识别</strong>：录音里你问的是「（××）千里和（阶跃星辰）是一个公司吗」，转写为「制约千里」「节月星城」；母公司按发音还原为阶跃星辰 ⚠️，子公司名没还原出来，页首按业务特征写。</li>
+<li><strong>表达统计</strong>：含面试官的话，无说话人分离；分段统计（Telecom 段 01:46–05:02、oneway 段 11:30–16:30）里面试官的话占比都不高，「密度翻倍」的结论不受影响。</li>
+<li><strong>问题计数</strong>：priv-app（第 3 题）是面试官在第 2 题中途插入的，单列；oneway 追问链按面试官每次换角度拆成 5 题（6–10）；VoIP 拆成 3 题（12–14）；反问算 1 题。共 15 题。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

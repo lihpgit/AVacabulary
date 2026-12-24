@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-08-27 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='0826-1648.html'>← 0826-1648</a><a href='0901.html'>0901 →</a><span class='note'>面试复盘-20260827-19问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-08-27 面试 · 19 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20260827-1700.m4a，总长 26:43，录音完整（00:53 接通，26:41 「感谢你参加今天面试」）。转写：transcript_20260827_1700.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官，电话/线上。公司信息只在最后反问里露出：金融/证券类 App，<strong>K 线图自研、Kotlin + Java 原生实现</strong>（26:02–26:24，转写残缺 ⚠️）。题目全部是应用层基础（生命周期、RecyclerView、泄漏、组件化、Bitmap、ViewModel、LiveData）加一组自定义 View / Canvas，最后一道 K 线场景题——题库和岗位（自研图表）严丝合缝。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去 cs.android.com 或源码核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>面试官全程<strong>零评价</strong>：没有一句「好」「可以」「不错」，每题答完直接切下一题。全场只有两处他多说了一句——<strong>23:21 重复提问「Canvas 的 save/restore 有什么作用」</strong>，和 <strong>24:23 补充题意「指标文字不能挡住 K 线，连接线尽量短」</strong>——这两道恰好是这个岗位（自研 K 线）的核心能力，你一道「没怎么用过，后期一直用 Compose」，一道「没有经验，没实现过」。面试官不用再问了，结果在那两道题上已经出来了。按严重度排：</p>
+<p><strong>1. 岗位核心两道题空白（23:10–25:09）。</strong> Canvas save/restore 是任何自定义绘制的第一课；K 线标注避让是他们每天在做的事。你把两道都归到「没用过 Compose 之外的东西」——对一个要招人画 K 线的面试官来说，这句等于「我不会这个岗位要做的事」。</p>
+<p><strong>2. 九处「不知道 / 忘了 / 没用过」，全部落在应用层基础 API。</strong> Dialog 生命周期（04:54「没有关注」）、RecyclerView 优化（06:19「用得不多了」+ 06:54「忘了这个名叫啥了」）、Native 泄漏检测方法名（09:00「忘了」）、组件化（09:36「好久没用过了」）、NativeAllocationRegistry（12:47「记得不是很清楚」）、ViewModel（14:22「用的少」+ 15:19「具体名字不记得了」）、LiveData 避免粘性（16:57「后期没怎么用过」）、Canvas（23:33）、K 线（24:42/25:09）。和 11-03 那场五个「不知道」落在 framework 基础题正好互补——<strong>两头都在丢「30 分钟能补」的知识题</strong>，而不是项目深度题。</p>
+<p><strong>3. 答对的题也答偏了。</strong> RecyclerView 问「卡顿优化从哪些方面入手」，你答的是缓存结构（而且层级和名字都不准）；组件化问「分层和通信怎么设计」，你答的是路由表原理；Bitmap 内存一题「上传 GPU 纹理所以两份内存」在硬件 Bitmap 下不成立。题是听懂了，答的是自己记得的那部分，不是他问的那部分。</p>
+<p><strong>4. 一处事实错误。</strong> Dialog 弹出「应该会走 onPause」——普通 Dialog 不触发 Activity 任何生命周期回调，只有 Dialog 主题的 Activity 才会。这是面试高频题，答错比「不知道」更伤。</p>
+<p><strong>5. 自我介绍信贷开头（01:02–03:35，2'35"）、GM car service 一句没提。</strong> 对一个金融 App 公司，信贷开头看起来「对口」，但你讲的是账号关联、Magisk/LSPosed 工具（9 月已决定面试里不讲）、印尼 0→1——没有一个点和「自研图表 / 自定义绘制」有关；百度那段讲到三层架构就停了，渲染、JNI、路测里和绘制有关的经验一句没展开。</p>
+<p><strong>做对的事（别丢）：</strong> Activity A→B 生命周期顺序和透明 Activity 的例外 ✅；子线程更新 UI 讲到了 checkThread 的时机和 SurfaceView 两个要点 ✅；LeakCanary 弱引用 + ReferenceQueue 机制 ✅；MeasureSpec 三模式 ✅；wrap_content 要重写的原因（getDefaultSize 在 AT_MOST 下等于 match_parent）✅；invalidate vs requestLayout 的路径和差别 ✅；LiveData 粘性的版本号机制 ✅；ViewModel 不丢的大致路径（NonConfigurationInstances）方向对；反问问到了「自研还是框架」「Java 还是 C 还是 WebView」，是有信息量的问题。</p>
+<p><strong>表达统计</strong>（全文 6674 字，含面试官；面试官话很少，下面基本是你自己的密度）：<strong>嗯 176</strong>（每百字 2.64，本场最高——几乎每句开头一个）/ 呃 64 / <strong>的话 62</strong>（0.93）/ 然后 52 / 就是 41 / 应该 24（多数用在不确定的地方：「应该是不受限制模式」「应该是 in…什么 instance」）/ 可能 14 / 相当于 12。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01:00</td>
+<td>自我介绍</td>
+<td><strong>2'35"</strong></td>
+<td>「OK 好了是吧？」</td>
+</tr>
+<tr>
+<td>03:51</td>
+<td>Activity A 跳 B 的生命周期顺序 → B 透明时呢</td>
+<td>45"</td>
+<td>顺接下一题</td>
+</tr>
+<tr>
+<td>04:41</td>
+<td>Activity 弹出一个 Dialog，会回调哪些生命周期</td>
+<td>20"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>05:03</td>
+<td>子线程能否更新 UI（你没听清，他重复一次）</td>
+<td>1'</td>
+<td>无</td>
+</tr>
+<tr>
+<td>06:10</td>
+<td>RecyclerView 滑动卡顿优化可以从哪些方面入手</td>
+<td>1'20"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>07:42</td>
+<td>内存泄漏检测和修复你平常怎么做</td>
+<td>1'30"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>09:20</td>
+<td>组件化的分层和组件间通信如何设计</td>
+<td>1'30"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>10:56</td>
+<td>Bitmap 内存占用与管理（原句转写为「对比慢」⚠️，按上下文还原）</td>
+<td>2'20"</td>
+<td>顺接下一题</td>
+</tr>
+<tr>
+<td>13:25</td>
+<td>一张图存储 50KB，内存里不止 50KB，为什么</td>
+<td>45"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>14:14</td>
+<td>ViewModel 如何实现配置更改后数据不丢失</td>
+<td>1'25"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>15:42</td>
+<td>LiveData 的粘性事件是什么 → 如何避免</td>
+<td>1'30"</td>
+<td>追问「如何避免」</td>
+</tr>
+<tr>
+<td>17:27</td>
+<td>自定义 View 通常有哪几种实现方式</td>
+<td><strong>3'</strong></td>
+<td>无</td>
+</tr>
+<tr>
+<td>20:26</td>
+<td>MeasureSpec 三种模式分别代表什么</td>
+<td>35"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>21:07</td>
+<td>自定义 View 为什么要处理 wrap_content</td>
+<td>40"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>21:55</td>
+<td>invalidate 和 requestLayout 的区别</td>
+<td>1'10"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>23:10</td>
+<td>Canvas 的 save / restore 有什么作用（你没听清，他<strong>重复一次</strong>）</td>
+<td>20"</td>
+<td>无</td>
+</tr>
+<tr>
+<td>23:50</td>
+<td>场景题：K 线上画指标箭头 + 文字，不能挡住 K 线，连接线尽量短 → 你反问含义，他<strong>补充题意</strong></td>
+<td>1'20"</td>
+<td>结束技术提问</td>
+</tr>
+<tr>
+<td>25:18</td>
+<td>在职还是离职？多久能入职</td>
+<td>15"</td>
+<td>「对，面试完了」</td>
+</tr>
+<tr>
+<td>25:37</td>
+<td>反问</td>
+<td>1'</td>
+<td>「双方都没什么问题，今天就到这」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（01:00，当时 2'35"）</strong><br />
+当时：信贷开头（账号关联、Magisk/LSPosed 工具、印尼 0→1、OCR/活体转化率）→ 百度车机地图（定制需求、路测验收、与车机系统/小度/账号系统交互、三层架构）→「最近两段工作经历就这样」。GM car service 没提；两分半里没有一个词和「绘制」「图表」「自定义 View」有关。<br />
+答（60 秒，车机开头，对这家公司把渲染相关的经验前置）：</p>
+<blockquote>
+<p>我叫李海鹏，11 年 Android，主线是车机和系统层。最近一段是百度车机地图，给现代做定制，35 个车型 156 个验收节点，带 3 个人。地图是三层：Java 业务层、Java + JNI 的 SDK 层、C++ 引擎 SO，我负责上两层——定制 UI、导航渲染 SDK 的维护、JNI 接口、路测验收，还有和车机系统的交互：硬按键、多屏、亮灭屏这些。路测里长续航的卡顿和内存问题是我用 Perfetto 和内存监控定位和修的。再往前在信恒创给通用做车机，当时系统是 AOSP 不是 AAOS，我们自研了一套 car service 替代 CarService 给上层应用用。最近两年做海外信贷 App，印尼、菲律宾、墨西哥三个国家，负责 Google Play 合规和账号风控，这段和贵司的金融属性有点交集，但我的技术重心一直在客户端的渲染和系统这条线。</p>
+</blockquote>
+<p>（35 车型 / 156 节点 / 带 3 人 ❓ 按真实情况说；「渲染相关经验前置」是针对这家的调整，对车机岗仍用 11-03 版本。）</p>
+<p class="q"><a id="q2"></a><strong>2. Activity A 跳转 B，生命周期调用顺序？B 透明呢？（03:51，当时 45"）</strong><br />
+当时：A.onPause → B.onCreate/onStart/onResume（顺序说乱了一次「start on create」）→ A.onStop；B 透明则 A 只 onPause 不 onStop。结论全对，就是口齿不顺。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>A.onPause → B.onCreate → B.onStart → B.onResume → A.onStop。关键是 A 的 onPause 一定在 B 可见之前，A 的 onStop 一定在 B 的 onResume 之后，所以 onPause 里不能做耗时的事，不然 B 的启动会被拖慢。如果 B 是透明主题或者 Dialog 主题，A 还可见，就只走到 onPause，不走 onStop。返回的时候对称：B.onPause → A.onRestart → A.onStart → A.onResume → B.onStop → B.onDestroy。</p>
+</blockquote>
+<p>（Android 9 起 onSaveInstanceState 在 onStop 之后调用，之前是 onStop 之前 ⚠️——如果他追问 onSaveInstanceState 的位置，先问目标版本。）</p>
+<p class="q"><a id="q3"></a><strong>3. Activity 弹出一个 Dialog，会回调哪些生命周期？（04:41，当时 20"）</strong><br />
+当时：「这个没有关注，但我理解应该会走 onPause 做一个暂停，不会走 onStop」。<strong>错</strong>。这题的标准答案是「一个都不走」，而且是高频题。<br />
+答（25 秒）：</p>
+<blockquote>
+<p>普通的 Dialog 不触发 Activity 任何生命周期回调。因为 Dialog 是通过 WindowManager 加的一个子窗口，挂在 Activity 的窗口下面，Activity 本身没有被另一个 Activity 盖住，AMS 根本不知道这件事。能感知到的只有 Activity.onWindowFocusChanged(false)，焦点给了 Dialog 的窗口。只有当那个「弹窗」其实是一个 Dialog 主题的 Activity 时，前一个 Activity 才走 onPause，而且因为还可见，不走 onStop。所以看到「弹框后 onPause 了」，第一反应是去查那个弹框是不是 Activity。</p>
+</blockquote>
+<p>（✅；Dialog 窗口类型是 TYPE_APPLICATION 子窗口，token 是 Activity 的 ⚠️ 细节不用说。）</p>
+<p class="q"><a id="q4"></a><strong>4. 子线程能否更新 UI？（05:03，当时 1'）</strong><br />
+当时：看时机——requestLayout 后绘制前有 checkThread 检查主线程，ViewRootImpl 创建前可以；另一种是 SurfaceView 脱离普通 View 绘制机制，在子线程画。两个点都对，表述里「主线程」应为「创建 ViewRootImpl 的线程」。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>能不能，取决于 ViewRootImpl 有没有建出来。检查在 ViewRootImpl.checkThread，requestLayout 和 invalidate 这条路径都会走到它，它比较的是当前线程和创建 ViewRootImpl 的那个线程，不是硬编码的主线程——所以你在子线程里自己 Looper.prepare 再 WindowManager.addView，那个子线程就是那个窗口的「UI 线程」。ViewRootImpl 是在 onResume 之后 WindowManager.addView 时才创建的，所以 onCreate 里起一个子线程立刻 setText 能成功，不是因为允许，是因为检查还不存在；等 ViewRootImpl 建好再更新就 CalledFromWrongThreadException。另一条路是 SurfaceView 和 TextureView，它们有自己的 Surface，可以在任意线程 lockCanvas 画，这是游戏和地图底图的做法。</p>
+</blockquote>
+<p>（✅；「onCreate 里子线程更新能成功」还有一个条件是那个子线程跑得比 onResume 快，面试里要说「可能成功」。）</p>
+<p class="q"><a id="q5"></a><strong>5. RecyclerView 滑动卡顿优化可以从哪些方面入手？（06:10，当时 1'20"）</strong><br />
+当时：「用得不多了，记得不是很多」，然后讲了缓存结构：「四层三层缓冲」、第一层 View 和数据都不改只保存两个、第二层「忘了名字」清数据留 View、缓存池每类型约 5 个。<strong>答偏</strong>：问的是优化手段，答的是缓存层级，而且层级和名称也不准。<br />
+答（75 秒，先手段，缓存结构放最后一句）：</p>
+<blockquote>
+<p>分三块。第一块 bind 阶段：onBindViewHolder 里不做任何耗时和分配——不 new 对象、不格式化日期、不 setOnClickListener 新建 lambda，这些都挪到 onCreateViewHolder 或者数据层预处理；item 布局扁平化，ConstraintLayout 一层解决，避免嵌套 measure。第二块数据更新：不用 notifyDataSetChanged，用 DiffUtil 或者直接 ListAdapter 做局部刷新；高度固定的列表 setHasFixedSize(true) 省掉父布局重测。第三块资源和复用：图片按 ImageView 尺寸加载，快速滑动时暂停加载、停下再恢复；嵌套 RecyclerView 共享一个 RecycledViewPool，setInitialPrefetchItemCount 让 GapWorker 在空闲帧预取；多 viewType 时按比例调 pool 的容量。<br />
+缓存结构顺带说一句：四级——Scrap 是一次 layout 里临时摘下来马上回填的；mCachedViews 默认 2 个，保留 position 和数据，滑回来直接用不 rebind；ViewCacheExtension 是留给开发者的钩子；RecycledViewPool 每个 viewType 默认 5 个，只留 View 要重新 bind。<br />
+定位用 Perfetto 看 RV 的 onBindViewHolder 和 inflate 耗时，或者 gfxinfo framestats 看哪一帧超了。</p>
+</blockquote>
+<p>（mCachedViews 默认 2、Pool 每 type 默认 5 ✅；GapWorker 预取自 support 25.1 ✅。）</p>
+<p class="q"><a id="q6"></a><strong>6. 内存泄漏检测和修复平常怎么做？（07:42，当时 1'30"）</strong><br />
+当时：分 Java/ART 堆和 Native。Java 用 LeakCanary：弱引用 + ReferenceQueue，onDestroy 后触发 GC 看队列。Native：inline hook，另一个「类似可达性分析的方法，名字忘了」。「修复」没讲。<br />
+答（75 秒）：</p>
+<blockquote>
+<p>分测试期、线上、修复三段说。测试期 Java 侧用 LeakCanary：Activity、Fragment、ViewModel 销毁时把对象交给 ObjectWatcher，包成弱引用挂到 ReferenceQueue，等几秒主动触发一次 GC，队列里没出现就判定可疑，达到阈值就 dump hprof，用 Shark 算从 GC Root 到它的最短引用链。线上不能这么干，我们的做法是 KOOM 那套思路：按堆占用率阈值触发，fork 一个子进程去 dump，利用 copy-on-write 不卡主进程，裁剪后上传，服务端分析支配树。Native 侧用 Perfetto 的 heapprofd 采样 malloc 调用栈，或者 malloc hook 统计未释放的分配，地图这种引擎在 native 的项目主要靠这个。<br />
+修复看引用链的类型：Handler 匿名内部类持 Activity，改静态内部类加弱引用，destroy 时 removeCallbacksAndMessages；单例或静态变量持 Context，换 applicationContext；注册的监听、广播、EventBus 没注销，在对称的生命周期里注销；集合只增不减，比如把列表数据缓存进全局 Map，这个要从业务上加上限或者弱引用。地图项目里查出来最多的其实是最后一类。</p>
+</blockquote>
+<p>（Shark 算最短路径 ✅；KOOM fork dump 的 COW 原理 ✅；heapprofd 需要 Android 10+ ⚠️。）</p>
+<p class="q"><a id="q7"></a><strong>7. 组件化的分层和组件间通信如何设计？（09:20，当时 1'30"）</strong><br />
+当时：「好久没用过了」→ ARouter 在 AGP 8 后不支持、改用货拉拉 TheRouter → 注解 + APT 编译期生成路由表、运行时按类全限定名反射。<strong>只答了路由实现，分层和通信两个问法都没碰。</strong><br />
+答（75 秒）：</p>
+<blockquote>
+<p>分层从下往上四层：基础库——网络、存储、日志、图片，不含业务；公共业务层——登录态、账号、埋点、通用 UI 组件，所有业务模块都依赖它；业务组件层——行情、交易、资讯这种，彼此不能直接依赖；最上面是 app 壳，只做组装和初始化。规则就一条：业务组件之间只能通过公共层暴露的接口对话。<br />
+通信三种。页面跳转走路由，ARouter 或 TheRouter，原理是注解 + APT 在编译期生成每个模块的路由表，运行时按 path 查到 class 再 startActivity；服务调用走「接口下沉 + 实现注入」，接口定义在公共层，实现在业务模块里，通过 ServiceLoader 或者路由的 provider 机制拿实例，调用方只依赖接口；事件通知用 LiveData 或 SharedFlow 做的事件总线，不用 EventBus，为的是有生命周期感知。初始化顺序用一个 Initializer 接口加依赖声明，壳工程拓扑排序启动，模块也能单独跑起来做 debug。<br />
+ARouter 在 AGP 8 上的问题我们踩过，当时是 kapt 和它的 gradle plugin 不兼容，换了 TheRouter，接口形态几乎一样。</p>
+</blockquote>
+<p>（ARouter 与 AGP 8 的兼容性 ⚠️：社区确实有大量迁移到 TheRouter 的案例，但原因细节按你项目的真实情况说 ❓，不要说成「官方不支持」。）</p>
+<p class="q"><a id="q8"></a><strong>8. Bitmap 的内存占用与管理（10:56，当时 2'20"）</strong><br />
+当时：decodeResource/decodeBitmap；8.0 以后像素在 native；绘制时上传 GPU 纹理「又做了一次副本，所以两份内存」；Runtime 统计只含 Java 侧，用 NativeAllocationRegistry 把 native 占用计入；大小 = 宽 × 高 × 像素。方向对，「两份内存」要分情况，「像素」应为「每像素字节数」。<br />
+答（70 秒）：</p>
+<blockquote>
+<p>占用 = 宽 × 高 × 每像素字节数，ARGB_8888 是 4 字节，RGB_565 是 2 字节，所以一张 1080×1920 的 ARGB 图就是约 8MB，和文件大小没关系。宽高是解码后的，从 res 加载时还会按 inDensity 和 inTargetDensity 的比例缩放，所以同一张图放 hdpi 目录在 xxhdpi 设备上会被放大两倍边长、四倍内存。<br />
+像素放在哪：Android 8.0 以前在 Java 堆，容易 OOM；8.0 以后在 native 堆，但通过 NativeAllocationRegistry 注册了大小，GC 会把它算进压力，Cleaner 在 Java 对象被回收时 free 掉 native 内存。所以 Runtime.totalMemory 看不到它，dumpsys meminfo 的 Graphics 和 Native 那两行才有。<br />
+GPU 侧要分情况：软件 Bitmap 第一次绘制时 RenderThread 会把像素上传成一份纹理，这时 CPU 侧一份、GPU 侧一份；Config.HARDWARE 的 Bitmap 只在 GPU 那边有一份，CPU 侧不可读，Glide 默认在 8.0+ 就用它。管理上就是：按目标尺寸用 inSampleSize 解码、不透明图用 565、大图 BitmapRegionDecoder 分块、复用 inBitmap、用图片库的内存缓存和生命周期绑定。</p>
+</blockquote>
+<p>（NativeAllocationRegistry + Cleaner ✅；「软件 Bitmap 绘制时纹理上传」✅；HARDWARE 下只有 GPU 一份 ✅。）</p>
+<p class="q"><a id="q9"></a><strong>9. 一张图存储 50KB，放到内存不止 50KB，为什么？（13:25，当时 45"）</strong><br />
+当时：存储是压缩后的，内存是宽 × 高 × 像素；存储大小「跟无损有关」。对，最后一句说得含糊。<br />
+答（25 秒）：</p>
+<blockquote>
+<p>文件里是 JPEG 或 PNG 的压缩编码，50KB 是压缩后的字节数；内存里要给 GPU 和 Canvas 用，必须是解码后的位图，每个像素实打实占 2 或 4 字节，所以是宽 × 高 × 每像素字节数，和文件大小无关。一张 1000×1000 的 ARGB 图不管文件 50KB 还是 500KB，内存都是约 4MB。要控内存只能在解码时下手：inSampleSize 缩小、565 减半、或者 HARDWARE 配置把它留在 GPU。</p>
+</blockquote>
+<p class="q"><a id="q10"></a><strong>10. ViewModel 如何实现配置更改后数据不丢失？（14:14，当时 1'25"）</strong><br />
+当时：「用的少一些」→ ViewModelStore 是 map，没有就反射创建；onDestroy 时 clear；配置变更时不 clear，走「什么 instance configure 不记得了」保存，新 Activity attach 时赋回。路径对，API 名没记住。<br />
+答（55 秒）：</p>
+<blockquote>
+<p>ViewModel 存在 ViewModelStore 里，一个 key 到实例的 Map，ViewModelProvider.get 查不到就用 Factory 创建。它不丢的机制和 ViewModel 本身无关，是 Activity 的老机制：配置变更重建时，ActivityThread 在销毁前调 onRetainNonConfigurationInstance，ComponentActivity 把 ViewModelStore 塞进 NonConfigurationInstances 这个普通对象里，ActivityThread 把它暂存在 ActivityClientRecord 上；新 Activity 在 attach 时拿到 lastNonConfigurationInstances，getViewModelStore 时先从里面取。所以是同一个 ViewModelStore 对象换了个 Activity 宿主。<br />
+什么时候真正 clear：ComponentActivity 监听自己的 ON_DESTROY，判断 isChangingConfigurations() 为 false 才调 ViewModelStore.clear()，逐个调 onCleared。所以 ViewModel 扛得住旋转屏幕，扛不住进程被杀——那个要靠 SavedStateHandle 走 onSaveInstanceState 的 Bundle。</p>
+</blockquote>
+<p>（onRetainNonConfigurationInstance / getLastNonConfigurationInstance ✅；ActivityClientRecord 暂存 ✅。）</p>
+<p class="q"><a id="q11"></a><strong>11. LiveData 的粘性事件是什么？如何避免？（15:42，当时 1'30"）</strong><br />
+当时：观察者模式，inactive 时不分发，active 后比较版本号决定是否回调——机制对；避免只说了「记得有一个 SingleLiveEvent」。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>LiveData 持有最新一份值和一个 mVersion，每次 setValue 加一；每个 observer 记自己的 mLastVersion。observer 变为 active 时，或者新注册时，只要 mLastVersion 小于 mVersion 就把当前值发一遍——这就是粘性：后来的观察者会收到注册之前的那次赋值。对状态是对的，屏幕旋转回来 UI 自动恢复；对事件就是 bug，比如「跳转」「toast」会重复触发。<br />
+避免有三种。一是 SingleLiveEvent，用 AtomicBoolean pending 标记，只允许一个观察者消费一次；二是 Event 包装类，值里带一个 hasBeenHandled，观察者取一次就标记；三是不用 LiveData 传事件，用 SharedFlow(replay = 0) 或者 Channel，天然没有重放。现在项目里状态用 StateFlow，一次性事件走 Channel 配 receiveAsFlow。</p>
+</blockquote>
+<p>（mVersion / mLastVersion 字段名 ✅，在 LiveData.considerNotify。）</p>
+<p class="q"><a id="q12"></a><strong>12. 自定义 View 通常有哪几种实现方式？（17:27，当时 3'）</strong><br />
+当时：分自定义布局（继承 ViewGroup，重写 onMeasure/onLayout）和自定义内容（继承 View，重写 onMeasure/onDraw，wrap_content 要处理）；draw 顺序背景 → 自己 → 子 View；最后 DisplayList 同步到 RenderThread。讲了 3 分钟，漏了「继承现有控件」和「组合控件」两类，也是本场最长的一题。<br />
+答（60 秒，先四分类，再每类一句要点）：</p>
+<blockquote>
+<p>四种，按改动量从小到大。一，继承现有控件，比如继承 TextView 加个角标、继承 ImageView 做圆角，只重写 onDraw 的一部分，measure 和 layout 都复用父类。二，组合控件，继承 LinearLayout 或 ConstraintLayout，inflate 一个布局进来，把几个子控件封装成一个带 API 的组件，比如带标题的输入框，不碰测量。三，继承 View 自己画：重写 onMeasure 处理 wrap_content，重写 onDraw 用 Canvas 画，K 线、仪表盘都是这类，性能要点是 onDraw 里不分配对象、Paint 和 Path 复用、只画可见区间。四，继承 ViewGroup 做自定义布局：重写 onMeasure 测子 View，重写 onLayout 摆位置，比如流式布局。<br />
+不管哪种，最后都是 measure → layout → draw 走到 ViewRootImpl.performTraversals，硬件加速下 onDraw 录成 RenderNode 的 DisplayList 交给 RenderThread。</p>
+</blockquote>
+<p class="q"><a id="q13"></a><strong>13. MeasureSpec 三种模式分别代表什么？（20:26，当时 35"）</strong><br />
+当时：精确、最大、不受限制；由 LayoutParams 决定。对。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>EXACTLY：父给了确定值，match_parent 或者固定 dp 对应它，子 View 就用 specSize。AT_MOST：上限，wrap_content 对应它，子 View 自己算但不能超过 specSize。UNSPECIFIED：不限制，ScrollView 测子 View 的高、RecyclerView 测 item 时用，子 View 想多大给多大。模式是父 View 在 getChildMeasureSpec 里，拿自己的 spec 和子 View 的 LayoutParams 一起算出来的，所以同一个 wrap_content 的子 View，父是 EXACTLY 时它得到 AT_MOST，父是 UNSPECIFIED 时它也得到 UNSPECIFIED。</p>
+</blockquote>
+<p>（getChildMeasureSpec 的组合表 ✅。）</p>
+<p class="q"><a id="q14"></a><strong>14. 自定义 View 为什么要处理 wrap_content？（21:07，当时 40"）</strong><br />
+当时：AT_MOST 下 getDefaultSize 取 specSize，效果等同 match_parent，所以要重写。✅<br />
+答（25 秒）：</p>
+<blockquote>
+<p>View 默认的 onMeasure 调 getDefaultSize，它只区分 UNSPECIFIED 和其他：UNSPECIFIED 返回建议最小值，EXACTLY 和 AT_MOST 都直接返回 specSize。wrap_content 对应的是 AT_MOST，specSize 是父给的上限，所以直接继承 View 不处理，wrap_content 的效果就和 match_parent 一样铺满。处理方式是在 onMeasure 里判断 AT_MOST 时用自己内容的测量值和 specSize 取小，再 setMeasuredDimension。TextView 这类系统控件都是自己算了内容宽高才没这个问题。</p>
+</blockquote>
+<p class="q"><a id="q15"></a><strong>15. invalidate 和 requestLayout 的区别？（21:55，当时 1'10"）</strong><br />
+当时：invalidate 标脏向上到 ViewRootImpl.scheduleTraversals，只 draw；requestLayout 同路径，执行 measure/layout，再按尺寸变化决定是否 draw。✅<br />
+答（45 秒）：</p>
+<blockquote>
+<p>invalidate 是「内容变了重画」：给自己标 PFLAG_DIRTY，沿 parent 链 invalidateChild 把脏区往上传到 ViewRootImpl，scheduleTraversals 等下一个 VSync，performTraversals 里只跑 draw，硬件加速下还只重录脏的那棵 RenderNode 子树。requestLayout 是「尺寸或位置可能变了」：给自己和每个祖先标 PFLAG_FORCE_LAYOUT，一直到 ViewRootImpl，下一帧 measure 和 layout 都跑，layout 完如果位置或尺寸变了会顺带触发 draw，没变就不画。所以改颜色、改进度用 invalidate；改文字长度、改 LayoutParams 用 requestLayout，后者贵得多，列表里频繁调会掉帧。子线程用 postInvalidate，它通过 ViewRootImpl 的 Handler 切回去。</p>
+</blockquote>
+<p>（同一帧内多次 invalidate 由 mTraversalScheduled 合并 ✅。）</p>
+<p class="q"><a id="q16"></a><strong>16. Canvas 的 save / restore 有什么作用？（23:10，当时 20"）</strong><br />
+当时：第一遍「没听清」；重复后「没怎么用过，没有自己自定义使用，后期一直用 Compose」。<strong>岗位核心题空白。</strong><br />
+答（45 秒）：</p>
+<blockquote>
+<p>save 把 Canvas 当前的变换矩阵和裁剪区压栈，restore 弹回来。中间你做的 translate、rotate、scale、clipRect 都只影响这一段，不污染后面的绘制。它保存的是坐标系状态，不是像素，所以很便宜。典型用法是局部坐标系：画 K 线时每根蜡烛 save → translate 到它的 x → 在 0 点附近画实体和影线 → restore，坐标计算就不用每次加偏移；画旋转文字是 save → rotate → drawText → restore。saveLayer 是另一回事，它开一块离屏缓冲，用来做混合模式或者整体透明度，开销大，只在必要时用。save 返回层级 id，可以 restoreToCount 一次回到某一层，save 和 restore 必须配对，不配对后面的绘制全乱。</p>
+</blockquote>
+<p>（✅；Compose 里对应 Canvas.withSave / withTransform，底层还是同一套。）</p>
+<p class="q"><a id="q17"></a><strong>17. 场景题：K 线上画指标箭头和文字，不能挡住 K 线，连接线尽量短，怎么画？（23:50，当时 1'20"）</strong><br />
+当时：先反问「是应该在它下面吗」，他补充题意后答「没有经验，K 线用 Path 画，指标按坐标距离判断，具体怎么判断没实现过」。<strong>无方案。</strong> 这题他不是要你写过，是要你现场拆解。<br />
+答（100 秒，先拆问题，再给算法，再说性能）：</p>
+<blockquote>
+<p>这是一个标注避让问题，拆成三步。第一步，每根蜡烛画完后把它占的 RectF 记到一个「已占用区域」列表里，包括影线，后面所有指标文字都要和这个列表做碰撞检测。第二步，对每个要标注的点生成候选位置：优先在蜡烛正上方或正下方按几个固定偏移格——比如 1、2、3 倍行高——向外推，上下两侧都试；每个候选位置算出文字的 RectF，用 RectF.intersects 和已占用列表比对，不相交的留下；在留下的里面取到锚点距离最短的那个，这样连接线自然最短。第三步，选定后把文字的 RectF 也加进已占用列表，再画连接线：Path 从锚点到文字边缘最近的那个点，一两段折线就够。整体按 x 从左到右贪心处理，复杂度是标注数乘候选数乘已占用数，几百个点量级完全够用。<br />
+密度太高放不下的，做降级：相邻标注合并成一个，或者按指标优先级隐藏低优先级的，缩放到一定级别才显示。<br />
+性能上：Paint、Path、RectF 全部复用不在 onDraw 里分配；只对可见区间的蜡烛做这一套，滑动时按可见窗口重算；K 线本身不变的那一层可以用一个离屏 Bitmap 或者独立的 RenderNode 缓存，只重画标注层。</p>
+</blockquote>
+<p>（这是通用的 label placement 贪心方案 ✅；他们实际用哪种按他说的调整；要能接住追问「文字和文字之间怎么避」——答案就在已占用列表里，文字放下去就进列表。）</p>
+<p class="q"><a id="q18"></a><strong>18. 在职还是离职？多久能入职？（25:18，当时 15"）</strong><br />
+当时：「已经离职，7 月中旬；一周应该能到」。可以。<br />
+答（15 秒）：</p>
+<blockquote>
+<p>7 月已经离职，手上没有未交接的事，offer 确定后一周内可以到岗。</p>
+</blockquote>
+<p class="q"><a id="q19"></a><strong>19. 反问（25:37，当时 1'）</strong><br />
+当时：「K 线是全自研还是用框架？」「Java 侧实现、C 实现还是 WebView 容器？」——两个都是好问题，而且他答了「自研、Kotlin + Java 原生」。<br />
+答（三个问题，30 秒，前两个保留）：</p>
+<blockquote>
+<p>K 线图表是完全自研还是基于某个库二次开发？实现在 Java/Kotlin 层、C++ 层还是 WebView 容器？<br />
+行情这类高频数据到 UI 的刷新频率是多少，目前渲染侧最大的性能瓶颈在哪一层？<br />
+这个岗位接下来半年的主要工作是图表这块的迭代，还是业务功能开发为主？</p>
+</blockquote>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>把这场的 9 处「不知道/忘了/没用过」和 11-03 那场的 5 处放在一起看：</p>
+<table>
+<thead>
+<tr>
+<th>这场（08-27，应用层基础）</th>
+<th>11-03（framework 基础）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dialog 弹出不触发 Activity 生命周期（答错）</td>
+<td>系统属性 ro./persist./sys. 三前缀</td>
+</tr>
+<tr>
+<td>RecyclerView 优化手段 + 四级缓存名称</td>
+<td>SystemUI / Launcher 启动时序</td>
+</tr>
+<tr>
+<td>组件化分层与通信（只答了路由）</td>
+<td>Google 推 Compose 要解决什么</td>
+</tr>
+<tr>
+<td>ViewModel 不丢数据的 API 名（onRetainNonConfigurationInstance）</td>
+<td>分屏 / TaskView 原理</td>
+</tr>
+<tr>
+<td>LiveData 避免粘性的三种做法</td>
+<td>火焰图 / bootchart</td>
+</tr>
+<tr>
+<td>Canvas save/restore</td>
+<td></td>
+</tr>
+<tr>
+<td>K 线标注避让（场景题，无方案）</td>
+<td></td>
+</tr>
+<tr>
+<td>Native 泄漏检测方法名、NativeAllocationRegistry</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>两张表加起来 13 道，<strong>没有一道需要项目经验，全是 30 分钟能补的知识题</strong>。一头是「做了十年 Android 不该忘的应用层 API」，一头是「要去系统岗必须补的 framework 常识」。两头同时丢分，面试官看到的不是「他偏系统」或「他偏应用」，而是「他的知识是按项目碎片存的，没有体系」。</p>
+<p>两条和 11-02 / 11-03 复盘重叠、这场就已经存在的问题：</p>
+<ol>
+<li><strong>自我介绍信贷开头</strong>——这场是 8 月底，到 11-03 已经是第五场同样的开头。这场还多一个问题：对金融 App 公司，信贷开头看似对口，但你讲的是合规和账号，不是技术，两分半里没有一个词能让面试官联想到「他会画图」。</li>
+<li><strong>「后期一直用 Compose」被当成挡箭牌用了两次</strong>（RecyclerView、Canvas）。这句话的效果是「我不会 View 体系了」，而 Compose 的问题（11-03 的「为什么推 Compose」）你也没答上。Compose 不能同时是「我不会 View」的理由和「我也不太会」的东西。</li>
+</ol>
+<p>这场独有、还没补的：</p>
+<ol start="3">
+<li><strong>Canvas 一节</strong>（save/restore/saveLayer、clip、Path、Paint 复用、离屏缓冲）——任何自定义绘制岗位的第一关。</li>
+<li><strong>一道现场拆解型场景题的方法</strong>：先把问题拆成数据结构 + 判定条件 + 贪心/排序，再说性能。你当时的「没有经验」把路堵死了，面试官要的不是经验是拆法。</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>问题数：原始题目 17 道技术/流程题 + 自我介绍 + 反问 = 19 问；「B 透明时如何」「如何避免粘性」两处追问分别合并进 Q2、Q11，没有单独计数。</li>
+<li>Q8 面试官原句转写为「就是对比慢」⚠️，无法还原；按上下文（紧接着讲 decodeBitmap、native 堆、GPU 纹理、NativeAllocationRegistry）判定为 Bitmap 内存占用题。如果原题是别的（比如「Bitmap 加载慢怎么优化」），口述里解码尺寸、HARDWARE 配置那几句仍然适用。</li>
+<li>Q3 把「应该会走 onPause」直接判为错误 ✅：普通 Dialog 不走任何 Activity 生命周期，这点是确定的；onWindowFocusChanged 会回调 ✅。</li>
+<li>Q4 我把他说的「主线程检查」改成「创建 ViewRootImpl 的线程」✅（ViewRootImpl.checkThread 比较 mThread）；「onCreate 里子线程更新能成功」补了「要在 ViewRootImpl 创建前跑完」这个条件。</li>
+<li>Q5 他说的「四层三层缓冲」「第一层只能两个」对应 mCachedViews 默认 2 ✅；「每类型将近 5 个」对应 RecycledViewPool 默认 5 ✅——数字对、名字和层级不对，口述里补齐。</li>
+<li>Q7 「ARouter 在 AGP 8 以后不支持」没有判对也没有判错，标 ⚠️：社区确有大量因 AGP 8 / kapt 兼容问题迁移 TheRouter 的记录，但「官方不支持」是更强的说法，口述里改成「我们踩过兼容问题」，具体原因按你项目真实情况 ❓。</li>
+<li>Q8 「上传 GPU 纹理所以两份内存」：软件 Bitmap 下成立（CPU 像素 + GPU 纹理缓存）、HARDWARE Bitmap 下不成立，口述分情况写，没有一刀判错。</li>
+<li>Q10 他说的「什么 instance configure」还原为 onRetainNonConfigurationInstance ✅；ActivityThread 把 NonConfigurationInstances 暂存在 ActivityClientRecord.lastNonConfigurationInstances ✅。</li>
+<li>Q11 mVersion / mLastVersion 字段名 ✅（LiveData.considerNotify）；SingleLiveEvent 不是官方类，是 Google 示例代码里的 ✅。</li>
+<li>Q17 的贪心避让方案是通用做法，不是他们公司的实现，口述里以「我会这样拆」的口吻写，没有冒充经验。</li>
+<li>Q2 onSaveInstanceState 位置的版本差异（P 以前在 onStop 前、P 起在 onStop 后）标 ⚠️，仅作追问备用，口述主体没用到。</li>
+<li>自我介绍里「35 车型 / 156 节点 / 带 3 人」沿用之前简历材料里的数字 ❓，和 1103 版本一致；对这家把渲染经验前置是针对性调整，不是新口径。</li>
+<li>表达统计全文 6674 字含面试官，但本场面试官发言极少（多为一句题干），所以密度基本等于你本人的；「嗯」176 次是 10 月以来各场里每百字密度最高的 ⚠️（其他场未逐一重算，按 11-03 的 145/11688 对比得出）。</li>
+<li>时间线「当时答题时长」按转写时间戳估算，误差 ±10 秒；录音前 53 秒是接通前的静音，时间线以转写时间戳为准。</li>
+<li>反问环节对方的回答（26:02–26:24）转写残缺，只能辨出「我们的 K 线」「Kotlin 跟 Java」，「自研」是候选人 26:24 复述确认的 ⚠️。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

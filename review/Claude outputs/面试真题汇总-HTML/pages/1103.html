@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-11-03 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1102.html'>← 1102</a><a href='1104.html'>1104 →</a><span class='note'>面试复盘-20261103-23问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-11-03 面试 · 23 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261103-1606.m4a，总长 41:02，录音从自我介绍中段开始（前面几十秒没录到）。转写：transcript_20261103.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+两位面试官，分界按话题和语气推断 ⚠️：<strong>A（00:00–02:47）</strong> 只问背景与动机（framework 定制是什么、半年空窗、老家、为什么武汉）；<strong>B（02:49–40:48）</strong> 从简历「4 年车机」切入，全程技术，风格是 framework 基础广度扫描——每题浅问一层，不会就过。公司信息：base 武汉，客户有奇瑞也有别家（「都有，看项目情况」），B 说你「大概率做江里的」❓（转写不清，可能是某个车厂/项目名）。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去 cs.android.com 核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>面试官没有给结论性评价，但有三句定性的话：<strong>「你不知道可以说不知道」</strong>（18:59，Compose 那题）、<strong>「你的优势还是在应用层是吧」</strong>（23:15）、<strong>「这个偏系统，跟应用层关系不是特别大」</strong>（34:10，性能案例）。B 问的是系统属性、SystemUI/Launcher 时序、persistent、bootchart、火焰图——这是一个 <strong>framework/系统岗的题库</strong>，而他在 23 分钟处已经把你归到「应用层」。这场的核心问题按严重度排：</p>
+<p><strong>1. car service 第五场被问，这次被真正下钻了（04:35–07:40，六连追问）。</strong> 「跟 QNX 怎么通信 → 没走 Binder？→ 原生 CarService 和你们的 vehicle service 怎么通信 → 怎么跟 HAL 通信，中间没中间件？→ 所以跟 AOSP 原生没任何关系，自己做了一套？」你一路「对对对」，最后被他总结成「自己做了一套、跟原生没关系」。两处硬伤：① 「没走 Binder 吗」的正确答案是「Android 和 QNX 是两个 OS，Binder 是 Linux 内核驱动，跨 OS 本来就不可能走 Binder」，你没说；② 你把自己的 service 和 VHAL 混在一起讲，他追问 HAL 时你说「相当于打一个总包」——对做过 VHAL 的人来说这句等于「我不知道 VHAL 在哪一层」。而且这版还是 11-02 复盘里已经让你删掉的「VehicleService 改 AIDL + socket 连 QNX」口径。</p>
+<p><strong>2. 五个「不知道/没做过」，全落在 framework 基础题上。</strong> 系统属性三前缀（14:26 不清楚）、SystemUI vs Launcher 谁先（13:56 不清楚）、Compose 解决什么问题（18:59 不知道）、分屏原理（29:03 没做过，还猜了个 RemoteViews）、火焰图/bootchart（39:11、39:25 没用过）。单个都不致命，叠在一起就是 23:15 那句「优势在应用层」。这些题没有一道需要项目经验，全是 30 分钟能补的知识。</p>
+<p><strong>3. 性能案例选错了（29:08–34:20，5 分钟，全场第二长）。</strong> 他明确说「CPU/内存/GPU 都行，网络也行」，你选了网络瓦片不更新。结果：中途被「Wireshark 能区分进程吗」卡住（你答「按 IP 区分」，PC 端抓包看到的是整台车机一个 IP，这个答案站不住 ❓），收尾被判「偏系统、跟应用层关系不大」。而真正闭环的 GC 卡顿案例（Perfetto ring buffer → 主线程 Running 段 GC → allocation 排序 → 坐标转换千级对象 → 修复 → 验证），你在 Q20 工具题里顺带讲了，没当案例讲。11-02 那场它是全场唯一拿正面评价的一段。</p>
+<p><strong>4. 空窗和城市两题都是被动句。</strong> 「休息、复习」「我们没有限制工作地点，哪里都在面」——对招聘方这是「他没有目标，武汉只是其中一个」。</p>
+<p><strong>5. 自贬开场 4 次。</strong> 「底层可能了解比较少」（15:24）、「SystemUI 我了解比较少」（13:36）、「这块我说的比较乱」（20:55）、「这块我没有专门做过」（23:00）。不会就直接说不会，会的别先打折。</p>
+<p><strong>做对的事（别丢）：</strong> Binder 一次拷贝 + mmap 讲对了，oneway 也说出来了；oom_adj 方向答对；多屏三方案（Presentation / setLaunchDisplayId / VirtualDisplay）完整；adb 三条都带场景（SurfaceFlinger 图层泄露、Client/Device 合成）；性能工具思路有层次（ring buffer → 主线程分段 → Running/Runnable 区分 → CPU 争抢）；听不清就确认（05:03「我确认一下你说 car service 跟什么」）；最后主动请教 bootchart 是什么（39:25），态度加分。</p>
+<p><strong>表达统计</strong>（全文 11688 字，含面试官；B 大约讲了四分之一，你自己的密度比下面高）：<strong>「的话」102</strong>（每百字 0.87，本场最高口头禅）/ 嗯 145 / 对 92（含面试官）/ 然后 78 / 呃 71 / 就是 62 / <strong>相当于 28</strong>（11-02 是 39，首次回落 ✅）/ 可能 19。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>面试官</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00</td>
+<td>—</td>
+<td>自我介绍（前段未录到；录到的部分：信贷 → 百度 → 信恒创 → 回到 framework 定制）</td>
+<td>≥1'</td>
+<td>「最后 framework 什么？没听清」</td>
+</tr>
+<tr>
+<td>01:12</td>
+<td>A</td>
+<td>framework 定制具体是什么？</td>
+<td>25"</td>
+<td>「所以你现在是离职状态」</td>
+</tr>
+<tr>
+<td>01:40</td>
+<td>A</td>
+<td>为什么将近半年没找工作？</td>
+<td>20"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>02:07</td>
+<td>A</td>
+<td>老家哪里？为什么考虑武汉？老家不是湖北周边怎么想来武汉？</td>
+<td>30"</td>
+<td>「哪里都在面，对」</td>
+</tr>
+<tr>
+<td>03:12</td>
+<td>B</td>
+<td>做信贷 App 为什么会涉及 framework 定制？（追：SIP 是网络电话？催收员必须用自研设备？）</td>
+<td>1'15"</td>
+<td>「了解」</td>
+</tr>
+<tr>
+<td>04:35</td>
+<td>B</td>
+<td>4 年车机具体做哪块？→ car service 跟 QNX 怎么通信？→ 没走 Binder？→ 原生 CarService 和你们 vehicle service 怎么通信？→ 怎么跟 HAL 通信？→ 所以跟 AOSP 原生没关系？</td>
+<td><strong>3'</strong></td>
+<td>「可以这么理解吧」</td>
+</tr>
+<tr>
+<td>07:40</td>
+<td>B</td>
+<td>Binder 通信基本原理</td>
+<td>40"</td>
+<td>顺接下一题</td>
+</tr>
+<tr>
+<td>08:22</td>
+<td>B</td>
+<td>跨进程调用同步/异步怎么实现？（追：异步具体怎么实现？→ oneway？）</td>
+<td>1'15"</td>
+<td>「oneway 的 AIDL 接口是吧，对」</td>
+</tr>
+<tr>
+<td>09:49</td>
+<td>B</td>
+<td>Launcher 怎么启动到界面显示（你先按应用启动答，他纠正为系统启动）</td>
+<td><strong>3'</strong></td>
+<td>顺接下一题</td>
+</tr>
+<tr>
+<td>12:56</td>
+<td>B</td>
+<td>SystemUI 和 Launcher 哪个先启动？（追：没法确定吗？）</td>
+<td>1'</td>
+<td>转属性题</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>B</td>
+<td>系统属性用得多不多？ro./persist./sys. 三者区别 ⚠️</td>
+<td>30"</td>
+<td>「不了解是吧」</td>
+</tr>
+<tr>
+<td>14:42</td>
+<td>B</td>
+<td>Java 还是 Kotlin？Kotlin 比 Java 有优势的地方举三个（别太简单）</td>
+<td>2'30"</td>
+<td>「继续，再说一个」</td>
+</tr>
+<tr>
+<td>17:19</td>
+<td>B</td>
+<td>Compose 比传统 View 的优势举两个 → Google 推 Compose 主要解决哪类问题？</td>
+<td><strong>3'40"</strong></td>
+<td><strong>「不知道可以说不知道」</strong></td>
+</tr>
+<tr>
+<td>21:04</td>
+<td>B</td>
+<td>低内存杀进程；oom_adj 越大越容易被杀还是越小？</td>
+<td>40"</td>
+<td>「OK」</td>
+</tr>
+<tr>
+<td>21:45</td>
+<td>B</td>
+<td>persistent 进程和普通进程区别，举一两个例子</td>
+<td>1'20"</td>
+<td>「OK 没关系」</td>
+</tr>
+<tr>
+<td>23:06</td>
+<td>B</td>
+<td>应用层多还是 framework 多？C/C++ 读不读？</td>
+<td>35"</td>
+<td><strong>「优势在应用层是吧」</strong></td>
+</tr>
+<tr>
+<td>23:43</td>
+<td>B</td>
+<td>用 AI 编码吗？最大帮助是什么？用哪个模型？</td>
+<td>1'40"</td>
+<td>「公司给你买的」</td>
+</tr>
+<tr>
+<td>25:23</td>
+<td>B</td>
+<td>说几个用过的相对高端的 adb 命令</td>
+<td>1'15"</td>
+<td>顺接多屏</td>
+</tr>
+<tr>
+<td>26:38</td>
+<td>B</td>
+<td>一个进程显示到两个屏幕有哪些方案？→ 飞屏做过没？→ 分屏（3D 导航 + 支架渲染两进程一屏）了解吗？</td>
+<td>2'30"</td>
+<td>「没做过是吧」</td>
+</tr>
+<tr>
+<td>29:08</td>
+<td>B</td>
+<td>举一两个自己深入分析解决、有成就感的性能问题</td>
+<td><strong>5'10"</strong></td>
+<td><strong>「偏系统，跟应用层关系不大」</strong></td>
+</tr>
+<tr>
+<td>34:20</td>
+<td>B</td>
+<td>最后一题：分析性能问题用什么工具什么思路？→ 抓过火焰图没？→ 抓过 bootchart 没？</td>
+<td><strong>5'20"</strong></td>
+<td>「跟你没有涉及，没关系」</td>
+</tr>
+<tr>
+<td>39:40</td>
+<td>—</td>
+<td>反问（你问：做奇瑞项目？）</td>
+<td>25"</td>
+<td>「都有，看项目情况；你大概率做江里的 ❓」</td>
+</tr>
+<tr>
+<td>40:04</td>
+<td>B</td>
+<td>你说的进程火焰图是统计 CPU 频率还是什么？</td>
+<td>35"</td>
+<td>「哦好的」</td>
+</tr>
+<tr>
+<td>40:42</td>
+<td>B</td>
+<td>期望薪资？</td>
+<td>5"</td>
+<td>「OK 没别的问题了」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. framework 定制具体是什么？（01:12，当时 25"）</strong><br />
+当时：「framework 的 ROM 定制…打电话发短信脱敏，Telecom 进程也就 system 进程，还有 Telephony，这两个进程里对源码做修改」。意思对，但「福摸克」他没听清——英文词吐字问题，不是内容问题。<br />
+答（20 秒）：</p>
+<blockquote>
+<p>是 framework 层的 ROM 定制，业务是催收手机的号码脱敏。真实号码只存在一个预置的特权应用里，打电话走 TelecomManager.placeCall，发短信走 SmsManager；我在 system_server 里 Telecom 的 CallsManager，和 phone 进程里 IccSmsInterfaceManager、InboundSmsHandler 这几个号码会流出去的出口做了拦截和替换。编译和刷机是我自己做的。</p>
+</blockquote>
+<p>（类名三个都是 ✅，已在催收手机文档里核过；Telecom 跑在 system_server 是 11-02 补正过的事实。）</p>
+<p class="q"><a id="q2"></a><strong>2. 为什么将近半年没找工作？（01:40，当时 20"）</strong><br />
+当时：「7 月离职后没投，一直休息、复习，10 月才开始投」。「休息」两个字在面试里是扣分词。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>7 月底离职。信贷这个行业因为政策基本停了，我决定不在这个方向上找了，回车机和 Android 系统这条线。前两个月没投是刻意的：这两年在信贷做的是业务和合规，framework 这块——Binder、启动流程、渲染、ART——我要重新系统地过一遍源码，边投边补效率太低。10 月开始投，面了几家，拿过 offer 没接，是因为岗位偏项目管理，我想继续做技术。</p>
+</blockquote>
+<p>（「拿过 offer 没接、原因是偏项目管理」是真的，和 11-02 的 Q3 口径一致，两场保持同一个故事。）</p>
+<p class="q"><a id="q3"></a><strong>3. 老家哪里？为什么武汉？（02:07，当时 30"）</strong><br />
+当时：「山西运城」→「没有限制工作地点，哪里都在面」。最后一句直接把「为什么是我们」答成了「你们只是其中一个」。<br />
+答（30 秒，❓ 处按真实情况填）：</p>
+<blockquote>
+<p>山西运城。我是先选方向再选城市：要做车机这条线，岗位集中在长三角、安徽和武汉这几个车企聚集的地方，北京反而少。武汉对我有两个实际的好处：一是车企和座舱供应商多，这个方向能长期待下去；二是回山西比从北京方便 ❓、生活成本比北京低。所以不是只投了武汉，但武汉是我主动想来的城市之一。</p>
+</blockquote>
+<p class="q"><a id="q4"></a><strong>4. 做信贷 App 为什么会涉及 framework 定制？（03:12，当时 1'15"）</strong><br />
+当时：讲清楚了（监管 → 原来 SIP 虚拟号 → 菲律宾要求用本地 LTE 卡 → 做 ROM）。追问「SIP 是网络电话协议？」「必须用自研设备不能用普通手机？」你都答对了。这题保留，压缩到 45 秒即可。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>监管要求催收员不能看到借款人的真实号码和地址。常规做法是 SIP 虚拟号，电话走网络。但菲律宾的政策要求催收电话必须走本地运营商的 SIM 卡、走蜂窝，SIP 这条路就断了。号码一定会经过系统的拨号和短信链路，应用层拦不住，所以只能下到 framework：做一台定制 ROM 的催收专用手机，真实号码只存在特权应用里，Telecom 和 Telephony 的出口做脱敏。设备是红米 A7，基于 LineageOS 改的，我负责改源码、编译、刷机。</p>
+</blockquote>
+<p class="q"><a id="q5"></a><strong>5. car service 跟 QNX 怎么通信 / 没走 Binder？/ 原生 CarService 怎么交互 / HAL 层（04:35，当时 3'，六连追问）</strong><br />
+当时：「car service 通过 vehicle service 交互，把 vehicle service 改成 AIDL，vehicle service 通过 socket 跟 QNX 交互」→「没走 Binder，把 vehicle 设备也改掉了」→「原生没有了，自己写了一个」→「vehicle HAL 相当于直接合到 vehicle service 打一个总包」→「对，可以这么理解」。<br />
+诊断：三个问题。① 这版和你记忆文档里核实过的版本（Tier1 交付的是 AOSP、预置系统应用里的普通 Service、JNI 读底层）不一致，11-02 已经让你删掉 socket/QNX 口径；② 「没走 Binder 吗」是送分题，答案是「跨 OS 不可能走 Binder」，你没接；③ 你把 CarService 和 VHAL 两层混成一个「vehicle service」，被追 HAL 时露了。<br />
+答（90 秒，先摆标准栈，再说偏离，不知道的层明说不知道）：</p>
+<blockquote>
+<p>先说标准 AAOS 的栈：应用用 car-lib 的 CarPropertyManager，走 Binder 到 CarService；CarService 走 HIDL、Android 13 以后是 AIDL，到 Vehicle HAL；VHAL 是 vendor 进程，再往下才是车厂自己的通道到 MCU 或 QNX。Binder 是 Linux 内核的驱动，QNX 是另一个 OS，所以 Android 和 QNX 之间从来不可能走 Binder，只能是 socket、共享内存或者串口、SPI 这类，具体用什么是 Tier1 定的。<br />
+我们那个项目是 2020 年，Tier1 交付的是 AOSP 不是 AAOS，没有 CarService 和 VHAL 这两层，所以我们自研了一个服务同时承担这两层的职责：对上是预置系统应用里的一个 Service，用 AIDL 暴露接口，仿照 CarSensorManager、CarHvacManager 那套给应用用，调用方做了白名单校验；对下通过 JNI 到 native 层读车辆数据，并把不同车型的信号格式做统一适配。JNI 再往下到 MCU/QNX 的传输通道是 Tier1 的 native 库，那一层不是我做的，所以具体是 socket 还是 SPI 我不替它下结论。<br />
+它和原生的关系是：没有复用 CarService 代码，但接口形态是照着 car-lib 设计的，后来看 AAOS 的 CarPropertyService，思路是一样的。</p>
+<p><strong>11-06 更正</strong>：本段定稿里的「JNI 读底层」已作废。本人 11-06 确认：car service 对下通过 AIDL 调 VehicleService（vendor 侧 native 进程），VehicleService 只做 socket 连 QNX、心跳重连和透传，不解析；解析在 car service 的车厂解析包里。新定稿以 面试复盘-20261104-13问口述.md Q7 为准。</p>
+</blockquote>
+<p>（这段的「白名单校验」「JNI 读底层」「AOSP 非 AAOS」三点是 ✅ 已核实；HIDL→AIDL 的版本节点标 ⚠️，去 hardware/interfaces/automotive/vehicle/aidl 看最早出现的分支。<strong>这段今晚必须定稿并录三遍</strong>，见下一步第 1 条。）</p>
+<p class="q"><a id="q6"></a><strong>6. Binder 通信基本原理（07:40，当时 40"）</strong><br />
+当时：mmap 内存映射、驱动申请物理内存映射到用户空间、客户端 copy_from_user 拷到那块内存、一次拷贝。核心对了，少了寻址和线程模型两条腿。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>一句话：Binder 是内核驱动做中转的 RPC，特点是一次拷贝加实名寻址。<br />
+数据怎么走：服务端进程打开 /dev/binder 后 mmap 一块缓冲区，内核和用户空间映射同一批物理页。客户端 ioctl 发 BINDER_WRITE_READ，驱动 copy_from_user 直接把数据拷进目标进程的那块缓冲区，服务端 binder 线程被唤醒后在用户空间直接读，所以只拷贝一次；socket 要进内核再出内核，是两次。<br />
+怎么找到对方：ServiceManager 是 0 号句柄，实名服务 addService 注册、getService 拿到 handle；驱动里用 binder_node 代表实体、binder_ref 代表引用，带引用计数。用户态对应 BpBinder 持 handle、BBinder 是实体，Java 层就是 AIDL 生成的 Proxy 和 Stub，Parcel 序列化，transact 到 onTransact。<br />
+线程模型：服务端有 binder 线程池，默认最多 16 个线程，缓冲区默认 1MB 减 8KB，所以大数据要走 ashmem 或 fd 传递，不然 TransactionTooLargeException。</p>
+</blockquote>
+<p>（16 线程 = ProcessState 的 DEFAULT_MAX_BINDER_THREADS 15 + 主线程 ✅；1MB−8KB = BINDER_VM_SIZE ✅。）</p>
+<p class="q"><a id="q7"></a><strong>7. 同步/异步调用怎么实现？（08:22，当时 1'15"）</strong><br />
+当时：同步 = 调 Stub 接口等返回；异步 = oneway + 注册回调。方向对，被追「具体怎么实现」时又绕回去说了一遍，没给机制。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>同步就是默认的 transact：调用线程发出事务后 wait，服务端 binder 线程跑完 onTransact 把 reply 写回，驱动唤醒客户端线程，这段时间客户端线程是挂起的。<br />
+异步是 AIDL 里给方法或接口加 oneway，编译出来 transact 带 FLAG_ONEWAY。客户端 transact 立刻返回，不等 reply，所以 oneway 方法必须是 void、不能有 out 参数、服务端异常也传不回来。驱动把事务挂到目标 node 的 async_todo 队列，同一个 node 上的 oneway 是串行处理的。要拿结果就把一个回调 Binder 对象当参数传过去，服务端持它的 Proxy 回调，典型就是 CarPropertyManager 的 registerCallback。<br />
+两个坑：一是同进程内调 oneway 不会异步，直接本地调用；二是 oneway 有单独的缓冲配额，大约是 mmap 区的一半，刷太快会报 binder transaction failed。</p>
+</blockquote>
+<p>（async_todo 串行 ⚠️、一半配额 ⚠️，去 drivers/android/binder.c 的 binder_alloc_new_buf 和 binder_proc_transaction 核；同进程 oneway 同步 ✅。）</p>
+<p class="q"><a id="q8"></a><strong>8. Launcher 怎么被启动到界面显示（09:49，当时 3'）</strong><br />
+当时：你先按「点图标启动应用」答，他改口「系统启动是吧」，你切过去了——这一步做对了。之后 bootloader → kernel → init 挂分区 → servicemanager/SurfaceFlinger/zygote → zygote 预加载、socket、fork system_server → startBootstrapServices（PMS、AMS）→ startOtherServices（「记不住了」）→ systemReady → startHomeActivity → persistent apps。骨架对，三处虚：core 服务说不出，systemReady 用了「应该是」，Launcher 和 persistent 的先后说反了（见 Q9）。<br />
+答（90 秒，四个阶段 + 两个标志）：</p>
+<blockquote>
+<p>分四段。第一段内核态：bootloader 加载 kernel，kernel 起 init 这个 1 号进程。第二段 init：解析 rc 文件，挂载分区，起 property service，按 rc 拉起 native 守护进程——servicemanager、SurfaceFlinger、zygote 这些。第三段 zygote：ZygoteInit 预加载类和资源，建 socket 等 AMS 的 fork 请求，然后 forkSystemServer。第四段 system_server：SystemServer.run 分三批起服务——startBootstrapServices 起 Installer、AMS/ATMS、PowerManager、PMS 这些互相依赖的；startCoreServices 起 BatteryService、UsageStats 这些；startOtherServices 起 WMS、InputManager 等几十个，最后调 AMS.systemReady。<br />
+systemReady 里顺序是固定的：先跑 SystemServer 传进来的回调，里面 startSystemUi 把 SystemUI 拉起来；再 startPersistentApps 起所有 persistent 应用；再 startHomeOnAllDisplays，ATMS 走 ActivityStarter 启动 Launcher，这时 Launcher 进程还没有，AMS 通过 zygote socket fork 出来，ActivityThread.main、bindApplication、ClientTransaction 把 Activity 跑到 onResume、ViewRootImpl 出首帧。<br />
+两个标志：Launcher 首帧出来后 WMS 的 performEnableScreen 结束开机动画，SurfaceFlinger bootFinished；sys.boot_completed 置 1，发 BOOT_COMPLETED 广播。</p>
+</blockquote>
+<p>（systemReady 里「回调 → startPersistentApps → startHomeOnAllDisplays」的顺序 ✅，在 ActivityManagerService.systemReady 里按这个顺序写的；三批服务里具体哪个服务归哪一批标 ⚠️，不同版本有挪动。）</p>
+<p class="q"><a id="q9"></a><strong>9. SystemUI 和 Launcher 哪个先启动？（12:56，当时 1'）</strong><br />
+当时：「startHomeActivity 先调，SystemUI 在 startPersistentApps 里起…两个是并行的，时序没法确定…只能注册回调看谁就绪」。方向反了，而且把「请求顺序」和「完成顺序」混在一起说成「完全没法确定」。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>分两层说。发起顺序是确定的：都在 AMS.systemReady 里，先执行 SystemServer 传进来的回调，里面 startSystemUi 用 startService 拉 SystemUIService；接着 startPersistentApps，SystemUI 的 manifest 本身也是 persistent；最后才 startHomeOnAllDisplays 起 Launcher。所以请求上 SystemUI 先。<br />
+真正跑起来的顺序不保证，两个进程是并行 fork 的，各自预加载和首帧时间不同，所以 Launcher 不能假设状态栏已经在；开机动画退出要等 Launcher 首帧，WMS 还会等 keyguard drawn，这一步依赖 SystemUI。车机上一般用 boot_progress 事件和 Perfetto 的开机 trace 看实际时序，而不是靠推。</p>
+</blockquote>
+<p>（发起顺序 ✅；「WMS 等 keyguard drawn」⚠️，去 WindowManagerService.performEnableScreen / checkBootAnimationCompleteLocked 核。）</p>
+<p class="q"><a id="q10"></a><strong>10. 系统属性：ro. / persist. / sys. 的区别（14:00，当时 30"）</strong><br />
+当时：「不清楚，只了解一个属性的保存原理」。转写里他列的三个前缀残缺 ⚠️，按常见问法还原为 ro. / persist. / 其他（sys.、debug.）。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>系统属性是 init 进程管的键值对，三类前缀区别在生命周期和写权限。ro. 只能设一次，开机由 init 从 build.prop 或 rc 里设，之后谁都改不了，放硬件型号、版本这类。persist. 写了会落盘，Android 9 以后是 /data/property/persistent_properties 一个文件，重启还在，车机里用来存标定值、工程模式开关。其他前缀比如 sys.、debug. 只在内存里，重启丢，sys.boot_completed 就是典型。<br />
+机制上，读是零 IPC：所有进程 mmap 只读的 /dev/<strong>properties</strong>，SystemProperties.get 就是读共享内存；写要走 unix socket 到 init 的 property service，SELinux 的 property_contexts 按前缀决定谁能写，所以普通应用 setprop 会被拒。另外 ctl.start、ctl.stop 这类是伪属性，写它等于让 init 启停一个服务。</p>
+</blockquote>
+<p>（persistent_properties 单文件自 Android 9 ✅；/dev/<strong>properties</strong> 按 SELinux 上下文拆成多个文件 ✅。）</p>
+<p class="q"><a id="q11"></a><strong>11. Kotlin 比 Java 的优势举三个（14:42，当时 2'30"）</strong><br />
+当时：扩展函数（编译为静态方法、调用者作入参，✅）、协程（continuation 状态机、挂起不阻塞线程，✅）、冷热流（StateFlow 替 LiveData）。开场先说「底层了解比较少」是自贬；三个例子里两个是语法糖级，他要的是「架构或性能」。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>三个，从架构到性能。一，协程和结构化并发：suspend 编译成 CPS 状态机，挂起时不占线程，一个 scope 管一组任务，生命周期结束整组取消，把 Java 里回调嵌套、线程泄漏、Handler 持引用这类问题从结构上消掉了，Android 的 lifecycleScope、viewModelScope 都是这套。二，用类型系统做状态建模：sealed class 加 when 穷尽检查加 data class，UI 状态有几种分支编译期就卡住，这是 MVI 能落地的前提，Java 用枚举加 switch 没有穷尽检查。三，inline 和 reified：高阶函数标 inline 后 lambda 被内联，不生成 Function 对象，集合链式操作在热路径上不产生额外分配；reified 让泛型参数在运行时可见，省掉传 Class 对象。<br />
+补一句它的代价：非 inline 的 lambda 和协程的 Continuation 都是对象分配，热路径上要注意，这是 Compose 里 stability 问题的来源之一。</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. Compose 比 View 的优势 / Google 为什么推 Compose（17:19，当时 3'40"）</strong><br />
+当时：优势讲了 Preview 和「只管状态不管 View」，但是绕了四十秒才开口；「为什么推」直接「不知道」，然后又补了一段「写完就能预览、不用单测」——这不是 Google 的动机。<br />
+答（70 秒）：</p>
+<blockquote>
+<p>两个优势。一，声明式、单向数据流：UI 是状态的函数，状态变了框架算 diff 重组，不用手写「状态变了去 set 哪几个 View」，直接消灭「漏刷新一个 View」这类 bug。二，组合代替继承，纯 Kotlin：没有 XML、findViewById、Adapter，一个 Composable 函数就是组件，复用和抽参数的成本很低。<br />
+为什么 Google 要推它：解决 View 体系三个历史问题。第一是状态双写——命令式 UI 里状态同时存在 ViewModel 和 View 树里，两边同步靠人。第二是 View 的继承体系和 OS 版本绑死——TextView、EditText 这条继承链十几年没法动，View 的修复要等系统升级；Compose 是 Jetpack 库，unbundled，独立发版，minSdk 21 就能用新特性。第三是 Kotlin-first 和跨平台，Compose 的编译器插件只能在 Kotlin 上做，顺带有了 Compose Multiplatform。<br />
+性能上说实话：它不比 View 快，首帧和冷启动略慢，收益靠 skipping 和 stability，要配 baseline profile。原理上编译器给每个 Composable 加 $composer 和 $changed 参数，slot table 记录结构，snapshot 追踪状态读写，最后整棵树挂在一个 AndroidComposeView 上，下面还是 ViewRootImpl 和 RenderNode。</p>
+</blockquote>
+<p class="q"><a id="q13"></a><strong>13. oom_adj 越大越容易被杀还是越小？（21:04，当时 40"）</strong><br />
+当时：「越大越容易被回收」✅。前面「fork 后 bindApplication 初始化进程、AMS 通过 adj 设置优先级」也对，就是说得散。<br />
+答（35 秒）：</p>
+<blockquote>
+<p>越大越先死。AMS 里 OomAdjuster 按进程状态算 adj：前台 0，可见 100，可感知 200，服务 500，Home 600，上一个应用 700，cached 900 到 999；persistent 是 −800，system_server 是 −900，native 是 −1000。算完通过 socket 发给 lmkd，lmkd 写 /proc/pid/oom_score_adj。杀的时候 lmkd 监听 PSI 内存压力，Android 10 之前是 vmpressure 加 minfree 阈值，压力到了从 adj 最高的一组开始杀。车机上常见两个动作：改 minfree 阈值，或者把地图这类核心应用 adj 压低。</p>
+</blockquote>
+<p>（adj 常量 ✅，在 ProcessList.java；lmkd 用 PSI 自 Android 10 ✅。）</p>
+<p class="q"><a id="q14"></a><strong>14. persistent 进程和普通进程的区别（21:45，当时 1'20"）</strong><br />
+当时：常驻、死了 AMS 重启、普通应用要靠 linkToDeath 自己处理、需要系统签名、能调更多 API，收尾「这块我没专门做过」。四点里三点对，签名那点不准。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>四个区别。一，启动时机：systemReady 里 startPersistentApps，开机在 Launcher 之前就起来了。二，优先级：adj 固定 −800，lmkd 基本不会杀它。三，死了 AMS 自动拉起，普通应用死了只能靠别人 bindService 或 linkToDeath 自己处理。四，条件：manifest 里 android:persistent="true" 只对系统应用生效，也就是装在 system 分区、带 FLAG_SYSTEM 的，普通应用写了没用。代价是常驻内存、拖慢开机，所以车机上只给 CarService、SystemUI、仪表这类。AAOS 的 CarService 本身就是一个 persistent 进程，包名 com.android.car。</p>
+</blockquote>
+<p>（「只对 FLAG_SYSTEM 生效、不要求平台签名」⚠️，去 PackageParser / ParsingPackageUtils 搜 persistent 核；CarService persistent ✅。）</p>
+<p class="q"><a id="q15"></a><strong>15. 应用层多还是 framework 多？C++ 读不读？（23:06，当时 35"）</strong><br />
+当时：「应用多一些」→ 被定性。这题要反转叙事，不是承认或否认。<br />
+答（25 秒）：</p>
+<blockquote>
+<p>按代码行数是应用层多，但每一段都在系统边界上：信恒创的 car service 卡在 framework 和 HAL 之间；百度做的是 JNI 跨进程、硬按键、多屏这些和车机系统打交道的部分；信贷项目直接改 Telecom、Telephony 并自己编译刷机。C++ 是读得多、写得少：地图引擎是 C++，算路、检索、导航接口的 JNI 封装是我写的；framework native 层像 binder、SurfaceFlinger 的源码我是为了定位问题读的。</p>
+</blockquote>
+<p class="q"><a id="q16"></a><strong>16. AI 编码：最大帮助是什么？用什么模型？（23:43，当时 1'40"）</strong><br />
+当时：「导入项目和文档后帮你梳理项目处于哪个阶段、文档匹不匹配、bug 先过 AI 分析大概在哪个模块」——太虚，11-02 复盘里同一类题也答偏了。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>最大帮助是读陌生源码和框架的速度。举个例子：催收手机要找 Telecom 里所有号码会流出去的点，以前翻 cs.android.com 要一天，现在让 Claude Code 先把 placeCall 的调用链画出来、列出候选出口，我逐个到源码里核实，一个小时能收敛。我日常用 Claude Code，配了几个 SKILL.md 把固定流程固化：源码阅读模板、面试复盘、算法题。日志和 trace 也是先让它归类再我看。<br />
+边界也清楚：凡是版本相关的 API 行为、类名、字段，它会编，必须自己到源码核，我的习惯是它给结论我给验证路径。模型用 Claude，公司买的，自己也在用。</p>
+</blockquote>
+<p>（和他们可能的场景接上：车控信号适配这类几千条的重复需求，可以 AI 生成 adapter、另一个 AI 写单测、人只 review bad case——11-02 那家面试官讲的 pipeline，拿来用。）</p>
+<p class="q"><a id="q17"></a><strong>17. 相对高端的 adb 命令（25:23，当时 1'15"）</strong><br />
+当时：dumpsys meminfo、dumpsys activity（层级）、dumpsys SurfaceFlinger（图层泄露、Client/Device 合成）——三条都带场景，好。补到六条，按场景分。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>按场景说。内存：dumpsys meminfo 包名，看 Java、Native、Graphics 哪块涨。渲染：dumpsys gfxinfo 包名 framestats，每帧 draw、sync、GPU 时间；dumpsys SurfaceFlinger 看图层树和合成走 Client 还是 Device，多屏项目用它查过 Surface 泄露。启动：am start -W 直接给 TotalTime。进程：dumpsys activity oom 和 lru 看每个进程 adj 和位置；dumpsys window displays 看多屏的焦点窗口。性能采样：simpleperf record -p pid -g 抓火焰图，perfetto -c 配置文件抓 trace，top -H -p pid 看线程级 CPU。</p>
+</blockquote>
+<p class="q"><a id="q18"></a><strong>18. 一个进程显示两个屏有哪些方案？飞屏？分屏？（26:38，当时 2'30"）</strong><br />
+当时：Presentation + DisplayManager 找非默认屏 ✅、ActivityOptions.setLaunchDisplayId ✅、VirtualDisplay ✅；飞屏「没做过」；分屏「没做过，是不是 RemoteViews」——RemoteViews 是 widget 和通知用的受限视图，和分屏无关，这一句是猜错。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>同进程两个屏三种：Presentation 是 Dialog 子类，指定一个 Display，同一个 Activity 往副屏投内容，适合仪表这种纯展示；ActivityOptions.setLaunchDisplayId 把一个 Activity 起到另一个屏，独立的 Task，前提是那个 Display 允许，自己创建的 VirtualDisplay 或者有系统权限；VirtualDisplay 是自己给一个 Surface，内容渲染到 Surface 后再投到物理屏或者编码出去。AAOS 里每个物理屏是一个 TaskDisplayArea，Android 11 以后还能每屏一个用户。<br />
+飞屏本质是把一个 Task 从一个屏的 TaskDisplayArea 挪到另一个屏，系统层调 ATMS.moveRootTaskToDisplay，需要系统权限，所以是 Launcher 或 SystemUI 做；应用要配合的是 resizeableActivity 和 configChanges，因为两个屏 density、尺寸不同。<br />
+两个应用画到一块屏：原生分屏在 Android 12 以后是 WM Shell 的 SplitScreenController，两个 stage Task 挂在一个 root task 下。车机更常见的是 Launcher 把另一个应用嵌进来：Android 11 之前用 ActivityView，底下是 VirtualDisplay；12 以后是 TaskView，用 TaskOrganizer 把那个 Task 的 SurfaceControl reparent 到自己的 View 上；Android 14 car-lib 给了 RemoteCarTaskView。AAOS CarLauncher 里的地图卡片就是这样做的。</p>
+</blockquote>
+<p>（moveRootTaskToDisplay 的方法名 ⚠️，Android 12 以前叫 moveStackToDisplay；TaskView 和 CarLauncher 用法 ✅。）</p>
+<p class="q"><a id="q19"></a><strong>19. 举一两个有成就感的性能问题（29:08，当时 5'10"）</strong><br />
+当时：选了网络瓦片不更新，讲了 5 分钟，中途「Wireshark 能区分进程吗」答「通过 IP 区分」❓，收尾被判「偏系统」。<br />
+诊断：案例选择错误。他列了 CPU/内存/GPU，你有一个完整闭环的 GC 卡顿案例，却放到了下一题当工具说明。「成就感」题要选「我定位、我修、我验证」的，网络那个是「我发现、系统修」。<br />
+答（2 分钟，GC 先讲，网络一句话备用）：</p>
+<blockquote>
+<p>讲长续航路测的偶发卡顿。现象是跑几个小时后缩放地图偶发掉帧，复现不稳定。方法上先解决「抓得到」：车机上常驻 Perfetto ring buffer，测试看到卡顿就触发一次 trigger，保存前几十秒的 trace。<br />
+分析时把主线程按段看：Choreographer 的 doFrame 里 input、animation、traversal 也就是 measure、layout、draw，然后 RenderThread，然后 SurfaceFlinger。缩小到主线程后看线程状态：卡的那几帧主线程是 Running 而不是 Sleeping，说明不是等锁等 IO，是自己在干活；展开 slice 里是分配等待 GC 的痕迹，HeapTaskDaemon 同时在跑并发 GC。<br />
+用 Android Studio 的 allocation tracking 按分配量排序，顶上是坐标转换：每帧把上千个经纬度点转屏幕坐标，每个点 new 一个对象，一帧上千个小对象，长时间跑就是内存抖动触发 GC。修法是把点对象换成复用的数组和对象池，Projection 批量算，每帧零分配。验证用同一场景再抓 trace，主线程 Running 段里的 GC 等待没了，掉帧从 N 降到 M ❓。<br />
+修完还剩一类 Runnable 偏高的帧，那是等 CPU 不是自己慢，再去看是谁在抢核，那是另一条线了。<br />
+另外还有一个网络层的案例，是帮系统侧定位 PDN 断连，如果你感兴趣我可以讲。</p>
+</blockquote>
+<p>（N→M 的数字你当场没说，不要编；Wireshark 分进程的正确说法：PC 端抓到的是整台车机一个 IP 分不出进程，要分进程得在设备上 tcpdump 后按本地端口对 /proc/net/tcp6 的 uid 列映射到包名，或者用 iptables owner 规则打 mark。你们当时实际怎么对上的，按真实情况填 ❓。）</p>
+<p class="q"><a id="q20"></a><strong>20. 分析性能问题用什么工具什么思路？火焰图？bootchart？（34:20，当时 5'20"）</strong><br />
+当时：内存部分（Runtime 监控、meminfo、hprof 裁剪上传、抖动用 Perfetto）和卡顿部分（ring buffer、主线程分段、Running 里 GC、allocation、Runnable 看抢核）都讲了，有层次。火焰图「没抓过」，bootchart「请教一下是什么」。<br />
+答（90 秒，三句话定框架，然后按维度）：</p>
+<blockquote>
+<p>思路是先定性再选工具：CPU、内存、IO、锁、渲染，哪一类，用 Perfetto 的线程状态定性——Running 是自己慢，Runnable 是等 CPU，Sleeping 和 Uninterruptible 是等锁、等 IO 或者等 Binder 对端。<br />
+CPU 高：top -H 找线程，Running 多就 simpleperf record -p pid -g 抓采样，report_html 出火焰图，看哪个函数占 CPU 时间；Runnable 多就看 cpufreq track 和同核的其他进程，是频率问题还是抢核。内存：dumpsys meminfo 分类，Java 侧 am dumpheap 出 hprof 看支配树，抖动用 allocation tracking 或 Perfetto 的 Java heap graph，Native 侧用 heapprofd。渲染：gfxinfo framestats 和 Perfetto 的 Frame Timeline，它直接标这一帧是 app 掉的还是 SF 掉的。启动：am start -W 加 Perfetto 启动 trace；开机看 logcat -b events 的 boot_progress 事件，从 boot_progress_start 到 enable_screen 每个阶段的时间戳。<br />
+火焰图我用的是 simpleperf 这条，Android Studio 的 CPU Profiler 采样模式底下也是它；Perfetto 的 callstack sampling 也能出。bootchart 我没用过，我理解它是 userdebug 上 touch /data/bootchart/enabled 后 init 在开机过程中采 /proc 的进程和 CPU、IO 信息，grab-bootchart.sh 拉下来生成一张开机时序图，看每个进程什么时候起、开机期间谁吃 CPU 和 IO。</p>
+</blockquote>
+<p>（boot_progress 事件 ✅；bootchart 开启方式 ✅，脚本在 system/core/init/grab-bootchart.sh；Perfetto callstack sampling 依赖 traced_perf，最低版本 ⚠️。）</p>
+<p class="q"><a id="q21"></a><strong>21. 反问（39:40，当时 25"）</strong><br />
+当时：「咱们做奇瑞的项目是吧？」——这个信息 JD 和简历投递时就该知道，问了等于没问。<br />
+答（三个问题，30 秒）：</p>
+<blockquote>
+<p>这个岗位应用和 framework 的工作比例大概是怎样的，团队里这两块是分开的人还是一个人跨？<br />
+项目现在在哪个阶段，Android 版本和平台是什么，是 QNX 加 Android 双系统的架构吗？<br />
+这个岗位接下来半年最头疼的问题是什么——开机时间、稳定性、还是多屏？</p>
+</blockquote>
+<p class="q"><a id="q22"></a><strong>22. 你抓的火焰图是统计 CPU 频率还是什么？（40:04，当时 35"）</strong><br />
+当时：「CPU 时间片，分析每个进程的 CPU 使用情况」——对，但缺一句原理。<br />
+答（20 秒）：</p>
+<blockquote>
+<p>统计的是 CPU 时间，不是频率。simpleperf 按固定频率采样每个线程的调用栈，火焰图每一格的宽度就是这个栈出现的样本数，正比于它占的 CPU 时间；这是 on-CPU 火焰图。频率要看 Perfetto 的 cpufreq track 或者 /sys 下的 cpufreq 节点。</p>
+</blockquote>
+<p class="q"><a id="q23"></a><strong>23. 期望薪资（40:42，当时 5"）</strong><br />
+当时：「25」。可以，但光一个数字不够。<br />
+答（15 秒）：</p>
+<blockquote>
+<p>25K，13 薪以上。具体可以看职级和社保公积金基数一起谈。</p>
+</blockquote>
+<hr />
+<h2>下一步（每条 ≤30 分钟）</h2>
+<ol>
+<li><strong>今晚把 Q5 定稿、录三遍。</strong> 这是连续第五场的第一问题，今天第一次被六连追问。口径只有一个：标准栈 → 我们没有这两层 → 自研服务顶替 → JNI 以下不是我做的。录完听一遍，里面不允许出现「vehicle service」「socket 连 QNX」。</li>
+<li><strong>五张「不知道」卡，每张三句话加一条验证命令</strong>：属性三前缀（getprop | grep persist）、SystemUI/Launcher 顺序（cs.android.com 搜 startHomeOnAllDisplays）、Compose 为什么、火焰图（有真机就跑一次 simpleperf record -p）、bootchart（看一眼 grab-bootchart.sh）。两分钟规则：先只做第一张。</li>
+<li><strong>性能案例顺序改：GC 卡顿先讲。</strong> 把 Q19 的 2 分钟版录一遍，掐表；网络案例压缩成一句话备用。</li>
+<li><strong>Q2 + Q3 改主动句，录一遍。</strong> 标准是整段里没有「休息」「哪里都在面」。</li>
+<li><strong>自我介绍车机开头</strong>——第五次写这条。只练开头 20 秒，录 3 遍。</li>
+<li><strong>口头禅：「的话」102 次是本场最高。</strong> 练法：复述 Q6 口述，每说一个「的话」就停下来重说这一句。「相当于」从 39 降到 28，继续。</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>两位面试官的分界（02:47/02:49）是按话题和语气推断的 ⚠️，转写无说话人分离；A 的问题也可能有一两条是 B 问的，不影响逐题口述。</li>
+<li>录音从自我介绍中段开始，所以没有自我介绍时长数据；「信贷开头」是从录到的部分推断的，录到的第一句就是「优赛里面做的海外信贷」。</li>
+<li>Q10 面试官列的三个前缀转写为「这一个基本上 L 也不是」，无法还原，我按最常见问法写了 ro./persist./其他 ⚠️；如果他问的是别的三个（比如 ro./persist./ctl.），口述里 ctl. 那句刚好能接上。</li>
+<li>Q8 我最初判断你「答错了题」，复看转写后 10:07–10:15 是面试官改口「你说系统启动是吧」而你顺着切换，所以改为「切换正确、内容有虚」。</li>
+<li>Q8/Q9 的 systemReady 内部顺序（goingCallback → startPersistentApps → startHomeOnAllDisplays）是 ✅，来源是 ActivityManagerService.systemReady 的代码顺序；「WMS 等 keyguard drawn 才退开机动画」标 ⚠️。</li>
+<li>Q7 oneway 的 async_todo 串行和「一半配额」标 ⚠️，是对 binder.c 的记忆，没有逐行核过。</li>
+<li>Q14 「persistent 只对 FLAG_SYSTEM 生效、不要求平台签名」标 ⚠️，你当时说的「需要系统签名」我没有直接判错，只是改成了更谨慎的说法。</li>
+<li>Q18 moveRootTaskToDisplay 的方法名和权限标 ⚠️；RemoteViews 判为猜错是 ✅。</li>
+<li>Q19 「按 IP 区分进程」标 ❓ 而不是 ❌：如果你们是用 PC 作网关、每个应用走不同代理端口，有可能分得出来，但你当时的解释听不出这一层；给出的 tcpdump + /proc/net/tcp6 方案是通用做法 ✅。</li>
+<li>Q20 「Perfetto callstack sampling 最低 Android 版本」标 ⚠️；bootchart 机制 ✅。</li>
+<li>Q5 的 HIDL→AIDL 版本节点标 ⚠️；「Tier1 交付 AOSP」「JNI 读底层」「白名单校验」三点来自你记忆文档里已核实的内容 ✅，「socket 连 QNX」一律删除，与 11-02 复盘一致。</li>
+<li>「江里」❓、「阳记」❓（02:47）均为转写噪声，未解读。</li>
+<li>表达统计含面试官发言；「对」92 次里相当一部分是面试官的「对吧」，没有拆分。</li>
+<li>时间线「当时答题时长」按转写时间戳估算，误差 ±10 秒。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

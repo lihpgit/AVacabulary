@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-10-22 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1021.html'>← 1021</a><a href='1023-1000.html'>1023-1000 →</a><span class='note'>面试复盘-20261022-24问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-10-22 面试 · 24 问与重答口述稿</h1>
+<blockquote>
+<p>岗位：成都 手机/平板 framework 系统性能（驻场）。来源：录音机-20261022-1858.m4a 转写。<br />
+用法：每问三行——原题（带时间戳）→ 考察意图 → 口述答法。❓ 处是你自己的事实，填不出来就说「量级 + 测法」，不要背我编的数。<br />
+原则：有的先说、带数字、答完就停等追问。</p>
+</blockquote>
+<hr />
+<h2>一、背景（00:36–02:10）</h2>
+<p class="q"><a id="q1"></a><strong>1. 24 年那三四个月空窗在干什么？</strong><br />
+意图：看主动性，不是看原因。<br />
+答：行情差，面了几家，有 offer 但方向不对没去。那段时间我把 AOSP 启动流程、渲染管线、ART GC 系统过了一遍，整理成了自己的复习文档，国庆后开始认真投。</p>
+<p class="q"><a id="q2"></a><strong>2. 今年 7 月离职到现在，几月份开始找的？中间为什么停？</strong><br />
+意图：同上。<br />
+答：7 月中旬被裁，8 月中开始投，9 月发现岗位少就停了，这段时间在做两件事：把以前项目的 trace 和排查记录整理成案例，补 native 内存这块的短板。10 月重新开始。<br />
+（「把简历关了」这种话不说。）</p>
+<p class="q"><a id="q3"></a><strong>3. 你清楚我们今天这个岗位是系统性能开发吧？</strong><br />
+意图：先对齐，再定深度。<br />
+答：清楚，HR 说是手机/平板的 framework 性能，Jank、内存、启动这些。我的经验主要在车机应用侧和系统侧排查，整机性能没专门做过，这个我先说清楚。</p>
+<h2>二、定深度（02:30）</h2>
+<p class="q"><a id="q4"></a><strong>4. 在系统性能开发这块，你到底有多深？</strong><br />
+意图：开放题，给 2 分钟自己定位。原答法第一句是「简历做上层应用多」。<br />
+答：分三档说。亲手做过的：车机地图的卡顿和内存，Perfetto 定位到 GC、SurfaceFlinger 阻塞、多屏 buffer 泄漏；空调应用冷启动，trace 拆出 dexopt 缺失、Lottie 锁车队、大图解码三个根因，点击到显示 2.5 秒压到 1 秒内。改过系统的：催收手机项目动过 system_server、特权应用、SELinux 策略。没做过的：整机跑分、开关机、内核调度。</p>
+<h2>三、GC / 卡顿案例追问（03:50–13:15）—— 一个案例追了七层</h2>
+<p class="q"><a id="q5"></a><strong>5. 你说地图卡顿最终定位到 GC，怎么定位到是 GC，不是其他原因？</strong><br />
+意图：排除法，不是流程。<br />
+答：排除法。Perfetto 里先找卡的那一帧，看主线程 doFrame 里哪段长——不是 measure/layout/draw 本身，也不是 binder 调用，而是 doFrame 中间嵌着一段 GC slice，主线程自己在跑它；同时段 logcat 有 Alloc 开头的 GC 日志。这两个对上，才说是 GC。如果是 RenderThread 的 dequeueBuffer 长，那是图形侧；如果主线程是 Runnable 排队，那是 CPU 竞争，不是 GC。</p>
+<p class="q"><a id="q6"></a><strong>6. 你说是内存抖动导致的 GC，为什么不是内存泄漏？怎么定位到是抖动的？</strong><br />
+意图：两者的判定标准。<br />
+答：看堆曲线谷底。泄漏是 GC 之后水位回不到原来，谷底一次比一次高，最后 OOM；抖动是水位回得去但锯齿密，每秒几次 GC。那次曲线谷底是平的，GC 频率高，所以判定是抖动。然后定位靠分配栈不靠 GC 次数——Profiler 录一段滑动，按分配次数排序，看栈落在哪个每帧方法里，那次是 ❓（填真实对象/方法）。</p>
+<p class="q"><a id="q7"></a><strong>7. GC 次数你优化了吗？优化前多少次、优化后多少次，有数据吗？</strong><br />
+意图：要数字。<br />
+答：具体数字要查当时记录，量级是优化前一分钟几百次 Background GC 降到个位数 ❓（量级确认）。测法是 <code>Debug.getRuntimeStat("art.gc.gc-count")</code> 定时采样做差，加 logcat 里 GC 行数对比。</p>
+<p class="q"><a id="q8"></a><strong>8. 这个 GC 暂停了多久，导致你线程卡顿多久？</strong><br />
+意图：要数字。原答法「500ms–1s、没 ANR 所以没超 5 秒」别再说。<br />
+答：ART 是 Concurrent Copying，pause 本身一两百微秒，真正卡主线程的是 Alloc GC 的 total——分配线程自己停下来跑完整次 GC——和主线程等并发 GC 的 WaitForGcToComplete。那次 Alloc GC 的 total 量级是几十毫秒 ❓（确认），等于掉几帧。</p>
+<p class="q"><a id="q9"></a><strong>9. 到底是频繁 GC 还是单次长时间 GC？</strong><br />
+意图：抖动 vs 大对象的分类。<br />
+答：两种都遇到过，对应两个问题。滑动不跟手是频繁的 Background GC，抖动；长距离算路卡一下是单次 Alloc GC，一次性把全量路线点建成对象撞了堆上限。前者修分配栈，后者分段建对象。</p>
+<p class="q"><a id="q10"></a><strong>10. Java 堆的问题还是 native 堆的？</strong><br />
+意图：分层。<br />
+答：上面两个是 Java 堆。native 也遇到过，但不是堆，是图形 buffer：多屏小地图关闭后 Surface 没 release，dmabuf 的 fd 不关，buffer 不回收，开关几次后 dequeueBuffer 拿不到 buffer。证据是 <code>/proc/pid/fd</code> 里 dmabuf 数量和 <code>dumpsys SurfaceFlinger</code> 的 Allocated buffers 列表只增不减。<br />
+（「碎片化」那句换掉。）</p>
+<p class="q"><a id="q11"></a><strong>11. 你最终优化的是 Java 堆的？</strong><br />
+意图：确认你动手的边界。<br />
+答：Java 两个是我改的。多屏那个应用侧是我改的 release 时机，系统侧的多屏方案是平台同学改的，我提供的是 fd 和 buffer 列表的证据。</p>
+<p class="q"><a id="q12"></a><strong>12. 卡顿是在什么场景出现的？怎么复现的？</strong><br />
+意图：复现路径 = 你真做过的证据。原答法答了工具没答场景。<br />
+答：长距离算路：设一条 ❓ 公里的路线，算路完成那一帧 100% 复现。滑动抖动：算路后拖动地图，Profiler 录分配即可复现。多屏泄漏：打开关闭小地图 10 次，看 fd 数。</p>
+<h2>四、泄漏与工具（17:00–20:45）—— 全是工具题</h2>
+<p class="q"><a id="q13"></a><strong>13. 内存泄漏泄的是大对象还是小对象？</strong><br />
+意图：Retained vs Shallow。<br />
+答：对象本身小，retained 大。泄的一般是 Activity 或监听器，几百字节，但它拖着整棵 View 树和位图。所以 MAT 里我看 Retained Heap 不看 Shallow。</p>
+<p class="q"><a id="q14"></a><strong>14. 有没有分析过 hprof 文件？</strong><br />
+意图：工具熟练度。<br />
+答：分析过。<code>am dumpheap</code> 抓，<code>hprof-conv</code> 转格式进 MAT，Histogram 过滤类名，Merge Shortest Paths to GC Roots 排除弱引用，从 root 往下找第一个不该持有它的节点。线上是 Shark 自动跑同样的事。<br />
+（前提：真打开 MAT 跑一次。10-21 说没用过、10-22 说用过，这个矛盾要靠真跑一次消掉。）</p>
+<p class="q"><a id="q15"></a><strong>15. Java 层之外，native 层会去看内核的 smaps 吗？</strong><br />
+意图：native 工具。原答法开头就是「没涉及」。<br />
+答：看过 showmap 和 smaps，它到 mapping 级别——libc_malloc 是 malloc 堆，.so 是代码段，还有 dmabuf。它回答「钱在哪个口袋」，要「哪一行代码」得上 heapprofd 看分配栈。地图引擎在 native，这块我主要配合引擎同学，heapprofd 是我在补的。</p>
+<p class="q"><a id="q16"></a><strong>16. 有没有用 adb 去调试内存抖动的经验？</strong><br />
+意图：dumpsys meminfo / GC 日志 / am dumpheap 这一层。<br />
+答：用过三样：<code>dumpsys meminfo</code> 看 Java/Native/Graphics 六分类的趋势；logcat 过滤 <code>GC freed</code> 和 <code>WaitForGcToComplete</code> 看 GC 原因和时长；<code>am dumpheap</code> 抓快照。抖动具体定位还是回 Profiler 录分配栈。</p>
+<h2>五、启动案例追问（20:47–29:05）—— 一个案例追了五层</h2>
+<p class="q"><a id="q17"></a><strong>17. 简历上的应用启动性能这块，讲一下？</strong><br />
+意图：开放。这是唯一数字齐全的案例，一口气讲完；分区挂载不提。<br />
+答：空调应用冷启动，上电后首次点击到显示 2.5 秒。Android 11 没有开机 trace 属性，我用 adbd 早期拉起 Perfetto 抓的。trace_processor 拆出三个根因：应用装在 data 分区没有 AOT 产物，全程解释执行，VerifyClass 1.2 秒；5 个 Lottie 动画并发加载在 AssetManager 实例锁上排队，主线程被卡 283 毫秒；Service 创建期无条件 inflate 驻车弹窗，顺带解一张 2560×1440 的纯色 PNG，14.7MB 解了三次。应用侧改懒加载和可见性判断，release 包实测 955 毫秒，主线程锁等待归零；平台侧给系统团队提了 dexopt 改 speed-profile、开机编排、CPU 风暴三条。</p>
+<p class="q"><a id="q18"></a><strong>18. 这个最后优化了多长时间？（我问的是启动时长，不是开发时间）</strong><br />
+意图：要数字。先复述一句「你问的是启动时长对吧」再报数。<br />
+答：点击到 Displayed 2536 毫秒到 955 毫秒，减 62%；activityStart 1859 到 715；VerifyClass 1187 到 67 毫秒。</p>
+<p class="q"><a id="q19"></a><strong>19. 你们区分 CE / DE 分区吗？</strong><br />
+意图：追了三次，验证你说的「外部分区」到底是什么。<br />
+答：CE 是用户解锁后才可用的 credential 加密存储，就是普通的 <code>/data/user/0</code>；DE 是开机就能用的 device 加密存储，<code>/data/user_de</code>。空调项目用的是 DE 没问题。之前地图那个「外部分区晚挂载」不是 CE/DE，是 vendor 自定义的 data 分区 fstab 分两次挂 ❓（真实根因确认），当时我没把这两件事分清。</p>
+<p class="q"><a id="q20"></a><strong>20. 你测的时间从哪个点到哪个点？</strong><br />
+意图：测量口径。<br />
+答：起点是点击事件在 Perfetto 里的 input slice，终点是 ActivityTaskManager 打的 Displayed 对应的 trace 点；系统自己的 Displayed 日志被开机 launcher 过渡污染了不能用，所以我用 trace 里的时间戳。</p>
+<p class="q"><a id="q21"></a><strong>21. 这是开发角度看的，测试不验收吗？测试怎么验收的？</strong><br />
+意图：验证简历数字的来源。<br />
+答：测试用同一场景录屏加秒表，标准是上电后首次点击 1 秒内出界面 ❓（测试实际怎么验的确认）；我提供 release 包前后两份 trace 作为开发侧证据。</p>
+<h2>六、收尾定性（29:22–35:46）</h2>
+<p class="q"><a id="q22"></a><strong>22. 最近两年没做性能了？</strong><br />
+意图：时效性。<br />
+答：上一段是信贷 app，性能工作是 Play Vitals 反馈 OCR 页 OOM 多，根因是 JPEG byte 数组、Base64 字符串、网络库拷贝三个大对象同时落 Java 堆，改成落盘加流式上传，OOM 率 ❓ 降到 ❓。今年 9 月那段空调启动优化是最近的。</p>
+<p class="q"><a id="q23"></a><strong>23. 都是应用侧的优化？有没有系统侧做的？</strong><br />
+意图：岗位匹配。这三件原面试里都是收工后才说的。<br />
+答：系统侧三件：车机上有权限，查过 SurfaceFlinger 的 transaction 阻塞和图形 buffer 分配失败，看过 CPU 调度和降频；催收手机改过 system_server、特权应用和 SELinux；空调项目给平台提的 dexopt 和开机编排是系统侧结论，改动是平台做的。</p>
+<p class="q"><a id="q24"></a><strong>24. 有没有整机交互的经验？</strong><br />
+意图：岗位匹配，问完即收工。<br />
+答：整机跑分和开关机没专门做过，这是实话。做过的是从应用往下追到 SF 和调度这一层。如果岗位核心是整机，我需要补的是内核调度和 IO 这两块，其他工具链是通的。</p>
+<hr />
+<h2>这套题的套路</h2>
+<p>面试官只有两种问法，交替用：<br />
+- <strong>拿一个案例往下追</strong>：怎么定位的 → 为什么不是别的 → 数字 → 分类（频繁/单次、Java/native）→ 场景复现 → 你动手的边界。GC 案例追了七层，启动案例追了五层。每一层都是「你刚说的那句，证据是什么」。<br />
+- <strong>点名工具</strong>：hprof、smaps、adb、CE/DE。每个只问一句「用过吗」，答「没有」就不展开，直接记一笔。</p>
+<p>所以任何一个案例都要准备到第五层：定位方法 → 排除了什么 → 前后数字 → 分类归属 → 复现步骤 + 测量口径。原面试在第三层（数字）全军覆没，第五层（口径/验收）被纠正了四次。</p>
+<h2>待你确认的事实（❓ 汇总）</h2>
+<table>
+<thead>
+<tr>
+<th>问</th>
+<th>要填的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>滑动抖动真实根因对象/方法</td>
+</tr>
+<tr>
+<td>7</td>
+<td>GC 次数前后量级</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Alloc GC total 量级</td>
+</tr>
+<tr>
+<td>12</td>
+<td>复现路线长度</td>
+</tr>
+<tr>
+<td>19</td>
+<td>地图「外部分区」真实根因是否为 vendor fstab 两次挂载</td>
+</tr>
+<tr>
+<td>21</td>
+<td>空调项目测试侧实际验收方式</td>
+</tr>
+<tr>
+<td>22</td>
+<td>OCR OOM 率前后</td>
+</tr>
+</tbody>
+</table>
+<h2>一致性提醒</h2>
+<ul>
+<li>Q17/18 数字核对过 <code>desai/project/docs/perfetto/hvac-app-fix-records.md</code>：2536→955、1859→715、1187→67、283ms、14.7MB×3。<strong>前提是德赛这段出现在简历上</strong>，否则会被问「空调项目是哪家」。</li>
+<li>Q14 的答法前提是真跑一次 MAT。</li>
+<li>Q10 的多屏案例应用侧改动具体是什么、Q11 的边界，按你实际做的说。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-08-26 16:48 场 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='0826-1502.html'>← 0826-1502</a><a href='0827.html'>0827 →</a><span class='note'>面试复盘-20260826-1648-13问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-08-26 面试（16:48 场）· 13 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20260826-1648.m4a，总长 30:24，录音从一道设计模式题的<strong>中段</strong>开始（题干没录到，前面的自我介绍和若干题都缺），29:56 道别后约 1 分钟是你和旁人的闲聊，忽略。转写：transcript_20260826_1648.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官，技术面带一点主管面色彩（最后问了工作地和职业规划）。公司业务：招聘平台 App，C 端求职 + B 端招聘者两端，内容以信息流浏览为主；技术部只做这一个 App，没有孵化项目；原生正在改造成 React Native，「已经改了很多一部分」。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去源码/文档核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>面试官全程没有一句正面评价，收尾是中性模板「我们会做一个基本的评估，有进一步沟通 HR 再联系你」。有三句话是真正的信号：<strong>「不用这么细节的，说大体几个流程就好」</strong>（04:06，网络请求题）、<strong>「你说的这些都是事件分发和 UI 渲染的流程吧，那你最终定位到是哪里的问题？」</strong>（19:29）、<strong>「相当于只能规避这个问题，没有真正处理掉」</strong>（23:40）。这场的核心问题按严重度排：</p>
+<p><strong>1. 成就案例 9 分钟，三连追问全部失守（15:35–24:55，全场三分之一时间）。</strong> 他问「举一个具体一点的例子」，你用了 4 分钟讲 IMS → InputReader → InputDispatcher → WMS → ViewRootImpl → DecorView → 插桩 → FrameMetrics，他打断「最终定位到哪？」；你答「SurfaceFlinger 线程一直 Runnable、CPU 不调度」，他追「这种情况会有 ANR 吗」「做一个全局 trace 看 CPU 和线程数应该直接就能看出来」；再追「解决前后指标？」，你答「这是系统侧的，我们地图不参与，他们做了热控和绑大核」——他总结「相当于只能规避」。<strong>这是和 11-03「性能案例偏系统、跟应用层关系不大」完全相同的病</strong>：案例选了一个「我发现、系统修」的，而且讲排查流程不讲结论。你手里有「我定位、我修、我验证」的 GC 卡顿闭环，但这场一个字没提。</p>
+<p><strong>2. 网络请求流程维度失控（01:53–04:13）。</strong> 先漏掉 TCP 连接，被面试官用「拿到 IP 之后是不是得尝试连接」提醒；补上之后又一路下钻到 ARP、MAC、路由表、路由算法、服务端物理层解封装，被叫停。你自己也说了「维度有时候不好匹配上」——这不是知识问题，是没有「先给骨架、追问再下钻」的习惯。</p>
+<p><strong>3. 优化题偏方法论，被追「你自己做过吗」后答「不需要做」（08:28–11:23）。</strong> 排查说了 telnet/ping/traceroute/CDN/头压缩，都对，但都是「可以做什么」；他要的是「你做过什么」。你答「信贷不需要保障网络、重试就行」，等于承认没做过，然后才想起 VoIP 弱网切编解码——这个应该放在第一句。</p>
+<p><strong>4. 跨端两次问、两次模糊。</strong> 「KMP 接触过吗」你答「内部项目，Android + Mac，核心 Kotlin，Mac 用 Java GUI，很老的实现」；25 分钟再问「跨端」又是「接触比较少，Kotlin 做 Android 和 Mac 同步应用」。实际那是一个 AI 生成的 Compose Multiplatform demo，直说比绕着说好——对方正在做 RN 改造，跨端态度是他们明确在看的点。</p>
+<p><strong>5. 工作地和规划是被动句。</strong> 「国家出政策，资方停了，我们几乎没得选」「北京岗位很少，只能考虑上海、成都」——对招聘方是「他不是选了我们，是被挤过来的」。11-03 同一个问题还是同一种答法。</p>
+<p><strong>做对的事（别丢）：</strong> HTTPS「为什么数据用对称、密钥交换用非对称」答得完整（公钥可信、私钥不出服务端、对称密钥没法安全传、非对称慢）；三个随机数生成会话密钥的流程说对了；网络优化提到 HTTP/2 头部压缩、CDN 方向正确；AI 题诚实（没有统一工程体系、人工拆任务再喂）没有吹；「会不会 ANR」答对了「不会，只是 doFrame 耗时」；听到「不用这么细」立刻停，没有硬讲。</p>
+<p><strong>表达统计</strong>（全文 8964 字，含面试官，面试官大约讲了三成）：<strong>嗯 166</strong>（每百字 1.85，本场最高）/ 呃 77 / 的话 67（0.75）/ 就是 66 / 然后 63 / 可能 56 / 首先 37 / 其实 34 / <strong>相当于 15</strong>（低，✅）。「嗯」的密度是 11-03 那场（145 次 / 11688 字 = 1.24）的 1.5 倍，这场你明显更紧。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00</td>
+<td>（残片）你在开发中什么场景用到了这种设计思想？举个例子</td>
+<td>1'15"</td>
+<td>转网络题</td>
+</tr>
+<tr>
+<td>01:24</td>
+<td>一笔请求从客户端发起到服务端返回，通用网络层面经历哪几个核心步骤？</td>
+<td>2'10"</td>
+<td>中途提醒「拿到 IP 之后是不是得尝试连接」；<strong>「不用这么细节的，说大体几个流程就好」</strong></td>
+</tr>
+<tr>
+<td>04:20</td>
+<td>HTTPS 证书校验和密钥交换涉及哪些加密算法？→ 为什么业务数据对称、密钥交换非对称？</td>
+<td>3'25"</td>
+<td>「OK」</td>
+</tr>
+<tr>
+<td>07:45</td>
+<td>接口预期 20–50ms，统计 20% 用户 500ms–1s，排查和优化方向？→ 这块优化你自己做过吗？</td>
+<td>3'40"</td>
+<td>「OK」</td>
+</tr>
+<tr>
+<td>11:25</td>
+<td>RecyclerView 用得多吗？→ Compose 写了多久？</td>
+<td>25"</td>
+<td>「一年半多啊」</td>
+</tr>
+<tr>
+<td>11:52</td>
+<td>有尝试过 KMP 吗？</td>
+<td>45"</td>
+<td>「我知道，以前 PC 上可以跑的那种」</td>
+</tr>
+<tr>
+<td>12:50</td>
+<td>简历上 AI 用得多？→ 公司有中台统一的 AI 工程体系，还是各自弄？</td>
+<td>1'35"</td>
+<td>「人工拆解再喂给它是吧」</td>
+</tr>
+<tr>
+<td>14:25</td>
+<td>哪个项目自我成就最大 / 对业务支持最大？</td>
+<td>1'</td>
+<td>「能举一个稍微具体一点的例子吗」</td>
+</tr>
+<tr>
+<td>15:35</td>
+<td>（案例）车机地图跑一段时间卡顿怎么定位？→ <strong>最终定位到哪？</strong> → 会有 ANR 吗？→ <strong>解决前后有指标吗？</strong></td>
+<td><strong>9'20"</strong></td>
+<td><strong>「只能规避，没真正处理掉」</strong></td>
+</tr>
+<tr>
+<td>24:58</td>
+<td>接触过跨端吗？</td>
+<td>25"</td>
+<td>「好」</td>
+</tr>
+<tr>
+<td>25:25</td>
+<td>反问（你问：做什么业务？已经用跨端做线上应用了吗？）</td>
+<td>2'</td>
+<td>介绍业务；RN 改造中</td>
+</tr>
+<tr>
+<td>27:16</td>
+<td>人现在在山西老家？之前北京？工作地在哪都可以？</td>
+<td>1'</td>
+<td>—</td>
+</tr>
+<tr>
+<td>28:27</td>
+<td>后面的职业规划？</td>
+<td>1'10"</td>
+<td>「行啊」→ 中性收尾</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. （残片）这种设计思想你在什么场景用过？（00:00，当时 1'15"）</strong><br />
+当时：「信贷业务薄用得少；地图一次导航几百上千个路名，用池化思想复用路线实体，不重建对象，只替换路名、路线 ID」。方向可以，但说了四遍「路线信息的复用」，没有一句落到「为什么要这样、省了什么」。题干没录到 ❓，从你的回答推断是对象池 / 复用（享元）一类的设计思想。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>地图导航里最典型。一次算路回来，路段信息几百到上千条，每条有路名、路线 ID、形状点，导航过程中前方路段不断滚动更新。如果每次更新都 new 一批实体对象，长时间跑就是内存抖动，GC 一多主线程就掉帧。所以我们把路段实体做成固定大小的池，滚动时只做字段替换，形状点用预分配的 float 数组而不是对象列表。本质是用「复用」换「分配」，适用条件是对象结构固定、生命周期短、数量大——RecyclerView 的 ViewHolder 复用、Message.obtain 的消息池也是同一个思想。</p>
+</blockquote>
+<p>（Message.obtain 的 sPool 链表、最大 50 个 ✅；RecyclerView 复用在 Q5 有展开。）</p>
+<p class="q"><a id="q2"></a><strong>2. 一笔网络请求从客户端到服务端返回，通用网络层面经历哪几个核心步骤？（01:24，当时 2'10"）</strong><br />
+当时：DNS 解析拿 IP → 封装 HTTP 报文 →（被提醒）TCP 连接 → TLS 握手 → 发报文 → ARP 解析转 MAC → 路由表、路由算法 → 跳转到服务端 → 物理层解封装。两个问题：一是 TCP 连接漏了、被面试官提醒才补；二是过深——ARP、MAC、路由算法是链路层和网络层的事，他要的是「大体几个流程」，并且在 04:06 明确叫停。<br />
+答（60 秒，六步各一句，追问再下钻）：</p>
+<blockquote>
+<p>六步。一，DNS：域名到 IP，App 里 OkHttp 默认走系统 Dns，也可以换成 HTTPDNS 避免 LocalDNS 劫持和解析慢。二，TCP 建连：三次握手，OkHttp 有连接池复用，同一个 host 的请求尽量不重复建连。三，TLS 握手：验证证书、协商会话密钥，这一步在弱网下往往比请求本身还贵。四，HTTP 报文：请求行、头、体；HTTP/2 下多个请求在一条连接上多路复用、头部用 HPACK 压缩。五，服务端处理：网关、鉴权、业务逻辑、数据库，返回响应。六，客户端收到响应，解析状态码和 body，连接按 keep-alive 回连接池。<br />
+再往下传输层拆包、IP 路由、链路层 ARP 到 MAC，这些是通用网络栈的事，客户端能干预的主要是前四步。</p>
+</blockquote>
+<p>（这题的教训比内容重要：<strong>先给骨架，等他指哪一步再下钻</strong>。你当时的问题不是不懂，是没有停。）</p>
+<p class="q"><a id="q3"></a><strong>3. HTTPS 证书校验与密钥交换涉及哪些加密算法？为什么数据对称、密钥交换非对称？（04:20，当时 3'25"）</strong><br />
+当时：对称 + 非对称；CA 用私钥签名证书；Client Hello 带加密套件和随机数，Server Hello 返回选定算法、随机数、证书、公钥；客户端用 CA 公钥解签名得 hash，对域名/公钥信息做 hash 对比防篡改；再生成随机数用服务器公钥加密发回；三个随机数生成会话密钥。框架对，术语乱（「协议证书平台」「JR」「学习值」），而且讲的是 TLS 1.2 的 RSA 密钥交换，现在主流已经不是这个。「为什么分工」那一问答得完整 ✅。<br />
+答（90 秒，三类算法 + 握手两步 + 分工原因）：</p>
+<blockquote>
+<p>涉及三类算法。签名算法用于身份认证：CA 用自己的私钥对证书内容的摘要签名，RSA 或 ECDSA；摘要是 SHA-256。密钥交换算法用于协商会话密钥：现在主流是 ECDHE，TLS 1.3 只允许 (EC)DHE，不再允许用服务器 RSA 公钥直接加密 premaster，因为那样私钥一旦泄露历史流量全能解，ECDHE 每次临时密钥对，有前向安全。对称算法用于传数据：AEAD 类的 AES-GCM 或 ChaCha20-Poly1305，加密和完整性一起做。<br />
+握手上客户端做两件事：一是验证书链——用系统内置根证书的公钥逐级验签到叶子证书，再校验域名匹配、有效期、是否吊销；二是和服务端各自用临时私钥加对方公钥算出同一个共享密钥，再派生出会话密钥，之后全部对称加密。<br />
+为什么这样分工：非对称慢两三个数量级、单次加密有长度上限，不适合传业务数据；对称快但密钥没法安全送到对方手里。所以用非对称解决「你是谁」和「怎么安全地商量出一把钥匙」，用对称解决「怎么高效传」。Android 侧补一句：7.0 以后默认不信任用户安装的 CA，想做 pinning 用 Network Security Config 或 OkHttp 的 CertificatePinner。</p>
+</blockquote>
+<p>（TLS 1.3 移除 RSA 密钥传输、只保留 (EC)DHE ✅；Android 7.0 起用户 CA 默认不信任 ✅；根证书位置 Android 14 起随 Conscrypt APEX 更新 ⚠️。）</p>
+<p class="q"><a id="q4"></a><strong>4. 接口预期 20–50ms，实际 20% 用户 500ms–1s，排查和优化方向？你自己做过吗？（07:45，当时 3'40"）</strong><br />
+当时：「可能客户端也可能服务端负载；telnet 确认端口，ping/traceroute 看跳转；海外跳转多；优化偏方法论——CDN 分发、数据压缩、HTTP/2 头压缩」。被追「你自己做过吗」答「我们会排查但不需要做，信贷保转化率、失败重试就行」，然后才补 VoIP 弱网切编解码。问题是：排查靠 telnet/ping 是运维视角，不是客户端视角；「不需要做」把门关了。<br />
+答（100 秒，先分群、再拆阶段、再对症，最后挂两个真实的点）：</p>
+<blockquote>
+<p>20% 用户慢，先别猜原因，先分群：按地区、运营商、网络类型、机型、App 版本切，看慢的那 20% 是不是集中在某几个维度——如果集中在某个地区或运营商，是链路问题；分散在低端机，是客户端问题；全员均匀慢，看服务端。<br />
+然后拆阶段：OkHttp 的 EventListener 给了每个阶段的回调——dnsStart/End、connectStart/End、secureConnectStart/End、requestHeadersStart、responseHeadersStart、responseBodyEnd——把每段耗时打成埋点上报，慢请求就能看到是 DNS 慢、建连慢、TLS 慢、首字节慢还是下载慢；再和服务端 access log 里的处理时间对，就知道是网络还是服务。<br />
+对症：DNS 慢用 HTTPDNS；建连和 TLS 慢做连接预热和复用、开 HTTP/2，TLS 1.3 少一个 RTT；首字节慢是服务端或回源，上 CDN 或边缘接入；下载慢做 gzip/Brotli 压缩、分页、图片按屏幕尺寸下发；弱网再加超时分级和带退避的重试。<br />
+我自己做过的两段：一是 VoIP 项目，底层是 linphone，弱网时根据 RTCP 反馈的丢包和 jitter 动态降码率、切到低码率编解码，保住通话不断；二是信贷项目海外低端机上传身份证照片超时，按机型内存分档做压缩、加超时阈值，把上传失败率压下来 ❓（数字按真实填）。</p>
+</blockquote>
+<p>（EventListener 回调名 ✅；「信贷不需要做」这种话以后不说，换成「我做的是这两段」。）</p>
+<p class="q"><a id="q5"></a><strong>5. RecyclerView 用得多吗？Compose 写了多久？（11:25，当时 25"）</strong><br />
+当时：「现在几乎不用了，用 Compose；地图时期用」「一年半多」。事实题，答得没错，但「几乎不用了」给人的印象是「忘了」。对方是信息流产品，RecyclerView 是他们的主战场。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>地图项目三年用得很重，搜索列表、路线列表、历史记录都是 RecyclerView；最近一年半 Compose 为主，LazyColumn 本质是同一套思路。RecyclerView 的核心我说一下：四级缓存——Scrap 是布局过程中临时摘下的，mCachedViews 默认 2 个保留完整数据滑回直接用，ViewCacheExtension 给开发者自定义，RecycledViewPool 按 viewType 每种默认 5 个、只留 View 不留数据要重新 bind。优化落点是 onBindViewHolder 零耗时、DiffUtil 局部刷新、预取开着、嵌套列表共享 RecycledViewPool、图片按 item 尺寸加载。</p>
+</blockquote>
+<p>（四级缓存和默认值 ✅；LinearLayoutManager 预取在 support 25.1 以后默认开 ⚠️。）</p>
+<p class="q"><a id="q6"></a><strong>6. 有尝试过 KMP 吗？（11:52，当时 45"）</strong><br />
+当时：「内部项目，Android 和 Mac 两个平台，核心业务 Kotlin，Mac 用 Java 的 GUI，很老的实现，KMP 涉及比较少」。模糊，而且「Java GUI」和事实不符。<br />
+答（40 秒，诚实到位）：</p>
+<blockquote>
+<p>没有生产项目。自己做过一个 Compose Multiplatform 的 demo，Android 加 macOS 桌面端，大部分是 AI 生成的：commonMain 放数据模型和业务逻辑，UI 用 Compose 共享，平台相关的文件和网络用 expect/actual 分开。做这个是为了搞清楚它的编译模型——一套 Kotlin 源码分别编成 JVM 字节码和 Kotlin/Native 的二进制，共享的是逻辑不是运行时。没踩过生产的坑，所以 iOS 侧的内存管理、二进制体积这些我只有概念没有数据。</p>
+</blockquote>
+<p>（这个口径三场统一：有 demo、无生产、知道边界。别再说「Java GUI」。）</p>
+<p class="q"><a id="q7"></a><strong>7. AI 用得多？公司有统一的 AI 工程体系吗？（12:50，当时 1'35"）</strong><br />
+当时：「开发用 AI 辅助，work body 或自己用 Claude Code 写部分业务代码；客户端各自维护，用 skill 做约束、生成单测要点给测试参考；服务端有工作流；做不到 PRD + UI 直接出代码」。诚实，没吹，这题是这场答得最稳的一题。只是「work body」他没听懂是什么。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>日常是 Claude Code，公司报销的是另一个工具，准确率差一些，我把自己的 skill 也接进去用。用法是三层：业务代码和工具类让它写，我 review；固定流程写成 SKILL.md 约束它——比如改一个页面必须先列出受影响的状态、写完自查内存泄漏和生命周期；读陌生源码让它先画调用链再我去核。公司没有中台级的 AI 工程体系，各端自己维护，服务端有工作流，客户端还是人工拆任务再喂。边界也清楚：版本相关的 API 行为、类名、字段它会编，必须自己到源码核，我的习惯是它给结论、我给验证路径。</p>
+</blockquote>
+<p class="q"><a id="q8"></a><strong>8. 哪个项目自我成就最大 / 对业务支持最大？（14:25，当时 1'）</strong><br />
+当时：「地图时间长，长续航应用，卡顿、渲染异常、被杀」——这是一个分类，不是一个成就。所以他立刻追「举一个具体一点的例子」。<br />
+答（30 秒，直接报案例，把细节留给追问）：</p>
+<blockquote>
+<p>百度车机地图路测长续航的偶发卡顿。这个问题拖了两个版本，大家都当系统问题，我把它从「偶发、抓不到」变成「可复现、可定位」，最后定位到我们自己代码里坐标转换的内存抖动，修完掉帧率明显下降 ❓。成就感在于它是一个「排查方法」的成果——先解决「抓得到」，再解决「看得懂」，最后才是改代码。要我展开哪一段？</p>
+</blockquote>
+<p class="q"><a id="q9"></a><strong>9. （案例）车机地图跑一段时间卡顿 → 最终定位到哪？→ 会有 ANR 吗？→ 解决前后指标？（15:35，当时 9'20"）</strong><br />
+当时：讲了 4 分钟 IMS/InputReader/InputDispatcher/WMS/ViewRootImpl/DecorView/插桩/FrameMetrics，被追「最终定位到哪」；答「SurfaceFlinger 线程 Runnable、CPU 不调度」；被追「会有 ANR 吗」答「不会，是 doFrame 耗时」✅；被追「指标」答「系统侧的，地图不参与，他们做热控和绑大核」，还补了一句「Binder transact 和 SurfaceFlinger 共用锁」——这句站不住。他总结「只能规避没真正处理掉」。<br />
+诊断：案例选错。SF 抢核那条是「我发现、系统修」，而且根因是别人的；GC 抖动那条是「我定位、我修、我验证」，有闭环有数字。另外「排查流程」要压到 20 秒，面试官要的是结论。<br />
+答（2 分钟，结论先行，流程压缩，追问三问都在里面）：</p>
+<blockquote>
+<p>现象：路测跑两三个小时后，缩放地图偶发掉帧，复现不稳定。先解决「抓得到」：车机上常驻 Perfetto 的 ring buffer 模式，开销很低，测试看到卡顿就触发一次 trigger，保存前几十秒的 trace。<br />
+分析分两步。第一步定位到哪个线程：把主线程按 doFrame 的 input、animation、traversal 分段看，再看 RenderThread 和 SurfaceFlinger，掉帧的那几帧长在主线程的 traversal 里，RenderThread 和 SF 正常——所以是应用自己的问题，不是系统的。第二步定位到为什么：卡的那几帧主线程状态是 Running，不是 Sleeping，说明不是等锁等 IO，是自己在干活；slice 里能看到分配等待 GC 的痕迹，同时 HeapTaskDaemon 在跑并发 GC。用 Android Studio 的 allocation tracking 按分配量排序，顶上是坐标转换：每帧把上千个经纬度点转成屏幕坐标，每个点 new 一个对象，一帧几千个小对象，长时间跑就是内存抖动触发 GC。<br />
+修法：点对象换成复用的 float 数组加对象池，Projection 批量算，每帧零分配。验证：同一条路测路线再抓 trace，主线程 Running 段里的 GC 等待没了，掉帧率从 N 降到 M ❓（你当时的数字，没有就说「下降明显，具体数字我回去可以给你」）。<br />
+排查过程中排除掉一个分支：有一批帧 SurfaceFlinger 主线程是 Runnable 等不到 CPU，那是热控降频和抢核的问题，属于系统侧，我们提了单由系统厂商做热控策略，不算我解决的。<br />
+会不会 ANR：不会。ANR 是 input 分发 5 秒、前台 service 20 秒这种超时，这里是 doFrame 从 16ms 变成几十毫秒的掉帧，用户感知是卡，不是无响应。</p>
+</blockquote>
+<p>（「主线程 Running 段里 GC」「allocation 排序到坐标转换」是 11-02/11-03 已核过的口径 ✅；N→M 的数字你从来没说过，不要编 ❓；「Binder transact 和 SF 共用锁」以后不说，没有依据 ⚠️。）</p>
+<p class="q"><a id="q10"></a><strong>10. 接触过跨端吗？（24:58，当时 25"）</strong><br />
+当时：「接触比较少，Kotlin 实现 Android 和 Mac 同步的一个应用」。和 Q6 同一个事实，第二次问说明他在意。<br />
+答（30 秒，和 Q6 口径一致，再加一句对他们的态度）：</p>
+<blockquote>
+<p>生产项目没做过跨端，百度和信贷都是原生。自己用 Compose Multiplatform 做过 Android + macOS 的 demo，对共享逻辑、平台分层这套模型有概念。对你们的 RN 改造，我的理解是原生侧的价值会往两块收：一是 Native Module 这层的性能和稳定性兜底——列表、图片、启动这些 RN 自己搞不定的；二是定位问题，RN 的卡顿最后还是落到主线程、JS 线程和渲染线程的 trace 上，这是我熟的部分。</p>
+</blockquote>
+<p class="q"><a id="q11"></a><strong>11. 反问（25:25，当时 2'）</strong><br />
+当时：问「业务做什么」「已经用跨端做线上应用了吗」。第一个问题投简历时就该知道；第二个问得好，带出了 RN 改造的信息。<br />
+答（三个问题，40 秒）：</p>
+<blockquote>
+<p>RN 改造到现在，原生代码还剩多少比例？改造完原生团队的定位是什么——Native Module 和性能兜底，还是也写 JS？<br />
+信息流这种重列表的页面，你们在 RN 上的性能指标是怎么定的，和原生比有没有掉帧或内存的差距需要原生侧补？<br />
+这个岗位接下来半年最头疼的问题是什么——改造进度、线上稳定性，还是包体积？</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. 现在在山西老家？之前北京？工作地在哪都可以？（27:16，当时 1'）</strong><br />
+当时：「对；信贷国家出政策，资方停了，几乎没得选；回来做技术面，车机或手机应用；北京岗位少，考虑上海、成都」。三个被动词：「没得选」「北京岗位少」「考虑」。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>在老家处理点事，随时能到岗。工作地我是先选方向再选城市：信贷行业因为政策基本停了，我决定不在这个方向上找了，回 Android 客户端的技术主线。上海是我的首选——客户端岗位池比北京大，而且我的两段核心经历，车机和出海，上海都是产业集中的地方。所以不是哪里都投，是上海优先，成都是备选。</p>
+</blockquote>
+<p class="q"><a id="q13"></a><strong>13. 职业规划（28:27，当时 1'10"）</strong><br />
+当时：「AI 变化太大不好说；海外有优势但暂时不想做、受政策影响大；一是纯业务侧应用，二是端侧 AI，当时调研过人脸识别，模型会部署到端上」。开头「不好说」是扣分词；「纯业务侧应用」和「端侧 AI」两个方向之间没有主次。<br />
+答（45 秒，一主一辅，落到对方的业务上）：</p>
+<blockquote>
+<p>主线很清楚：往 Android 客户端的性能和架构这条线深做。这条线不挑业务——信息流产品的列表渲染、内存、网络耗时，和车机地图的掉帧、GC，用的是同一套方法，Perfetto、trace、分配追踪。我在百度和信贷做的都是这件事，接下来想做的是把它做成团队的能力，比如线上性能监控和 trace 自动归类。辅线是端侧 AI，信贷项目调研过把人脸活体的模型量化后放到端上跑，我判断这是客户端未来两三年的加分项，不是转型方向。海外经验是储备，政策稳定之前不主动选。</p>
+</blockquote>
+<p>（面车机岗把主线换成「AAOS + 性能优化」，辅线不变；这里是信息流产品，主线落到列表和网络。）</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>对照 11-02、11-03 两场的复盘，这场（8 月 26 日）暴露的问题里，到 11 月还在重复的：</p>
+<ol>
+<li><strong>案例讲流程不讲结论（头号反复项）。</strong> 本场 19:29「最终定位到哪？」、23:40「只能规避」；11-03 34:10「偏系统，跟应用层关系不大」。两个多月、至少三场，同一个病：性能案例选「我发现、系统修」的 SF/网络那条，不选「我定位、我修、我验证」的 GC 那条，而且 4 分钟排查流程讲在结论前面。Q9 的 2 分钟版就是定稿，录到能在 20 秒内说出「结论是我们自己代码的内存抖动」。</li>
+<li><strong>动机叙事被动句。</strong> 本场「没得选」「北京岗位少」；11-03「哪里都在面」「休息、复习」。Q12、Q13 的版本和 11-03 的 Q2、Q3 是同一个故事的两个角度，口径要一致：先选方向再选城市，上海/武汉是主动选的。</li>
+<li><strong>「先给骨架再下钻」没形成习惯。</strong> 本场网络题被叫停；11-03 Launcher 启动题讲了 3 分钟、Compose 题 3 分 40 秒。规则：原理题先说一句总结和三到六个步骤名，停，等他指方向。</li>
+<li><strong>跨端/KMP 口径模糊。</strong> 本场两次；9 月 KMP 四份讲解已经出完，口径定为 Q6 那版：有 Compose Multiplatform demo、无生产、知道边界。</li>
+<li><strong>「你自己做过吗」接不住。</strong> 本场 10:03；根因是案例库没有按「我做过的」整理过。VoIP 弱网自适应、信贷低端机上传分档、地图 GC 抖动，这三个是「我做过」的，应该在任何优化题里第一句就挂上。</li>
+</ol>
+<p>本场独有、11 月没再出现的：HTTPS 讲成 TLS 1.2 RSA 密钥交换（11 月没被问到网络，不代表补了）；RecyclerView「几乎不用了」这种自断后路的说法。</p>
+<p>和 11-03 的五个「不知道」（系统属性三前缀、SystemUI/Launcher 时序、Compose 动机、分屏、火焰图/bootchart）本场没有交集——这场是应用层题库，那场是 framework 题库，两份题库都要准备。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>录音从设计模式题中段开始，Q1 题干 ❓ 为推断；自我介绍和前面的题缺失，所以没有自我介绍时长，也无法判断这场是否「信贷开头」。</li>
+<li>时间线的「当时答题时长」按转写时间戳估算，误差 ±10 秒；Q9 的 9'20" 是从 15:35 到 24:55 整段。</li>
+<li>Q3 我把你讲的流程判为「TLS 1.2 的 RSA 密钥交换」：依据是你说「客户端生成随机值用服务器公钥加密发回」，这是 RSA 密钥传输的特征；TLS 1.3 已移除这条路径 ✅。你当时的描述在 TLS 1.2 下不算错，只是不是现在的主流。</li>
+<li>Q3「Android 14 起根证书随 Conscrypt APEX 更新」标 ⚠️，是对 Android 14 发布说明的记忆，没有核过具体版本。</li>
+<li>Q4 的 EventListener 回调名按 OkHttp 4.x 记忆 ✅；「TLS 1.3 少一个 RTT」是相对 TLS 1.2 完整握手说的 ✅。</li>
+<li>Q5「LinearLayoutManager 预取在 support 25.1 以后默认开」标 ⚠️。</li>
+<li>Q9「Binder transact 和 SurfaceFlinger 共用锁」我判为无依据 ⚠️：SF 和应用之间走 BufferQueue 的 Binder 接口，但没有一把「共用锁」会因为别的进程 transact 多而阻塞 SF 主线程；你当时是在给「SF Runnable」找解释，这个解释站不住。以后不说。</li>
+<li>Q9「ANR 阈值」：input 分发 5 秒、前台 service 20 秒、后台 service 200 秒、前台广播 10 秒 ✅（ActivityManagerService 常量）。</li>
+<li>Q6/Q10 的 Compose Multiplatform demo 口径按你 11 月确认的事实写（AI 生成、Android + macOS）；8 月面试时你说的「Java GUI」与此不一致，口述统一用现在的说法。</li>
+<li>Q12/Q13 的城市口径按 8 月当时的目标（上海首选）写；11 月的目标城市已经变了，面不同城市的岗位把城市名换掉，叙事结构不变。</li>
+<li>面试官「以前 PC 上可以跑的那种」（12:25）是他在接你「Java GUI」的话，不是评价。</li>
+<li>表达统计含面试官发言；「对」102 次里相当一部分是面试官的「对吧」「对对」，没有拆分；「那」129 次大半是面试官的句首词，未列入你的口头禅。</li>
+<li>本场面试官没有任何评价性结论，「一句话结论」里的判断全部基于他的三句追问和中性收尾 ⚠️。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

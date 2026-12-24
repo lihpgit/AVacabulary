@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android 面试热力题库</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1a2433; --ink2:#5b6b80;
+    --line:#e3e8ef; --accent:#2f6fed; --chip0:#c6ccd6;
+    --radius:10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:15px; line-height:1.5;
+    padding-bottom:60px;
+  }
+  header{
+    position:sticky; top:0; z-index:10; background:rgba(244,246,249,.92);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    padding:14px 16px 10px;
+  }
+  .title-row{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  h1{font-size:19px; font-weight:700; letter-spacing:.5px;}
+  .stats{font-size:12px; color:var(--ink2); font-variant-numeric:tabular-nums;}
+  .stats b{color:var(--ink); font-weight:600;}
+  .controls{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:center;}
+  .search{
+    flex:1; min-width:160px; padding:7px 12px; border:1px solid var(--line);
+    border-radius:var(--radius); font-size:14px; background:var(--card); color:var(--ink);
+    outline:none;
+  }
+  .search:focus{border-color:var(--accent);}
+  .btn{
+    padding:7px 12px; border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--card); color:var(--ink2); font-size:13px; cursor:pointer;
+    white-space:nowrap; user-select:none;
+  }
+  .btn:hover{border-color:var(--accent); color:var(--accent);}
+  .btn.active{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .hint{font-size:11.5px; color:var(--ink2); margin-top:8px;}
+  main{max-width:860px; margin:0 auto; padding:12px 12px 0;}
+  .cat{margin-top:18px;}
+  .cat-head{
+    display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+    padding:4px 4px; position:sticky; top:118px;
+  }
+  .cat-head h2{font-size:15px; font-weight:700;}
+  .cat-head .cnt{font-size:12px; color:var(--ink2); font-variant-numeric:tabular-nums;}
+  .cat-head .arrow{margin-left:auto; color:var(--ink2); font-size:12px; transition:transform .15s;}
+  .cat.folded .arrow{transform:rotate(-90deg);}
+  .cat.folded .rows{display:none;}
+  .rows{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin-top:6px;
+  }
+  .row{
+    display:flex; align-items:center; gap:12px; padding:9px 12px;
+    border-bottom:1px solid var(--line);
+  }
+  .row:last-child{border-bottom:none;}
+  .row .q{flex:1; font-size:14px;}
+  .row.hit .q{font-weight:600;}
+  .chip{
+    min-width:44px; height:30px; border-radius:15px; border:none; cursor:pointer;
+    color:#fff; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .08s; flex-shrink:0; user-select:none;
+    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  }
+  .chip:active{transform:scale(.92);}
+  .rankline{display:flex; align-items:center; gap:12px;}
+  .rank-num{width:26px; text-align:right; font-size:12px; color:var(--ink2);
+    font-family:ui-monospace,monospace; flex-shrink:0;}
+  .rank-cat{font-size:11px; color:var(--ink2); background:var(--bg);
+    padding:2px 8px; border-radius:8px; flex-shrink:0;}
+  .linkbtn{
+    flex-shrink:0; border:1px solid var(--line); background:var(--bg); color:var(--ink2);
+    border-radius:8px; font-size:11.5px; padding:4px 8px; cursor:pointer;
+    font-variant-numeric:tabular-nums; user-select:none; -webkit-tap-highlight-color:transparent;
+  }
+  .linkbtn.has{color:var(--accent); border-color:#bcd0f7; background:#eef3fd;}
+  .linkbtn:hover{border-color:var(--accent);}
+  .scriptbtn{
+    flex-shrink:0; border:1px solid var(--line); background:var(--bg); color:var(--ink2);
+    border-radius:8px; font-size:11.5px; padding:4px 8px; cursor:pointer;
+    user-select:none; -webkit-tap-highlight-color:transparent; white-space:nowrap;
+  }
+  .scriptbtn.has{color:#0a7d55; border-color:#a5dcc4; background:#e8f7f0;}
+  .scriptbtn:hover{border-color:#0a7d55;}
+  .modal-mask{
+    position:fixed; inset:0; background:rgba(20,28,40,.5); z-index:100;
+    display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .2s;
+  }
+  .modal-mask.show{opacity:1; pointer-events:auto;}
+  .modal{
+    background:var(--card); width:100%; max-width:640px; max-height:82vh;
+    border-radius:16px 16px 0 0; display:flex; flex-direction:column;
+    transform:translateY(20px); transition:transform .22s;
+    box-shadow:0 -4px 24px rgba(0,0,0,.15);
+  }
+  .modal-mask.show .modal{transform:translateY(0);}
+  @media(min-width:641px){
+    .modal-mask{align-items:center;}
+    .modal{border-radius:16px;}
+  }
+  .modal-head{
+    padding:16px 18px 10px; border-bottom:1px solid var(--line);
+    display:flex; align-items:flex-start; gap:10px;
+  }
+  .modal-head .mt{flex:1; font-size:15px; font-weight:700; line-height:1.4;}
+  .modal-head .mx{
+    border:none; background:var(--bg); color:var(--ink2); font-size:16px;
+    width:30px; height:30px; border-radius:15px; cursor:pointer; flex-shrink:0;
+  }
+  .modal-head .mx:hover{color:var(--ink);}
+  .modal-body{padding:14px 18px; overflow-y:auto; flex:1;}
+  .modal-body textarea{
+    width:100%; min-height:200px; border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px; font-size:15px; line-height:1.7; color:var(--ink);
+    font-family:inherit; resize:vertical; outline:none; background:#fcfdff;
+  }
+  .modal-body textarea:focus{border-color:var(--accent);}
+  .modal-body .empty-tip{
+    font-size:13px; color:var(--ink2); margin-bottom:10px;
+  }
+  .modal-head .mmode{
+    border:1px solid var(--line); background:var(--bg); color:var(--ink2);
+    font-size:12px; padding:5px 11px; border-radius:14px; cursor:pointer;
+    flex-shrink:0; white-space:nowrap; -webkit-tap-highlight-color:transparent;
+  }
+  .modal-head .mmode:hover{border-color:var(--accent); color:var(--accent);}
+  /* ---- Markdown 预览 ---- */
+  .md-view{
+    line-height:1.75; color:var(--ink); word-wrap:break-word; overflow-wrap:anywhere;
+    padding:0 1px 4px;
+  }
+  .md-view > :first-child{margin-top:0;}
+  .md-view p{margin:0 0 .7em;}
+  .md-view p:last-child{margin-bottom:0;}
+  .md-view h1,.md-view h2,.md-view h3,.md-view h4,.md-view h5,.md-view h6{
+    margin:1.05em 0 .45em; line-height:1.4; font-weight:700;
+  }
+  .md-view h1{font-size:1.28em;}
+  .md-view h2{font-size:1.16em; border-bottom:1px solid var(--line); padding-bottom:.25em;}
+  .md-view h3{font-size:1.07em;}
+  .md-view h4,.md-view h5,.md-view h6{font-size:1em; color:var(--ink2);}
+  .md-view strong{
+    font-weight:700;
+    background:linear-gradient(transparent 62%, rgba(255,214,102,.55) 62%);
+  }
+  .md-view em{font-style:italic;}
+  .md-view del{color:var(--ink2);}
+  .md-view ul,.md-view ol{margin:0 0 .7em; padding-left:1.5em;}
+  .md-view li{margin:.22em 0;}
+  .md-view li > ul,.md-view li > ol{margin:.22em 0 .1em;}
+  .md-view li > p{margin:0 0 .3em;}
+  .md-view code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em;
+    background:#eef1f6; border:1px solid var(--line); border-radius:5px;
+    padding:1px 5px; word-break:break-all;
+  }
+  .md-view pre{
+    background:#f5f7fa; border:1px solid var(--line); border-radius:8px;
+    padding:10px 12px; overflow-x:auto; margin:0 0 .8em; line-height:1.55;
+  }
+  .md-view pre code{background:none; border:none; padding:0; font-size:.86em; white-space:pre;}
+  .md-view blockquote{
+    margin:0 0 .8em; padding:.15em 0 .15em .9em;
+    border-left:3px solid #c9d6ea; color:var(--ink2);
+  }
+  .md-view blockquote > :last-child{margin-bottom:0;}
+  .md-view hr{border:none; border-top:1px solid var(--line); margin:1.1em 0;}
+  .md-view a{color:var(--accent); text-decoration:none; cursor:pointer;}
+  .md-view a:hover{text-decoration:underline;}
+  .md-view .tw{overflow-x:auto; margin:0 0 .8em;}
+  .md-view table{border-collapse:collapse; font-size:.94em; min-width:100%;}
+  .md-view th,.md-view td{
+    border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top;
+  }
+  .md-view th{background:#f2f5f9; font-weight:600; white-space:nowrap;}
+  .md-view .md-empty{color:var(--ink2); font-size:.9em;}
+  .modal-foot{
+    padding:12px 18px; border-top:1px solid var(--line);
+    display:flex; align-items:center; gap:10px;
+  }
+  .modal-foot .cnt{font-size:12px; color:var(--ink2); font-variant-numeric:tabular-nums;}
+  .modal-foot .sp{flex:1;}
+  .modal-foot .fontctl{display:flex; gap:4px; margin-right:4px;}
+  .modal-foot .fontctl button{
+    padding:6px 10px; border-radius:8px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink2); cursor:pointer; font-size:13px;
+  }
+  .modal-foot .fontctl button:hover{border-color:var(--accent); color:var(--accent);}
+  .modal-foot button{
+    padding:8px 18px; border-radius:8px; font-size:14px; cursor:pointer; border:1px solid var(--line);
+    background:var(--card); color:var(--ink2);
+  }
+  .modal-foot .save{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600;}
+  .modal-foot .save:disabled{background:var(--chip0); border-color:var(--chip0); cursor:default;}
+  .linkpanel{
+    background:#f8fafd; border-top:1px dashed var(--line); padding:10px 12px 12px 68px;
+  }
+  .linkpanel .litem{
+    display:flex; align-items:center; gap:8px; padding:4px 0; font-size:13px;
+  }
+  .linkpanel .litem a{
+    color:var(--accent); text-decoration:none; word-break:break-all; cursor:pointer;
+  }
+  .linkpanel .litem a:hover{text-decoration:underline;}
+  .linkpanel .ldel{
+    margin-left:auto; border:none; background:none; color:var(--ink2); cursor:pointer;
+    font-size:14px; padding:2px 6px; flex-shrink:0;
+  }
+  .linkpanel .ldel:hover{color:#d0433b;}
+  .linkadd{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;}
+  .linkadd input{
+    padding:6px 10px; border:1px solid var(--line); border-radius:8px; font-size:13px;
+    background:var(--card); outline:none;
+  }
+  .linkadd input:focus{border-color:var(--accent);}
+  .linkadd .iu{flex:2; min-width:180px;}
+  .linkadd .it{flex:1; min-width:90px;}
+  .linkadd button{
+    padding:6px 14px; border:none; border-radius:8px; background:var(--accent);
+    color:#fff; font-size:13px; cursor:pointer;
+  }
+  .linkadd button:disabled{background:var(--chip0); cursor:default;}
+  .linkfull{font-size:12px; color:var(--ink2); margin-top:8px;}
+  @media (max-width:480px){ .linkpanel{padding-left:12px;} }
+  .editbtn{
+    flex-shrink:0; border:1px solid var(--line); background:var(--bg); color:var(--ink2);
+    border-radius:8px; font-size:11.5px; padding:4px 8px; cursor:pointer;
+    user-select:none; -webkit-tap-highlight-color:transparent; white-space:nowrap;
+  }
+  .editbtn:hover{border-color:var(--accent); color:var(--accent);}
+  .cat-head .addbtn{
+    border:1px solid var(--line); background:var(--card); color:var(--ink2);
+    border-radius:8px; font-size:11.5px; padding:3px 9px; cursor:pointer;
+    margin-left:auto; white-space:nowrap; -webkit-tap-highlight-color:transparent;
+  }
+  .cat-head .addbtn:hover{border-color:var(--accent); color:var(--accent);}
+  .cat-head .arrow{margin-left:6px;}
+  .fld{display:block; margin-bottom:12px;}
+  .fld > span{display:block; font-size:12px; color:var(--ink2); margin-bottom:5px;}
+  .fld select, .fld input[type=text]{
+    width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:10px;
+    font-size:14px; font-family:inherit; color:var(--ink); background:#fcfdff; outline:none;
+  }
+  .fld select:focus, .fld input[type=text]:focus{border-color:var(--accent);}
+  #emText{min-height:84px;}
+  .em-tip{font-size:12px; color:var(--ink2); line-height:1.6;}
+  .modal-foot .danger{color:#d0433b; border-color:#f0c9c6;}
+  .modal-foot .danger:hover{background:#fdf1f0;}
+  .empty{padding:28px; text-align:center; color:var(--ink2); font-size:13px;}
+  .toast{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    background:var(--ink); color:#fff; font-size:13px; padding:8px 16px;
+    border-radius:20px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:50;
+  }
+  .toast.show{opacity:.95;}
+  @media (max-width:480px){
+    .cat-head{top:150px;}
+    .stats{width:100%;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <h1>Android 面试热力题库</h1>
+    <span class="stats" id="stats"></span>
+  </div>
+  <div class="controls">
+    <input class="search" id="search" type="text" placeholder="搜索题目…">
+    <button class="btn active" id="btnCat">分类视图</button>
+    <button class="btn" id="btnHeat">热度榜</button>
+    <button class="btn" id="btnAdd">＋ 新题</button>
+    <button class="btn" id="btnExport">导出</button>
+    <button class="btn" id="btnImport">导入</button>
+    <input type="file" id="fileInput" accept=".json" style="display:none">
+  </div>
+  <div class="hint">被问到 → 点一下计数 +1；点错了 → 右键 / 长按 −1。✏️ 改题目，分类右侧「＋ 题」加新题。数据自动保存。</div>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<div class="modal-mask" id="scriptModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mt" id="smTitle"></div>
+      <button class="mmode" id="smMode">编辑</button>
+      <button class="mx" id="smClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="empty-tip" id="smTip"></div>
+      <div class="md-view" id="smView" style="display:none"></div>
+      <textarea id="smText" placeholder="在这里录入或粘贴一分钟口述稿……支持 Markdown（## 标题、**加粗**、- 列表、`代码`、表格）"></textarea>
+    </div>
+    <div class="modal-foot">
+      <span class="cnt" id="smCount"></span>
+      <span class="sp"></span>
+      <div class="fontctl">
+        <button id="smFontMinus" title="缩小字体">A−</button>
+        <button id="smFontPlus" title="放大字体">A+</button>
+      </div>
+      <button class="save" id="smDone">完成</button>
+    </div>
+  </div>
+</div>
+<div class="modal-mask" id="editModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mt" id="emTitle">添加题目</div>
+      <button class="mx" id="emClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="fld">
+        <span>所属分类</span>
+        <select id="emCat"></select>
+      </label>
+      <label class="fld" id="emNewCatWrap" style="display:none">
+        <span>新分类名称</span>
+        <input id="emNewCat" type="text" placeholder="例如：Compose 与新技术">
+      </label>
+      <label class="fld">
+        <span>题目内容</span>
+        <textarea id="emText" placeholder="输入题目……"></textarea>
+      </label>
+      <div class="em-tip" id="emTip"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="danger" id="emDel">删除</button>
+      <span class="sp"></span>
+      <button id="emCancel">取消</button>
+      <button class="save" id="emSave">保存</button>
+    </div>
+  </div>
+</div>
+<script>
+// 内置题库（只读基线）；用户的增 / 改 / 删记录在 struct 中，运行时合成为 DATA
+const BASE_DATA = {
+"Java 基础与 JVM":[
+"面向对象三大特征与五大原则",
+"面向对象 / 面向过程 / 面向接口的区别",
+"Java 访问修饰符的区别",
+"重载和重写的区别",
+"equals 和 == 的区别",
+"重写 equals 为什么一定要重写 hashCode",
+"装箱和拆箱（Integer 缓存）",
+"深拷贝和浅拷贝",
+"final 关键字的作用",
+"String 为什么设计成 final（不可变性）",
+"String 在 ART 中的 intrinsic 实现（StringFactory）",
+"内部类为什么持有外部类引用",
+"内部类有哪些类型",
+"匿名内部类访问局部变量为什么要 final",
+"泛型与注解，如何通过注解解耦供其他模块调用",
+"静态代理和动态代理的区别、动态代理原理",
+"反射为什么性能不好",
+"为什么不建议使用枚举（内存占用）",
+"Object 类中有哪些方法",
+"异常体系：什么异常捕捉不到",
+"类加载过程与双亲委派",
+"PathClassLoader 和 DexClassLoader 的区别",
+"JVM 运行时数据区组成",
+"垃圾回收算法有哪几种",
+"如何判断对象是垃圾（可达性分析 / GC Roots）",
+"RAM 和 ROM 的区别",
+"Kotlin 委托（by / lazy / Delegates）",
+"JNI 为什么要用 / JNI 调用原理",
+"静态成员与普通成员的区别"
+],
+"Java 集合与数据结构":[
+"描述 Java 中的集合体系",
+"List / Set / Map 的区别",
+"数组和链表的区别",
+"HashMap 底层数据结构与核心字段",
+"HashMap 的 hash 扰动函数与下标计算",
+"HashMap 的 put 流程",
+"HashMap 扩容机制（threshold / 迁移）",
+"HashMap 树化与退化阈值（8 / 6 / 64）",
+"HashMap JDK 1.7 与 1.8 的区别",
+"HashMap 多线程下的问题（死循环 / 丢数据）",
+"HashSet 如何保证元素不重复",
+"如何实现线程安全的 List 和 Map",
+"ConcurrentHashMap 如何保证线程安全（CAS + synchronized）",
+"ConcurrentHashMap 为什么比 Hashtable 高效",
+"ConcurrentHashMap 分段锁 → 桶锁的演进",
+"ConcurrentHashMap 扩容（多线程协助 transfer）",
+"ConcurrentHashMap 的 size 统计（CounterCell）",
+"CopyOnWriteArrayList 原理与适用场景",
+"ConcurrentLinkedQueue 原理",
+"SparseArray 特点与原理",
+"ArrayMap 原理",
+"ArrayList 原理与扩容",
+"LruCache 原理",
+"DiskLruCache 原理",
+"红黑树与普通平衡二叉树（AVL）的区别",
+"堆（数据结构）的特点"
+],
+"Java 并发与线程池":[
+"进程和线程的区别",
+"创建线程的几种方式",
+"线程的六种状态与转换",
+"线程阻塞 / 睡眠 / 挂起 / 等待的区别（CPU 与锁行为）",
+"sleep 和 wait 的区别",
+"wait 为什么必须在 synchronized 中（为什么用 while 包裹）",
+"notify 和 notifyAll 的区别（信号劫持）",
+"join 的原理",
+"如何终止一个线程（interrupt 机制）",
+"volatile 的作用与使用场景",
+"volatile 底层实现（内存屏障 / MESI / acquire-release）",
+"内存屏障有哪几种",
+"happens-before 规则",
+"Atomic 如何保证原子性（CAS）",
+"CAS 是什么，ABA 问题怎么解决",
+"synchronized 的作用与锁对象（实例 / 静态 / 代码块）",
+"synchronized 底层实现与锁升级（ART LockWord thin/fat）",
+"synchronized 静态方法和普通方法的区别",
+"synchronized 和 volatile 的区别",
+"DCL 双重检查锁为什么要加 volatile",
+"可重入锁与非重入锁的区别",
+"ReentrantLock 原理（tryAcquire / tryRelease）",
+"AQS 核心原理（state / CLH 变体队列 / 模板方法）",
+"AQS 独占模式与共享模式（传播机制）",
+"公平锁与非公平锁的区别（hasQueuedPredecessors）",
+"AQS 为什么从 tail 向前遍历找后继",
+"Condition 原理（条件队列与同步队列迁移）",
+"AQS JDK 8 与 JDK 17+（Android libcore）的区别",
+"ReentrantReadWriteLock 读写锁原理（state 高低位拆分）",
+"Semaphore 控制并发访问线程数",
+"CountDownLatch 与 CyclicBarrier 的区别",
+"LockSupport park / unpark 原理（permit 模型）",
+"线程池有哪几种（Executors 工厂方法）",
+"线程池核心参数含义",
+"线程池执行流程（execute 四步决策）",
+"线程池为什么先入队再开非核心线程",
+"核心线程执行完任务如何存活 / 如何不被回收",
+"核心线程的启动时机",
+"线程池 Worker 为什么继承 AQS 且设计为不可重入",
+"线程池 ctl 编码（runState + workerCount）与五种状态",
+"阻塞队列选型（LinkedBlockingQueue vs ArrayBlockingQueue）",
+"生产者-消费者模式如何用同步锁实现",
+"两个线程交替打印奇偶数（多种解法）",
+"三个线程按序打印 ABC",
+"ThreadLocal 作用和原理",
+"ThreadLocal 内存泄漏问题（弱键 / 强值）"
+],
+"Handler 与消息机制":[
+"Handler 机制整体原理（四大组件协作）",
+"子线程能否创建 Handler / 一个线程几个 Looper",
+"主线程 Looper 在哪创建 / 主线程 Handler 何时创建",
+"Looper.loop 死循环为什么不卡死主线程（epoll）",
+"MessageQueue 空闲时机与 IdleHandler",
+"同步屏障与异步消息",
+"Handler 内存泄漏的引用链",
+"HandlerThread 作用和原理",
+"IntentService 原理 / Service 中能否做耗时操作",
+"View.post 原理",
+"Android 16+ MessageQueue 无锁化改造（DeliQueue）"
+],
+"Binder 与 IPC":[
+"Binder 通信整体流程",
+"Binder 一次拷贝原理（mmap / copy_from_user 的对象）",
+"Binder 通信大小限制（1MB）与 TransactionTooLargeException",
+"AIDL 自动生成的文件与原理（Stub / Proxy）",
+"AIDL 如何保证线程安全（Binder 线程池）",
+"进程间通信有哪些方式",
+"为什么跨 Activity 传对象要序列化",
+"Serializable 与 Parcelable 的区别与原理",
+"Bundle 内部实现",
+"用户空间与内核空间"
+],
+"四大组件与 Jetpack":[
+"Activity 生命周期",
+"A 启动 B Activity 的生命周期顺序",
+"Activity 启动流程（AMS / ATMS）",
+"App 启动流程（点击 icon 到界面显示）",
+"Activity 启动模式与应用场景（含 singleInstancePerTask）",
+"taskAffinity 与 Intent Flags 对启动模式的影响",
+"Service 的两种启动方式与区别",
+"广播有几种（注册方式 × 发送类型）",
+"广播 onReceive 所在线程与 ANR 限制（goAsync）",
+"广播安全风险与 exported 限制",
+"广播和 EventBus 的区别",
+"Application 的 onCreate 执行几次（多进程）",
+"一个 App 有几个 Context",
+"getContext 的上下文什么时候赋值",
+"Android 进程分类与进程保活",
+"Fragment 生命周期与懒加载",
+"两个 Fragment 切换的生命周期",
+"LiveData 与 Lifecycle 原理",
+"LiveData 粘性事件与解决",
+"ViewModel 原理（配置变更后为何存活）",
+"LiveData setValue 和 postValue 的区别",
+"LiveData 数据更新与 Activity 生命周期的关系",
+"Handler.post(Runnable) 的传递机制（Runnable 如何变成 Message）"
+],
+"View 与 UI":[
+"View 的创建流程（setContentView）",
+"View / Window / Activity 的关系",
+"View 绘制流程（measure / layout / draw）与触发时机",
+"onCreate 中如何获取 View 宽高",
+"事件分发机制",
+"事件分发：A 盖在 B 上，A 无点击事件，B 能收到吗",
+"ACTION_CANCEL 什么场景触发",
+"手指从 A 滑动到 B，B 是否能感知",
+"FrameLayout 盖住 Button，如何让下面的 Button 响应点击",
+"LinearLayout 的 onMeasure 做了什么",
+"ImageView 移动到 LinearLayout 右下角如何实现",
+"getTop / getY / getTranslationY 的区别",
+"invalidate 和 requestLayout 的原理与区别",
+"View 和 SurfaceView 的区别",
+"是否可以监听 Bitmap 绘制完成",
+"RecyclerView 缓存原理（四级缓存）",
+"RecyclerView 与 ListView 的区别",
+"Choreographer 原理",
+"动画分为哪几类",
+"帧动画的内存问题与高性能实现",
+"屏幕适配方案（修改 density 为何要在 Application 和 Activity 都设置）"
+],
+"内存管理与性能优化":[
+"内存泄漏的常见场景与检测",
+"内存溢出与内存泄漏的区别、OOM 定位",
+"OOM 有哪几类（Java 堆 / 线程 / FD / 虚拟内存）",
+"OOM 线上监控方案（KOOM / Matrix）",
+"四种引用类型（强 / 软 / 弱 / 虚）",
+"软引用为什么不适合 Android 图片缓存（LruCache + onTrimMemory）",
+"WeakReference + ReferenceQueue 机制",
+"LeakCanary 原理（五阶段流水线）",
+"Shark 分析 hprof 原理（BFS 最短引用链）",
+"WebView 内存泄漏原因与解决",
+"内存抖动是什么，会造成什么后果",
+"ART GC 演进（CMS / CC / 分代 CC / CMC）",
+"Bitmap 加载到内存的大小如何计算",
+"RGB888 为什么比 RGB565 占内存大",
+"Bitmap 优化手段",
+"图片三级缓存",
+"ANR 产生原理与排查",
+"主线程超时耗时操作一定会 ANR 吗",
+"UI 卡顿的原因与检测（TraceCanary）",
+"性能优化体系（渲染 / 内存 / 启动 / 瘦身 / 网络）",
+"启动优化做过哪些",
+"APK 瘦身",
+"功耗优化",
+"SharedPreferences 的 commit 和 apply 区别",
+"MMKV 原理 / DataStore 对比",
+"OOM 与低内存的区别（onTrimMemory / onLowMemory）",
+"如何打印当前线程的执行堆栈"
+],
+"网络基础（TCP / HTTP / HTTPS）":[
+"TCP 和 UDP 的区别",
+"三次握手（状态机 / 为什么是三次）",
+"第三次握手丢失会怎样 / SYN Flood 防护",
+"四次挥手与 TIME_WAIT 为什么等 2MSL",
+"大量 CLOSE_WAIT / TIME_WAIT 说明什么",
+"TCP 可靠传输机制（确认 / 重传 / 滑动窗口）",
+"拥塞控制四算法（慢启动 / 拥塞避免 / 快重传 / 快恢复）",
+"TCP 粘包与拆包",
+"TCP Keepalive 与 HTTP Keep-Alive 的区别",
+"HTTP 请求 / 响应报文格式",
+"GET 和 POST 的区别（本质）",
+"HTTP 状态码（301/302、502/504 辨析）",
+"HTTP 缓存机制（强缓存 / 协商缓存）",
+"断点续传与多线程下载（Range / 206）",
+"Cookie / Session / Token 的区别",
+"HTTP 和 HTTPS 的区别",
+"TLS 握手过程（对称加密从哪个节点开始）",
+"TLS 1.3 的改进与前向安全",
+"证书校验链（签名 / 域名 / 吊销）",
+"HTTPS 在 Android 中的劫持与防护",
+"SSL Pinning 原理与证书轮换（CertificatePinner）",
+"HTTP/1.1 与 HTTP/2（多路复用 / HPACK）",
+"HTTP/3 与 QUIC（0-RTT / 连接迁移）",
+"从输入 URL 到页面展示的完整过程",
+"HTTP GET 请求的完整过程（协议栈封装）"
+],
+"网络进阶与 OkHttp":[
+"DNS 解析流程（递归 / 迭代）",
+"DNS 劫持与 HTTPDNS 原理",
+"HTTPDNS 集成方式（OkHttp Dns 接口与 SNI 正确性）",
+"移动端 DNS 解析耗时优化",
+"OkHttp 整体流程与 Dispatcher 调度",
+"OkHttp 五大拦截器链（顺序与职责）",
+"应用拦截器与网络拦截器的区别",
+"RealInterceptorChain.proceed 递归串联机制",
+"OkHttp 连接池原理（复用判断 / 清理）",
+"OkHttp 重试与重定向（MAX_FOLLOW_UPS 语义）",
+"OkHttp 四种超时的区别",
+"OkHttp 证书校验与自定义 TrustManager",
+"OkHttp 海外部署定制（DoH / TLS 兼容 / Brotli / Cronet）",
+"Okio 原理（Segment / Buffer）",
+"Retrofit 原理与 OkHttp 的关系",
+"Socket 和 ServerSocket（accept 与三次握手的关系）",
+"WebSocket 原理与升级握手",
+"IM 长连接保活（智能心跳 / 断线重连 / 推送兜底）",
+"NAT 穿透原理",
+"网络优化体系（快 / 稳 / 安）",
+"弱网优化策略",
+"QoS / DSCP 与 Android 设置方式",
+"Ping 的原理（ICMP）",
+"Traceroute 的原理（TTL）",
+"App 网络慢如何定位（EventListener 分段打点）",
+"网络安全（XSS / CSRF / 防重放）",
+"OkHttp 拦截器实现请求体加密 / 加签"
+],
+"框架与三方库":[
+"Glide 缓存架构（ActiveResources + LruResourceCache）",
+"Glide 做了哪些优化",
+"EventBus 原理",
+"ButterKnife 原理",
+"RxJava 原理",
+"ARouter 原理与组件化通信（组件 Application 处理）",
+"热修复原理",
+"自己实现推送需要考虑哪些点",
+"自己实现埋点统计需要考虑哪些点",
+"和 H5 怎么通信，JsBridge 原理",
+"WebP 优缺点",
+"换肤原理",
+"SPI 机制",
+"CarService（车载）架构"
+],
+"架构与设计模式":[
+"MVC / MVP / MVVM 的特点和区别",
+"MVI 架构（State / Effect 分离）",
+"项目中用到哪些设计模式",
+"单例模式的写法（DCL / 静态内部类）",
+"代理模式和装饰者模式的区别",
+"模板方法和策略模式的区别",
+"Builder 模式的好处",
+"观察者模式",
+"AOP / IOC 概念与 AspectJ"
+],
+"打包编译与工程化":[
+"V1 和 V2 签名的区别",
+"APK 打包流程",
+"Gradle 编译流程",
+"多渠道打包原理",
+"implementation 和 api 的区别",
+"APT 自动生成代码 / JavaPoet",
+"字节码插桩",
+"multiDex 原理与优化",
+"哪些文件不能混淆",
+"是否写过 Gradle 插件",
+"依赖 SDK 与项目同名资源冲突怎么解决",
+"SDK 依赖版本冲突怎么解决（依赖树 / resolutionStrategy）"
+],
+"算法":[
+"冒泡排序 / 选择排序 / 快排",
+"字符串反转",
+"统计字符串中每个字母出现次数",
+"只遍历一次找到链表中间元素",
+"链表的倒数第 k 个元素",
+"判断链表是否有环",
+"链表反转",
+"栈实现队列 / 队列实现栈",
+"时间复杂度和空间复杂度",
+"几十 G 文件筛选最高频单词",
+"最长连续序列（[100,4,200,1,3,2] → [1,2,3,4]）"
+],
+"综合与软性问题":[
+"自我介绍",
+"项目介绍与你的职责",
+"工作中解决过什么难题 / 项目难点",
+"职业规划",
+"面试最后你还有什么想了解的",
+"离职跳槽的原因",
+"期望薪资",
+"最有成就感的事",
+"相比 2-3 年开发你的优势",
+"项目引入新技术要考虑哪些方面",
+"技术方案分歧怎么处理",
+"怎么看待加班",
+"工作中最不能忍受的事",
+"与领导或同事的冲突",
+"你擅长哪方面（技术角度）",
+"项目中用到了哪些技术",
+"手上还有其他 offer 吗"
+]
+};
+// ---------- 预填链接（来自 Word 文档原有参考链接，可自行增删） ----------
+const DEFAULT_LINKS = {
+"View / Window / Activity 的关系":["https://www.jianshu.com/p/5297e307a688"],
+"View 绘制流程（measure / layout / draw）与触发时机":["https://www.jianshu.com/p/060b5f68da79","https://blog.csdn.net/yanbober/article/details/46128379"],
+"Activity 生命周期":["https://www.cnblogs.com/guanxinjing/p/12539152.html"],
+"App 启动流程（点击 icon 到界面显示）":["https://blog.csdn.net/chuhe1989/article/details/106196501"],
+"Android 进程分类与进程保活":["https://blog.csdn.net/zhongshujunqia/article/details/72458271","https://www.jianshu.com/p/e78f27e8583c"],
+"Activity 启动流程（AMS / ATMS）":["https://segmentfault.com/a/1190000021187710","https://juejin.cn/post/6844903959581163528","https://blog.csdn.net/u012514113/article/details/129903803"],
+"Activity 启动模式与应用场景（含 singleInstancePerTask）":["https://www.jianshu.com/p/5adfa19a535d"],
+"Service 的两种启动方式与区别":["https://www.jianshu.com/p/4c798c91a613"],
+"广播有几种（注册方式 × 发送类型）":["https://blog.csdn.net/carson_ho/article/details/53160580"],
+"广播和 EventBus 的区别":["https://blog.csdn.net/ShareUs/article/details/77527840"],
+"Binder 通信整体流程":["https://blog.csdn.net/carson_ho/article/details/73560642"],
+"Binder 通信大小限制（1MB）与 TransactionTooLargeException":["https://blog.csdn.net/Jason_Lee155/article/details/116904790"],
+"AIDL 自动生成的文件与原理（Stub / Proxy）":["https://skytoby.github.io/2019/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3Binder%E6%9C%BA%E5%88%B61-AIDL%E5%8E%9F%E7%90%86/"],
+"AIDL 如何保证线程安全（Binder 线程池）":["https://hndeveloper.github.io/2017/AIDL.html"],
+"进程间通信有哪些方式":["https://blog.csdn.net/u011240877/article/details/72863432"],
+"Handler 机制整体原理（四大组件协作）":["https://juejin.cn/post/6887933281686421518"],
+"子线程能否创建 Handler / 一个线程几个 Looper":["https://blog.csdn.net/jinshitou2012/article/details/106827072","https://blog.csdn.net/ly502541243/article/details/87475229"],
+"MessageQueue 空闲时机与 IdleHandler":["https://www.bilibili.com/video/BV1qJ411w7du/"],
+"同步屏障与异步消息":["https://juejin.cn/post/6971981915934949390"],
+"ThreadLocal 作用和原理":["https://www.cnblogs.com/wupeixuan/p/12638203.html"],
+"主线程 Looper 在哪创建 / 主线程 Handler 何时创建":["https://juejin.cn/post/6887933281686421518"],
+"HandlerThread 作用和原理":["https://juejin.cn/post/6844903785366552590"],
+"IntentService 原理 / Service 中能否做耗时操作":["https://juejin.cn/post/6844903784074706952"],
+"Looper.loop 死循环为什么不卡死主线程（epoll）":["https://www.zhihu.com/question/34652589","https://www.bilibili.com/video/BV1qJ411w7du/"],
+"单例模式的写法（DCL / 静态内部类）":["https://blog.csdn.net/happy_horse/article/details/51164262","https://blog.csdn.net/qq_39288456/article/details/112425223","https://www.jianshu.com/p/ef263cf7f7f9"],
+"代理模式和装饰者模式的区别":["https://www.jianshu.com/p/6f62b3511240"],
+"PathClassLoader 和 DexClassLoader 的区别":["https://juejin.cn/post/6844903929562529800"],
+"Serializable 与 Parcelable 的区别与原理":["https://blog.csdn.net/chuhe1989/article/details/109370841"],
+"Bitmap 加载到内存的大小如何计算":["https://blog.csdn.net/smileiam/article/details/68946182"],
+"图片三级缓存":["https://juejin.cn/post/6844904013817708557"],
+"RGB888 为什么比 RGB565 占内存大":["https://www.cnblogs.com/popfisher/p/7249562.html"],
+"Bitmap 优化手段":["https://juejin.cn/post/7154949546882105374"],
+"ButterKnife 原理":["https://blog.csdn.net/AndrExpert/article/details/103726082"],
+"EventBus 原理":["https://juejin.cn/post/6844903969517469709"],
+"OkHttp 整体流程与 Dispatcher 调度":["https://blog.csdn.net/chuhe1989/article/details/109005022","https://www.cnblogs.com/vivotech/p/17411948.html"],
+"OkHttp 五大拦截器链（顺序与职责）":["https://blog.csdn.net/wq1051852572/article/details/121773163"],
+"Glide 做了哪些优化":["https://juejin.cn/post/6970683481127043085","https://juejin.cn/post/6994669144490639368"],
+"Retrofit 原理与 OkHttp 的关系":["https://www.jianshu.com/p/30587cffbfbe"],
+"LeakCanary 原理（五阶段流水线）":["https://juejin.cn/post/7134728428003000356"],
+"RxJava 原理":["https://juejin.cn/post/6844904067576102925"],
+"MVC / MVP / MVVM 的特点和区别":["https://www.huaweicloud.com/articles/b00bfbe0917ad9880e1897fc80570a06.html"],
+"V1 和 V2 签名的区别":["https://www.jianshu.com/p/95096ca209e1"],
+"APK 打包流程":["https://blog.csdn.net/aha_jasper/article/details/104944929"],
+"Gradle 编译流程":["https://zhuanlan.zhihu.com/p/69582995","https://blog.csdn.net/chuhe1989/article/details/107069129"],
+"多渠道打包原理":["https://blog.csdn.net/yang553566463/article/details/122658717"],
+"帧动画的内存问题与高性能实现":["https://www.jianshu.com/p/80768d89d530","https://www.daimajiaoliu.com/daima/4796e99dc900404"],
+"内存泄漏的常见场景与检测":["https://segmentfault.com/a/1190000018118285"],
+"ANR 产生原理与排查":["https://www.jianshu.com/p/388166988cef","https://www.cnblogs.com/huansky/p/13944132.html","https://cloud.tencent.com/developer/article/1611773"],
+"性能优化体系（渲染 / 内存 / 启动 / 瘦身 / 网络）":["https://juejin.cn/post/6844904099998089230","https://juejin.cn/post/7052574440734851085","https://juejin.cn/post/6844904047355363341"],
+"启动优化做过哪些":["https://mp.weixin.qq.com/s/WlNKdyLJZumOGHmhxJ4D0Q"],
+"APK 瘦身":["https://www.jianshu.com/p/3d83de025d90"],
+"网络优化体系（快 / 稳 / 安）":["https://www.zhihu.com/question/29466887","https://juejin.cn/post/6844904155107049486"],
+"功耗优化":["https://juejin.cn/post/7096061502536286244"],
+"UI 卡顿的原因与检测（TraceCanary）":["https://blog.csdn.net/lyb2518/article/details/89879956","https://github.com/Tencent/matrix/wiki/Matrix-Android-TraceCanary"],
+"SharedPreferences 的 commit 和 apply 区别":["https://juejin.cn/post/6844904022063710221"],
+"MMKV 原理 / DataStore 对比":["https://github.com/Tencent/MMKV/wiki/design"],
+"Fragment 生命周期与懒加载":["https://www.jianshu.com/p/c86b6a77a43f","https://juejin.cn/post/6844903937363935240","https://www.cnblogs.com/renhui/p/13294883.html"],
+"两个 Fragment 切换的生命周期":["https://blog.csdn.net/musk6/article/details/68507783"],
+"LiveData 与 Lifecycle 原理":["https://juejin.cn/post/6970624724493664287"],
+"ViewModel 原理（配置变更后为何存活）":["https://blog.csdn.net/zdc9023/article/details/125562224","https://blog.csdn.net/chuhe1989/article/details/110454411"],
+"ARouter 原理与组件化通信（组件 Application 处理）":["https://blog.csdn.net/qq_39477770/article/details/108320270"],
+"热修复原理":["https://www.jianshu.com/p/cb1f0702d59f"],
+"自己实现推送需要考虑哪些点":["https://blog.csdn.net/qq_39731011/article/details/114941308"],
+"ACTION_CANCEL 什么场景触发":["https://blog.csdn.net/u013749540/article/details/51248689"],
+"和 H5 怎么通信，JsBridge 原理":["https://sevody.github.io/2019/11/10/jsbridge-mechanisms/"],
+"getTop / getY / getTranslationY 的区别":["https://blog.csdn.net/u013872857/article/details/53750682"],
+"RecyclerView 缓存原理（四级缓存）":["https://www.jianshu.com/p/3e9aa4bdaefd","https://zhuanlan.zhihu.com/p/80475040"],
+"RecyclerView 与 ListView 的区别":["https://blog.yorek.xyz/android/other/recyclerview-cache/#3"],
+"事件分发：A 盖在 B 上，A 无点击事件，B 能收到吗":["https://blog.csdn.net/jdsjlzx/article/details/107437671"],
+"View 和 SurfaceView 的区别":["https://blog.csdn.net/u010126792/article/details/86249399"],
+"Application 的 onCreate 执行几次（多进程）":["https://blog.csdn.net/zaq977684/article/details/89713617"],
+"APT 自动生成代码 / JavaPoet":["https://juejin.cn/post/6978500975770206239"],
+"字节码插桩":["https://juejin.cn/post/6844904106545414157"],
+"View.post 原理":["https://juejin.cn/post/6939763855216082974"],
+"invalidate 和 requestLayout 的原理与区别":["https://juejin.cn/post/6951686524857483277"],
+"哪些文件不能混淆":["https://www.kancloud.cn/petermx/android/2351372"],
+"一个 App 有几个 Context":["https://blog.csdn.net/hbdatouerzi/article/details/103894788"],
+"Choreographer 原理":["https://androidperformance.com/2019/10/22/Android-Choreographer/"],
+"AOP / IOC 概念与 AspectJ":["https://juejin.cn/post/6844904017760370695","https://juejin.cn/post/6844904112396615688"],
+"multiDex 原理与优化":["https://juejin.cn/post/6844903538103943175","https://juejin.cn/post/6844904079206907911"],
+"换肤原理":["https://cloud.tencent.com/developer/article/1775074"],
+"CarService（车载）架构":["https://blog.csdn.net/u012514113/article/details/129810123","https://blog.csdn.net/Yang_Mao_Shan/article/details/137670055"],
+"SPI 机制":["https://maimai.cn/article/detail?fid=1751803291&efid=fLJwmxEy5ysO2qeYzlxVfw"],
+"OOM 有哪几类（Java 堆 / 线程 / FD / 虚拟内存）":["https://www.cnblogs.com/jiang-xiao-bei/p/18025718"],
+"OOM 线上监控方案（KOOM / Matrix）":["https://tech.meituan.com/2019/11/14/crash-oom-probe-practice.html","https://developer.volcengine.com/articles/7179955877930074170"],
+"Bundle 内部实现":["https://sufushi.github.io/2018/03/07/Bundle%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/"],
+"RAM 和 ROM 的区别":["https://zhuanlan.zhihu.com/p/38339306"],
+"内存溢出与内存泄漏的区别、OOM 定位":["https://blog.csdn.net/anxpp/article/details/51325838"],
+"synchronized 静态方法和普通方法的区别":["https://zhuanlan.zhihu.com/p/33856636"],
+"List / Set / Map 的区别":["https://www.jianshu.com/p/46a6b4c6693f"],
+"volatile 底层实现（内存屏障 / MESI / acquire-release）":["https://blog.csdn.net/J080624/article/details/85318075","https://blog.csdn.net/qq_42764468/article/details/106898608"],
+"内存屏障有哪几种":["https://blog.csdn.net/butterBallj/article/details/82425939","https://www.jianshu.com/p/11038735e6c6"],
+"内存抖动是什么，会造成什么后果":["https://rengwuxian.com/memory-churn/"],
+"内部类为什么持有外部类引用":["https://juejin.cn/post/6844903886847737864"],
+"内部类有哪些类型":["https://blog.csdn.net/BIackMamba/article/details/93044260"],
+"HashMap 底层数据结构与核心字段":["https://www.cnblogs.com/youzhibing/p/11833040.html"],
+"如何实现线程安全的 List 和 Map":["https://juejin.cn/post/7070397572627562504","https://segmentfault.com/a/1190000024432650"],
+"ArrayMap 原理":["http://gityuan.com/2019/01/13/arraymap/"],
+"SparseArray 特点与原理":["https://www.jianshu.com/p/25ccfe46faf5"],
+"CopyOnWriteArrayList 原理与适用场景":["https://mikechen.cc/1045.html"],
+"四种引用类型（强 / 软 / 弱 / 虚）":["https://juejin.cn/post/6844903840479723533"],
+"sleep 和 wait 的区别":["https://www.cnblogs.com/aspirant/p/8876670.html"],
+"notify 和 notifyAll 的区别（信号劫持）":["https://www.zhihu.com/question/37601861"],
+"创建线程的几种方式":["https://segmentfault.com/a/1190000037589073"],
+"线程池有哪几种（Executors 工厂方法）":["https://blog.csdn.net/moudaen/article/details/14519921"],
+"AQS 核心原理（state / CLH 变体队列 / 模板方法）":["https://tech.meituan.com/2019/12/05/aqs-theory-and-apply.html"],
+"Condition 原理（条件队列与同步队列迁移）":["https://xie.infoq.cn/article/0223d5e5f19726b36b084b10d"],
+"线程池执行流程（execute 四步决策）":["https://juejin.cn/post/6844904000056197127"],
+"核心线程执行完任务如何存活 / 如何不被回收":["https://blog.csdn.net/smile_from_2015/article/details/105259789"],
+"volatile 的作用与使用场景":["https://www.jianshu.com/p/f5dec82a5ce5"],
+"synchronized 的作用与锁对象（实例 / 静态 / 代码块）":["https://blog.csdn.net/Imobama/article/details/81115300"],
+"线程的六种状态与转换":["https://www.liaoxuefeng.com/wiki/1252599548343744/1306580742045730"],
+"Java 访问修饰符的区别":["https://blog.csdn.net/clearLB/article/details/106266078"],
+"面向对象三大特征与五大原则":["https://www.jianshu.com/p/68ab35298a59"],
+"垃圾回收算法有哪几种":["https://www.cnblogs.com/itlaoge/p/14219628.html"],
+"JVM 运行时数据区组成":["https://blog.csdn.net/whitek387/article/details/113700677"],
+"如何判断对象是垃圾（可达性分析 / GC Roots）":["https://www.cnblogs.com/itlaoge/p/14219628.html"],
+"重载和重写的区别":["https://www.jianshu.com/p/2bb61c01fe54"],
+"类加载过程与双亲委派":["https://zhuanlan.zhihu.com/p/33509426"],
+"equals 和 == 的区别":["https://segmentfault.com/a/1190000018647899"],
+"装箱和拆箱（Integer 缓存）":["https://www.cnblogs.com/dolphin0520/p/3780005.html"],
+"synchronized 和 volatile 的区别":["https://blog.csdn.net/suifeng3051/article/details/52611233"],
+"深拷贝和浅拷贝":["https://segmentfault.com/a/1190000018874254"],
+"final 关键字的作用":["https://juejin.cn/post/6844903847924596749"],
+"如何终止一个线程（interrupt 机制）":["https://juejin.cn/post/6844903862982148103"],
+"Semaphore 控制并发访问线程数":["https://zhuanlan.zhihu.com/p/69987993"],
+"为什么不建议使用枚举（内存占用）":["https://blog.csdn.net/vfush/article/details/79881818"],
+"implementation 和 api 的区别":["https://blog.csdn.net/yuzhiqiang_1993/article/details/78366985"],
+"Object 类中有哪些方法":["https://blog.csdn.net/mll999888/article/details/73091768"],
+"Builder 模式的好处":["https://blog.csdn.net/qq_18796911/article/details/53769421"],
+"String 为什么设计成 final（不可变性）":["https://blog.csdn.net/u013905744/article/details/52414111"],
+"静态代理和动态代理的区别、动态代理原理":["https://juejin.cn/post/6844903978342301709"],
+"反射为什么性能不好":["https://mp.weixin.qq.com/s/fCIWpDWj5ka5BKt-lfA6Ag"],
+"面向对象 / 面向过程 / 面向接口的区别":["https://bbs.huaweicloud.com/blogs/327026"],
+"匿名内部类访问局部变量为什么要 final":["https://www.jianshu.com/p/e310b56fd105","https://blog.csdn.net/m0_45406092/article/details/120142860"],
+"HashSet 如何保证元素不重复":["https://blog.csdn.net/qq_27093465/article/details/52487584"],
+"TCP 和 UDP 的区别":["https://www.cnblogs.com/fundebug/p/differences-of-tcp-and-udp.html"],
+"HTTP 和 HTTPS 的区别":["https://mp.weixin.qq.com/s/lmpwj2vdArfbWwaQ3NUT1Q"],
+"三次握手（状态机 / 为什么是三次）":["https://juejin.cn/post/6844903958624878606"],
+"GET 和 POST 的区别（本质）":["https://blog.fundebug.com/2019/02/22/compare-http-method-get-and-post/"],
+"HTTP 请求 / 响应报文格式":["https://blog.csdn.net/bamboo_cqh/article/details/90403740"],
+"从输入 URL 到页面展示的完整过程":["https://zhuanlan.zhihu.com/p/133906695"],
+"HTTPS 在 Android 中的劫持与防护":["https://blog.csdn.net/u014294681/article/details/86599741"],
+"QoS / DSCP 与 Android 设置方式":["https://info.support.huawei.com/info-finder/encyclopedia/zh/QoS.html","https://www.bilibili.com/read/cv5720384/","https://stackoverflow.com/questions/44042460/unable-to-set-dscp-value-in-android-app"],
+"TCP Keepalive 与 HTTP Keep-Alive 的区别":["https://mp.weixin.qq.com/s/TeGC5urOv9IgecsWKsJSjg"],
+"WebSocket 原理与升级握手":["https://www.bilibili.com/video/BV1ac411c7vr/","https://juejin.cn/post/7020964728386093093"],
+"栈实现队列 / 队列实现栈":["https://segmentfault.com/a/1190000013968193"]
+};
+
+// ---------- 存储层：Claude artifact 持久化优先，本地浏览器降级 ----------
+const DEFAULT_SCRIPTS = {
+  "View 绘制流程（measure / layout / draw）与触发时机": "View 绘制从 ViewRootImpl 的 performTraversals 开始,走三步。measure,父 View 拿自己的 MeasureSpec 结合子 View 的 LayoutParams 算出子 View 的测量规格,递归往下,每个 View 在 onMeasure 里 setMeasuredDimension 存宽高。layout,父 View 按测量结果调 child.layout 确定每个子 View 的四个顶点、也就是位置。draw,依次画背景、onDraw 画自己、dispatchDraw 画子 View、画前景。触发时机是关键:这三步不是立即执行的,requestLayout 或 invalidate 最终都通过 scheduleTraversals、借同步屏障加 Choreographer 注册到下一个 VSync,信号来了才统一执行——所以绘制永远跟着屏幕刷新的节拍走。差别是 requestLayout 会走完整的 measure、layout、draw,invalidate 只触发 draw。",
+  "事件分发机制": "核心是三个方法:dispatchTouchEvent 分发、onInterceptTouchEvent 拦截、onTouchEvent 消费,走一个 U 型流程。事件从 Activity 往下传,每层 ViewGroup 可以在 onIntercept 里决定要不要拦下来自己处理;传到最底层 View 由 onTouchEvent 决定消费不消费,不消费就往上回传。关键机制是 mFirstTouchTarget:ACTION_DOWN 时如果某个子 View 消费了事件,它被记成 target,后续 MOVE、UP 直接发给它、不再问 onIntercept;而如果 DOWN 没人消费,这个手势后面的事件都不再下发。这就是为什么处理点击必须接住 DOWN。",
+  "事件分发：A 盖在 B 上，A 无点击事件，B 能收到吗": "这题的陷阱在于:不是'谁在上面谁挡住',而是'谁消费了 DOWN 谁截胡'。A 盖在 B 上、层级更高,DOWN 确实先分发到 A;但 A 的 onTouchEvent 是否消费,取决于它可不可点击——View 的 onTouchEvent 里,只要 clickable 为 true 就返回 true 消费掉,而 A 题设是'无点击事件'、clickable 默认 false,所以它不消费,事件继续下发给命中区域的 B,B 反而收得到。真正让 B 收不到的情况,是 A 被设了 clickable 或点击监听、把 DOWN 吃掉了。如果 A 确实可点击又想让 B 响应,就得让 A 对触摸透明,或上层容器统一接事件按坐标手动派发。",
+  "手指从 A 滑动到 B，B 是否能感知": "感知不到。因为事件序列被 ACTION_DOWN 锁定:DOWN 在 A 上按下、A 消费了,它就成了整个手势的 target,后面的 MOVE 哪怕手指物理位置滑到了 B 上,这些 MOVE 仍然只发给 A,B 完全不知情。这是 Android 事件分发的基本设定——一个手势从 DOWN 到 UP 是整体,归属在 DOWN 那一刻定死,不因手指移动换消费者。真要做滑过去让 B 响应,得靠上层容器接住所有事件、按坐标自己判断当前落在谁身上再分发。",
+  "ACTION_CANCEL 什么场景触发": "CANCEL 是发给子 View 的取消信号,意思是'这个手势不再归你,重置状态吧'。最典型的场景:子 View 已经消费了 DOWN、正在处理手势,但滑动中父容器突然拦截——比如 ScrollView 判断你是在滚动不是点击,在 onInterceptTouchEvent 返回 true。这时候子 View 收到的不是正常的 MOVE 或 UP,而是 CANCEL,借此把 pressed、长按检测这些状态重置掉,避免按下了没抬起的错乱。另一个场景是承载这个手势的窗口被移除、或整个手势被系统打断。本质是事件所有权中途被转移或中断时的善后。",
+  "onCreate 中如何获取 View 宽高": "onCreate 里直接 getWidth 拿到的是 0,因为那时界面还没测量布局,View 只有属性没有尺寸。拿真实宽高最常用 View.post:它的 Runnable 会被暂存,等 View attach 到窗口、performTraversals 完成测量之后才执行,那时尺寸已经有了。另外两种:一是 ViewTreeObserver 注册 OnGlobalLayoutListener 或 OnPreDrawListener,布局完成回调,但记得手动移除避免重复触发;二是主动调 measure 手动测量再取 getMeasuredWidth。实践里 View.post 最简洁。",
+  "invalidate 和 requestLayout 的原理与区别": "区别在触发范围。invalidate 只重画、不重新测量布局:标记当前 View 为 dirty,上传到 ViewRootImpl,只走 draw,适合内容变了但大小位置没变,比如改颜色换图。requestLayout 重新测量和布局:标记 FORCE_LAYOUT 一路上传,触发完整 measure 和 layout,如果尺寸变了再顺带 draw,适合大小或位置变化。两者都不立即执行,都通过 Choreographer 等下一个 VSync。一个细节:requestLayout 不一定重绘,只有布局结果真变了才走 draw。",
+  "是否可以监听 Bitmap 绘制完成": "可以,但先要问清'绘制完成'指哪一层。三层含义:第一层,drawBitmap 调用返回——但硬件加速下这只是把绘制操作录进 DisplayList,不代表真画上屏了。第二层,某个 View 的 draw 在主线程走完——用 ViewTreeObserver 的 OnDrawListener,或它配合一次 view.post 拿到首帧绘制完成。第三层,像素真正上屏——用 API 24 的 FrameMetrics 拿每帧各阶段耗时,或 PixelCopy 抓屏。答这题的层次感在于:方法返回、主线程绘制完成、像素可见,是三件不同的事。",
+  "动画分为哪几类": "传统分三类。帧动画,一帧帧播图片,简单但图多容易 OOM。补间动画,只有平移缩放旋转透明度四种,本质是'假动画'——绘制时把一个变换矩阵 concat 到 Canvas 上,动的是画笔不是 View 本体,所以平移后真实位置和点击区域还在原地。属性动画,ValueAnimator 产生数值、ObjectAnimator 反射调 setter 真正改属性,作用于任意对象任意属性,点击区域跟着走。这三类里属性动画每帧靠 Choreographer 的 VSync 回调驱动,和渲染共用一个节拍器。Compose 是另一套、底层协程,但最底层接的还是 Choreographer。",
+  "UI 卡顿的原因与检测（TraceCanary）": "卡顿的本质是掉帧:某一帧没在对应的 VSync 截止前把 buffer 提交上去,合成时没有新帧、只能重复上一帧。归因对着渲染流水线分层看:主线程 measure、layout 太重,比如层级过深、嵌套 weight 反复测量;主线程被非 UI 任务占用,比如 IO、大图 decode;过度绘制;RenderThread 和 GPU 侧的大图上传、shader 编译;内存抖动导致频繁 GC。检测分级:开发者选项的 GPU 呈现模式和过度绘制快速定性;Perfetto 精确定位到哪段 Slice 超时;线上用 FrameMetrics 或 Matrix TraceCanary 逐帧统计,它靠字节码插桩给方法插埋点、还原卡顿时的调用栈。要点:别只说主线程,RenderThread、GPU、合成任何一环超时都掉帧。",
+  "View 和 SurfaceView 的区别": "普通 View 和 SurfaceView 最根本的区别是绘制的线程和图层。普通 View 绘制在主线程,和整个界面共用同一个 Surface,所以频繁刷新会跟 UI 抢主线程、容易卡。SurfaceView 有自己独立的 Surface 和图层,可以在单独的线程里绘制,不占主线程,而且它由 SurfaceFlinger 直接合成、不走 View 树那套流程,所以适合高频刷新的场景,比如视频播放、相机预览、游戏。代价是它独立于 View 树,做动画、平移、缩放这些变换不方便,而且早期位置同步有延迟。如果既要独立绘制又要能像普通 View 一样做变换,用 TextureView,但它要走 GPU 纹理、性能略低。",
+  "Choreographer 原理": "Choreographer 是绘制的节拍器,作用是把绘制、动画、输入这些操作对齐到屏幕的 VSync 信号上。流程是:你调 requestLayout 或者属性动画启动时,最终会往 Choreographer 注册一个回调,同时向底层申请下一个 VSync 信号;信号来了,Choreographer 的 doFrame 被触发,按固定顺序执行几类回调——输入、动画、绘制(也就是 measure、layout、draw)、还有 commit。这样保证所有 UI 操作都踩在屏幕刷新的节拍上,不会画到一半被打断。一个关键点是 VSync 是按需申请的:没有绘制或动画需求时不会一直收信号,有需求才申请下一帧,这样省电。掉帧的本质就是 doFrame 没在这一帧的 VSync 截止前跑完。",
+  "内存抖动是什么，会造成什么后果": "内存抖动是在一小段热点代码里、很短时间内疯狂创建又丢弃临时对象,把 GC 频繁打起来。它和内存泄漏是两码事:泄漏是该释放的没释放、内存一路涨到 OOM;抖动是对象都正常释放了,只是进出太快,内存曲线呈锯齿状反复波动、总量不涨。危害在卡顿:即使 ART 是并发 GC,GC 线程也要抢 CPU,还有短暂停顿,一旦顶过一帧的预算就掉帧;更糟的是分配速度超过回收速度时,会触发阻塞式的 Alloc GC,直接卡住当前线程。高发地点是 onDraw、onBindViewHolder 这些每帧回调,还有循环里字符串拼接。解决核心一句:别在热点路径上分配对象——onDraw 里的 Paint、Rect 提成成员变量只 new 一次,能复用就复用。",
+  "四种引用类型（强 / 软 / 弱 / 虚）": "按被回收的难易程度,从最不容易回收的讲起。强引用最常见,new 出来直接赋值的,只要引用在就绝不回收,内存满了宁可 OOM——泄漏的根源都是该断的强引用没断。软引用弱一档,内存不够、快 OOM 时才回收,适合可有可无的缓存。弱引用更弱,GC 一跑不管内存够不够就回收,适合'对象活着我就用、死了就算'的关联,LeakCanary 就用它监控 Activity。虚引用最特殊,连获取对象都做不到,唯一作用是对象被回收时收个通知、做清理,必须配引用队列;Android 8 之后 Bitmap 的 native 内存释放就是靠虚引用做的,所以不用手动 recycle 了。",
+  "软引用为什么不适合 Android 图片缓存（LruCache + onTrimMemory）": "这其实是纠正一个老观念。早年流行用软引用做图片缓存,想法是内存不够时自动释放。但在 Android 上有问题:软引用什么时候被回收完全由 GC 决定、你控制不了,可能还想用的图突然被清,缓存命中率很不稳定;而且 ART 对软引用的回收特别激进,GC 一来基本就清光,缓存形同虚设。所以 Google 官方明确推荐改用 LruCache:强引用把图牢牢管住,自己设内存上限、用 LRU 淘汰谁,再配 onTrimMemory——系统内存紧张时通知你主动释放一部分。核心思想就是:与其把缓存生死交给不可控的 GC,不如自己精确管理。",
+  "WeakReference + ReferenceQueue 机制": "单独一个弱引用,只能保证对象在 GC 时被回收,但你不知道它啥时候被回收的。配上引用队列就能解决:创建弱引用时关联一个 ReferenceQueue,当弱引用指向的对象被回收后,这个弱引用本身会被自动放进队列。于是你只要轮询这个队列,发现有引用进来了,就知道它管的那个对象已经死了,可以顺手做清理。典型用途:WeakHashMap 靠它自动清掉 key 已回收的条目;LeakCanary 用它盯 Activity——该被回收的 Activity 迟迟没进队列,就判定泄漏;Glide 的 ActiveResources 也用它清理失效的弱引用。一句话,这机制解决的是'怎么知道一个对象已经被回收了'。",
+  "LeakCanary 原理（五阶段流水线）": "LeakCanary 是一条五步流水线。第一步,通过生命周期回调,在 Activity、Fragment 销毁时用一个带引用队列的弱引用盯住它。第二步,不马上下结论,延迟一小段时间再主动触发一次 GC——因为对象可能只是还没回收,给它机会。第三步,GC 后如果这个弱引用还没进队列、对象没被回收,判定泄漏,把整个堆 dump 成 hprof 文件。第四步,用自带的 Shark 引擎分析这个 hprof。第五步,找出泄漏对象到 GC Roots 的最短引用链,直接告诉你是谁把它攥着的、定位到代码。中间'延迟加主动 GC'这步是关键,避免把'只是还没回收'误报成泄漏。",
+  "Glide 缓存架构（ActiveResources + LruResourceCache）": "Glide 的内存缓存是双层结构,加载时在 Engine.load 里按顺序查。第一层 ActiveResources,存正在被界面使用的资源,是弱引用加引用计数:每被一个目标使用计数加一,归零就从这层移除、降级放进第二层。第二层 MemoryCache,就是 LruResourceCache,标准的强引用 LRU。为什么拆两层:如果只有一个 LruCache,正在屏幕上显示的图可能被 LRU 挤出去回收掉,直接崩'使用已回收的 bitmap';ActiveResources 用引用计数把'正在用'的资源保护在 LRU 淘汰范围之外,又因为是弱引用,即使计数管理出 bug,界面销毁后也能被 GC 兜底回收、不泄漏。顺带纠个讹传:Glide 从没用过软引用,'软引用改强引用'是 Android 生态从手写缓存换到 LruCache 的事,不是 Glide 内部。",
+  "OOM 有哪几类（Java 堆 / 线程 / FD / 虚拟内存）": "很多人一看 OOM 就以为堆满了,其实有好几类、报错不一样、排查方向也不同。第一类才是经典的 Java 堆溢出,对象太多或有泄漏,堆放不下。第二类是创建不了新线程,报 pthread_create failed,可能是线程建太多、也可能是虚拟内存或 FD 不足导致的,堆才用一半也会抛。第三类是文件描述符超限,Socket、文件、Cursor 没关,FD 耗尽,表现成各种诡异崩溃。第四类是虚拟地址空间耗尽,主要在 32 位应用,大量加载 so 或大图把地址空间占满,这也是全面转 64 位的动力之一。所以线上看到 OOM,第一件事是看具体报错判断是哪类,而不是上来就查堆。",
+  "OOM 与低内存的区别（onTrimMemory / onLowMemory）": "本质区别是一个是你自己撑死了,一个是系统让你减负。OOM 是你的应用申请内存超过了单进程限制,直接抛错、进程崩溃,是被动的、致命的。低内存是整机内存紧张,系统通过 onTrimMemory、onLowMemory 这些回调提前通知你'手头紧了,主动清缓存吧',这是个主动收缩的机会、不是崩溃。两者有关系:响应好低内存回调、及时释放,能降低走到 OOM 的概率;而且 onTrimMemory 带不同等级参数,从 UI 隐藏到即将被后台清理,等级越高你越该释放得狠。App 占用越大、内存紧张时越先被系统杀,所以降内存也等于提高保活率。",
+};
+
+const STORE_KEY = 'interview-heat-counts';
+const LINK_KEY = 'interview-heat-links';
+const SCRIPT_KEY = 'interview-heat-scripts';
+const STRUCT_KEY = 'interview-heat-struct';
+let counts = {};
+let links = null;   // { 题目: [{u:url, t:标签}] }
+let scripts = {};   // { 题目: "口述正文" }
+let storageMode = 'memory';
+
+// ---------- 题库结构层：记录用户对题库本身的修改 ----------
+// added:   { 分类: [自定义题目...] }   新增的题（也支持新建分类）
+// renamed: { 内置原题: 新题目 }        对内置题目的改写
+// deleted: [ 内置原题, ... ]           隐藏掉的内置题目
+let struct = { added:{}, renamed:{}, deleted:[] };
+let DATA = {};      // 运行时题库 = BASE_DATA 叠加 struct
+let ORIGIN = {};    // 当前题目文本 -> {type:'base'|'added', key?, cat}
+
+function normStruct(s){
+  const o = (s && typeof s === 'object') ? s : {};
+  const added = {};
+  if (o.added && typeof o.added === 'object'){
+    for (const c in o.added) if (Array.isArray(o.added[c])) added[c] = o.added[c].filter(x=>typeof x==='string' && x.trim());
+  }
+  const renamed = {};
+  if (o.renamed && typeof o.renamed === 'object'){
+    for (const k in o.renamed) if (typeof o.renamed[k]==='string' && o.renamed[k].trim()) renamed[k] = o.renamed[k];
+  }
+  const deleted = Array.isArray(o.deleted) ? o.deleted.filter(x=>typeof x==='string') : [];
+  return { added, renamed, deleted };
+}
+
+function rebuildData(){
+  DATA = {}; ORIGIN = {};
+  const del = new Set(struct.deleted);
+  for (const cat in BASE_DATA){
+    const arr = [];
+    for (const q of BASE_DATA[cat]){
+      if (del.has(q)) continue;
+      const cur = struct.renamed[q] || q;
+      arr.push(cur);
+      ORIGIN[cur] = {type:'base', key:q, cat};
+    }
+    const ad = struct.added[cat];
+    if (Array.isArray(ad)) for (const q of ad){
+      if (ORIGIN[q]) continue;          // 防重名
+      arr.push(q);
+      ORIGIN[q] = {type:'added', cat};
+    }
+    DATA[cat] = arr;   // 内置分类即使被清空也保留，方便重新添加（渲染时会跳过空分类）
+  }
+  // 用户新建的分类（不在内置题库里）
+  for (const cat in struct.added){
+    if (DATA[cat]) continue;
+    const arr = [];
+    for (const q of struct.added[cat]){
+      if (ORIGIN[q]) continue;
+      arr.push(q);
+      ORIGIN[q] = {type:'added', cat};
+    }
+    if (arr.length) DATA[cat] = arr;
+  }
+}
+
+// 题目改名后，把计数 / 链接 / 口述一起迁移到新 key
+function migrateKey(oldQ, newQ){
+  if (counts[oldQ] != null){ counts[newQ] = counts[oldQ]; delete counts[oldQ]; saveCounts(); }
+  if (links && links[oldQ]){ links[newQ] = links[oldQ]; delete links[oldQ]; saveLinks(); }
+  if (scripts[oldQ]){ scripts[newQ] = scripts[oldQ]; delete scripts[oldQ]; saveScripts(); }
+  if (expanded.has(oldQ)){ expanded.delete(oldQ); expanded.add(newQ); }
+}
+
+function seedLinks(){
+  const obj = {};
+  for (const q in DEFAULT_LINKS) obj[q] = DEFAULT_LINKS[q].map(u=>({u, t:''}));
+  return obj;
+}
+
+async function loadCounts(){
+  if (typeof window.storage !== 'undefined' && window.storage && window.storage.get){
+    storageMode = 'claude';
+    try{
+      const r = await window.storage.get(STORE_KEY);
+      if (r && r.value) counts = JSON.parse(r.value);
+    }catch(e){ counts = {}; }
+    try{
+      const r2 = await window.storage.get(LINK_KEY);
+      if (r2 && r2.value) links = JSON.parse(r2.value);
+    }catch(e){ links = null; }
+    try{
+      const r3 = await window.storage.get(SCRIPT_KEY);
+      if (r3 && r3.value) scripts = JSON.parse(r3.value);
+    }catch(e){ scripts = {}; }
+    try{
+      const r4 = await window.storage.get(STRUCT_KEY);
+      if (r4 && r4.value) struct = normStruct(JSON.parse(r4.value));
+    }catch(e){ struct = normStruct(null); }
+    if (!links){ links = seedLinks(); saveLinks(); }
+    if (!scripts) scripts = {};
+    if (seedScripts()) saveScripts();
+    rebuildData();
+    return;
+  }
+  try{
+    if (typeof localStorage !== 'undefined'){
+      storageMode = 'local';
+      const v = localStorage.getItem(STORE_KEY);
+      if (v) counts = JSON.parse(v);
+      const v2 = localStorage.getItem(LINK_KEY);
+      if (v2) links = JSON.parse(v2);
+      const v3 = localStorage.getItem(SCRIPT_KEY);
+      if (v3) scripts = JSON.parse(v3);
+      const v4 = localStorage.getItem(STRUCT_KEY);
+      if (v4) struct = normStruct(JSON.parse(v4));
+    }
+  }catch(e){ storageMode = 'memory'; }
+  if (!links){ links = seedLinks(); saveLinks(); }
+  if (!scripts) scripts = {};
+  if (seedScripts()) saveScripts();
+  rebuildData();
+}
+
+// 用预置口述补种:只填用户还没有的题,不覆盖用户已录入/修改的
+function seedScripts(){
+  let changed = false;
+  const del = new Set(struct.deleted);
+  for (const q in DEFAULT_SCRIPTS){
+    if (del.has(q) || struct.renamed[q]) continue;   // 已被改写/删除的内置题不再补种
+    if (!scripts[q] || !scripts[q].trim()){
+      scripts[q] = DEFAULT_SCRIPTS[q];
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+let saveTimer = null;
+function saveCounts(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async ()=>{
+    const payload = JSON.stringify(counts);
+    if (storageMode === 'claude'){
+      try{ await window.storage.set(STORE_KEY, payload); }
+      catch(e){ toast('保存失败，请稍后再点一次'); }
+    } else if (storageMode === 'local'){
+      try{ localStorage.setItem(STORE_KEY, payload); }catch(e){}
+    }
+  }, 300);
+}
+
+let saveLinkTimer = null;
+function saveLinks(){
+  clearTimeout(saveLinkTimer);
+  saveLinkTimer = setTimeout(async ()=>{
+    const payload = JSON.stringify(links);
+    if (storageMode === 'claude'){
+      try{ await window.storage.set(LINK_KEY, payload); }
+      catch(e){ toast('链接保存失败，请重试'); }
+    } else if (storageMode === 'local'){
+      try{ localStorage.setItem(LINK_KEY, payload); }catch(e){}
+    }
+  }, 300);
+}
+
+let saveScriptTimer = null;
+function saveScripts(){
+  clearTimeout(saveScriptTimer);
+  saveScriptTimer = setTimeout(async ()=>{
+    const payload = JSON.stringify(scripts);
+    if (storageMode === 'claude'){
+      try{ await window.storage.set(SCRIPT_KEY, payload); }
+      catch(e){ toast('口述保存失败，请重试'); }
+    } else if (storageMode === 'local'){
+      try{ localStorage.setItem(SCRIPT_KEY, payload); }catch(e){}
+    }
+  }, 300);
+}
+
+let saveStructTimer = null;
+function saveStruct(){
+  clearTimeout(saveStructTimer);
+  saveStructTimer = setTimeout(async ()=>{
+    const payload = JSON.stringify(struct);
+    if (storageMode === 'claude'){
+      try{ await window.storage.set(STRUCT_KEY, payload); }
+      catch(e){ toast('题库改动保存失败，请重试'); }
+    } else if (storageMode === 'local'){
+      try{ localStorage.setItem(STRUCT_KEY, payload); }catch(e){}
+    }
+  }, 300);
+}
+
+function openLink(url){
+  let w = null;
+  try{ w = window.open(url, '_blank', 'noopener'); }catch(e){}
+  if (!w){
+    const done = ()=>toast('无法直接跳转，链接已复制，请粘贴到浏览器打开');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(()=>fallbackCopy(url, done));
+    } else fallbackCopy(url, done);
+  }
+}
+function fallbackCopy(text, cb){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); cb(); }
+  catch(e){ toast('复制失败，请手动记录链接'); }
+  document.body.removeChild(ta);
+}
+function shortLabel(item){
+  if (item.t) return item.t;
+  try{ return new URL(item.u).hostname.replace(/^www\./,''); }
+  catch(e){ return item.u.slice(0, 30); }
+}
+
+// ---------- 视图 ----------
+const mainEl = document.getElementById('main');
+const statsEl = document.getElementById('stats');
+let view = 'cat';
+let keyword = '';
+const folded = new Set();
+
+function heatColor(n){
+  if (!n || n <= 0) return 'var(--chip0)';
+  const t = Math.min(n, 20) / 20;
+  const hue = 120 - 120 * t;
+  return 'hsl(' + hue + ' 68% ' + (46 - 6*t) + '%)';
+}
+
+function allQuestions(){
+  const list = [];
+  for (const cat in DATA) for (const q of DATA[cat]) list.push({cat, q});
+  return list;
+}
+
+function makeChip(q){
+  const n = counts[q] || 0;
+  const chip = document.createElement('button');
+  chip.className = 'chip';
+  chip.textContent = n;
+  chip.style.background = heatColor(n);
+  chip.title = '点击 +1，右键/长按 −1';
+  chip.onclick = ()=>{ counts[q] = (counts[q]||0) + 1; saveCounts(); render(); };
+  chip.oncontextmenu = (e)=>{
+    e.preventDefault();
+    if ((counts[q]||0) > 0){ counts[q]--; if(!counts[q]) delete counts[q]; saveCounts(); render(); }
+  };
+  let pressTimer = null, longPressed = false;
+  chip.addEventListener('touchstart', ()=>{
+    longPressed = false;
+    pressTimer = setTimeout(()=>{
+      longPressed = true;
+      if ((counts[q]||0) > 0){ counts[q]--; if(!counts[q]) delete counts[q]; saveCounts(); render(); }
+    }, 550);
+  }, {passive:true});
+  chip.addEventListener('touchend', (e)=>{
+    clearTimeout(pressTimer);
+    if (longPressed){ e.preventDefault(); }
+  });
+  chip.addEventListener('touchmove', ()=>clearTimeout(pressTimer), {passive:true});
+  return chip;
+}
+
+const expanded = new Set();
+
+function makeRow(item, rank){
+  const frag = document.createDocumentFragment();
+  const row = document.createElement('div');
+  row.className = 'row' + ((counts[item.q]||0) > 0 ? ' hit' : '');
+  if (rank !== undefined){
+    const rn = document.createElement('span');
+    rn.className = 'rank-num'; rn.textContent = rank;
+    row.appendChild(rn);
+  }
+  row.appendChild(makeChip(item.q));
+  const qEl = document.createElement('span');
+  qEl.className = 'q'; qEl.textContent = item.q;
+  row.appendChild(qEl);
+  if (rank !== undefined){
+    const c = document.createElement('span');
+    c.className = 'rank-cat'; c.textContent = item.cat;
+    row.appendChild(c);
+  }
+  const hasScript = !!(scripts[item.q] && scripts[item.q].trim());
+  const sb = document.createElement('button');
+  sb.className = 'scriptbtn' + (hasScript ? ' has' : '');
+  sb.textContent = hasScript ? '🗣 口述' : '🗣 待录入';
+  sb.title = hasScript ? '查看/编辑口述' : '录入口述';
+  sb.onclick = ()=>openScriptModal(item.q);
+  row.appendChild(sb);
+  const ls = (links && links[item.q]) || [];
+  const lb = document.createElement('button');
+  lb.className = 'linkbtn' + (ls.length ? ' has' : '');
+  lb.textContent = '🔗' + (ls.length || '+');
+  lb.title = ls.length ? '查看/管理链接' : '添加参考链接';
+  lb.onclick = ()=>{ expanded.has(item.q) ? expanded.delete(item.q) : expanded.add(item.q); render(); };
+  row.appendChild(lb);
+  const eb = document.createElement('button');
+  eb.className = 'editbtn';
+  eb.textContent = '✏️';
+  eb.title = '编辑题目 / 改分类 / 删除';
+  eb.onclick = ()=>openEditModal('edit', item.q);
+  row.appendChild(eb);
+  frag.appendChild(row);
+
+  if (expanded.has(item.q)){
+    const panel = document.createElement('div');
+    panel.className = 'linkpanel';
+    ls.forEach((it, idx)=>{
+      const li = document.createElement('div');
+      li.className = 'litem';
+      const a = document.createElement('a');
+      a.textContent = '↗ ' + shortLabel(it);
+      a.title = it.u;
+      a.onclick = (e)=>{ e.preventDefault(); openLink(it.u); };
+      li.appendChild(a);
+      const del = document.createElement('button');
+      del.className = 'ldel'; del.textContent = '✕'; del.title = '删除该链接';
+      del.onclick = ()=>{
+        links[item.q].splice(idx, 1);
+        if (!links[item.q].length) delete links[item.q];
+        saveLinks(); render();
+      };
+      li.appendChild(del);
+      panel.appendChild(li);
+    });
+    if (ls.length < 4){
+      const add = document.createElement('div');
+      add.className = 'linkadd';
+      const iu = document.createElement('input');
+      iu.className = 'iu'; iu.type = 'text'; iu.placeholder = '粘贴文章 URL';
+      const it2 = document.createElement('input');
+      it2.className = 'it'; it2.type = 'text'; it2.placeholder = '标签（可不填）';
+      const ab = document.createElement('button');
+      ab.textContent = '添加';
+      const doAdd = ()=>{
+        let u = iu.value.trim();
+        if (!u) return;
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        try{ new URL(u); }catch(e){ toast('URL 格式不对'); return; }
+        if (!links[item.q]) links[item.q] = [];
+        if (links[item.q].some(x=>x.u === u)){ toast('该链接已存在'); return; }
+        links[item.q].push({u, t: it2.value.trim()});
+        saveLinks(); render();
+      };
+      ab.onclick = doAdd;
+      iu.onkeydown = e=>{ if (e.key === 'Enter') doAdd(); };
+      add.appendChild(iu); add.appendChild(it2); add.appendChild(ab);
+      panel.appendChild(add);
+    } else {
+      const full = document.createElement('div');
+      full.className = 'linkfull';
+      full.textContent = '已达 4 条上限，删除后可再添加';
+      panel.appendChild(full);
+    }
+    frag.appendChild(panel);
+  }
+  return frag;
+}
+
+function render(){
+  mainEl.innerHTML = '';
+  const kw = keyword.trim().toLowerCase();
+  const match = q => !kw || q.toLowerCase().includes(kw);
+
+  if (view === 'cat'){
+    for (const cat in DATA){
+      const items = DATA[cat].filter(match);
+      if (!items.length) continue;
+      const sec = document.createElement('section');
+      sec.className = 'cat' + (folded.has(cat) && !kw ? ' folded' : '');
+      const head = document.createElement('div');
+      head.className = 'cat-head';
+      const hitCount = DATA[cat].reduce((s,q)=>s+((counts[q]||0)>0?1:0),0);
+      const h2 = document.createElement('h2'); h2.textContent = cat;
+      const cnt = document.createElement('span');
+      cnt.className = 'cnt';
+      cnt.textContent = items.length + ' 题' + (hitCount ? ' · 命中 ' + hitCount : '');
+      const addb = document.createElement('button');
+      addb.className = 'addbtn'; addb.textContent = '＋ 题';
+      addb.title = '在「' + cat + '」下添加题目';
+      addb.onclick = (e)=>{ e.stopPropagation(); openEditModal('add', null, cat); };
+      const arrow = document.createElement('span');
+      arrow.className = 'arrow'; arrow.textContent = '▼';
+      head.appendChild(h2); head.appendChild(cnt); head.appendChild(addb); head.appendChild(arrow);
+      head.onclick = ()=>{ folded.has(cat)?folded.delete(cat):folded.add(cat); render(); };
+      sec.appendChild(head);
+      const rows = document.createElement('div');
+      rows.className = 'rows';
+      for (const q of items) rows.appendChild(makeRow({cat, q}));
+      sec.appendChild(rows);
+      mainEl.appendChild(sec);
+    }
+  } else {
+    const list = allQuestions().filter(it=>match(it.q));
+    list.sort((a,b)=>(counts[b.q]||0)-(counts[a.q]||0));
+    const sec = document.createElement('section');
+    sec.className = 'cat';
+    const rows = document.createElement('div');
+    rows.className = 'rows';
+    rows.style.marginTop = '14px';
+    let anyHit = false;
+    list.forEach((it,i)=>{
+      if ((counts[it.q]||0)>0) anyHit = true;
+      rows.appendChild(makeRow(it, i+1));
+    });
+    if (!list.length){
+      rows.innerHTML = '<div class="empty">没有匹配的题目</div>';
+    } else if (!anyHit && !kw){
+      const tip = document.createElement('div');
+      tip.className = 'empty';
+      tip.textContent = '还没有命中记录，面试被问到哪题就点哪题的计数';
+      sec.appendChild(tip);
+    }
+    sec.appendChild(rows);
+    mainEl.appendChild(sec);
+  }
+  renderStats();
+}
+
+function renderStats(){
+  const list = allQuestions();
+  const total = list.length;
+  let clicks = 0, hit = 0, top = null;
+  for (const it of list){
+    const n = counts[it.q]||0;
+    clicks += n; if (n>0) hit++;
+    if (n>0 && (!top || n > (counts[top]||0))) top = it.q;
+  }
+  let s = '共 <b>'+total+'</b> 题 · 命中 <b>'+hit+'</b> 题 · 累计 <b>'+clicks+'</b> 次';
+  if (top) s += ' · 最热：<b>'+top+'</b>（'+counts[top]+'）';
+  statsEl.innerHTML = s;
+}
+
+// ---------- 迷你 Markdown 渲染器（自包含，不依赖网络） ----------
+const RE_HR    = /^[ \t]*([-*_])[ \t]*(?:\1[ \t]*){2,}$/;
+const RE_H     = /^[ \t]*#{1,6}[ \t]+/;
+const RE_LI    = /^[ \t]*(?:[-*+]|\d+[.)])[ \t]+/;
+const RE_FENCE = /^[ \t]*```/;
+const RE_BQ    = /^[ \t]*>/;
+const RE_TSEP  = /^[ \t]*\|?[ \t:|-]*-[ \t:|-]*\|?[ \t]*$/;
+
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+                  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function isBlockStart(ln){
+  return RE_HR.test(ln) || RE_H.test(ln) || RE_LI.test(ln) || RE_FENCE.test(ln) || RE_BQ.test(ln);
+}
+function indentOf(ln){
+  const m = ln.match(/^[ \t]*/)[0];
+  return m.replace(/\t/g, '  ').length;
+}
+
+// 行内解析：入参必须已 escHtml，行内 code 与链接先占位、避免被后续规则改坏
+function inlineMD(s){
+  const holds = [];
+  const hold = h => { holds.push(h); return '\u0000' + (holds.length-1) + '\u0000'; };
+  s = s.replace(/`([^`\n]+)`/g, (m,c)=>hold('<code>'+c+'</code>'));
+  s = s.replace(/!\[([^\]\n]*)\]\(([^)\s]+)\)/g, '$1');           // 图片降级成 alt 文字
+  s = s.replace(/\[([^\]\n]*)\]\(([^)\s]+)\)/g, (m,t,u)=>
+    /^https?:\/\//i.test(u) ? hold('<a data-u="'+u+'">'+(t||u)+'</a>') : m);
+  s = s.replace(/(^|[\s(（【])(https?:\/\/[^\s<)）】]+)/g, (m,p,u)=>p+hold('<a data-u="'+u+'">'+u+'</a>'));
+  s = s.replace(/\*\*\*([^*\n]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/__([^_\n]+)__/g, '<strong>$1</strong>');
+  s = s.replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
+  s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?![*\w])/g, '$1<em>$2</em>');
+  return s.replace(/\u0000(\d+)\u0000/g, (m,i)=>holds[+i]);
+}
+function inl(text){ return inlineMD(escHtml(text)); }
+
+function splitRow(ln){
+  return ln.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
+}
+function renderTable(head, sep, body){
+  const aligns = splitRow(sep).map(c=>{
+    const l = c.startsWith(':'), r = c.endsWith(':');
+    return (l&&r) ? 'center' : (r ? 'right' : (l ? 'left' : ''));
+  });
+  const cell = (t, i, tag)=>{
+    const a = aligns[i] ? ' style="text-align:'+aligns[i]+'"' : '';
+    return '<'+tag+a+'>'+inl(t)+'</'+tag+'>';
+  };
+  let h = '<div class="tw"><table><thead><tr>';
+  splitRow(head).forEach((c,i)=>{ h += cell(c, i, 'th'); });
+  h += '</tr></thead><tbody>';
+  for (const r of body){
+    h += '<tr>';
+    splitRow(r).forEach((c,i)=>{ h += cell(c, i, 'td'); });
+    h += '</tr>';
+  }
+  return h + '</tbody></table></div>';
+}
+
+// 列表：按缩进递归，支持任意层级嵌套
+function renderList(lines){
+  const base = indentOf(lines[0]);
+  const type = /^[ \t]*\d+[.)][ \t]/.test(lines[0]) ? 'ol' : 'ul';
+  let html = '<' + type + '>';
+  let cur = null, sub = [];
+  const flush = ()=>{
+    if (cur === null) return;
+    let inner = inl(cur);
+    if (sub.length) inner += renderBlocks(sub.join('\n'));
+    html += '<li>' + inner + '</li>';
+    cur = null; sub = [];
+  };
+  for (const ln of lines){
+    const ind = indentOf(ln);
+    const m = ln.slice(ln.length - ln.trimStart().length).match(/^(?:[-*+]|\d+[.)])[ \t]+(.*)$/);
+    if (m && ind <= base){ flush(); cur = m[1]; }
+    else if (cur !== null) sub.push(ln.slice(Math.min(indentOf(ln), base + 2)));
+    else { flush(); cur = ln.trim(); }
+  }
+  flush();
+  return html + '</' + type + '>';
+}
+
+function renderBlocks(src){
+  const lines = String(src == null ? '' : src).replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  let i = 0;
+  while (i < lines.length){
+    const ln = lines[i];
+    if (!ln.trim()){ i++; continue; }
+
+    if (RE_FENCE.test(ln)){                                    // 围栏代码块
+      const buf = []; i++;
+      while (i < lines.length && !RE_FENCE.test(lines[i])){ buf.push(lines[i]); i++; }
+      i++;
+      out.push('<pre><code>' + escHtml(buf.join('\n')) + '</code></pre>');
+      continue;
+    }
+    if (RE_HR.test(ln)){ out.push('<hr>'); i++; continue; }
+    let m = ln.match(/^[ \t]*(#{1,6})[ \t]+(.*)$/);            // 标题
+    if (m){
+      const lv = m[1].length;
+      out.push('<h'+lv+'>' + inl(m[2].trim()) + '</h'+lv+'>');
+      i++; continue;
+    }
+    if (RE_BQ.test(ln)){                                       // 引用
+      const buf = [];
+      while (i < lines.length && RE_BQ.test(lines[i])){
+        buf.push(lines[i].replace(/^[ \t]*>[ \t]?/, '')); i++;
+      }
+      out.push('<blockquote>' + renderBlocks(buf.join('\n')) + '</blockquote>');
+      continue;
+    }
+    if (ln.includes('|') && i+1 < lines.length                  // 表格
+        && RE_TSEP.test(lines[i+1]) && lines[i+1].includes('-')){
+      const head = ln, sep = lines[i+1];
+      const body = []; i += 2;
+      while (i < lines.length && lines[i].includes('|') && lines[i].trim()){ body.push(lines[i]); i++; }
+      out.push(renderTable(head, sep, body));
+      continue;
+    }
+    if (RE_LI.test(ln)){                                        // 列表
+      const buf = [];
+      while (i < lines.length && lines[i].trim()
+             && !RE_HR.test(lines[i]) && !RE_H.test(lines[i])
+             && !RE_FENCE.test(lines[i]) && !RE_BQ.test(lines[i])){
+        buf.push(lines[i]); i++;
+      }
+      out.push(renderList(buf));
+      continue;
+    }
+    const buf = [];                                             // 段落：单换行 = <br>
+    while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])){
+      buf.push(lines[i]); i++;
+    }
+    out.push('<p>' + buf.map(x=>inl(x.trim())).join('<br>') + '</p>');
+  }
+  return out.join('');
+}
+function renderMD(src){
+  const html = renderBlocks(src);
+  return html || '<div class="md-empty">（空）</div>';
+}
+
+// 口述字数：只算真会念出口的字，剥掉 Markdown 符号，代码块整块不计
+function mdPlain(src){
+  let s = String(src == null ? '' : src).replace(/\r\n?/g, '\n');
+  s = s.replace(/```[\s\S]*?(?:```|$)/g, ' ');
+  s = s.replace(/`([^`\n]+)`/g, '$1');
+  s = s.replace(/!\[([^\]\n]*)\]\([^)\s]+\)/g, '$1');
+  s = s.replace(/\[([^\]\n]*)\]\([^)\s]+\)/g, '$1');
+  s = s.replace(/^[ \t]*#{1,6}[ \t]+/gm, '');
+  s = s.replace(/^[ \t]*>[ \t]?/gm, '');
+  s = s.replace(RE_HR_G(), '');
+  s = s.replace(/^[ \t]*(?:[-*+]|\d+[.)])[ \t]+/gm, '');
+  s = s.replace(/^[ \t]*\|?[ \t:|-]*-[ \t:|-]*\|?[ \t]*$/gm, '');
+  s = s.replace(/\|/g, ' ');
+  s = s.replace(/\*\*\*|\*\*|__|~~/g, '');
+  s = s.replace(/(^|[^*\w])\*([^*\n]+)\*/g, '$1$2');
+  return s;
+}
+function RE_HR_G(){ return /^[ \t]*([-*_])[ \t]*(?:\1[ \t]*){2,}$/gm; }
+function speakLen(src){ return mdPlain(src).replace(/\s/g, '').length; }
+
+// ---------- 口述弹窗 ----------
+const SCRIPT_FONT_KEY = 'interview-heat-scriptfont';
+let smCurrentQ = null;
+let smFontSize = 15;
+const smModal = document.getElementById('scriptModal');
+const smText = document.getElementById('smText');
+const smView = document.getElementById('smView');
+const smTitle = document.getElementById('smTitle');
+const smTip = document.getElementById('smTip');
+const smCount = document.getElementById('smCount');
+const smModeBtn = document.getElementById('smMode');
+let smMode = 'edit';        // 'edit' 改稿 | 'read' 预览渲染后的稿子
+
+try{
+  const f = (typeof localStorage!=='undefined') && localStorage.getItem(SCRIPT_FONT_KEY);
+  if (f) smFontSize = Math.min(28, Math.max(12, parseInt(f,10)||15));
+}catch(e){}
+
+function applyFont(){
+  smText.style.fontSize = smFontSize + 'px';
+  smText.style.lineHeight = '1.7';
+  smView.style.fontSize = smFontSize + 'px';
+  try{ if (typeof localStorage!=='undefined') localStorage.setItem(SCRIPT_FONT_KEY, String(smFontSize)); }catch(e){}
+}
+
+function updateSmCount(){
+  const len = speakLen(smText.value);
+  const sec = Math.round(len / 240 * 60);
+  let t = len + ' 字';
+  if (len > 0) t += ' · 约 ' + (sec < 60 ? sec + ' 秒' : (sec/60).toFixed(1) + ' 分');
+  smCount.textContent = t;
+  smCount.style.color = len > 340 ? '#d0433b' : 'var(--ink2)';
+}
+
+// 渲染预览，并把稿子里的链接接到已有的 openLink 上
+function paintPreview(){
+  smView.innerHTML = renderMD(smText.value);
+  const as = smView.querySelectorAll ? smView.querySelectorAll('a[data-u]') : [];
+  for (let i = 0; i < as.length; i++){
+    const u = as[i].getAttribute('data-u');
+    as[i].onclick = (e)=>{ e.preventDefault(); openLink(u); };
+  }
+}
+
+function setSmMode(mode){
+  if (mode === 'read') persistCurrent();          // 切走前先落盘
+  smMode = mode;
+  const read = mode === 'read';
+  if (read) paintPreview();
+  smView.style.display = read ? 'block' : 'none';
+  smText.style.display = read ? 'none' : 'block';
+  smModeBtn.textContent = read ? '✏️ 编辑' : '👁 预览';
+  smModeBtn.title = read ? '切回编辑，修改原文' : '渲染 Markdown 预览';
+  const empty = !smText.value.trim();
+  smTip.style.display = (!read && empty) ? 'block' : 'none';
+}
+
+// 静默保存当前编辑内容(不关弹窗、不 render)
+function persistCurrent(){
+  if (smCurrentQ == null) return false;
+  const val = smText.value.trim();
+  const before = scripts[smCurrentQ] || '';
+  if (val === before) return false;       // 无变化不写
+  if (val) scripts[smCurrentQ] = val;
+  else delete scripts[smCurrentQ];         // 清空即删(方案A)
+  saveScripts();
+  return true;
+}
+
+let smAutoTimer = null;
+function scheduleAutoSave(){
+  clearTimeout(smAutoTimer);
+  smAutoTimer = setTimeout(()=>{
+    if (persistCurrent()) toast('已自动保存');
+  }, 600);
+}
+
+function openScriptModal(q){
+  smCurrentQ = q;
+  smTitle.textContent = q;
+  const existing = scripts[q] || '';
+  smText.value = existing;
+  smTip.textContent = '这题还没有口述稿,写一段一分钟内能讲完的成品稿。可直接粘贴 Markdown,点右上角「预览」看排版。写完直接关闭即可,内容会自动保存。';
+  applyFont();
+  updateSmCount();
+  setSmMode(existing ? 'read' : 'edit');   // 有稿子默认进阅读，空稿直接进编辑
+  smModal.classList.add('show');
+  if (!existing) setTimeout(()=>smText.focus(), 220);
+}
+
+// 关闭 = 先落盘再关(唯一出口)
+function closeScriptModal(){
+  clearTimeout(smAutoTimer);
+  persistCurrent();
+  smModal.classList.remove('show');
+  smCurrentQ = null;
+  render();
+}
+
+smText.addEventListener('input', ()=>{ updateSmCount(); scheduleAutoSave(); });
+smModeBtn.onclick = ()=>setSmMode(smMode === 'read' ? 'edit' : 'read');
+document.getElementById('smDone').onclick = closeScriptModal;
+document.getElementById('smClose').onclick = closeScriptModal;
+document.getElementById('smFontPlus').onclick = ()=>{ smFontSize = Math.min(28, smFontSize+2); applyFont(); };
+document.getElementById('smFontMinus').onclick = ()=>{ smFontSize = Math.max(12, smFontSize-2); applyFont(); };
+// 注意:点遮罩和 Esc 不再关闭弹窗,避免误触丢内容,必须点按钮
+
+// ---------- 编辑 / 新增题目弹窗 ----------
+const NEW_CAT = '__new__';
+let emMode = 'add';       // 'add' | 'edit'
+let emTargetQ = null;     // 编辑模式下的原题目文本
+const emModal = document.getElementById('editModal');
+const emTitle = document.getElementById('emTitle');
+const emCat = document.getElementById('emCat');
+const emNewCatWrap = document.getElementById('emNewCatWrap');
+const emNewCat = document.getElementById('emNewCat');
+const emText = document.getElementById('emText');
+const emTip = document.getElementById('emTip');
+const emDel = document.getElementById('emDel');
+
+function fillCatSelect(selected){
+  emCat.innerHTML = '';
+  for (const cat in DATA){
+    const o = document.createElement('option');
+    o.value = cat; o.textContent = cat;
+    emCat.appendChild(o);
+  }
+  const on = document.createElement('option');
+  on.value = NEW_CAT; on.textContent = '＋ 新建分类…';
+  emCat.appendChild(on);
+  emCat.value = (selected && DATA[selected]) ? selected : Object.keys(DATA)[0];
+}
+
+function syncNewCat(){
+  const isNew = emCat.value === NEW_CAT;
+  emNewCatWrap.style.display = isNew ? 'block' : 'none';
+  if (isNew) setTimeout(()=>emNewCat.focus(), 60);
+}
+emCat.onchange = syncNewCat;
+
+function openEditModal(mode, q, cat){
+  emMode = mode;
+  emTargetQ = (mode === 'edit') ? q : null;
+  const o = emTargetQ ? ORIGIN[emTargetQ] : null;
+  fillCatSelect(mode === 'edit' ? (o && o.cat) : cat);
+  emNewCat.value = '';
+  syncNewCat();
+  emText.value = (mode === 'edit') ? q : '';
+  emTitle.textContent = (mode === 'edit') ? '编辑题目' : '添加题目';
+  emDel.style.display = (mode === 'edit') ? 'block' : 'none';
+  if (mode === 'edit'){
+    const n = counts[q] || 0;
+    const bits = [];
+    if (n) bits.push('命中 ' + n + ' 次');
+    if (links && links[q] && links[q].length) bits.push(links[q].length + ' 条链接');
+    if (scripts[q] && scripts[q].trim()) bits.push('已有口述稿');
+    emTip.textContent = '改完题目后，' + (bits.length ? '原有数据（' + bits.join('、') + '）会自动跟着迁移。' : '计数、链接、口述稿都会自动跟着迁移。')
+      + (o && o.type === 'base' ? '' : '（这是你自己添加的题目）');
+  } else {
+    emTip.textContent = '新题目会排在该分类末尾，计数、链接、口述稿都可以照常使用。';
+  }
+  emModal.classList.add('show');
+  setTimeout(()=>emText.focus(), 220);
+}
+
+function closeEditModal(){
+  emModal.classList.remove('show');
+  emTargetQ = null;
+}
+
+function resolveCat(){
+  if (emCat.value !== NEW_CAT) return emCat.value;
+  const c = emNewCat.value.trim();
+  if (!c){ toast('请填写新分类名称'); return null; }
+  return c;
+}
+
+function saveEdit(){
+  const text = emText.value.trim().replace(/\s+/g, ' ');
+  if (!text){ toast('题目内容不能为空'); return; }
+  const cat = resolveCat();
+  if (cat === null) return;
+  if (ORIGIN[text] && !(emMode === 'edit' && text === emTargetQ)){
+    toast('已存在同名题目：' + ORIGIN[text].cat); return;
+  }
+
+  if (emMode === 'add'){
+    if (!struct.added[cat]) struct.added[cat] = [];
+    struct.added[cat].push(text);
+    toast('已添加到「' + cat + '」');
+  } else {
+    const o = ORIGIN[emTargetQ];
+    if (!o){ closeEditModal(); return; }
+    const oldCat = o.cat;
+    if (o.type === 'base'){
+      if (cat === oldCat){
+        if (text === o.key) delete struct.renamed[o.key];
+        else struct.renamed[o.key] = text;
+      } else {
+        // 换分类：内置原题隐藏，新分类里作为自定义题目
+        delete struct.renamed[o.key];
+        if (!struct.deleted.includes(o.key)) struct.deleted.push(o.key);
+        if (!struct.added[cat]) struct.added[cat] = [];
+        struct.added[cat].push(text);
+      }
+    } else {
+      const arr = struct.added[oldCat] || [];
+      const i = arr.indexOf(emTargetQ);
+      if (cat === oldCat){
+        if (i >= 0) arr[i] = text;
+      } else {
+        if (i >= 0) arr.splice(i, 1);
+        if (!arr.length) delete struct.added[oldCat];
+        if (!struct.added[cat]) struct.added[cat] = [];
+        struct.added[cat].push(text);
+      }
+    }
+    if (text !== emTargetQ) migrateKey(emTargetQ, text);
+    toast(cat === oldCat ? '已保存修改' : '已移到「' + cat + '」');
+  }
+  saveStruct(); rebuildData(); closeEditModal(); render();
+}
+
+function deleteQuestion(q){
+  const o = ORIGIN[q];
+  if (!o) return;
+  const n = counts[q] || 0;
+  const extra = [];
+  if (n) extra.push('命中 ' + n + ' 次');
+  if (links && links[q] && links[q].length) extra.push(links[q].length + ' 条链接');
+  if (scripts[q] && scripts[q].trim()) extra.push('口述稿');
+  const msg = '确定删除这道题吗？\n\n' + q + (extra.length ? '\n\n附带的' + extra.join('、') + '会一并删除。' : '');
+  if (!confirm(msg)) return;
+  if (o.type === 'base'){
+    delete struct.renamed[o.key];
+    if (!struct.deleted.includes(o.key)) struct.deleted.push(o.key);
+  } else {
+    const arr = struct.added[o.cat] || [];
+    const i = arr.indexOf(q);
+    if (i >= 0) arr.splice(i, 1);
+    if (!arr.length) delete struct.added[o.cat];
+  }
+  if (counts[q] != null){ delete counts[q]; saveCounts(); }
+  if (links && links[q]){ delete links[q]; saveLinks(); }
+  if (scripts[q]){ delete scripts[q]; saveScripts(); }
+  expanded.delete(q);
+  saveStruct(); rebuildData(); closeEditModal(); render();
+  toast('已删除');
+}
+
+document.getElementById('emSave').onclick = saveEdit;
+document.getElementById('emCancel').onclick = closeEditModal;
+document.getElementById('emClose').onclick = closeEditModal;
+emDel.onclick = ()=>{ if (emTargetQ) deleteQuestion(emTargetQ); };
+emText.onkeydown = e=>{ if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); saveEdit(); } };
+emNewCat.onkeydown = e=>{ if (e.key === 'Enter'){ e.preventDefault(); emText.focus(); } };
+
+// ---------- 交互 ----------
+document.getElementById('btnAdd').onclick = ()=>openEditModal('add', null, Object.keys(DATA)[0]);
+document.getElementById('search').oninput = e=>{ keyword = e.target.value; render(); };
+const btnCat = document.getElementById('btnCat');
+const btnHeat = document.getElementById('btnHeat');
+btnCat.onclick = ()=>{ view='cat'; btnCat.classList.add('active'); btnHeat.classList.remove('active'); render(); };
+btnHeat.onclick = ()=>{ view='heat'; btnHeat.classList.add('active'); btnCat.classList.remove('active'); render(); };
+
+document.getElementById('btnExport').onclick = ()=>{
+  const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(), counts, links, scripts, struct}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'interview-heat-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('已导出备份');
+};
+document.getElementById('btnImport').onclick = ()=>document.getElementById('fileInput').click();
+document.getElementById('fileInput').onchange = (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const obj = JSON.parse(reader.result);
+      const src = obj.counts || obj;
+      let n = 0;
+      for (const k in src){ if (typeof src[k]==='number' && src[k]>0){ counts[k]=src[k]; n++; } }
+      let ln = 0;
+      if (obj.links){
+        for (const k in obj.links){
+          if (Array.isArray(obj.links[k])){
+            links[k] = obj.links[k].filter(x=>x && x.u).slice(0,4);
+            ln += links[k].length;
+          }
+        }
+        saveLinks();
+      }
+      let sn = 0;
+      if (obj.scripts){
+        for (const k in obj.scripts){
+          if (typeof obj.scripts[k] === 'string' && obj.scripts[k].trim()){
+            scripts[k] = obj.scripts[k]; sn++;
+          }
+        }
+        saveScripts();
+      }
+      let stn = 0;
+      if (obj.struct){
+        struct = normStruct(obj.struct);
+        for (const c in struct.added) stn += struct.added[c].length;
+        stn += Object.keys(struct.renamed).length + struct.deleted.length;
+        saveStruct(); rebuildData();
+      }
+      saveCounts(); render();
+      toast('已导入 '+n+' 条计数' + (ln ? '、'+ln+' 条链接' : '') + (sn ? '、'+sn+' 条口述' : '') + (stn ? '、'+stn+' 项题库改动' : ''));
+    }catch(err){ toast('导入失败：文件格式不对'); }
+  };
+  reader.readAsText(f);
+  e.target.value = '';
+};
+
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+loadCounts().then(render);
+</script>
+</body>
+</html>

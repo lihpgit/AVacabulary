@@ -8,12 +8,26 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
+build/
 /captures
 .externalNativeBuild
 .cxx
 local.properties
 # Mac 桌面版运行时数据（进度/设置），不入库
-/mac_data
+/mac_data/*
+# 面试英文口述：稿子、脚本、页面入库；音频和内嵌音频的手机版不入库（make_audio.bat 可重新生成）
+!/mac_data/interview_en/
+/mac_data/interview_en/audio/
+/mac_data/interview_en/手机版-*.html
+/mac_data/interview_en/index_single.html
+/mac_data/interview_en/verify_report.txt
 # 故事朗读生成脚本的 Python 环境
 /desktop/story_src/.venv
+# IDE 配置（本机相关，不入库）
+/.idea/
+# Kotlin 编译器会话缓存
+.kotlin/
+# Python 缓存
+__pycache__/
+# macOS 压缩包解压残留
+__MACOSX/

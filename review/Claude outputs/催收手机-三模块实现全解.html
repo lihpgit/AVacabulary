@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>催收手机 · 三模块实现全解</title>
+<style>
+:root{
+  --bg:#f7f7f5;--card:#ffffff;--fg:#1f2328;--muted:#5c6570;--line:#e2e5e9;
+  --accent:#2563eb;--accent-soft:#e8efff;--red:#c0392b;--red-soft:#fdeceb;
+  --blue:#1d4ed8;--blue-soft:#e6eeff;--green:#15803d;--green-soft:#e7f6ec;
+  --amber:#b45309;--amber-soft:#fff4e0;--purple:#6d28d9;--purple-soft:#f1eaff;
+  --code-bg:#f1f3f5;--shadow:0 1px 3px rgba(0,0,0,.06);
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115;--card:#171a21;--fg:#e6e8ec;--muted:#9aa4b2;--line:#2a2f3a;
+  --accent:#6b9cff;--accent-soft:#1a2440;--red:#ff7b6b;--red-soft:#3a1d1a;
+  --blue:#7ea6ff;--blue-soft:#1b2540;--green:#5fd38d;--green-soft:#17301f;
+  --amber:#ffb25a;--amber-soft:#3a2a12;--purple:#b89cff;--purple-soft:#2a1f45;
+  --code-bg:#0b0d12;--shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;padding:0 16px 80px}
+.wrap{max-width:1040px;margin:0 auto}
+header{padding:40px 0 16px;border-bottom:1px solid var(--line);margin-bottom:24px;position:relative}
+header h1{margin:0 0 6px;font-size:30px;line-height:1.3}
+header .sub{color:var(--muted);font-size:15px}
+.tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid transparent}
+.theme{position:absolute;right:0;top:44px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:28px}
+nav.toc h3{margin:0 0 8px;font-size:15px;color:var(--muted)}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+nav.toc li{break-inside:avoid;font-size:14.5px;margin:2px 0}
+nav.toc a{color:var(--fg);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+h2{font-size:24px;margin:52px 0 14px;padding-top:8px;border-top:3px solid var(--accent);display:inline-block}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:30px 0 10px}
+h4{font-size:16.5px;margin:22px 0 8px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+code{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--code-bg);padding:1px 6px;border-radius:5px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0;font-size:inherit}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--accent-soft);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.callout.red{border-color:var(--red);background:var(--red-soft)}
+.callout.green{border-color:var(--green);background:var(--green-soft)}
+.callout.amber{border-color:var(--amber);background:var(--amber-soft)}
+.callout.purple{border-color:var(--purple);background:var(--purple-soft)}
+.callout b.t{display:block;margin-bottom:4px}
+.oral{border:1px dashed var(--purple);background:var(--purple-soft);border-radius:12px;padding:14px 18px;margin:14px 0}
+.oral .lab{font-size:12px;color:var(--purple);letter-spacing:.08em;margin-bottom:4px}
+.fig{background:#fbfbfa;color:#1f2328;border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;overflow:auto}
+.fig svg text:not([fill]){fill:#1f2328}
+.fig .cap{color:#5c6570}
+.fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
+.ok{color:var(--green);font-weight:600}
+.warn{color:var(--amber);font-weight:600}
+.unk{color:var(--red);font-weight:600}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px;vertical-align:middle}
+.qa .q{font-weight:600;margin-top:14px}
+.qa .a{margin:4px 0 0 0;color:var(--fg)}
+.kv td:first-child{width:28%;font-weight:600;background:var(--code-bg)}
+.small{font-size:13.5px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}nav.toc ol{columns:1}header h1{font-size:24px}.theme{top:12px}}
+.svgtext{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>催收手机 · 三模块实现全解</h1>
+  <div class="sub">催收 UI · 特权应用 · system_server 定制 ｜ 每个模块：做什么 → 改了什么 → 要什么权限 → 为什么这么做 ｜ 基线 LineageOS 17.1（Android 10）</div>
+  <div class="tags">
+    <span class="tag">按「当年实际落地」讲</span><span class="tag">含 SVG 图</span><span class="tag">含术语表</span><span class="tag">含追问链 + 口述串词</span><span class="tag">含自检修正记录</span>
+  </div>
+  <button class="theme" onclick="toggleTheme()">🌓 主题</button>
+</header>
+
+<div class="callout amber">
+  <b class="t">标注约定</b>
+  <span class="ok">✅</span> 已在 AOSP / LineageOS 源码核对过，或属于稳定机制 ｜ <span class="warn">⚠️</span> 按记忆/推断，附核实路径 ｜ <span class="unk">❓</span> 不知道 / 当年记不清，面试里不要说成事实。<br>
+  核实入口：GitHub <code>LineageOS/android_packages_services_Telecomm</code>、<code>android_frameworks_opt_telephony</code>、<code>android_frameworks_base</code>、<code>android_system_sepolicy</code> 的 <code>lineage-17.1</code> 分支；或 cs.android.com 选 <code>android10-release</code>。<br>
+  <b>与本机其他文档的关系：</b>本文是「三模块视角」的总纲，取代《面试版》作为主复习稿；《AOSP 定制方案.html》（蓝图）只在 §10「如果重做」引用；<code>android15dingzhi</code> 是 demo，与当年实际的差异见 §9，<b>面试时讲当年实际，不要把 demo 带进去</b>。
+</div>
+
+<nav class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s0">项目卡片（30 秒版）</a></li>
+    <li><a href="#s1">术语表（先过一遍）</a></li>
+    <li><a href="#s2">全局心智模型：三模块 + 一条号码的旅程</a></li>
+    <li><a href="#s3">模块一 · 催收 UI</a></li>
+    <li><a href="#s4">模块二 · 特权应用</a></li>
+    <li><a href="#s5">模块三 · system_server 定制（电话 / 短信 / 回调）</a></li>
+    <li><a href="#s6">底座一 · SELinux</a></li>
+    <li><a href="#s7">底座二 · 构建、签名与加固</a></li>
+    <li><a href="#s8">录音链路（独立第三条线）</a></li>
+    <li><a href="#s9">demo（android15dingzhi）与当年实际的差异</a></li>
+    <li><a href="#s10">如果重做</a></li>
+    <li><a href="#s11">⚠ 面试陷阱汇总</a></li>
+    <li><a href="#s12">🔬 资深加分点</a></li>
+    <li><a href="#s13">追问链自测</a></li>
+    <li><a href="#s14">口述自测串词</a></li>
+    <li><a href="#s15">自检修正记录 + 待核实清单</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 0 ============ -->
+<h2 id="s0"><span class="num">0</span>项目卡片（30 秒版）</h2>
+<table class="kv">
+  <tr><td>背景</td><td>菲律宾催收团队用公司配发的定制手机联系借款人。目标：催收员<b>拿不到借款人真实号码</b>（只看到工单号 + 借款人姓名），避免用私人渠道暴力催收；同时限制外呼/短信、短信走模板、留存催收员通话录音供事后审核。</td></tr>
+  <tr><td>规模</td><td>一个催收员一个月对接 ≤ 1000 个借款人；每天登录时由服务端下发当日工单（工单号 + 姓名 + 真号，真号只进特权应用）。</td></tr>
+  <tr><td>团队 / 周期</td><td>2 人，3 个月。我负责 <b>framework 改动 + ROM 编译刷机</b>，另一人负责应用侧。</td></tr>
+  <tr><td>基线</td><td>Redmi 7A（pine）+ LineageOS 17.1（Android 10），自编 user build，自签 platform key。</td></tr>
+  <tr><td>三模块</td><td>① <b>催收 UI</b>（普通 App，纯界面）② <b>特权应用</b>（priv-app，唯一持真号、唯一联网、唯一拨号/发信者）③ <b>system_server 定制</b>（Telecom/Telephony 里的准入 + 出口脱敏 + 来电拒接 + 短信收发拦截）。</td></tr>
+  <tr><td>一句话</td><td>员工手里<b>没有「号码」这个变量</b>——他只能操作工单号；真号只在特权应用和系统进程里出现；framework 在所有「号码露脸」的出口把真号换成工单号。</td></tr>
+</table>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1"><span class="num">1</span>术语表（先过一遍，后文直接用）</h2>
+<table>
+<tr><th style="width:26%">术语</th><th>一句话解释</th></tr>
+<tr><td>uid / Binder.getCallingUid()</td><td>每个 App 一个 Linux 用户 id（system_server 是 1000）。在 Binder 服务端<b>处理一次事务时</b>能取到「是谁在调我」的 uid，用来做来源校验。</td></tr>
+<tr><td>Binder / AIDL / Stub / Proxy</td><td>Android 的跨进程调用机制。AIDL 是声明接口的语言，编译后生成客户端 <code>Proxy</code>（发请求）和服务端 <code>Stub</code>（收请求、分发到你 override 的方法）。</td></tr>
+<tr><td>calling identity / clearCallingIdentity</td><td>Binder 线程上「当前调用方是谁」的记录。系统服务往底层走时常用 <code>Binder.clearCallingIdentity()</code> 把身份临时切成自己（1000），做完再 <code>restoreCallingIdentity()</code>。切了之后 <code>getCallingUid()</code> 返回的就不是原调用方了。</td></tr>
+<tr><td>DAC / MAC</td><td>DAC（自主访问控制）= uid、文件读写位那套；MAC（强制访问控制）= SELinux，盖在 DAC 之上再审一道。两道都过才能访问。</td></tr>
+<tr><td>SELinux 域（domain）/ 类型（type）</td><td>每个<b>进程</b>贴一个 domain 标签（system_server、radio、priv_app…），每个<b>资源</b>（文件、Binder 服务、系统属性）贴一个 type 标签；规则是 <code>allow 域 类型:类 {动作};</code>，没写就是拒。</td></tr>
+<tr><td>permissive / enforcing</td><td>permissive 只记日志（<code>avc: denied</code>）不拦；enforcing 真拦。user build 一定是 enforcing。</td></tr>
+<tr><td>audit2allow</td><td>把 <code>avc: denied</code> 日志翻译成 <code>allow</code> 规则的工具，用来收敛策略，而不是手猜。</td></tr>
+<tr><td>neverallow</td><td>sepolicy 里的硬红线，你写的 allow 若与之冲突，<b>编译期</b>就报错。</td></tr>
+<tr><td>system_server</td><td>最核心的系统进程，AMS、WMS、TelephonyRegistry 都在里面；<b>Telecom 的核心代码也在里面</b>（见 §5.1）。</td></tr>
+<tr><td>Telecom / Telephony</td><td>Telecom（<code>packages/services/Telecomm</code>）管「通话这件事」：拨号、接听、通知 InCallService；Telephony（<code>frameworks/opt/telephony</code>，跑在 <code>com.android.phone</code>，SELinux 域 <code>radio</code>）管「和 modem 打交道」：SIM、短信、RIL。</td></tr>
+<tr><td>InCallService / ParcelableCall</td><td>Telecom 把通话状态推给谁：拨号器 UI、蓝牙 HFP、Android Auto 都是 InCallService；数据载体是 <code>ParcelableCall</code>（Call 对象的跨进程快照）。</td></tr>
+<tr><td>CallLog provider</td><td>通话记录数据库，由 ContactsProvider 进程（<code>com.android.providers.contacts</code>）托管；写入方是 Telecom 的 <code>CallLogManager</code>，不是拨号器 App。</td></tr>
+<tr><td>TelephonyRegistry</td><td>system_server 里负责向外发电话状态广播 / 回调 PhoneStateListener 的服务。</td></tr>
+<tr><td>platform key</td><td>AOSP 源码树自带的系统签名私钥（<code>build/make/target/product/security/platform.pk8 + .x509.pem</code>）。整个系统镜像和系统 App 都用它签；谁也用它签，系统就认为「是一家的」。量产机的 platform key 攥在厂商手里，所以这套只能在自编 ROM 上做。</td></tr>
+<tr><td>signature / privileged 权限</td><td>权限的 protectionLevel。<code>signature</code>：申请方签名与定义方（framework）一致才给；<code>privileged</code>：装在 priv-app 目录且在白名单里才给。</td></tr>
+<tr><td>priv-app / privapp-permissions</td><td>放在 <code>/system/priv-app</code> 的 App 叫特权应用；Android 8 起它要用 <code>signature|privileged</code> 权限，必须在 <code>/system/etc/permissions/privapp-permissions-&lt;包名&gt;.xml</code> 里逐条列出。</td></tr>
+<tr><td>sharedUserId / android.uid.system</td><td>让 App 与 system_server 共用 uid 1000。前提也是 platform 签名。API 29 起 deprecated，<b>本项目不用</b>。</td></tr>
+<tr><td>android:persistent</td><td>manifest 标志，让系统 App 开机即起、被杀自动拉起。只对系统分区里的 App 生效。</td></tr>
+<tr><td>user / userdebug / eng</td><td>三种构建变体：user 是量产（无 root、adbd 默认不起、<code>ro.debuggable=0</code>），userdebug/eng 调试用。</td></tr>
+<tr><td>boot classpath</td><td>开机时所有进程都会加载的 jar（framework.jar、services.jar…），改它 = 改所有进程，回归面最大。</td></tr>
+<tr><td>FBE</td><td>File-Based Encryption，基于文件的磁盘加密；设备未解锁时 App 私有目录读不到。</td></tr>
+<tr><td>overlay 窗口</td><td><code>TYPE_APPLICATION_OVERLAY</code>，悬浮在所有应用窗口之上的窗口类型，本项目用来做开机登录门禁。</td></tr>
+<tr><td>uplink / downlink</td><td>站在本机角度：<b>上行 = 麦克风采进去、发出去的（催收员说的话）</b>；<b>下行 = 从网络收下来、听筒放出来的（借款人说的话）</b>。「下到你耳朵里」的是下行。</td></tr>
+<tr><td>audioserver / AudioFlinger / AudioPolicyService / audio HAL</td><td>audioserver 是独立 native 进程，里面同时跑 AudioFlinger（搬 PCM 的引擎）和 AudioPolicyService（决定走哪条通路、校验录音权限）；audio HAL 是另一个 vendor 进程，抽象硬件。system_server 里的 Java <code>AudioService</code> 只是门面。</td></tr>
+</table>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2"><span class="num">2</span>全局心智模型：三模块 + 一条号码的旅程</h2>
+
+<div class="oral"><div class="lab">口述版（先讲这个）</div>
+这套系统把「号码」这个敏感变量从催收员手里彻底拿掉。催收 UI 只拿工单号和姓名，连拨号权限都没有；它要打电话、发短信，只能调特权应用的接口，传的是工单号。特权应用是唯一持有「工单号 → 真号」表的地方，由它换成真号去调系统 API。真号进了 framework 以后，往 modem 的那条路不碰，电话照打；但往应用层的每一个出口——通话界面、通话记录、状态广播——都在 system_server 里换回工单号。来电一律在系统侧拒接，短信只能发模板。再加上 user build 关 adbd、开机登录门禁、离开办公网清空号码表，威胁模型是防普通员工，不防专业攻击者。
+</div>
+
+<div class="fig">
+<svg viewBox="0 0 980 470" class="svgtext" font-size="13">
+  <defs>
+    <marker id="arrB" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+    <marker id="arrR" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="arrG" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+  </defs>
+  <!-- column 1: 催收 UI -->
+  <rect x="20" y="30" width="270" height="170" rx="12" fill="#e6eeff" stroke="#1d4ed8"/>
+  <text x="155" y="55" text-anchor="middle" font-weight="700" fill="#1d4ed8">① 催收 UI（普通 App）</text>
+  <text x="34" y="80" fill="#1f2328">· 无 CALL_PHONE / SEND_SMS</text>
+  <text x="34" y="100" fill="#1f2328">· 只持 工单号 + 姓名</text>
+  <text x="34" y="120" fill="#1f2328">· bindService → 特权应用 AIDL</text>
+  <text x="34" y="140" fill="#1f2328">· dial(ticket) / sendSms(ticket, tpl)</text>
+  <text x="34" y="160" fill="#1f2328">· 回写：已接 / 未接 / 承诺还款</text>
+  <text x="34" y="185" fill="#1d4ed8" font-weight="600">从头到尾没见过真号</text>
+  <!-- column 2: 特权应用 -->
+  <rect x="355" y="30" width="270" height="170" rx="12" fill="#fff4e0" stroke="#b45309"/>
+  <text x="490" y="55" text-anchor="middle" font-weight="700" fill="#b45309">② 特权应用（priv-app）</text>
+  <text x="369" y="80" fill="#1f2328">· platform 签名 + privapp 白名单</text>
+  <text x="369" y="100" fill="#1f2328">· 每日登录拉：工单号→真号 表</text>
+  <text x="369" y="120" fill="#1f2328">· 唯一联网 / 唯一拨号 / 唯一发信</text>
+  <text x="369" y="140" fill="#1f2328">· 接 framework 回调 → 上传后台</text>
+  <text x="369" y="160" fill="#1f2328">· 录音（上行）/ 离开办公网清表</text>
+  <text x="490" y="185" text-anchor="middle" fill="#c0392b" font-weight="600">唯一持真号的应用层组件</text>
+  <!-- column 3: system_server -->
+  <rect x="690" y="30" width="270" height="170" rx="12" fill="#e7f6ec" stroke="#15803d"/>
+  <text x="825" y="55" text-anchor="middle" font-weight="700" fill="#15803d">③ system_server 定制</text>
+  <text x="704" y="80" fill="#1f2328">· Telecom：准入（只认 token）</text>
+  <text x="704" y="100" fill="#1f2328">· token 挂 Call，三出口换号</text>
+  <text x="704" y="120" fill="#1f2328">· 来电 filter 首位拒接</text>
+  <text x="704" y="140" fill="#1f2328">· Telephony：发信四口 / 收信拦截</text>
+  <text x="704" y="160" fill="#1f2328">· SELinux 策略 + 回调特权应用</text>
+  <text x="825" y="185" text-anchor="middle" fill="#15803d" font-weight="600">真号只走向 RIL / modem</text>
+  <!-- arrows between columns -->
+  <line x1="290" y1="110" x2="353" y2="110" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrB)"/>
+  <text x="321" y="100" text-anchor="middle" fill="#1d4ed8" font-size="12">token</text>
+  <line x1="625" y1="110" x2="688" y2="110" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrR)"/>
+  <text x="656" y="100" text-anchor="middle" fill="#c0392b" font-size="12">真号+token</text>
+  <line x1="688" y1="150" x2="625" y2="150" stroke="#6b7280" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="656" y="168" text-anchor="middle" fill="#6b7280" font-size="12">状态回调</text>
+  <!-- outputs -->
+  <rect x="690" y="240" width="270" height="110" rx="10" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="825" y="262" text-anchor="middle" font-weight="600" fill="#1f2328">往应用层的出口（全部见 token）</text>
+  <text x="704" y="285" fill="#1f2328">InCallUI / 通知  ← ParcelableCallUtils</text>
+  <text x="704" y="305" fill="#1f2328">call_log         ← CallLogManager</text>
+  <text x="704" y="325" fill="#1f2328">PHONE_STATE      ← PhoneStateBroadcaster</text>
+  <line x1="825" y1="200" x2="825" y2="238" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrB)"/>
+  <rect x="355" y="240" width="270" height="60" rx="10" fill="#fdeceb" stroke="#c0392b"/>
+  <text x="490" y="265" text-anchor="middle" font-weight="600" fill="#c0392b">RIL / modem：真号拨出</text>
+  <text x="490" y="285" text-anchor="middle" fill="#1f2328" font-size="12">这条路不碰，否则电话打不通</text>
+  <line x1="690" y1="200" x2="560" y2="238" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrR)"/>
+  <!-- backend -->
+  <rect x="20" y="240" width="270" height="60" rx="10" fill="#f1eaff" stroke="#6d28d9"/>
+  <text x="155" y="265" text-anchor="middle" font-weight="600" fill="#6d28d9">公司后台（真号 / 工单 / 审计 / 客服）</text>
+  <text x="155" y="285" text-anchor="middle" fill="#1f2328" font-size="12">HTTPS，只有特权应用能连</text>
+  <line x1="380" y1="200" x2="262" y2="238" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrG)" stroke-dasharray="5 4"/>
+  <!-- bottom: hardening -->
+  <rect x="20" y="410" width="940" height="44" rx="10" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="490" y="437" text-anchor="middle" fill="#1f2328">加固底座：user build 关 adbd · 隐藏开发者选项 · 开机 overlay 登录门禁 · 离开办公网清空号码表 ｜ 威胁模型：防普通员工，不防专业攻击者</text>
+</svg>
+<div class="cap">图 1 · 三模块与号码流向。蓝色箭头只传 token，红色箭头是真号唯一出现的两跳（特权应用→Telecom→modem）；真号到了 framework 之后，往应用层的每个出口都换回 token。</div>
+</div>
+
+<h3>2.1 两条不变量（整套设计的地基）</h3>
+<div class="grid2">
+  <div class="card"><b>不变量 A：员工侧没有「号码」这个输入变量。</b><br>催收 UI 没有输入号码的入口；拨号只接受工单 token，发短信只接受「工单 + 模板」。<b>裸号码一律拒</b>——不管在不在工单里、是不是自己的号，唯一例外是紧急号码。</div>
+  <div class="card"><b>不变量 B：真号往应用层的每个出口都换回 token。</b><br>拨号链路把真号送到 modem 这条路不动；通话界面、通话记录、状态广播这些「露脸」的地方统一替换。不是「藏」，是「换」。</div>
+</div>
+
+<div class="callout red">
+<b class="t">为什么不变量 A 必须是「裸号一律拒」而不是「查表决定」——对冲（oracle）攻击</b>
+如果系统允许拨任意真号、再把它显示成 token，那系统本身就成了一台「真号 → token 查询机」：员工拿一个猜到的号码拨一下，看通话记录里显示的是哪个工单号，映射就泄了。所以准入<b>不能</b>拿「查一下这个号在不在工单表里」当判据，因为查表本身就是在回答攻击者的问题。正确做法：只接受 token，裸号直接拒。短信同理：不能自己选号码发，只能选工单 + 模板。<br>
+<span class="small">⚠️ 对应 §9：<code>android15dingzhi</code> demo 里 <code>checkOutgoingCall(rawNumber)</code> 是拿裸号去查表的，恰恰会被这条打穿。面试讲当年口径。</span>
+</div>
+
+<h3>2.2 业务流程（一天）</h3>
+<ol>
+  <li><b>开机</b>：系统 App 弹出 overlay 门禁，必须登录员工账号。</li>
+  <li><b>登录</b>：特权应用向后台拉当日工单（例如 200 条：工单号 + 借款人姓名 + 真号）。真号存特权应用私有目录（FBE 保护）；工单号 + 姓名给催收 UI。</li>
+  <li><b>拨打 / 发信</b>：催收 UI 调特权应用 <code>dial(ticket)</code> / <code>sendSms(ticket, templateId)</code>；特权应用换真号，调 <code>TelecomManager.placeCall</code> / <code>SmsManager</code>；framework 做准入 + 出口脱敏。</li>
+  <li><b>状态回流</b>：framework 把通话状态（接通/挂断/时长）、被拒来电、拦截到的借款人回信回调给特权应用；特权应用累加次数、上传后台。</li>
+  <li><b>回写</b>：催收员在 UI 标记「已接 / 未接 / 承诺还款日」→ 特权应用 → 后台。</li>
+  <li><b>离开办公网络</b>：特权应用清空本地号码表，下次需重新登录——把号码的有效范围绑在办公场所。</li>
+</ol>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3"><span class="num">3</span>模块一 · 催收 UI（普通 App）</h2>
+
+<div class="oral"><div class="lab">口述版</div>
+催收 UI 就是一个普通第三方 App，不需要系统签名、不改任何 framework、不申请任何通信权限。它只干三件事：登录后向特权应用要当天的工单列表，拿到的只有工单号和姓名；要打电话就调 <code>dial(ticket)</code>，它自己从头到尾不碰 <code>tel:</code> URI，也不调 <code>placeCall</code>；打完把状态回写给特权应用。接口设计成业务语义而不是号码语义，这样以后卖给别家，对方只要按这套 AIDL 对接，号码永远不会流出特权应用。
+</div>
+
+<table>
+<tr><th style="width:22%">维度</th><th>内容</th></tr>
+<tr><td>改了什么</td><td>纯新建 App，<b>不改系统</b>。</td></tr>
+<tr><td>需要的权限</td><td>无通信权限（不要 CALL_PHONE / SEND_SMS / READ_PHONE_STATE / READ_CALL_LOG）。只需要能 bind 特权应用的 Service——即持有特权应用自定义的那个 <code>signature</code> 级权限（见 §4.3），这意味着催收 UI 也要用 platform key 签 ⚠️（推断：signature 权限要求申请方与定义方同签名；若当年用的是包名/签名白名单校验而非自定义权限，则催收 UI 可以是普通签名。两种都成立，面试选一种说清即可）。</td></tr>
+<tr><td>调用方式</td><td><code>bindService()</code> 绑定特权应用暴露的 bound Service，接口用 AIDL 定义（这就是「stable 接口」）。</td></tr>
+<tr><td>接口形状</td><td><code>getCaseList()</code> → 工单号 + 姓名；<code>dial(ticket)</code>；<code>sendSms(ticket, templateId)</code>；<code>reportResult(ticket, status)</code>。<b>没有任何方法接受或返回号码。</b></td></tr>
+<tr><td>为什么这么拆</td><td>① 所有敏感信息收口在特权应用，UI 层换人写、换公司用都不碰号码；② 公司后期想把整套催收系统卖给其他公司——对方只需对接特权应用的 AIDL。</td></tr>
+<tr><td>一个工程细节</td><td>开机时特权应用（persistent）与 Launcher 是「启动有序、就绪无序」（见 §4.2），催收 UI 开机即 bind 要容忍短暂失败并重试。</td></tr>
+</table>
+
+<div class="callout">
+<b class="t">AIDL 的「编译期上车」</b>
+<code>.aidl</code> 放进工程，编译时 <code>aidl</code> 工具生成 Stub/Proxy 的 Java 代码。生成物不要手改——改了下次编译一定被覆盖；要改就改 <code>.aidl</code> 源文件。催收 UI 拿到的是同一份 <code>.aidl</code>，用 <code>Stub.asInterface(binder)</code> 拿 Proxy 调。
+</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4"><span class="num">4</span>模块二 · 特权应用（priv-app，platform 签名）</h2>
+
+<div class="oral"><div class="lab">口述版</div>
+特权应用是整套系统里唯一碰真号、唯一联网、唯一真正拨号发信的组件。它用 platform key 签名、放在 <code>/system/priv-app</code>、配 privapp-permissions 白名单，还配了 persistent 常驻。对上它暴露一个 AIDL Service 给催收 UI，在每个方法实现的第一行校验调用方；对下它用公开 API 调 <code>TelecomManager.placeCall</code> 和 <code>SmsManager</code>，但因为 framework 的受控通路只放行它，所以它的「特权」本质来自跟系统同一把签名，而不是某个单独申请的权限。它还向 framework 注册回调，接收通话状态、被拒来电、拦截短信，统一上传后台。
+</div>
+
+<h3>4.1 职责清单</h3>
+<table>
+<tr><th style="width:24%">职责</th><th>做法</th><th style="width:26%">涉及权限 / 身份</th></tr>
+<tr><td>登录、拉工单表</td><td>HTTPS 向后台拉当日工单；真号存私有目录；离开公司网络即清空并要求重新登录</td><td>INTERNET；FBE 保护私有目录</td></tr>
+<tr><td>对催收 UI 暴露 AIDL</td><td>bound Service，方法里校验调用方（§4.3）</td><td>自定义 <code>signature</code> 权限 + manifest <code>android:permission</code></td></tr>
+<tr><td>拨号</td><td><code>TelecomManager.placeCall(Uri.parse("tel:"+真号), extras{COLLECTION_TOKEN})</code></td><td><code>CALL_PHONE</code>（运行时）；被设为默认电话应用 ⚠️</td></tr>
+<tr><td>发短信</td><td><code>SmsManager.sendTextMessage(真号, null, 模板正文, sentIntent, deliveryIntent)</code></td><td><code>SEND_SMS</code>（运行时）；IccSmsInterfaceManager 四口只放行它（§5.4）</td></tr>
+<tr><td>接收 framework 回调</td><td>注册 AIDL observer（通话状态 / 被拒来电 / 拦截短信）⚠️ 按记忆</td><td>靠 platform 签名拿 framework 自定义的 signature 权限</td></tr>
+<tr><td>上传审计</td><td>通话次数、时长、来电事件、回信内容、录音文件</td><td>INTERNET</td></tr>
+<tr><td>录音（上行）</td><td><code>AudioRecord(VOICE_UPLINK)</code>（§8）</td><td><code>CAPTURE_AUDIO_OUTPUT</code>（signature|privileged，白名单授予）</td></tr>
+</table>
+
+<h3>4.2 身份三件套 + persistent（面试高频）</h3>
+
+<div class="fig">
+<svg viewBox="0 0 980 300" class="svgtext" font-size="13">
+  <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <rect x="20" y="30" width="290" height="120" rx="12" fill="#e6eeff" stroke="#1d4ed8"/>
+  <text x="165" y="55" text-anchor="middle" font-weight="700" fill="#1d4ed8">① platform 签名（编译期）</text>
+  <text x="34" y="80">build/make/target/product/security/</text>
+  <text x="34" y="98">  platform.pk8 + platform.x509.pem</text>
+  <text x="34" y="118">Android.bp: certificate: "platform"</text>
+  <text x="34" y="138" fill="#1d4ed8">→ 够资格拿 signature 级权限</text>
+  <rect x="345" y="30" width="290" height="120" rx="12" fill="#fff4e0" stroke="#b45309"/>
+  <text x="490" y="55" text-anchor="middle" font-weight="700" fill="#b45309">② /system/priv-app（安装位置）</text>
+  <text x="359" y="80">Android.bp: privileged: true</text>
+  <text x="359" y="98">→ FLAG_SYSTEM + 特权应用身份</text>
+  <text x="359" y="118">→ 才能拿 privileged 级权限</text>
+  <text x="359" y="138" fill="#b45309">→ persistent 才会被认</text>
+  <rect x="670" y="30" width="290" height="120" rx="12" fill="#e7f6ec" stroke="#15803d"/>
+  <text x="815" y="55" text-anchor="middle" font-weight="700" fill="#15803d">③ privapp-permissions 白名单</text>
+  <text x="684" y="80">/system/etc/permissions/</text>
+  <text x="684" y="98">  privapp-permissions-&lt;pkg&gt;.xml</text>
+  <text x="684" y="118">逐条列 signature|privileged 权限</text>
+  <text x="684" y="138" fill="#15803d">漏配 → PMS 开机报错 / 不授予</text>
+  <line x1="310" y1="90" x2="343" y2="90" stroke="#6b7280" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="635" y1="90" x2="668" y2="90" stroke="#6b7280" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="20" y="185" width="455" height="90" rx="12" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="247" y="210" text-anchor="middle" font-weight="700">＋ android:persistent="true"（可选，本项目很可能配了）</text>
+  <text x="34" y="235">开机 AMS.systemReady → startPersistentApps 直接 fork</text>
+  <text x="34" y="255">死亡 → AppDeathRecipient → cleanUp 时 isPersistent → 立刻再拉</text>
+  <rect x="505" y="185" width="455" height="90" rx="12" fill="#fdeceb" stroke="#c0392b"/>
+  <text x="732" y="210" text-anchor="middle" font-weight="700" fill="#c0392b">✗ sharedUserId="android.uid.system"（不需要，不推荐）</text>
+  <text x="519" y="235">与 system_server 同 uid 1000，权力过大；前提也是 platform 签名</text>
+  <text x="519" y="255">API 29 起 deprecated；本项目只靠 ①②③ 已足够</text>
+</svg>
+<div class="cap">图 2 · 特权应用的身份来源。签名决定「够不够资格」，安装位置决定「是不是系统 App」，白名单决定「具体给哪些权限」；三者判定点不同、缺一不可。</div>
+</div>
+
+<h4>platform 签名到底是什么</h4>
+<p>类比：平时你上传自己的 keystore 签 APK，那是你私人的钥匙，系统眼里你是普通第三方。AOSP 源码树自带一套平台密钥（<code>build/make/target/product/security/</code> 下 platform / shared / media / testkey 四套 <span class="ok">✅ 本机已确认</span>），整个系统镜像和系统 App 都用 platform key 签。你的 App 也用它签，系统就认为「和我是一家的」——那些 <code>protectionLevel=signature</code> 的权限规则就是「申请方签名与定义方一致才给」。</p>
+<ul>
+  <li>系统内置 App 用哪把 key 签是 <b>build 时声明</b>的：<code>Android.bp</code> 里 <code>certificate: "platform"</code>（老的 <code>Android.mk</code> 是 <code>LOCAL_CERTIFICATE := platform</code>），不是手动 apksigner。</li>
+  <li>为什么量产机上别人干不了：厂商的 platform 私钥绝不外泄。你能用，唯一原因是自编 ROM，这把钥匙在你自己树里。所以<b>这套方案天然只成立于定制 ROM</b>。</li>
+  <li>当年 ROM 编译时用 <code>make_key</code> 自己生成了四套 key 替换 AOSP 默认的 testkey（AOSP 默认那套是公开的，谁都能签，量产必须换）。</li>
+</ul>
+
+<h4>persistent：何时启动、谁来重启</h4>
+<table class="kv">
+<tr><td>只对谁生效</td><td>系统分区里的 App（带 <code>FLAG_SYSTEM</code>）。普通 App 配了等于白配，PackageManagerService 扫包时直接忽略。<span class="ok">✅</span></td></tr>
+<tr><td>启动时机</td><td><code>AMS.systemReady()</code> 后半段：先跑 <code>goingCallback</code>（SystemServer 传进来的其他服务 ready），然后 <code>startPersistentApps()</code> 把所有带 <code>FLAG_PERSISTENT</code> 的包逐个 <code>addAppLocked</code> fork 起来，<b>再</b> <code>startHomeOnAllDisplays</code> 起 Launcher。两者都在 <code>BOOT_COMPLETED</code> 广播之前。<span class="ok">✅</span>（核实：<code>ActivityManagerService.java</code> 搜 <code>startPersistentApps</code>）</td></tr>
+<tr><td>启动有序，就绪无序</td><td>AMS 只管 fork 进程，不等 persistent App 的 <code>Application.onCreate</code> 跑完就去起 Launcher。所以 fork 顺序确定（persistent 先），初始化完成先后不确定。催收 UI 开机 bind 要重试。</td></tr>
+<tr><td>被杀后谁重启</td><td>还是 AMS。每个 App 进程在 AMS 里挂了 <code>AppDeathRecipient</code>（Binder 死亡回调）；进程一死 → <code>handleAppDiedLocked</code> → <code>cleanUpApplicationRecordLocked</code> 里判断 <code>app.isPersistent()</code> → 立刻 <code>addAppLocked</code> 再拉。不是靠谁「守护」，是 Binder 死亡通知 + AMS 自动补起。<span class="ok">✅</span></td></tr>
+<tr><td>oom_adj</td><td>固定 <code>PERSISTENT_PROC_ADJ = -800</code>，比前台 App 还高一截，LMK 基本不动它。<span class="ok">✅</span></td></tr>
+<tr><td>⚠ 陷阱</td><td>别说「persistent 永远不死」。它会死（崩溃、kill -9），只是秒回来；<code>Application.onCreate</code> 重新走、内存状态全没，所以<b>工单缓存必须落盘</b>，不能只放内存。</td></tr>
+</table>
+
+<h3>4.3 对外 AIDL 的调用方校验（面试陷阱重灾区）</h3>
+
+<div class="fig">
+<svg viewBox="0 0 980 330" class="svgtext" font-size="13">
+  <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+  <marker id="a3r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+  <!-- lanes -->
+  <rect x="20" y="20" width="220" height="290" rx="12" fill="#e6eeff" stroke="#1d4ed8"/>
+  <text x="130" y="45" text-anchor="middle" font-weight="700" fill="#1d4ed8">催收 UI 进程（uid 10123）</text>
+  <rect x="380" y="20" width="220" height="290" rx="12" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="490" y="45" text-anchor="middle" font-weight="700">system_server（uid 1000）</text>
+  <rect x="712" y="20" width="258" height="290" rx="12" fill="#fff4e0" stroke="#b45309"/>
+  <text x="841" y="45" text-anchor="middle" font-weight="700" fill="#b45309">特权应用进程（uid 10050）</text>
+  <!-- bind flow -->
+  <text x="34" y="80">bindService(intent)</text>
+  <line x1="240" y1="85" x2="378" y2="85" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a3)"/>
+  <text x="394" y="80">AMS/ActiveServices</text>
+  <text x="394" y="98" fill="#15803d">检查 android:permission</text>
+  <text x="394" y="116">scheduleBindService</text>
+  <line x1="600" y1="110" x2="710" y2="110" stroke="#6b7280" stroke-width="2" marker-end="url(#a3)"/>
+  <text x="724" y="105">主线程 handleBindService</text>
+  <text x="724" y="123" fill="#c0392b">→ onBind()：不在 Binder 事务里，</text>
+  <text x="724" y="141" fill="#c0392b">   getCallingUid() = 10050（自己）✗</text>
+  <text x="724" y="159">返回 IBinder（Stub）</text>
+  <line x1="710" y1="165" x2="600" y2="165" stroke="#6b7280" stroke-width="2" marker-end="url(#a3)"/>
+  <text x="394" y="160">publishService → 回传 IBinder</text>
+  <line x1="378" y1="175" x2="240" y2="175" stroke="#6b7280" stroke-width="2" marker-end="url(#a3)"/>
+  <text x="34" y="170">onServiceConnected(binder)</text>
+  <!-- direct call -->
+  <text x="34" y="215">proxy.dial(ticket)</text>
+  <text x="34" y="233" fill="#6b7280" font-size="12">Proxy.transact() → binder 驱动</text>
+  <line x1="240" y1="222" x2="710" y2="222" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a3)" stroke-dasharray="7 4"/>
+  <text x="490" y="214" text-anchor="middle" fill="#1d4ed8" font-size="12">直连，不经 system_server；驱动填入 sender uid/pid</text>
+  <text x="724" y="245">Binder 线程 Stub.onTransact</text>
+  <text x="724" y="263">→ dial() 方法体第一行：</text>
+  <text x="724" y="281" fill="#15803d" font-weight="600">getCallingUid() = 10123 ✓</text>
+  <text x="724" y="299" fill="#15803d">→ 反查包名/签名/权限 → 放行</text>
+</svg>
+<div class="cap">图 3 · bindService 与真正的方法调用走的是两条路。onBind 回调在特权应用主线程、不在 Binder 事务里，拿到的是自己的 uid；只有客户端通过 Proxy 直接 transact 进来、在 Stub 方法体里，getCallingUid 才是催收 UI 的 uid。</div>
+</div>
+
+<table class="kv">
+<tr><td>错误位置：onBind</td><td><code>onBind()</code> 是 AMS 通过 <code>scheduleBindService</code> 投到特权应用<b>主线程</b>上执行的，不在任何 Binder 事务里；此时 <code>Binder.getCallingUid()</code> 返回的是<b>特权应用自己的 uid</b>（IPCThreadState 不在事务中时返回本进程 uid），校验等于没做。<span class="ok">✅</span>（机制层面；核实：<code>IPCThreadState::getCallingUid</code> 的 <code>mCallingUid</code> 初值 = <code>getuid()</code>）</td></tr>
+<tr><td>正确位置：Stub 方法体顶部</td><td>你继承 <code>Stub</code>、override 每个 AIDL 方法的地方，方法体第一行调 <code>Binder.getCallingUid()</code>。原理：客户端 <code>Proxy.transact</code> → binder 驱动把发送方 uid/pid 填进事务 → 服务端 <code>onTransact</code> 分发到你的方法时，<code>getCallingUid</code> 读的就是这一笔。</td></tr>
+<tr><td>拿到 uid 后怎么验</td><td>① <code>PackageManager.getPackagesForUid(uid)</code> 反查包名，再 <code>checkSignatures(自己, 对方)</code> 比签名；或 ② <code>checkCallingPermission("com.xxx.permission.COLLECTION_CLIENT")</code> 校验自定义 signature 权限。<b>别只比 uid 数值</b>——uid 可能因 sharedUserId 被多个包共享，比签名/权限更稳。</td></tr>
+<tr><td>声明式兜底</td><td>manifest 里给 Service 加 <code>android:permission="com.xxx.permission.COLLECTION_CLIENT"</code>（<code>protectionLevel="signature"</code>），AMS 在 bind 阶段就拦掉无权限调用方，连 onBind 都进不来。两层一起上最稳。</td></tr>
+<tr><td>clearCallingIdentity 时序</td><td><code>getCallingUid</code> 只在方法体顶部、你还没调 <code>Binder.clearCallingIdentity()</code> 之前是准的；一旦清了身份就切成特权应用自己。所以校验放第一行；特权应用再往下调系统接口若需切身份，在校验之后再切。</td></tr>
+</table>
+
+<h3>4.4 拨号：用 Telecom，不是 Telephony</h3>
+<ul>
+  <li>API 是 <code>TelecomManager.placeCall(Uri handle, Bundle extras)</code> <span class="ok">✅</span>，进 system_server 的 <code>TelecomService</code> → <code>CallsManager</code>。<b>不是</b> <code>TelephonyManager</code>——那是查 SIM、信号、网络状态的。拨号路径说错面试官会立刻停下来。</li>
+  <li>权限：<code>CALL_PHONE</code> 运行时权限即可（<code>TelecomServiceImpl.placeCall</code> 检查 <code>CALL_PHONE</code> + app op，结果决定非紧急呼叫能否继续 ⚠️ 把握高，核实：lineage-17.1 <code>TelecomServiceImpl.placeCall</code> → <code>UserCallIntentProcessor.processOutgoingCallIntent</code>）。这不算系统特权。</li>
+  <li>默认电话应用：定制 ROM 里把特权应用设为默认电话应用（Android 10 走 <code>RoleManager</code> 的 <code>ROLE_DIALER</code>，默认值来自 <code>config_defaultDialer</code> overlay ⚠️ 核实：<code>frameworks/base/core/res/res/values/config.xml</code> 与 <code>LegacyRoleResolutionPolicy</code>），这样它同时是唯一的 InCallService 承载方，通话界面也归它。</li>
+  <li>extras 里带 <code>COLLECTION_TOKEN</code>（工单号），framework 在 <code>startOutgoingCall</code> 取出挂到 Call 上（§5.2）。</li>
+  <li>一句收口：<b>动作本身一个 CALL_PHONE 就够；「稳定地、独占地打」靠的是它在定制 ROM 里是默认电话应用；「只有它能打通」靠的是 framework 准入只认它带的 token。</b></li>
+</ul>
+
+<h3>4.5 发短信：公开 API + 受控通路</h3>
+<ul>
+  <li>API 是 <code>SmsManager.sendTextMessage</code>，权限 <code>SEND_SMS</code>（运行时）。表面上和普通 App 一样。</li>
+  <li>但 framework 的 <code>IccSmsInterfaceManager</code> 四个发送口被改成只放行特权应用（§5.4），所以<b>能走通那条受控通路、不被堵</b>，恰恰需要特权身份——校验的是它的签名/uid，这就是「特权本质来自 platform 签名」的含义。</li>
+  <li>短信<b>只能发模板</b>：催收员选工单 + 模板 ID，正文由特权应用拼好。这同时解决了号码泄露（员工不填号）和内容合规（话术被模板约束）。</li>
+  <li>若后期加「自定义正文」：字数限制 + <b>先审后发</b>——正文带 token 先上传后台过敏感词/辱骂/威胁规则，服务端放行后特权应用才发。审核权在服务端不在本地（本地规则会被绕、不好统一更新）。号码依然不经员工手，「内容可自定义但受审」与「号码永不暴露」正交。</li>
+  <li>默认短信 App：当年通过 <code>config_defaultSms</code> overlay 指定 <span class="ok">✅</span>（面试版已核）。</li>
+</ul>
+
+<h3>4.6 接收 framework 回调（⚠️ 按记忆）</h3>
+<p>当年<b>不是</b>走标准 <code>InCallService</code>（他本人不记得有），而是「特权应用向 framework 注册一个回调，状态变化时 framework 回调回来」。机制上：特权应用实现一个 AIDL 回调接口（如 <code>ICollectionObserver</code>），启动时注册进 system_server 的一个系统服务；Telecom/Telephony 的插点（<code>CallsManager.setCallState</code>、来电 filter、<code>InboundSmsHandler</code>）触发时，服务用 <code>oneway</code> 回调把「工单 token + 事件 + 时长/正文」推回特权应用；服务对回调 <code>linkToDeath</code>，特权应用重启后重新注册。</p>
+<p class="small">⚠️ 回调接口的具体名字、注册入口当年记不清，面试只说机制（AIDL 回调 + oneway + linkToDeath），不编名字。对比项：标准 InCallService 要默认电话应用身份（<code>BIND_INCALL_SERVICE</code> 是系统 bind 你），能拿到 Call 级状态但拿不到工单维度；<code>PhoneStateListener</code> 只有响铃/摘机/空闲，业务上不够。</p>
+
+<h3>4.7 号码缓存与有效范围</h3>
+<ul>
+  <li>真号表存特权应用私有目录（<code>/data/data/&lt;pkg&gt;/</code>，FBE 保护，无 root 读不到）。</li>
+  <li>离开公司网络即清空、需重新登录——「设备上没有登录态 = 没有号码」。这是对「手机丢了 / 离职带走 / BL 已解锁」这些追问的统一落点。</li>
+  <li>手机本来就是解锁 BL 的红米，做不了锁 BL / AVB；所以真正的保险不是系统完整性，而是号码有效范围绑在办公场所。</li>
+</ul>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5"><span class="num">5</span>模块三 · system_server 定制（电话 / 短信 / 回调）</h2>
+
+<div class="oral"><div class="lab">口述版</div>
+技术含金量都在这一层，但面试官更想听的是「为什么选在那个点改」。电话这边：所有往应用层的出口——通话界面、通知、通话记录、状态广播——拿的都是 Telecom 里 <code>CallsManager</code> 维护的那个 Call 对象，所以我在 <code>placeOutgoingCall</code> 入口做准入、把工单 token 挂到 Call 上，然后在三个出口 <code>ParcelableCallUtils</code>、<code>CallLogManager</code>、<code>PhoneStateBroadcaster</code> 各自把号码换成 token——<b>入口挂一次，出口换三次</b>。来电在 filter 链首位拒接，并且把 <code>shouldAddToCallLog</code> 和 <code>shouldShowNotification</code> 都置 false，否则真号会以 BLOCKED 类型写进通话记录。短信发送在 <code>IccSmsInterfaceManager</code> 四个口全堵——那是最后一个还能拿到调用方 uid 的位置；短信接收在 <code>InboundSmsHandler</code> 分发前拦下，转给特权应用上传后台。
+</div>
+
+<h3>5.1 先搞清进程地图：Telecom 跑在 system_server</h3>
+
+<div class="fig">
+<svg viewBox="0 0 980 400" class="svgtext" font-size="13">
+  <defs><marker id="a5" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <!-- system_server -->
+  <rect x="20" y="20" width="470" height="250" rx="14" fill="#f1f3f5" stroke="#9aa4b2" stroke-width="2"/>
+  <text x="255" y="45" text-anchor="middle" font-weight="700">system_server 进程 ｜ SELinux 域 system_server ｜ uid 1000</text>
+  <rect x="35" y="60" width="440" height="120" rx="10" fill="#e7f6ec" stroke="#15803d"/>
+  <text x="255" y="82" text-anchor="middle" font-weight="600" fill="#15803d">Telecom（Telecomm APK，manifest process="system"）</text>
+  <text x="49" y="104">CallsManager（准入 + 挂 token + 状态流转）</text>
+  <text x="49" y="122">InCallController → ParcelableCallUtils（出口①）</text>
+  <text x="49" y="140">CallLogManager（出口②）    PhoneStateBroadcaster（出口③）</text>
+  <text x="49" y="158">IncomingCallFilter 链（来电拒接）</text>
+  <rect x="35" y="190" width="210" height="34" rx="8" fill="#ffffff" stroke="#9aa4b2"/>
+  <text x="140" y="212" text-anchor="middle">TelephonyRegistry（发广播）</text>
+  <rect x="265" y="190" width="210" height="34" rx="8" fill="#ffffff" stroke="#9aa4b2"/>
+  <text x="370" y="212" text-anchor="middle">AMS / PMS / 自定义策略服务</text>
+  <text x="255" y="252" text-anchor="middle" fill="#6b7280" font-size="12">Telecom 与系统服务同进程 → find 服务不需要跨域 allow</text>
+  <!-- phone process -->
+  <rect x="520" y="20" width="440" height="110" rx="14" fill="#fff4e0" stroke="#b45309" stroke-width="2"/>
+  <text x="740" y="45" text-anchor="middle" font-weight="700" fill="#b45309">com.android.phone 进程 ｜ 域 radio ｜ uid 1001</text>
+  <text x="534" y="70">Telephony：IccSmsInterfaceManager（发信四口）</text>
+  <text x="534" y="88">InboundSmsHandler（收信拦截）  RIL / modem 通道</text>
+  <text x="534" y="112" fill="#6b7280" font-size="12">真·跨进程 → 需要 allow radio … find</text>
+  <!-- consumers -->
+  <rect x="520" y="150" width="210" height="60" rx="10" fill="#e6eeff" stroke="#1d4ed8"/>
+  <text x="625" y="172" text-anchor="middle" font-weight="600" fill="#1d4ed8">Dialer 进程（InCallUI）</text>
+  <text x="625" y="192" text-anchor="middle" font-size="12">收 ParcelableCall → 通话界面 / 通知</text>
+  <rect x="750" y="150" width="210" height="60" rx="10" fill="#e6eeff" stroke="#1d4ed8"/>
+  <text x="855" y="172" text-anchor="middle" font-weight="600" fill="#1d4ed8">ContactsProvider 进程</text>
+  <text x="855" y="192" text-anchor="middle" font-size="12">call_log 表（CallLogProvider）</text>
+  <rect x="520" y="225" width="440" height="45" rx="10" fill="#e6eeff" stroke="#1d4ed8"/>
+  <text x="740" y="252" text-anchor="middle" font-size="12">持 READ_PHONE_STATE(+READ_CALL_LOG) 的 App 收 PHONE_STATE 广播</text>
+  <!-- audioserver -->
+  <rect x="20" y="295" width="470" height="85" rx="14" fill="#f1eaff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="255" y="320" text-anchor="middle" font-weight="700" fill="#6d28d9">audioserver 进程（native）｜ 域 audioserver</text>
+  <text x="34" y="345" font-size="12.5">AudioFlinger（搬 PCM）+ AudioPolicyService（getInputForAttr 验录音权限）</text>
+  <text x="34" y="365" fill="#6b7280" font-size="11.5">下接 vendor.audio-hal → codec/modem；上接特权应用 AudioRecord（共享内存）</text>
+  <!-- privapp -->
+  <rect x="520" y="295" width="440" height="85" rx="14" fill="#fdeceb" stroke="#c0392b" stroke-width="2"/>
+  <text x="740" y="320" text-anchor="middle" font-weight="700" fill="#c0392b">特权应用进程 ｜ 域 priv_app</text>
+  <text x="534" y="345">placeCall / sendTextMessage → 进 system_server / phone</text>
+  <text x="534" y="365">AudioRecord(VOICE_UPLINK) → audioserver</text>
+  <!-- arrows -->
+  <line x1="490" y1="120" x2="518" y2="120" stroke="#6b7280" stroke-width="2" marker-end="url(#a5)"/>
+  <line x1="490" y1="180" x2="518" y2="180" stroke="#6b7280" stroke-width="2" marker-end="url(#a5)"/>
+</svg>
+<div class="cap">图 4 · 进程地图。三个出口的「替换」全在 system_server 一个进程里完成；替换后的东西才分散到 Dialer、ContactsProvider、各监听 App。短信代码在 com.android.phone（radio 域），是真正的跨进程。</div>
+</div>
+
+<div class="callout green">
+<b class="t">这是反杀点，也是最容易说错的点</b>
+<code>Telecomm/AndroidManifest.xml</code> 的 <code>&lt;application android:process="system"&gt;</code> <span class="ok">✅</span>，<code>"system"</code> 进程就是 system_server，只有 <code>:ui</code> 组件是独立进程。所以 Telecom 的全部外呼改动运行在 system_server 进程 / system_server 域；<b>很多人以为 Telecom 是独立的 system_app</b>。对 SELinux 的直接含义：外呼侧 find 自定义服务只需 <code>allow system_server …</code>，短信侧（radio 域）才需要单独 <code>allow radio … find</code>。
+</div>
+
+<div class="callout">
+<b class="t">调用方向：Call 对象从不出 system_server，是「推」不是「拉」</b>
+InCallUI、通话记录、广播<b>不是</b>从外面调 TelecomManager 去 CallsManager「要」Call。CallsManager 每次状态变化会通知一圈 listener，三个出口就是三个 listener，都是 Telecom 包内代码：<code>InCallController</code> 收到通知后调 <code>ParcelableCallUtils.toParcelableCall</code> 把 Call 打成 <code>ParcelableCall</code> 推给 Dialer；<code>CallLogManager</code> 在通话结束时读 Call 字段写 CallLog provider；<code>PhoneStateBroadcaster</code> 读 Call 的号码经 TelephonyRegistry 发广播。所谓「三个出口各自换」，就是这三个文件里各有一行 <code>call.getHandle()</code> 读真号去生成输出，改成读 Call 上挂的 token。
+</div>
+
+<h3>5.2 外呼：入口挂一次，出口换三次</h3>
+
+<div class="fig">
+<svg viewBox="0 0 980 520" class="svgtext" font-size="13">
+  <defs><marker id="a6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+  <marker id="a6r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+  <marker id="a6b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+  <!-- lifelines -->
+  <g font-weight="700">
+    <text x="90" y="30" text-anchor="middle" fill="#1d4ed8">催收 UI</text>
+    <text x="280" y="30" text-anchor="middle" fill="#b45309">特权应用</text>
+    <text x="560" y="30" text-anchor="middle" fill="#15803d">Telecom（system_server）</text>
+    <text x="870" y="30" text-anchor="middle">RIL / modem</text>
+  </g>
+  <line x1="90" y1="40" x2="90" y2="500" stroke="#9aa4b2" stroke-dasharray="4 4"/>
+  <line x1="280" y1="40" x2="280" y2="500" stroke="#9aa4b2" stroke-dasharray="4 4"/>
+  <line x1="560" y1="40" x2="560" y2="500" stroke="#9aa4b2" stroke-dasharray="4 4"/>
+  <line x1="870" y1="40" x2="870" y2="500" stroke="#9aa4b2" stroke-dasharray="4 4"/>
+  <!-- 1 -->
+  <line x1="90" y1="65" x2="278" y2="65" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a6b)"/>
+  <text x="184" y="58" text-anchor="middle" fill="#1d4ed8" font-size="12">dial(T-8842)</text>
+  <!-- 2 -->
+  <rect x="200" y="78" width="160" height="22" rx="5" fill="#fff4e0" stroke="#b45309"/>
+  <text x="280" y="94" text-anchor="middle" font-size="12">查本地表 T-8842 → 真号</text>
+  <!-- 3 -->
+  <line x1="280" y1="118" x2="558" y2="118" stroke="#c0392b" stroke-width="2.5" marker-end="url(#a6r)"/>
+  <text x="420" y="111" text-anchor="middle" fill="#c0392b" font-size="12">placeCall(tel:真号, extras{token=T-8842})</text>
+  <!-- 4 -->
+  <rect x="400" y="132" width="320" height="100" rx="8" fill="#e7f6ec" stroke="#15803d"/>
+  <text x="560" y="150" text-anchor="middle" font-weight="600" fill="#15803d">startOutgoingCall → placeOutgoingCall（汇合点）</text>
+  <text x="412" y="170" font-size="12">① 紧急号码？→ 直接放行（hook 前豁免）</text>
+  <text x="412" y="188" font-size="12">② 调用 uid = 特权应用？extras 有 token？否 → 拒</text>
+  <text x="412" y="206" font-size="12">③ （可选）配额 → 拒：markCallAsDisconnected</text>
+  <text x="412" y="224" font-size="12" fill="#15803d" font-weight="600">④ 通过：call.setCollectionToken(token)</text>
+  <!-- 5 -->
+  <line x1="560" y1="250" x2="868" y2="250" stroke="#c0392b" stroke-width="2.5" marker-end="url(#a6r)"/>
+  <text x="714" y="243" text-anchor="middle" fill="#c0392b" font-size="12">真号拨出（这段不改）</text>
+  <!-- 6 outputs -->
+  <rect x="400" y="268" width="320" height="110" rx="8" fill="#e6eeff" stroke="#1d4ed8"/>
+  <text x="560" y="286" text-anchor="middle" font-weight="600" fill="#1d4ed8">出口脱敏（仅带 token 的 Call）</text>
+  <text x="412" y="306" font-size="12">ParcelableCallUtils.toParcelableCall → InCallUI / 通知 / 蓝牙</text>
+  <text x="412" y="324" font-size="12">CallLogManager.logCall → call_log（CallerInfo 传 null）</text>
+  <text x="412" y="342" font-size="12">PhoneStateBroadcaster → TelephonyRegistry → PHONE_STATE</text>
+  <text x="412" y="364" font-size="12" fill="#1d4ed8" font-weight="600">UI / 记录 / 广播 只见 T-8842</text>
+  <line x1="400" y1="320" x2="92" y2="320" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a6b)"/>
+  <text x="246" y="313" text-anchor="middle" fill="#1d4ed8" font-size="12">通话界面显示 T-8842</text>
+  <!-- 7 -->
+  <rect x="400" y="396" width="320" height="40" rx="8" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="560" y="414" text-anchor="middle" font-size="12" font-weight="600">挂断：setCallState(DISCONNECTED)</text>
+  <text x="560" y="430" text-anchor="middle" font-size="12">→ 回调 observer(token, 接通?, 时长) → 清 token</text>
+  <line x1="400" y1="416" x2="282" y2="416" stroke="#6b7280" stroke-width="2" marker-end="url(#a6)"/>
+  <!-- 8 -->
+  <rect x="200" y="452" width="160" height="22" rx="5" fill="#fff4e0" stroke="#b45309"/>
+  <text x="280" y="468" text-anchor="middle" font-size="12">累加次数 → 上传后台</text>
+  <line x1="280" y1="490" x2="92" y2="490" stroke="#6b7280" stroke-width="2" marker-end="url(#a6)"/>
+  <text x="184" y="484" text-anchor="middle" font-size="12">状态同步给 UI</text>
+</svg>
+<div class="cap">图 5 · 外呼时序。红色是真号，蓝色是 token。真号从特权应用进入 Telecom 后只往 RIL 方向走；往应用层的每条路都在 Telecom 内换回 token。</div>
+</div>
+
+<h4>源码细节（讲方法名，不讲行号）</h4>
+<table>
+<tr><th style="width:26%">点</th><th>内容</th></tr>
+<tr><td>汇合点为什么是 <code>CallsManager.placeOutgoingCall</code> <span class="ok">✅</span></td><td>签名 <code>placeOutgoingCall(Call call, Uri handle, GatewayInfo gatewayInfo, boolean speakerphoneOn, int videoState)</code>（lineage-17.1）。广播拨号（ACTION_CALL）、CallRedirection、会议添加通话三条路都收敛到它，并在这里 <code>call.setHandle(uriHandle)</code>。</td></tr>
+<tr><td>调用方信息在哪取 <span class="ok">✅</span></td><td>更早的 <code>startOutgoingCall(Uri handle, PhoneAccountHandle, Bundle extras, UserHandle, Intent, String callingPackage)</code>——Call 对象就是在那里创建并返回 <code>CompletableFuture&lt;Call&gt;</code> 的。所以「校验调用 uid + 从 extras 取 token 挂到 Call」放 <code>startOutgoingCall</code>，「拒绝」放 <code>placeOutgoingCall</code>。<br><span class="small">⚠ 别说「startOutgoingCall 时还没有 Call 对象」——错。选 placeOutgoingCall 做汇合点是因为它是三条路的收敛点，不是因为 Call 的有无。</span></td></tr>
+<tr><td>准入规则</td><td>SCHEME_TEL 且非紧急（<code>call.isEmergencyCall()</code> 在 hook 之前判 <span class="ok">✅</span>）→ 调用方必须是特权应用（uid/签名）且 extras 带合法 token，否则 <code>markCallAsDisconnected(CANCELED)</code> + <code>markCallAsRemoved</code>。<b>裸号一律拒</b>（§2.1 对冲）。</td></tr>
+<tr><td>Call 上加字段</td><td><code>mCollectionToken</code> + get/set。<code>Call.startCallerInfoLookup</code> 对带 token 的呼叫跳过（不查 Contacts）。</td></tr>
+<tr><td>出口① <code>ParcelableCallUtils.toParcelableCall</code> <span class="ok">✅</span></td><td>取 <code>call.getHandle()</code>（presentation 为 ALLOWED 时）打包给所有 InCallService——拨号器 UI、通知、<code>BluetoothInCallService</code>、Android Auto；<b>改一处，三类客户端全覆盖</b>。handle 换成 <code>tel:T-8842</code>，presentation 保持 ALLOWED。</td></tr>
+<tr><td>出口② <code>CallLogManager.logCall</code> <span class="ok">✅</span></td><td>用 <code>call.getCallerInfo()</code> + logNumber 组参数写 call_log；App 不是写入方。号码换 token，并且<b>CallerInfo 传 null</b>——因为 <code>CallLog.addCall</code>（frameworks/base）会 <code>values.put(CACHED_NAME, ci.name)</code>，还会 <code>updateNormalizedNumber</code> 反写联系人数据，不传 null 就从另一条路漏出身份（二次泄露）。</td></tr>
+<tr><td>出口③ <code>PhoneStateBroadcaster.sendPhoneStateChangedBroadcast</code> <span class="ok">✅</span></td><td>取 <code>call.getHandle().getSchemeSpecificPart()</code> 交 <code>TelephonyRegistry.notifyCallState</code>；后者的 <code>broadcastCallStateChanged</code> 只把 <code>EXTRA_INCOMING_NUMBER</code> 发给持 READ_PHONE_STATE+READ_CALL_LOG 的包和默认拨号器——说明 framework 本身已在限制号码扩散，脱敏是在它之上再加一层。</td></tr>
+<tr><td>为什么 token 挂 Call 而不是每个出口去问</td><td>一通电话 3–4 个出口，每个都发一次 Binder 既慢又可能拿到不一致结果；入口一次拿到挂在 Call 上，出口直接读。</td></tr>
+<tr><td>挂断结算 <span class="ok">✅</span></td><td><code>setCallState</code>（private）是所有挂断的必经点，检测 DISCONNECTED/ABORTED → 回调特权应用（token、是否接通、时长）→ 清 token。</td></tr>
+<tr><td>fail-closed + 紧急豁免</td><td>受控设备上策略不可用 → 拒绝拨号（宁可打不出也不漏号）；非受控设备 → 原样放行；紧急号码永远豁免。三句话说清「误刷到普通机器也不会把 911 拦掉」。</td></tr>
+<tr><td>其他出口</td><td>蓝牙 HFP <code>+CLCC</code>：蓝牙已被禁用，且 BluetoothInCallService 是 InCallService 走出口①，双保险；<code>dumpsys telecom</code>：已走 <code>piiHandle</code> 打码且需 shell，关 adb 后不构成威胁。</td></tr>
+</table>
+
+<div class="callout red">
+<b class="t">为什么不能用系统自带的号码隐藏（方案对比）</b>
+<b>PRESENTATION_RESTRICTED</b>：<code>Call.setHandle(handle, presentation)</code> 在 RESTRICTED/UNKNOWN 时直接把 <code>mHandle</code> 置 null <span class="ok">✅</span>，CallLog 跟着写空串——系统自己都没号码了，没法拨。<br>
+<b>CallRedirectionService</b>：跑在 App 进程，改写后的号码回到 Telecom 和 InCallUI，还留在 GatewayInfo 里，等于把真号递回应用层。<br>
+<b>纯 App 层（自研 Dialer + kiosk）</b>：只能做「显示层隐藏」——<code>placeCall</code> 的参数就是真号，进了 Telecom 之后 call_log、PHONE_STATE、蓝牙/车机的 ParcelableCall 都不是 App 能拦的；其中 <b>call_log 一个月上千条明文真号持久化在盘上</b>，是改 framework 最硬的理由。<br>
+<b>呼叫中心中继</b>（号码在服务端拼接）：彻底不落设备，但依赖网络/话务成本，当地有合规门槛。❓ 当年是否正式评估过记不清，面试作「对比」提，不说「评估过」。
+</div>
+
+<h3>5.3 来电：filter 链首位拒接</h3>
+<p>催收场景不需要接电话。Android 10 的 <code>CallsManager.onSuccessfulIncomingCall</code> <span class="ok">✅</span> 组一个 filter 列表：<code>DirectToVoicemailCallFilter → AsyncBlockCheckFilter → CallScreeningServiceController</code>，交给 <code>new IncomingCallFilter(...).performFiltering()</code>（Android 11 才改成 <code>CallFilterGraph</code> / <code>setUpCallFilterGraph</code>）。自定义 filter 插在列表<b>最前</b>：白名单（公司内部号）外一律返回拒接。</p>
+
+<div class="fig">
+<svg viewBox="0 0 980 215" class="svgtext" font-size="13">
+  <defs><marker id="a7" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <rect x="20" y="30" width="180" height="50" rx="10" fill="#fdeceb" stroke="#c0392b"/>
+  <text x="110" y="60" text-anchor="middle" font-weight="600" fill="#c0392b">来电（真号）</text>
+  <line x1="200" y1="55" x2="238" y2="55" stroke="#6b7280" stroke-width="2" marker-end="url(#a7)"/>
+  <rect x="232" y="20" width="236" height="70" rx="10" fill="#e7f6ec" stroke="#15803d"/>
+  <text x="350" y="45" text-anchor="middle" font-weight="600" fill="#15803d">自定义 filter（列表首位）</text>
+  <text x="350" y="65" text-anchor="middle" font-size="12">白名单外 → shouldAllowCall=false</text>
+  <text x="350" y="82" text-anchor="middle" font-size="12">shouldReject=true</text>
+  <line x1="460" y1="55" x2="498" y2="55" stroke="#6b7280" stroke-width="2" marker-end="url(#a7)"/>
+  <rect x="500" y="20" width="200" height="70" rx="10" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="600" y="45" text-anchor="middle" font-weight="600">onCallFilteringComplete</text>
+  <text x="600" y="68" text-anchor="middle" font-size="12">看另两个字段决定留痕</text>
+  <!-- three branches -->
+  <line x1="700" y1="40" x2="738" y2="40" stroke="#c0392b" stroke-width="2" marker-end="url(#a7)"/>
+  <rect x="740" y="20" width="220" height="40" rx="8" fill="#fdeceb" stroke="#c0392b"/>
+  <text x="850" y="37" text-anchor="middle" font-size="12">shouldAddToCallLog=true</text>
+  <text x="850" y="53" text-anchor="middle" font-size="12" fill="#c0392b">→ logCall(BLOCKED_TYPE) 写真号 ✗</text>
+  <line x1="700" y1="70" x2="738" y2="110" stroke="#c0392b" stroke-width="2" marker-end="url(#a7)"/>
+  <rect x="740" y="90" width="220" height="40" rx="8" fill="#fdeceb" stroke="#c0392b"/>
+  <text x="850" y="107" text-anchor="middle" font-size="12">shouldShowNotification=true</text>
+  <text x="850" y="123" text-anchor="middle" font-size="12" fill="#c0392b">→ 未接来电通知带真号 ✗</text>
+  <line x1="700" y1="80" x2="738" y2="175" stroke="#15803d" stroke-width="2.5" marker-end="url(#a7)"/>
+  <rect x="740" y="155" width="220" height="50" rx="8" fill="#e7f6ec" stroke="#15803d"/>
+  <text x="850" y="175" text-anchor="middle" font-size="12" font-weight="600" fill="#15803d">两者都 false → 本地不留痕 ✓</text>
+  <text x="850" y="193" text-anchor="middle" font-size="12">事件回调特权应用 → 上报后台</text>
+  <text x="350" y="130" text-anchor="middle" fill="#c0392b" font-weight="600">「不显示」≠「不落库」</text>
+  <text x="350" y="152" text-anchor="middle" font-size="12">被拒来电默认以 BLOCKED 类型把真号写进 call_log</text>
+  <text x="350" y="172" text-anchor="middle" font-size="12">来电的 Call 上没有 token，前面的出口脱敏对它不生效</text>
+</svg>
+<div class="cap">图 6 · 来电拒接的三个字段。少设一个，真号就从那个口漏出去。</div>
+</div>
+
+<ul>
+  <li><span class="ok">✅</span> <code>onCallFilteringComplete</code> 里 <code>if (result.shouldAddToCallLog) mCallLogManager.logCall(incomingCall, Calls.BLOCKED_TYPE, result.shouldShowNotification, result)</code>；只有 <code>shouldAddToCallLog=false</code> 时才看 <code>shouldShowNotification</code>，为 true 则 <code>MissedCallNotifier</code> 弹通知。</li>
+  <li>被拒事件（token、时间）回调特权应用上报后台——客服知道借款人回拨过，可由后台统一处理（另一号码/方式联系）。</li>
+  <li>⚠ 陷阱：别说「用 CallScreeningService 拦」。那是给第三方 App 的，跑在应用进程、需要默认 screening 角色，而且对通话记录的控制不到底；直接改 filter 链位置更靠前、权力更完整。</li>
+  <li>可选设计（没做）：对命中借款人库的来电自动回一条模板短信引导走客服，由特权应用以系统身份发、配额记系统不记员工。</li>
+</ul>
+
+<h3>5.4 短信发送：IccSmsInterfaceManager 四口全堵</h3>
+
+<div class="fig">
+<svg viewBox="0 0 980 300" class="svgtext" font-size="13">
+  <defs><marker id="a8" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <rect x="20" y="20" width="200" height="40" rx="8" fill="#e6eeff" stroke="#1d4ed8"/><text x="120" y="45" text-anchor="middle">SmsManager.sendTextMessage</text>
+  <rect x="20" y="70" width="200" height="40" rx="8" fill="#e6eeff" stroke="#1d4ed8"/><text x="120" y="95" text-anchor="middle">sendMultipartTextMessage</text>
+  <rect x="20" y="120" width="200" height="40" rx="8" fill="#e6eeff" stroke="#1d4ed8"/><text x="120" y="145" text-anchor="middle">sendStoredText / Multipart</text>
+  <rect x="20" y="170" width="200" height="40" rx="8" fill="#e6eeff" stroke="#1d4ed8"/><text x="120" y="195" text-anchor="middle">sendDataMessage</text>
+  <text x="120" y="235" text-anchor="middle" fill="#6b7280" font-size="12">任意 App，任意 SDK 路径</text>
+  <line x1="220" y1="40" x2="268" y2="110" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a8)"/>
+  <line x1="220" y1="90" x2="268" y2="115" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a8)"/>
+  <line x1="220" y1="140" x2="268" y2="125" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a8)"/>
+  <line x1="220" y1="190" x2="268" y2="130" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a8)"/>
+  <rect x="270" y="80" width="170" height="80" rx="10" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="355" y="108" text-anchor="middle" font-weight="600">SmsController</text>
+  <text x="355" y="128" text-anchor="middle" font-size="12">ISms 实现</text>
+  <text x="355" y="146" text-anchor="middle" font-size="12">（phone 进程）</text>
+  <line x1="440" y1="120" x2="488" y2="120" stroke="#6b7280" stroke-width="2" marker-end="url(#a8)"/>
+  <rect x="490" y="30" width="260" height="190" rx="12" fill="#e7f6ec" stroke="#15803d" stroke-width="2"/>
+  <text x="620" y="55" text-anchor="middle" font-weight="700" fill="#15803d">IccSmsInterfaceManager</text>
+  <text x="620" y="75" text-anchor="middle" font-size="12">Binder 线程 · getCallingUid() 可用</text>
+  <text x="504" y="100" font-size="12.5">① sendTextInternal</text>
+  <text x="504" y="120" font-size="12.5">② sendMultipartTextWithOptions</text>
+  <text x="504" y="140" font-size="12.5">③ sendStoredText</text>
+  <text x="504" y="160" font-size="12.5">④ sendStoredMultipartText</text>
+  <text x="504" y="182" font-size="12.5" fill="#c0392b">（sendDataInternal 直接拒）</text>
+  <text x="620" y="208" text-anchor="middle" font-size="11.5" fill="#15803d" font-weight="600">每口顶部：验调用方 → 非特权 → 发送失败</text>
+  <line x1="750" y1="120" x2="798" y2="120" stroke="#6b7280" stroke-width="2" marker-end="url(#a8)"/>
+  <rect x="790" y="80" width="180" height="80" rx="10" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="880" y="108" text-anchor="middle" font-weight="600" font-size="12.5">SmsDispatchersController</text>
+  <text x="880" y="128" text-anchor="middle" font-size="12">GSM / CDMA / IMS 分发</text>
+  <text x="880" y="146" text-anchor="middle" font-size="12" fill="#c0392b">异步，uid 已丢</text>
+  <text x="490" y="265" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="600">只堵 sendText 会被「发草稿箱里存好的短信」sendStoredText 绕过——四个口必须全堵</text>
+</svg>
+<div class="cap">图 7 · 短信发送的入口在 IccSmsInterfaceManager 收敛，这是最后一个还能拿到调用方 uid 的位置。</div>
+</div>
+
+<table>
+<tr><th style="width:26%">点</th><th>内容</th></tr>
+<tr><td>为什么汇合点在这一层 <span class="ok">✅</span></td><td>ISms 的所有入口（Android 10 上叫 <code>SmsController</code>：<code>sendTextForSubscriber</code>、<code>sendMultipartTextForSubscriber</code>、<code>sendStoredText</code>…）经 <code>IccSmsInterfaceManager</code> 收敛到 <code>SmsDispatchersController</code>，GSM/CDMA/IMS 共用。关键：调用在 Binder 线程<b>同步</b>进入，<code>Binder.getCallingUid()</code> 在这一层还可用；再往下是异步分发，uid 丢了。所以来源校验必须放这里。</td></tr>
+<tr><td>四个口是哪四个 <span class="ok">✅</span></td><td>lineage-17.1 的 <code>IccSmsInterfaceManager</code> 里：<code>sendTextInternal</code>（private，<code>sendText</code>/<code>sendTextWithOptions</code> 都走它）、<code>sendMultipartTextWithOptions</code>（<code>sendMultipartText</code> 转调它）、<code>sendStoredText</code>、<code>sendStoredMultipartText</code>。另有 <code>sendDataInternal</code>（数据短信）直接拒。<br><span class="small">⚠ 注意：不是「sendText / sendMultipartText / sendData / sendTextWithOptions」这种按 SmsManager 公开方法名数出来的四个——公开方法会合并走同一个内部口，数的应该是 IccSmsInterfaceManager 里真正并列的内部入口。</span></td></tr>
+<tr><td>每口做什么</td><td>方法体顶部：<code>Binder.getCallingUid()</code> → 比签名（<code>checkSignatures</code>）或校验自定义 signature 权限 → 非特权应用 <code>returnUnspecifiedFailure(sentIntent)</code> 并 return；长短信把 parts 拼成全文再复核一次，防分段绕过。</td></tr>
+<tr><td>clearCallingIdentity 时序</td><td>原生代码为了往底层发短信，本来就会调 <code>Binder.clearCallingIdentity()</code> 再 <code>restoreCallingIdentity()</code>——这是 framework 常见写法。你的校验要<b>插在原生那句 clearCallingIdentity 之前</b>，不是自己去调它；一旦身份被清成 1000，再 getCallingUid 就白做了。</td></tr>
+<tr><td>为什么不是「收走 SEND_SMS 权限」</td><td>收权限只拦声明式那一层，粒度粗、也拦不住系统内部调用；改 IccSmsInterfaceManager 是在真正的收口处设卡，任何 App 不管用哪个 SDK、哪条路径，想发短信最终都得过这里——物理上没有第二条出路。</td></tr>
+<tr><td>落库</td><td>受控发送 <code>persistMessage=false</code>，明文地址不进 sms 表。更根本的是：催收员根本不能自己选号码发短信（模板化），本机系统短信 App 不参与发送，真号不会往 SMS provider 落。</td></tr>
+<tr><td>短信号码在 UI 的隐藏</td><td>定为 App 层职责，framework 不改 SmsProvider（改动面大、收益小）。</td></tr>
+</table>
+
+<h3>5.5 短信接收：InboundSmsHandler 分发前拦</h3>
+<ul>
+  <li>插点在 Telephony 的 <code>InboundSmsHandler</code>（<code>com.android.phone</code> 进程）。正常流程：收到 PDU → 写 raw 表拼段 → <code>dispatchIntent</code> 发 <code>SMS_DELIVER</code> 给默认短信 App（由它入库到 SMS provider）、<code>SMS_RECEIVED</code> 给其他持 RECEIVE_SMS 的 App <span class="ok">✅</span>（Android 4.4+ 机制）。</li>
+  <li>当年做法（他本人回忆）：在 dispatch 之前判断发件号码是否在当日真号表里 → 是：不入库、不广播，改成「token + 正文」回调特权应用 → 上传后台，客服后台统一看、统一回；不在表里的正常短信照常走（否则系统短信全废）。</li>
+  <li>与简历的关系：简历第 3 条写的是「自研短信 App 承接债务人回信并转客服」。他本人现在回忆<b>自研短信 App 可能最终没做</b>，实际是 framework 拦截 + 特权应用中转上传。<span class="unk">❓</span> 两种说法要统一（见 §15 待核实），面试口径以本节为准、简历相应微调。</li>
+  <li>加分：这两条收口通道（来电被拒事件、拦截短信）复用同一个回调接口，与「敏感信息全收口在特权应用」的架构一致。</li>
+</ul>
+
+<h3>5.6 自定义系统服务（回调中枢）</h3>
+<p>Telecom（system_server）和 Telephony（phone 进程）两边的插点都要把事件送到特权应用，所以在 system_server 里加一个小的系统服务做中枢：<code>extends SystemService</code>，<code>onStart()</code> 里 <code>publishBinderService(名字, binder)</code>；<code>SystemServer.startOtherServices()</code> 里 <code>mSystemServiceManager.startService(...)</code> 注册（放在 TelecomLoaderService 之前，保证 Telecom 校验时它已就绪）。特权应用通过它 <code>registerObserver(callback)</code>；Telecom 同进程直接调，Telephony 跨进程 Binder 调。SELinux 要给它登记（§6）。</p>
+<p class="small">⚠️ 当年是否真有独立的策略服务、还是把回调列表直接挂在 CallsManager 上，记不清；机制上两种都成立。面试讲「system_server 里有一个注册/回调的中枢」即可。</p>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6"><span class="num">6</span>底座一 · SELinux</h2>
+
+<div class="oral"><div class="lab">口述版</div>
+Android 上权限是两套叠加的：uid 和文件读写位那套是 DAC；SELinux 是 MAC，盖在 DAC 上面再审一道。就算 uid 对、文件权限对，SELinux 没放行照样被拒。心智模型三个词：主体、客体、动作——每个进程贴一个 domain，每个资源贴一个 type，规则就一句 <code>allow 域 类型:类 {动作}</code>，没写就是拒，默认拒绝白名单放行。我们新加了一个 system_server 里的服务和一个系统属性，就要在三个文件里登记：<code>.te</code> 声明类型和写 allow，<code>service_contexts</code> 给服务名贴标签，<code>property_contexts</code> 给属性名贴标签。规则不靠猜，先在 userdebug 上 permissive 跑，收 avc denied 日志，用 audit2allow 转成规则再收进 .te。
+</div>
+
+<div class="fig">
+<svg viewBox="0 0 980 260" class="svgtext" font-size="13">
+  <defs><marker id="a9" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <rect x="20" y="30" width="200" height="70" rx="10" fill="#e6eeff" stroke="#1d4ed8"/>
+  <text x="120" y="55" text-anchor="middle" font-weight="600" fill="#1d4ed8">主体：进程 / 域</text>
+  <text x="120" y="78" text-anchor="middle" font-size="12">system_server · radio · priv_app</text>
+  <rect x="390" y="30" width="200" height="70" rx="10" fill="#e7f6ec" stroke="#15803d"/>
+  <text x="490" y="55" text-anchor="middle" font-weight="600" fill="#15803d">动作：类 + 权限位</text>
+  <text x="490" y="78" text-anchor="middle" font-size="12">service_manager {add find}</text>
+  <rect x="760" y="30" width="200" height="70" rx="10" fill="#fff4e0" stroke="#b45309"/>
+  <text x="860" y="55" text-anchor="middle" font-weight="600" fill="#b45309">客体：资源 / 类型</text>
+  <text x="860" y="78" text-anchor="middle" font-size="12">xxx_service · xxx_prop · 文件 type</text>
+  <line x1="220" y1="65" x2="388" y2="65" stroke="#6b7280" stroke-width="2" marker-end="url(#a9)"/>
+  <line x1="590" y1="65" x2="758" y2="65" stroke="#6b7280" stroke-width="2" marker-end="url(#a9)"/>
+  <text x="490" y="130" text-anchor="middle" font-size="15" font-weight="600">allow  radio  collection_service : service_manager  find ;</text>
+  <text x="490" y="152" text-anchor="middle" font-size="12" fill="#6b7280">「radio 域的进程，可以对 collection_service 类型的 Binder 服务，做 find 这个动作」</text>
+  <rect x="20" y="180" width="940" height="60" rx="10" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="490" y="205" text-anchor="middle">DAC（uid / rwx）先审 → 通过 → MAC（SELinux）再审 → 通过 → 才能访问</text>
+  <text x="490" y="227" text-anchor="middle" font-size="12" fill="#6b7280">permissive：只记 avc: denied 不拦 ｜ enforcing：真拦（user build 一定是 enforcing）</text>
+</svg>
+<div class="cap">图 8 · SELinux 的主体-动作-客体模型。一条 allow 规则就是这三元组。</div>
+</div>
+
+<h3>6.1 改哪里、加什么</h3>
+<p>源码里策略在 <code>system/sepolicy</code>（平台）+ 各厂商 <code>device/.../sepolicy</code>（vendor）。我们在 AOSP 树里改，主要动 <code>system/sepolicy/private/</code>。催收改动涉及三类文件（对应「声明类型、绑服务、绑属性」三件事）：</p>
+
+<table>
+<tr><th style="width:30%">文件</th><th>做什么</th></tr>
+<tr><td><code>system/sepolicy/private/collection.te</code>（新建）</td><td>① <code>type</code> 声明新类型（服务类型、属性类型）；② <code>allow</code> 规则授权。</td></tr>
+<tr><td><code>system/sepolicy/private/service_contexts</code>（改）</td><td>给 Binder 服务名贴 type 标签。不登记，servicemanager 那一关就因为没标签拒绝 <code>addService</code>。</td></tr>
+<tr><td><code>system/sepolicy/private/property_contexts</code>（改）</td><td>给系统属性名贴 type 标签。不登记，谁也读不了写不了。</td></tr>
+</table>
+
+<pre><code># collection.te —— 新建
+type collection_service, system_api_service, system_server_service, service_manager_type;  # ⚠ attribute 见下
+allow system_server collection_service:service_manager { add find };   # 服务本体 + Telecom（同进程）
+allow radio         collection_service:service_manager find;           # com.android.phone（短信侧，真跨进程）
+allow priv_app      collection_service:service_manager find;           # 特权应用注册回调
+
+system_internal_prop(collection_prop)                                   # 受控开关属性类型
+get_prop(system_server, collection_prop)
+get_prop(radio,         collection_prop)
+set_prop(system_server, collection_prop)   # 由谁写取决于 provisioning 方式（init / DO 则改对应域）
+
+# service_contexts —— 加一行（放在 * 通配之前）
+collection_policy   u:object_r:collection_service:s0
+
+# property_contexts —— 加一行
+persist.sys.collection.managed   u:object_r:collection_prop:s0</code></pre>
+
+<ul>
+  <li>⚠️ 服务类型声明要挂上既有服务用的 attribute（<code>system_api_service</code> / <code>system_server_service</code>）才过 neverallow（核实：<code>system/sepolicy/private/service.te</code> 里既有服务的声明方式；例如 <code>type telecom_service, app_api_service, system_server_service, service_manager_type;</code>）。</li>
+  <li>特权应用访问自定义服务：<code>priv_app</code> 域默认只能 find 带 <code>app_api_service</code> attribute 的服务 ⚠️（核实：<code>system/sepolicy/public/app.te</code> / <code>private/priv_app.te</code> 中 <code>allow priv_app app_api_service:service_manager find</code>）。所以要么给服务挂 <code>app_api_service</code>，要么单独 <code>allow priv_app collection_service:service_manager find</code>。</li>
+</ul>
+
+<h3>6.2 怎么加才对：基于审计日志收敛</h3>
+<ol>
+  <li>userdebug 上 <code>setenforce 0</code> 转 permissive（重启失效），把功能跑一遍。</li>
+  <li>收日志：<code>adb shell dmesg | grep avc</code> 或 <code>logcat -b events</code>，每条 <code>avc: denied { find } for ... scontext=u:r:radio:s0 tcontext=u:object_r:collection_service:s0 tclass=service_manager</code> 就是一条缺的规则。</li>
+  <li><code>audit2allow -p policy</code> 把 denied 翻成 allow，<b>挑干净合理的</b>收进 .te（不要照单全收——它会给你生成过宽的规则）。</li>
+  <li>重编、刷 user build、enforcing 下回归。</li>
+</ol>
+
+<h3>6.3 编译期上车、设备上改会被覆盖</h3>
+<ul>
+  <li><code>.te</code> 在 build 时编成 CIL；plat 部分进 system 镜像，vendor 部分编成 <code>precompiled_sepolicy</code> 进 vendor 镜像；开机 init 早期把两边合并加载进内核。</li>
+  <li>user build 刷进去后不能改（分区只读、无 root、adbd 关）——这正是我们要的。userdebug 可 <code>setenforce 0</code> 或 <code>load_policy</code> 临时塞新策略，只在内存生效、重启回退。</li>
+  <li>源头永远是源码树里的 .te。下次 <code>make</code> 从源码重新生成整套策略刷进镜像，设备上做的任何改动都会被覆盖。正确工作流：改源码 → 重编 → 重刷。</li>
+</ul>
+
+<div class="callout red">
+<b class="t">两个陷阱</b>
+① <b>别用 permissive 域图省事</b>：把自己的域设成 <code>permissive</code> 让它永不被拦，user build 上通不过 CTS / 安全检查，是反模式，面试说这个扣分。<br>
+② <b>neverallow 是编译期红线</b>：你加的 allow 若撞上 neverallow，<code>make</code> 直接报错。这是好事，防止你为了图方便开太大口子。
+</div>
+
+<div class="callout green">
+<b class="t">🔬 为什么 SELinux 对这个项目特别契合</b>
+整套设计是「真号只在特权域里活」。SELinux 正好能从内核强制层面保证「别的域连碰都碰不到那个服务和那块数据」——哪怕有人绕过了 DAC，MAC 这层还拦着。所以 SELinux 不是走流程配一下，它是「信息收口」这个安全主张在内核层的兑现。
+</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7"><span class="num">7</span>底座二 · 构建、签名与加固</h2>
+
+<table>
+<tr><th style="width:22%">层</th><th>做了什么</th><th style="width:30%">为什么 / 怎么验证</th></tr>
+<tr><td>构建变体</td><td><code>user</code> build：<code>ro.debuggable=0</code>，adbd 不起，无 root。</td><td>关掉 shell 入口后，<code>dumpsys telecom</code>、<code>content query call_log</code> 这些需要 shell 的泄露路径不构成威胁。</td></tr>
+<tr><td>签名</td><td><code>make_key</code> 生成 platform / shared / media / releasekey 四套，替换 AOSP 默认 testkey；特权应用 <code>certificate: "platform"</code>。</td><td>默认 testkey 公开，谁都能签出「系统 App」，量产必须换。</td></tr>
+<tr><td>特权应用安装</td><td><code>privileged: true</code> → <code>/system/priv-app</code>；<code>privapp-permissions-&lt;pkg&gt;.xml</code> 列 SEND_SMS / RECEIVE_SMS / READ_SMS / CAPTURE_AUDIO_OUTPUT / 自定义权限。</td><td>漏配时 PMS 在 enforce 模式下开机报 <code>Signature|privileged permissions not in privapp-permissions allowlist</code>。</td></tr>
+<tr><td>默认应用</td><td><code>config_defaultSms</code> overlay 指定默认短信 App <span class="ok">✅</span>；默认电话应用同理（<code>config_defaultDialer</code> ⚠️）。</td><td>定制 ROM 里是构建期配置，不是运行期让用户选。</td></tr>
+<tr><td>应用裁剪</td><td><code>PRODUCT_PACKAGES</code> 只留必要应用；移除原生 Messaging / Contacts / Browser 等。</td><td>少一个 App 少一个号码露脸的地方。</td></tr>
+<tr><td>开机门禁</td><td>系统 App 开机即起 <code>TYPE_APPLICATION_OVERLAY</code> 悬浮层盖满屏，登录员工账号才消失。</td><td>它在所有应用窗口之上、状态栏/通知栏之下 ⚠️（核实：<code>WindowManager.LayoutParams</code> 窗口类型 z-order）——Home 键按了也还在；通知栏能拉下来，但从快捷设置点进 Settings 会开在层下面操作不了。</td></tr>
+<tr><td>隐藏开发者选项</td><td>Settings 里隐藏入口。</td><td>防员工自己开 USB 调试。</td></tr>
+<tr><td>不做</td><td>root / 系统完整性检测；锁 BL / AVB。</td><td>检测代码跑在被检测的系统里是循环论证；红米刷第三方 ROM 必须解锁 BL。<b>威胁模型：防普通员工，不防专业攻击者</b>；真正的保险是「没有登录态 = 没有号码」。</td></tr>
+</table>
+
+<h4>为什么不用 HOME + Lock Task</h4>
+<p>自定义 ROM 上我们本来就是系统 App，overlay 两天做完；Lock Task 要 Device Owner provisioning，当时没必要。如果重做会用 Device Owner + Lock Task，更干净。</p>
+
+<h4>编译级别阶梯（面试问「怎么迭代、怎么验回归」）</h4>
+<table>
+<tr><th>级别</th><th>命令</th><th>适用</th></tr>
+<tr><td>① 模块增量</td><td><code>mm</code> / <code>m &lt;module&gt;</code> → <code>adb install</code></td><td>App 层改动</td></tr>
+<tr><td>② adb 同步</td><td><code>m services framework telephony-common telecomm</code> → <code>adb root; adb remount; adb sync; reboot</code>（eng/userdebug）</td><td>framework 调试迭代；每次整机验电话 / 短信 / 紧急呼叫</td></tr>
+<tr><td>③ 整系统</td><td><code>m</code> → <code>fastboot flashall</code></td><td>sepolicy、权限 XML、裁剪等进镜像的改动</td></tr>
+<tr><td>④ 发版</td><td>user build + 自签 key</td><td>刷 system 分区，adbd 关掉</td></tr>
+</table>
+<p class="small">framework.jar / services.jar 在 boot classpath 上，回归面最大；且 boot image 有 AOT 预优化，adb sync 调试可用，稳妥还是重刷 system 分区。</p>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8"><span class="num">8</span>录音链路（独立第三条线）</h2>
+
+<div class="oral"><div class="lab">口述版</div>
+录音不在 Telecom 里做——通话音频根本不流经 Telecom，它只管信令。真正的声音在音频栈里，所以录音的插点在 audio framework。机制是特权应用自己起一个 <code>AudioRecord</code>，源选 <code>VOICE_UPLINK</code>，通过共享内存从 AudioFlinger 拿 PCM，自己编码落盘、加密上传。能不能选 call 相关的源，强制点在 audioserver 里的 <code>AudioPolicyService::getInputForAttr</code>，它校验 <code>CAPTURE_AUDIO_OUTPUT</code>，特权应用靠 platform 签名 + 白名单拿到。我们只录上行——催收员自己的话——这恰好绕开了「下行要靠 vendor HAL 回灌」这个最大的不确定性。
+</div>
+
+<div class="fig">
+<svg viewBox="0 0 980 260" class="svgtext" font-size="13">
+  <defs><marker id="a10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <rect x="20" y="30" width="280" height="200" rx="12" fill="#fdeceb" stroke="#c0392b"/>
+  <text x="160" y="55" text-anchor="middle" font-weight="700" fill="#c0392b">特权应用进程（priv_app）</text>
+  <text x="34" y="82" font-size="12">AudioRecord(VOICE_UPLINK, 16k, MONO, PCM_16BIT)</text>
+  <text x="34" y="104">① binder createRecord 建轨</text>
+  <text x="34" y="126">② 持共享内存 ring buffer（mCblkMemory）</text>
+  <text x="34" y="148">③ read()/obtainBuffer() 取 PCM</text>
+  <text x="34" y="170">④ 自己编码落盘 → 加密上传</text>
+  <text x="160" y="205" text-anchor="middle" fill="#c0392b" font-weight="600">它自己就是录音 client，终点就在这</text>
+  <rect x="350" y="30" width="280" height="200" rx="12" fill="#f1eaff" stroke="#6d28d9"/>
+  <text x="490" y="55" text-anchor="middle" font-weight="700" fill="#6d28d9">audioserver 进程（native）</text>
+  <text x="364" y="82">AudioPolicyService</text>
+  <text x="364" y="100" font-size="12">  getInputForAttr：call 源须</text>
+  <text x="364" y="116" font-size="11.5">  CAPTURE_AUDIO_OUTPUT，否则 PERMISSION_DENIED</text>
+  <text x="364" y="142">AudioFlinger RecordThread</text>
+  <text x="364" y="160" font-size="12">  把 PCM 写进与 AudioRecord 共享的 ring buffer</text>
+  <text x="490" y="205" text-anchor="middle" fill="#6d28d9" font-weight="600" font-size="12.5">权限决策在这，不在 app / system_server</text>
+  <rect x="680" y="30" width="280" height="200" rx="12" fill="#f1f3f5" stroke="#9aa4b2"/>
+  <text x="820" y="55" text-anchor="middle" font-weight="700">vendor.audio-hal 进程</text>
+  <text x="694" y="82">binderized HAL（HIDL/AIDL）</text>
+  <text x="694" y="104">→ 驱动 → codec / modem</text>
+  <text x="694" y="140" fill="#b45309">下行（对端）能否回灌给 AudioRecord</text>
+  <text x="694" y="158" fill="#b45309">取决于这一层，很多量产平台封死</text>
+  <text x="820" y="205" text-anchor="middle" font-weight="600">我们只录上行 → 不依赖它</text>
+  <line x1="300" y1="130" x2="348" y2="130" stroke="#6b7280" stroke-width="2" marker-end="url(#a10)"/>
+  <line x1="630" y1="130" x2="678" y2="130" stroke="#6b7280" stroke-width="2" marker-end="url(#a10)"/>
+  <text x="490" y="250" text-anchor="middle" font-size="12" fill="#6b7280">system_server 里只有 Java AudioService 门面（音量/mode），不参与录音数据流</text>
+</svg>
+<div class="cap">图 9 · 录音三进程分层。所谓「跨进程」只是 AudioRecord↔AudioFlinger 的共享内存，是 framework 现成机制；不存在「某组件录完再把文件 IPC 给特权应用」这一步。</div>
+</div>
+
+<ul>
+  <li>三层别当成一个：<code>AudioService</code>（Java，system_server，门面）/ <code>AudioPolicyService</code> + <code>AudioFlinger</code>（C++，audioserver）/ audio HAL（vendor 进程）。「audio policy 在 system_server」是最常见的错记。<span class="ok">✅</span>（<code>frameworks/av/media/audioserver/main_audioserver.cpp</code>）</li>
+  <li>权限强制点：<code>AudioPolicyInterfaceImpl.cpp::getInputForAttr</code>，VOICE_UPLINK / DOWNLINK / CALL 源要 <code>CAPTURE_AUDIO_OUTPUT</code>（Android 10 是 <code>captureAudioOutputAllowed</code>；<code>CALL_AUDIO_INTERCEPTION</code> 是后来才有的，<b>Android 10 没有</b> <span class="ok">✅</span>）。权限 protectionLevel <code>signature|privileged</code>，白名单授予。</li>
+  <li>只录上行的取舍：上行是本机麦克风采集，HAL 基本都支持，不存在录不到的风险；需求只是监控催收员话术合规，债务人那半句不重要。诚实边界：单方录音的合规性与「只有一半对话」对辱骂判定的影响，是产品取舍不是技术缺陷。</li>
+  <li>「通话内容违规检查」是录音留存 + 事后审核，不是实时 ASR。</li>
+  <li>触发时机：特权应用收到 framework 回调的 ACTIVE 开录、DISCONNECTED 停录，与 §4.6 的回调通道复用。</li>
+</ul>
+
+<!-- ============ 9 ============ -->
+<h2 id="s9"><span class="num">9</span>demo（android15dingzhi）与当年实际的差异（别混）</h2>
+<p><code>/Volumes/MYSSD/androidsource/android15dingzhi</code> 是基于 AOSP 15 r14 事后写的演示切片（未真机编译），配套 <code>CHANGE-MANIFEST.md</code>。它和当年实际有几处<b>结构性</b>差异，面试时只讲当年：</p>
+<table>
+<tr><th style="width:22%">维度</th><th style="width:39%">当年实际（Android 10 / LineageOS 17.1）</th><th>demo（Android 15）</th></tr>
+<tr><td>token 来源</td><td>服务端工单号；特权应用拨号时经 <code>placeCall</code> extras 带进 framework；framework 不维护映射表</td><td>framework 自己生成 <code>CS-xxx</code>（<code>NumberVault.putAndMask</code>），维护真号↔token 映射</td></tr>
+<tr><td>准入输入</td><td>只认 token，裸号一律拒（防对冲）</td><td><code>checkOutgoingCall(rawNumber)</code> 拿裸号查白名单——<b>会被对冲打穿</b></td></tr>
+<tr><td>真号解析</td><td>特权应用本地表（每日预下发）</td><td>未做；从拨号路径直接拿真号</td></tr>
+<tr><td>来电</td><td>filter 列表首位拒接 + 不落库不通知</td><td><b>已做</b>：<code>onSuccessfulIncomingCall</code> 紧急豁免块后短路拒接（<code>addToCallLog=false</code>/<code>showNotification=false</code>）</td></tr>
+<tr><td>短信接收拦截</td><td>有（InboundSmsHandler），<b>只拦借款人号码</b>（命中真号表才拦，正常短信照常）</td><td><b>已做</b>：<code>InboundSmsHandler.processMessagePart</code> 在 <code>filterSms</code> 前拦；但 demo 口径是<b>全部拦截</b>（受控机不收任何文本短信），不查 vault、不按号码分类</td></tr>
+<tr><td>inbound 拦/拒的决策依据</td><td>（回忆）镜像即受控</td><td>本地 <code>persist.sys.cuishou.managed</code>，<b>不走策略服务</b>（服务挂了也不漏接/漏投）；上报才走服务,尽力而为</td></tr>
+<tr><td>回调特权应用</td><td>有（AIDL observer ⚠️）</td><td>无；只有 <code>reportCallEvent</code> / 新增 <code>reportBlockedIncomingCall</code> / <code>reportInboundSms</code> 到 stub，<b>未通知 CollectionAgent</b></td></tr>
+<tr><td>来电 filter API</td><td><code>IncomingCallFilter</code> 列表</td><td>Android 15 是 <code>IncomingCallFilterGraph</code>；demo 未自写 filter 节点，直接在 <code>onSuccessfulIncomingCall</code> 短路（更靠前、更可控）</td></tr>
+<tr><td>录音权限</td><td><code>CAPTURE_AUDIO_OUTPUT</code></td><td><code>CAPTURE_AUDIO_OUTPUT</code> 或 <code>CALL_AUDIO_INTERCEPTION</code></td></tr>
+<tr><td>受控开关</td><td>❓ 当年记不清（可能无显式开关，镜像即受控）</td><td><code>persist.sys.cuishou.managed</code> 系统属性</td></tr>
+</table>
+<p class="small">demo 里仍然正确、可借用的讲法：三个出口的位置、CallerInfo 二次泄露、四个短信口、Telecom 跑在 system_server、fail-closed + 紧急豁免、SELinux 三文件。demo 的已知小错：<code>telecom/cuishou/CollectionPolicyClient.java</code> 文件头注释仍写「SELinux 域为 system_app」，与 CHANGE-MANIFEST §8.6 的纠正不一致（只是注释）。</p>
+
+<!-- ============ 10 ============ -->
+<h2 id="s10"><span class="num">10</span>如果重做（被问「有什么不足」时用）</h2>
+<ol>
+  <li>真号由策略服务在拨号瞬间向服务端<b>即时换取</b>、用完即删、永不落盘（当年是预下发到特权应用本地表）。副作用：服务端 <code>resolveNumber(token)</code> 本身就成了权威闸门。</li>
+  <li>一次性 <b>ticket</b>：准入签发、60 秒过期、汇合点凭 ticket 换号；没 ticket 直接调底层 API 也发不出去。</li>
+  <li>Telecom↔策略服务用 <code>LocalServices</code> 进程内调用替代 Binder。注意接口类要放 framework.jar——Telecom 作为 APK 由自己的 classloader 加载，看不到 services.jar 的类 ⚠️（核实：system_server 里 LoadedApk 为 Telecom 创建的 classloader parent 链）。</li>
+  <li>Device Owner + Lock Task 替代 overlay 门禁；Keystore 加密本地号码表。</li>
+  <li>准入时<b>预占配额</b>，消除并发窗口（当年拨出时查余量、挂断结算，一人一机实际打不出并发）。</li>
+  <li>内容规则引擎本地化（归一化：NFKC、全角转半角、同音/拆字替换表；三档 block / review / warn），服务端签发规则、本地验签。</li>
+  <li>读者权限拆分：<code>ICollectionClient</code>（催收 UI）与 <code>ICollectionAdmin</code>（写策略）两套接口 / 两个权限，防 UI 自己改配额。</li>
+</ol>
+
+<!-- ============ 11 ============ -->
+<h2 id="s11"><span class="num">11</span>⚠ 面试陷阱汇总</h2>
+<ol>
+  <li><b>拨号走 TelephonyManager</b>——错，是 <code>TelecomManager.placeCall</code>。TelephonyManager 查 SIM/信号。</li>
+  <li><b>Telecom 是 system_app</b>——错，它 <code>process="system"</code> 跑在 system_server。说错会被懂 SELinux 的人抓住。</li>
+  <li><b>在 onBind 里 getCallingUid 做校验</b>——拿到的是自己的 uid，校验等于没做；要在 Stub 方法体顶部、clearCallingIdentity 之前。</li>
+  <li><b>把蓝图/demo 说成实际</b>——即时换取、ticket、Device Owner、framework 生成 token 都是设计；当年落地的是「预下发 + 特权应用换号 + framework 出口脱敏 + 短信四口 + 来电拒接 + user build / overlay 门禁」。</li>
+  <li><b>「不显示」≠「不落库」</b>——被拒来电的 call_log（BLOCKED_TYPE）、CallerInfo 的 CACHED_NAME，都是「看不见但在盘上」。</li>
+  <li><b>只堵 sendText</b>——sendStoredText 是绕过口；而且四个口是 IccSmsInterfaceManager 的内部入口，不是 SmsManager 公开方法名。</li>
+  <li><b>准入用「查表」</b>——会被对冲打穿；只认 token，裸号一律拒。</li>
+  <li><b>说「收走 SEND_SMS 就行」</b>——拦不住系统内部调用，粒度也粗。</li>
+  <li><b>加固吹过头</b>——红米 + LineageOS 做不了锁 BL / AVB；主动说威胁模型。</li>
+  <li><b>「通话内容违规检查」说成实时 ASR</b>——是录音留存事后审核。</li>
+  <li><b>上下行说反</b>——下行是对端（借款人），上行是本机（催收员）；我们只录上行。</li>
+  <li><b>版本混用</b>——Android 10 没有 CallFilterGraph（是 IncomingCallFilter 列表）、没有 CALL_AUDIO_INTERCEPTION；ISms 实现在 10 上叫 SmsController。</li>
+  <li><b>「persistent 永远不死」</b>——会死，AMS 秒拉；状态要落盘。</li>
+  <li><b>「startOutgoingCall 时还没有 Call 对象」</b>——错，Call 就在那创建；选 placeOutgoingCall 是因为它是三条拨号路径的收敛点。</li>
+  <li><b>用 permissive 域图省事</b>——反模式。</li>
+</ol>
+
+<!-- ============ 12 ============ -->
+<h2 id="s12"><span class="num">12</span>🔬 资深加分点</h2>
+<ul>
+  <li>Telecom 跑在 system_server 这个事实及其对 SELinux 的直接影响（外呼不需跨域 allow，短信需 <code>allow radio</code>）。</li>
+  <li>IccSmsInterfaceManager 层 getCallingUid 可用、再往下异步丢 uid——选汇合点的依据。</li>
+  <li>CallLog.addCall 里 CACHED_NAME / updateNormalizedNumber 的二次泄露。</li>
+  <li>token 挂 Call 对象，消除每个出口的 Binder 调用；「入口挂一次，出口换三次」。</li>
+  <li>对冲（oracle）攻击 → 准入只认 token 不认裸号；短信模板化同时解决号码泄露与内容合规。</li>
+  <li>非受控设备 fail-open、受控设备 fail-closed、紧急号码 hook 前豁免。</li>
+  <li>自签 platform key + priv-app + privapp-permissions 这条「系统权限是怎么拿到的」链；sharedUserId 为什么不用。</li>
+  <li>onBind 不在 Binder 事务里 / Stub 方法里才有 calling identity / clearCallingIdentity 时序——Binder 身份传递的完整理解。</li>
+  <li>persistent 的启动点（systemReady → startPersistentApps → startHome）与重启机制（AppDeathRecipient）；「启动有序，就绪无序」。</li>
+  <li>TelephonyRegistry 对 EXTRA_INCOMING_NUMBER 的 READ_CALL_LOG 门槛——framework 本身已在限制，脱敏是再加一层。</li>
+  <li>录音三进程分层；只录上行规避 vendor HAL 不确定性。</li>
+  <li>SELinux 是「信息收口」在内核层的兑现；audit2allow 收敛 + neverallow 红线。</li>
+</ul>
+
+<!-- ============ 13 ============ -->
+<h2 id="s13"><span class="num">13</span>追问链自测</h2>
+<div class="qa">
+<p class="q">1. 为什么不直接换个拨号器 App？</p>
+<p class="a">placeCall 的参数就是真号，进了 Telecom 之后 call_log、PHONE_STATE、蓝牙/车机的 ParcelableCall 都不是 App 能拦的，所以 App 层只能做显示层隐藏；其中 call_log 一个月上千条明文真号是最硬的理由。</p>
+<p class="q">2. 真号到底存在哪？手机丢了怎么办？</p>
+<p class="a">特权应用私有目录，FBE 保护；离开公司网络即清空、需重新登录，所以没登录态的设备等于空手机。威胁模型是防员工不防专家。</p>
+<p class="q">3. token 谁生成的，催收员怎么对上案子？</p>
+<p class="a">服务端工单号。特权应用拨号时放 extras 带进 Telecom，挂在 Call 上；通话记录显示的就是工单号，framework 不需要自己维护映射表。</p>
+<p class="q">4. 为什么拨裸号也要拒？不是查一下在不在工单里就行？</p>
+<p class="a">查表本身就是在回答攻击者的问题——员工拿一个猜到的号码拨一下，看显示成哪个工单号，映射就泄了。所以只认 token，裸号一律拒，紧急号码例外。</p>
+<p class="q">5. 借款人回拨怎么办？</p>
+<p class="a">来电在 Telecom filter 链首位拒接，不到应用层；因为被拒来电默认会以 BLOCKED 类型写 call_log，所以 shouldAddToCallLog 和 shouldShowNotification 都置 false；事件回调特权应用上报后台，客服统一处理。</p>
+<p class="q">6. 特权应用的 SEND_SMS 这些权限怎么拿的？它算系统应用吗？</p>
+<p class="a">自签 platform key + /system/priv-app + privapp-permissions 白名单；签名决定资格、安装位置决定是不是系统 App、白名单决定给哪些权限。不用 sharedUserId system。</p>
+<p class="q">7. 催收 UI 调特权应用，怎么防别的 App 乱调？</p>
+<p class="a">Stub 方法体第一行 getCallingUid，反查包名比签名或校验自定义 signature 权限；再加 manifest android:permission 让 AMS 在 bind 阶段就拦。不能在 onBind 里验——那不在 Binder 事务里，拿到的是自己的 uid。</p>
+<p class="q">8. Telecom 和你的服务怎么通信？跨进程吗？</p>
+<p class="a">不跨。Telecom manifest 写了 process="system"，和 system_server 同进程同域，find 服务只要 allow system_server；真正跨进程的是短信侧的 com.android.phone（radio 域），要单独 allow radio … find。</p>
+<p class="q">9. 短信为什么堵四个口、为什么在 IccSmsInterfaceManager？</p>
+<p class="a">那一层还在 Binder 线程、getCallingUid 可用，再往下异步分发 uid 就丢了；四个口是 sendTextInternal、sendMultipartTextWithOptions、sendStoredText、sendStoredMultipartText，只堵 sendText 会被草稿重发绕过。校验要插在原生 clearCallingIdentity 之前。</p>
+<p class="q">10. 策略服务挂了会怎样？</p>
+<p class="a">受控设备 fail-closed，宁可打不出去也不漏号；非受控设备原样放行；紧急号码永远豁免，因为 isEmergencyCall 在 hook 之前判。</p>
+<p class="q">11. 录音在哪做？能录到对方吗？</p>
+<p class="a">特权应用自己起 AudioRecord(VOICE_UPLINK)，权限 CAPTURE_AUDIO_OUTPUT，强制点在 audioserver 的 getInputForAttr。我们只录上行（催收员），不依赖 vendor HAL 对下行的支持；录音留存事后审核，不是实时 ASR。</p>
+<p class="q">12. 你改的 jar 在 boot classpath 上，怎么验证回归？</p>
+<p class="a">调试期 eng/userdebug，adb sync + reboot 迭代，每次整机验电话 / 短信 / 紧急呼叫；SELinux 先 permissive 收 avc denied 用 audit2allow 收敛；发版切 user build 重刷 system 分区，adbd 关掉。</p>
+<p class="q">13. persistent 的特权应用什么时候起、被杀了谁管？</p>
+<p class="a">AMS.systemReady 里 startPersistentApps 直接 fork，在 Launcher 和 BOOT_COMPLETED 之前；死了由 AppDeathRecipient 触发 AMS 立刻再拉。启动有序、就绪无序，所以催收 UI 开机 bind 要重试，工单缓存要落盘。</p>
+</div>
+
+<!-- ============ 14 ============ -->
+<h2 id="s14"><span class="num">14</span>口述自测串词</h2>
+
+<div class="oral"><div class="lab">总串词（约 2 分钟）</div>
+这个项目是给菲律宾催收团队做的定制手机，核心目标是催收员拿不到借款人真实号码，防止他们用私人渠道暴力催收。我们基于 Redmi 7A 刷 LineageOS 17.1，也就是 Android 10，两个人三个月，我负责 framework 改动和 ROM 编译刷机。<br><br>
+设计上分三个模块。催收 UI 是普通 App，没有任何通信权限，只拿工单号和姓名，要打电话就调特权应用的 AIDL 传工单号。特权应用用 platform key 签名、放 priv-app、配 privapp 白名单和 persistent 常驻，它是唯一持有「工单号到真号」表的地方——每天登录时从服务端下发，离开办公网络就清空；由它换成真号去调 <code>TelecomManager.placeCall</code>，extras 里带工单号。第三个模块是 framework：所有往应用层的出口——通话界面、通知、通话记录、状态广播——拿的都是 Telecom 里 <code>CallsManager</code> 维护的那个 Call 对象，而 Telecom 本身跑在 system_server 进程，所以我在 <code>placeOutgoingCall</code> 入口做准入——只认 token、裸号一律拒、紧急号码豁免——把工单号挂到 Call 上，然后在三个出口 <code>ParcelableCallUtils</code>、<code>CallLogManager</code>、<code>PhoneStateBroadcaster</code> 把号码换成工单号，其中通话记录还要传空的 CallerInfo 防联系人名泄露。入口挂一次，出口换三次。来电在 filter 链首位一律拒接，并且不写 call_log 不弹通知，因为被拒来电默认会以 BLOCKED 类型把真号写进去。短信只能发模板，发送在 <code>IccSmsInterfaceManager</code> 四个口全堵只放行特权应用，因为那一层还能拿到调用方 uid；接收在 <code>InboundSmsHandler</code> 分发前拦下来，转给特权应用上传后台由客服统一处理。<br><br>
+为什么不在 App 层做？因为 placeCall 的参数就是真号，进了 Telecom 之后 call_log、广播、蓝牙这些消费者 App 管不了，尤其 call_log 会持久化上千条明文号码。改 framework 是把「真号不进应用层、不落盘」做成系统不变量。为什么裸号也要拒？因为查表本身就是在回答攻击者的问题。<br><br>
+加固上威胁模型是防普通员工不防专家：user build 关 adbd、隐藏开发者选项、开机 overlay 门禁要求登录员工账号。SELinux 上新加的服务和属性要在 .te、service_contexts、property_contexts 三处登记，规则用 audit2allow 从 avc denied 收敛。如果重做，我会把真号解析改成拨号瞬间向服务端即时换取、加一次性 ticket，用 Device Owner 加 Lock Task 替代 overlay。
+</div>
+
+<div class="grid2">
+<div class="oral"><div class="lab">模块一 · 催收 UI（30 秒）</div>
+它是普通 App，不改系统、不要通信权限。登录后向特权应用要工单列表，只有工单号和姓名；打电话调 <code>dial(ticket)</code>，自己从头到尾不碰 tel URI；打完回写状态。接口是业务语义不是号码语义，以后卖给别家只要对接这套 AIDL。</div>
+<div class="oral"><div class="lab">模块二 · 特权应用（30 秒）</div>
+platform 签名、priv-app、privapp 白名单、persistent。对上暴露 AIDL，在 Stub 方法第一行验调用方；对下用公开 API 调 Telecom 和 SmsManager，但 framework 的受控通路只放行它，所以特权本质来自和系统同一把签名。它还注册回调接通话状态、被拒来电、拦截短信，统一上传后台；录音也由它用 AudioRecord 录上行。</div>
+</div>
+<div class="oral"><div class="lab">模块三 · system_server（30 秒）</div>
+Telecom 跑在 system_server。外呼在 placeOutgoingCall 准入、token 挂 Call、三个出口换号；来电 filter 首位拒接且不落库不通知；短信发送在 IccSmsInterfaceManager 四口校验调用方、插在 clearCallingIdentity 之前；接收在 InboundSmsHandler 拦下转特权应用。新服务和属性在 SELinux 三个文件里登记，短信侧跨进程要 allow radio find。</div>
+
+<!-- ============ 15 ============ -->
+<h2 id="s15"><span class="num">15</span>自检修正记录 + 待核实清单</h2>
+
+<h3>15.1 相对本次语音沟通内容的修正（已改进正文）</h3>
+<table>
+<tr><th style="width:5%">#</th><th>语音里的说法</th><th>修正</th><th style="width:22%">依据</th></tr>
+<tr><td>1</td><td>短信四个口是「sendText / sendMultipartText / sendData / sendTextWithOptions」</td><td>改为 IccSmsInterfaceManager 的内部入口：<code>sendTextInternal</code>、<code>sendMultipartTextWithOptions</code>、<code>sendStoredText</code>、<code>sendStoredMultipartText</code>；<code>sendDataInternal</code> 直接拒。公开方法 sendText/sendTextWithOptions 合并走 sendTextInternal，不能按公开名数。</td><td>lineage-17.1 IccSmsInterfaceManager；面试版 §4.2</td></tr>
+<tr><td>2</td><td>onBind 里 getCallingUid 拿到的是 1000（system_server）</td><td>onBind 由主线程 <code>handleBindService</code> 调用、不在 Binder 事务中，<code>getCallingUid</code> 返回<b>特权应用自己的 uid</b>，不是 1000。结论不变（不能在 onBind 校验），数值说法已改。</td><td><code>IPCThreadState::getCallingUid</code>；<code>ActivityThread.handleBindService</code></td></tr>
+<tr><td>3</td><td>「合法来电（借款人回拨）放行，Call 上挂 token 复用出口脱敏」</td><td>与项目事实冲突：来电是<b>一律拒接</b>（白名单公司内部号除外），借款人回拨也拒，事件回调特权应用。已按一律拒接改写。</td><td>他本人陈述 + 简历「来电在 system service 层统一拒接」</td></tr>
+<tr><td>4</td><td>「非默认拨号器 placeCall 可能弹确认框或走别的 InCallService」</td><td>没有依据，已删除。保留：CALL_PHONE 即可拨；定制 ROM 把特权应用设为默认电话应用。</td><td>TelecomServiceImpl.placeCall 只 enforce CALL_PHONE（非默认拨号器时）</td></tr>
+<tr><td>5</td><td>「InboundSmsHandler 收到短信后写进 SMS provider，然后发 SMS_DELIVER」</td><td>InboundSmsHandler 只写 raw 表拼段；写 SMS provider（inbox）的是默认短信 App（4.4+）。已改。</td><td>InboundSmsHandler / SmsApplication 机制</td></tr>
+<tr><td>6</td><td>SELinux 讲解里服务类型只写 <code>service_manager_type</code></td><td>补充须挂既有 attribute（system_api_service / system_server_service）才过 neverallow，以及 priv_app find 需要 app_api_service 或单独 allow；均标 ⚠️。</td><td>system/sepolicy service.te / app.te（待核实）</td></tr>
+<tr><td>7</td><td>语音里把「拦截短信转特权应用」与简历「自研短信 App 承接回信」并列</td><td>两者冲突，标 ❓ 列入待核实；正文以他本人最新回忆（framework 拦截 + 特权应用中转）为准。</td><td>他本人陈述</td></tr>
+<tr><td>8</td><td>录音章节「权限强制点 CAPTURE_AUDIO_OUTPUT 或 CALL_AUDIO_INTERCEPTION」</td><td>Android 10 只有 CAPTURE_AUDIO_OUTPUT；CALL_AUDIO_INTERCEPTION 是后来加的。正文按 Android 10 写，demo 差异表注明。</td><td>面试版自检记录 #6</td></tr>
+</table>
+
+<h3>15.2 ⚠️ / ❓ 待你核实或拍板</h3>
+<ol>
+  <li><span class="unk">❓</span> 自研短信 App 最后做了没有？简历第 3 条「自研短信 App 承接债务人回信并转客服」与本次口述「framework 拦截 + 特权应用中转上传」需统一。建议简历改为「借款人回信在 framework 层拦截后经特权应用上传后台，由客服统一处理」。</li>
+  <li><span class="warn">⚠️</span> 特权应用接 framework 回调的具体形式（独立策略服务 vs 挂在 CallsManager 的 observer 列表）、接口名。面试只讲机制。</li>
+  <li><span class="warn">⚠️</span> 催收 UI 的签名：若用自定义 signature 权限鉴权，则 UI 也需 platform 签名；若用包名/签名白名单，则可普通签名。选一种口径。</li>
+  <li><span class="warn">⚠️</span> 默认电话应用在 Android 10 的指定方式（<code>config_defaultDialer</code> + RoleManager）。核实：<code>frameworks/base/core/res/res/values/config.xml</code>。</li>
+  <li><span class="warn">⚠️</span> overlay 窗口与通知栏的 z-order 关系。核实：<code>WindowManager.LayoutParams</code> 类型层级。</li>
+  <li><span class="warn">⚠️</span> SELinux 服务类型需要的 attribute、priv_app find 自定义服务的规则。核实：<code>system/sepolicy/private/service.te</code>、<code>public/app.te</code>。</li>
+  <li><span class="warn">⚠️</span> Telecom APK 的 classloader 是否能看到 services.jar 的类（只影响 §10 第 3 条措辞）。</li>
+  <li><span class="unk">❓</span> 当年是否有显式「受控开关」，还是镜像即受控。</li>
+  <li><span class="unk">❓</span> 呼叫中心中继方案当年是否正式评估过。</li>
+</ol>
+
+<p class="small" style="margin-top:40px">文档基于 LineageOS lineage-17.1（Android 10）口径整理；源码点以方法名为主、不押行号。与《催收手机-面试版.html》《催收手机-AOSP定制方案.html》《CHANGE-MANIFEST.md》《录音链路专题.md》的关系见文首「标注约定」。</p>
+
+</div>
+<script>
+function toggleTheme(){
+  var r=document.documentElement;
+  var cur=r.getAttribute('data-theme');
+  var next=cur==='dark'?'light':'dark';
+  r.setAttribute('data-theme',next);
+  try{localStorage.setItem('cs3-theme',next);}catch(e){}
+}
+(function(){
+  var t=null;try{t=localStorage.getItem('cs3-theme');}catch(e){}
+  if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  document.documentElement.setAttribute('data-theme',t);
+})();
+</script>
+</body>
+</html>

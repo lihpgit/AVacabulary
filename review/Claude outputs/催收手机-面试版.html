@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>催收手机 · 面试版</title>
+<style>
+:root{
+  --bg:#f7f8fa;--card:#ffffff;--fg:#1f2430;--muted:#5b6472;--line:#e3e6ec;
+  --accent:#2563eb;--accent-soft:#e8efff;--ok:#1a8f4f;--ok-soft:#e5f6ec;
+  --warn:#b7791f;--warn-soft:#fff5e0;--bad:#c0392b;--bad-soft:#fdecea;
+  --code-bg:#f1f3f7;--code-fg:#1f2430;
+  --svg-box:#ffffff;--svg-stroke:#4b5563;--svg-text:#1f2430;
+  --svg-app:#e8efff;--svg-priv:#fff5e0;--svg-sys:#e5f6ec;--svg-bad:#fdecea;--svg-real:#c0392b;--svg-tok:#2563eb;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115;--card:#171a21;--fg:#e6e8ee;--muted:#9aa3b2;--line:#2a2f3a;
+  --accent:#7aa2ff;--accent-soft:#1b2440;--ok:#4cc38a;--ok-soft:#14301f;
+  --warn:#f0b24a;--warn-soft:#3a2b10;--bad:#ff7b6b;--bad-soft:#3a1a16;
+  --code-bg:#20242e;--code-fg:#e6e8ee;
+  --svg-box:#1d212b;--svg-stroke:#aab2c0;--svg-text:#e6e8ee;
+  --svg-app:#1b2440;--svg-priv:#3a2b10;--svg-sys:#14301f;--svg-bad:#3a1a16;--svg-real:#ff7b6b;--svg-tok:#7aa2ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115;--card:#171a21;--fg:#e6e8ee;--muted:#9aa3b2;--line:#2a2f3a;
+    --accent:#7aa2ff;--accent-soft:#1b2440;--ok:#4cc38a;--ok-soft:#14301f;
+    --warn:#f0b24a;--warn-soft:#3a2b10;--bad:#ff7b6b;--bad-soft:#3a1a16;
+    --code-bg:#20242e;--code-fg:#e6e8ee;
+    --svg-box:#1d212b;--svg-stroke:#aab2c0;--svg-text:#e6e8ee;
+    --svg-app:#1b2440;--svg-priv:#3a2b10;--svg-sys:#14301f;--svg-bad:#3a1a16;--svg-real:#ff7b6b;--svg-tok:#7aa2ff;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header .t{font-weight:700;font-size:15px}
+header button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+h1{font-size:28px;line-height:1.3;margin:12px 0 6px}
+h2{font-size:21px;margin:44px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+.callout b.h{display:block;margin-bottom:4px}
+code{background:var(--code-bg);color:var(--code-fg);padding:1px 6px;border-radius:5px;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);color:var(--code-fg);padding:12px 14px;border-radius:10px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--code-bg)}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px;vertical-align:middle}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.toc{columns:2;column-gap:28px;font-size:14.5px}
+.toc a{color:var(--accent);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+figure{margin:16px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--svg-box);border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.svg-t{fill:var(--svg-text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px}
+.svg-m{fill:var(--svg-text);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.svg-s{fill:var(--muted);font-size:11.5px;font-family:-apple-system,"PingFang SC",sans-serif}
+.box{stroke:var(--svg-stroke);stroke-width:1.2;rx:8}
+.app{fill:var(--svg-app)}.priv{fill:var(--svg-priv)}.sys{fill:var(--svg-sys)}.bad{fill:var(--svg-bad)}.plain{fill:var(--svg-box)}
+.ar{stroke:var(--svg-stroke);stroke-width:1.6;fill:none;marker-end:url(#arr)}
+.ar-real{stroke:var(--svg-real);stroke-width:2;fill:none;marker-end:url(#arr-real)}
+.ar-tok{stroke:var(--svg-tok);stroke-width:2;fill:none;marker-end:url(#arr-tok)}
+.dash{stroke-dasharray:5 4}
+.speech{font-size:15.5px;line-height:1.95}
+.speech p{margin:10px 0}
+.q{font-weight:600}
+.a{margin:2px 0 10px 0;color:var(--fg)}
+.kv td:first-child{width:160px;color:var(--muted)}
+.footnote{font-size:13.5px;color:var(--muted)}
+@media (max-width:640px){.toc{columns:1}h1{font-size:23px}body{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="t">催收手机 · 面试版 <span class="tag">LineageOS 17.1 / Android 10</span></div>
+  <button id="themeBtn" type="button">🌓 主题</button>
+</header>
+<div class="wrap">
+
+<h1>催收手机 · 面试版</h1>
+<p class="sub">号码隐藏 · 频次限制 · 内容校验 · 来电拒接 ｜ 按「当年实际落地」讲，蓝图里的理想化设计放在「如果重做」一节 ｜ 源码点按 LineageOS <code>lineage-17.1</code>（Android 10）核对</p>
+
+<div class="callout">
+  <b class="h">标注约定</b>
+  <span class="ok">✅</span> 已在 lineage-17.1 源码核对 ｜ <span class="warn">⚠️</span> 按记忆/推断，附核实路径 ｜ <span class="bad">❓</span> 不知道/当年记不清。
+  核实入口：GitHub <code>LineageOS/android_packages_services_Telecomm</code>、<code>android_frameworks_opt_telephony</code>、<code>android_frameworks_base</code>、<code>android_frameworks_av</code> 的 <code>lineage-17.1</code> 分支；或 cs.android.com 选 <code>android10-release</code>。
+</div>
+
+<div class="card">
+<b>目录</b>
+<div class="toc">
+<div><a href="#s0">0 · 项目卡片</a></div>
+<div><a href="#g">术语表</a></div>
+<div><a href="#s1">1 · 心智模型：显示层 vs 数据层</a></div>
+<div><a href="#s2">2 · 为什么要改 framework</a></div>
+<div><a href="#s3">3 · 外呼链路</a></div>
+<div><a href="#s4">4 · 短信链路</a></div>
+<div><a href="#s5">5 · 来电：一律拒接</a></div>
+<div><a href="#s6">6 · 加固 / 门禁 / 权限</a></div>
+<div><a href="#s7">7 · 如果重做</a></div>
+<div><a href="#trap">⚠ 面试陷阱</a></div>
+<div><a href="#bonus">🔬 资深加分点</a></div>
+<div><a href="#qa">追问链自测</a></div>
+<div><a href="#speech">口述自测串词</a></div>
+<div><a href="#fix">自检修正记录</a></div>
+</div>
+</div>
+
+<!-- ============ 0 ============ -->
+<h2 id="s0">0 · 项目卡片（30 秒版）</h2>
+<table class="kv">
+<tr><td>背景</td><td>海外信贷业务的催收团队，用公司配发的定制手机联系借款人。目标：<b>催收员拿不到借款人真实号码</b>，避免用私人手机或第三方渠道暴力催收；同时限制外呼/短信频次、校验短信内容、留存通话录音。</td></tr>
+<tr><td>规模</td><td>一个催收员一个月对接 ≤ 1000 个借款人；号码每天登录时由服务端下发。</td></tr>
+<tr><td>团队 / 周期</td><td>2 人，3 个月。<b>我负责 framework 改动 + ROM 编译刷机</b>，另一人负责应用侧。</td></tr>
+<tr><td>基线</td><td>Redmi 7A（代号 pine）+ LineageOS 17.1（Android 10），自编 user build，自签 platform key。</td></tr>
+<tr><td>一句话</td><td>真号只在特权 App 和系统进程里出现；催收 App 全程只拿工单号；framework 在所有「号码露脸」的出口把真号换成工单号。</td></tr>
+</table>
+
+<!-- ============ 术语表 ============ -->
+<h2 id="g">术语表（先过一遍，后文直接用）</h2>
+<table>
+<tr><th style="width:190px">术语</th><th>一句话解释</th></tr>
+<tr><td><code>Binder</code> / AIDL</td><td>Android 的跨进程调用机制；AIDL 是声明接口的语言，编译后生成客户端 Proxy 和服务端 Stub。</td></tr>
+<tr><td><code>uid</code> / <code>Binder.getCallingUid()</code></td><td>每个 App 一个 Linux 用户 id；在 Binder 服务端能取到「是谁在调我」，用来做来源校验。</td></tr>
+<tr><td>SELinux 域（domain）</td><td>Linux 内核的强制访问控制；每个进程属于一个域（如 <code>system_server</code>、<code>radio</code>、<code>priv_app</code>），能 find 哪些 Binder 服务、读哪些属性都由规则决定。</td></tr>
+<tr><td><code>system_server</code></td><td>Android 最核心的系统进程，绝大多数系统服务（AMS、WMS、TelephonyRegistry…）都在里面。</td></tr>
+<tr><td>Telecom / Telephony</td><td>Telecom（<code>packages/services/Telecomm</code>）管「通话这件事」：拨号、接听、InCallService；Telephony（<code>frameworks/opt/telephony</code>，跑在 <code>com.android.phone</code>）管「和 modem 打交道」：SIM、短信、RIL。</td></tr>
+<tr><td>InCallService</td><td>Telecom 把通话状态推给谁：拨号器 UI、蓝牙 HFP 服务、Android Auto 都是 InCallService，数据载体是 <code>ParcelableCall</code>。</td></tr>
+<tr><td>boot classpath</td><td>开机时所有进程都会加载的 jar（<code>framework.jar</code> 等）；改它等于改所有进程，回归面最大。</td></tr>
+<tr><td>user / eng / userdebug build</td><td>三种构建变体：user 是量产（无 root、adbd 默认不起、<code>ro.debuggable=0</code>），eng/userdebug 是调试用。</td></tr>
+<tr><td>platform key / priv-app</td><td>系统签名密钥；用它签的 App 能拿 <code>signature</code> 级权限。放在 <code>/system/priv-app</code> 的 App 再配 <code>privapp-permissions-*.xml</code> 白名单可拿 <code>privileged</code> 级权限。</td></tr>
+<tr><td>FBE</td><td>File-Based Encryption，基于文件的磁盘加密；设备未解锁时 <code>/data</code> 里 App 私有目录读不到。</td></tr>
+<tr><td>BL / AVB</td><td>Bootloader；AVB = Android Verified Boot，校验系统分区没被改。红米刷第三方 ROM 必须解锁 BL，所以 AVB 这条防线用不上。</td></tr>
+<tr><td>overlay 窗口</td><td><code>TYPE_APPLICATION_OVERLAY</code>，悬浮在所有应用窗口之上、状态栏/通知栏之下的窗口类型。</td></tr>
+</table>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1">1 · 心智模型：显示层隐藏 vs 数据层隐藏</h2>
+<p>面试官最想听的就是这个区分，先讲它，再讲架构。</p>
+<p><b>显示层隐藏</b>：自研拨号器自己不把号码画出来。问题是拨号必须调 <code>TelecomManager.placeCall(Uri)</code>，参数就是真号——真号进了 Telecom 之后，Telecom 会写 <code>call_log</code>、发 <code>PHONE_STATE</code> 广播、把 <code>ParcelableCall</code> 发给蓝牙/车机这些 InCallService。这些消费者都不是你的 App，App 管不了。</p>
+<p><b>数据层隐藏</b>：把「真号不进催收 App、不落盘」做成<b>系统不变量</b>——由 framework 在出口统一替换，而不是依赖「设备上恰好没装别的 App」。</p>
+
+<figure>
+<svg viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三层角色与真号流向">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--svg-stroke)"/></marker>
+<marker id="arr-real" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--svg-real)"/></marker>
+<marker id="arr-tok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--svg-tok)"/></marker>
+</defs>
+<!-- columns -->
+<rect x="20" y="20" width="270" height="290" class="box app"/>
+<text x="155" y="45" text-anchor="middle" class="svg-t" font-weight="700">催收 App（普通 App）</text>
+<text x="155" y="66" text-anchor="middle" class="svg-s">无 CALL_PHONE / SEND_SMS 权限</text>
+<rect x="40" y="90" width="230" height="56" class="box plain"/>
+<text x="155" y="112" text-anchor="middle" class="svg-t">工单列表 · 只持 token</text>
+<text x="155" y="132" text-anchor="middle" class="svg-m">T-8842 · T-8843 · …</text>
+<rect x="40" y="170" width="230" height="56" class="box plain"/>
+<text x="155" y="192" text-anchor="middle" class="svg-t">placeCallByToken(token)</text>
+<text x="155" y="212" text-anchor="middle" class="svg-t">sendSmsByToken(token, text)</text>
+<text x="155" y="275" text-anchor="middle" class="svg-s">从头到尾没见过真号</text>
+
+<rect x="345" y="20" width="270" height="290" class="box priv"/>
+<text x="480" y="45" text-anchor="middle" class="svg-t" font-weight="700">特权 App（priv-app · platform 签名）</text>
+<text x="480" y="66" text-anchor="middle" class="svg-s">ROLE_SMS · 每日登录拉号码表</text>
+<rect x="365" y="90" width="230" height="56" class="box plain"/>
+<text x="480" y="112" text-anchor="middle" class="svg-t">本地表：工单号 → 真号</text>
+<text x="480" y="132" text-anchor="middle" class="svg-s">私有目录 · 离开公司网络即清空</text>
+<rect x="365" y="170" width="230" height="56" class="box plain"/>
+<text x="480" y="192" text-anchor="middle" class="svg-t">placeCall(tel:真号,</text>
+<text x="480" y="212" text-anchor="middle" class="svg-m">extras{COLLECTION_TOKEN})</text>
+<text x="480" y="275" text-anchor="middle" class="svg-s">唯一持真号的应用层组件</text>
+
+<rect x="670" y="20" width="270" height="290" class="box sys"/>
+<text x="805" y="45" text-anchor="middle" class="svg-t" font-weight="700">framework（Telecom / Telephony）</text>
+<text x="805" y="66" text-anchor="middle" class="svg-s">system_server · com.android.phone</text>
+<rect x="690" y="90" width="230" height="56" class="box plain"/>
+<text x="805" y="112" text-anchor="middle" class="svg-t">准入：uid / 白名单 / 配额</text>
+<text x="805" y="132" text-anchor="middle" class="svg-t">token 挂到 Call 对象</text>
+<rect x="690" y="170" width="230" height="56" class="box plain"/>
+<text x="805" y="192" text-anchor="middle" class="svg-t">出口脱敏：真号 → token</text>
+<text x="805" y="212" text-anchor="middle" class="svg-s">InCallUI · call_log · PHONE_STATE · 蓝牙</text>
+<text x="805" y="275" text-anchor="middle" class="svg-s">真号只走向 RIL / modem</text>
+
+<path d="M270,198 L365,198" class="ar-tok"/>
+<text x="317" y="190" text-anchor="middle" class="svg-s">token</text>
+<path d="M595,198 L690,198" class="ar-real"/>
+<text x="642" y="190" text-anchor="middle" class="svg-s">真号+token</text>
+</svg>
+<figcaption>图 1 · 三层角色。蓝色箭头只传 token，红色箭头是真号唯一出现的一跳；真号到了 framework 之后，往应用层的每个出口都换回 token。</figcaption>
+</figure>
+
+<div class="callout warn">
+<b class="h">威胁模型（要主动说，别等被问）</b>
+防普通催收员，不防专业攻击者。所以加固只做三件事——user build 关 adbd、隐藏开发者选项、开机登录门禁——不做 root 检测。这句话先说出口，后面「红米 BL 是解锁的怎么办」之类的追问就有了落点。
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2 · 为什么要改 framework（方案对比）</h2>
+<table>
+<tr><th style="width:230px">方案</th><th>为什么不行 / 取舍</th></tr>
+<tr><td>系统自带 <code>PRESENTATION_RESTRICTED</code></td><td><code>Call.setHandle(handle, presentation)</code> 在 RESTRICTED/UNKNOWN 时直接把 <code>mHandle</code> 置 null <span class="ok">✅</span>（<code>Telecomm/Call.java</code> 约 1082 行），CallLog 跟着写空串——系统自己都没号码了，没法拨。</td></tr>
+<tr><td><code>CallRedirectionService</code></td><td>跑在 App 进程，改写后的号码回到 Telecom 和 InCallUI，还留在 <code>GatewayInfo</code> 里，等于把真号递回应用层。</td></tr>
+<tr><td>纯 App 层（自研 Dialer + 短信 App + kiosk）</td><td>90% 场景能用，但两个结构性缺口：① <code>call_log</code> 持久化明文真号，一个月上千条，手机丢了/离职带走就是整库；② App 进程必须持真号。见图 2。</td></tr>
+<tr><td>呼叫中心中继（号码在服务端拼接）</td><td>对比项：彻底不落设备，但依赖网络/话务成本，当地落地有合规门槛。<span class="bad">❓</span> 当年是否正式评估过记不清，面试里作「对比」提，不说「评估过」。</td></tr>
+<tr><td><b>改 framework + 特权 App</b> ✅</td><td>出口统一替换、频次/内容在系统侧强制、不落盘；代价是 boot classpath 上的 jar 回归面大，所以只做外呼 + 短信 + 来电三条垂直切片。</td></tr>
+</table>
+
+<figure>
+<svg viewBox="0 0 960 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="纯 App 层方案堵不住的出口">
+<rect x="20" y="30" width="200" height="70" class="box app"/>
+<text x="120" y="58" text-anchor="middle" class="svg-t" font-weight="700">自研拨号器</text>
+<text x="120" y="80" text-anchor="middle" class="svg-m">placeCall(tel:真号)</text>
+<rect x="300" y="30" width="200" height="70" class="box sys"/>
+<text x="400" y="58" text-anchor="middle" class="svg-t" font-weight="700">Telecom</text>
+<text x="400" y="80" text-anchor="middle" class="svg-s">Call.mHandle = 真号</text>
+<path d="M220,65 L300,65" class="ar-real"/>
+<!-- outlets -->
+<rect x="600" y="20" width="340" height="44" class="box bad"/>
+<text x="770" y="47" text-anchor="middle" class="svg-t">call_log（CallLogManager 写，App 不是写入方）</text>
+<rect x="600" y="76" width="340" height="44" class="box bad"/>
+<text x="770" y="103" text-anchor="middle" class="svg-t">PHONE_STATE 广播（TelephonyRegistry 发）</text>
+<rect x="600" y="132" width="340" height="44" class="box bad"/>
+<text x="770" y="159" text-anchor="middle" class="svg-t">蓝牙 HFP / Android Auto（InCallService）</text>
+<rect x="600" y="188" width="340" height="44" class="box bad"/>
+<text x="770" y="215" text-anchor="middle" class="svg-t">dumpsys telecom / content query（需 shell）</text>
+<path d="M500,50 L600,42" class="ar-real"/>
+<path d="M500,62 L600,98" class="ar-real"/>
+<path d="M500,74 L600,154" class="ar-real"/>
+<path d="M500,86 L600,210" class="ar-real dash"/>
+<text x="120" y="150" text-anchor="middle" class="svg-s">App 能做的只有</text>
+<text x="120" y="170" text-anchor="middle" class="svg-s">「自己不画出来」</text>
+<rect x="20" y="262" width="920" height="64" class="box plain"/>
+<text x="480" y="289" text-anchor="middle" class="svg-t">结论：App 层 = 显示层隐藏；真号一旦进入 Telecom，右侧这些系统侧消费者 App 一个都拦不住</text>
+<text x="480" y="312" text-anchor="middle" class="svg-s">其中 call_log 是持久化的——一个月上千条明文号码留在盘上</text>
+</svg>
+<figcaption>图 2 · 纯 App 层方案的硬伤。虚线那条需要 shell，关掉 adb 后不构成威胁；前三条是结构性的。</figcaption>
+</figure>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3 · 外呼链路（Android 10）</h2>
+<h3>3.1 流程</h3>
+<figure>
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="外呼时序">
+<!-- lanes -->
+<text x="95" y="28" text-anchor="middle" class="svg-t" font-weight="700">催收 App</text>
+<text x="300" y="28" text-anchor="middle" class="svg-t" font-weight="700">特权 App</text>
+<text x="560" y="28" text-anchor="middle" class="svg-t" font-weight="700">Telecom（system_server）</text>
+<text x="850" y="28" text-anchor="middle" class="svg-t" font-weight="700">Telephony / RIL</text>
+<line x1="95" y1="40" x2="95" y2="450" class="dash" stroke="var(--svg-stroke)" stroke-width="1"/>
+<line x1="300" y1="40" x2="300" y2="450" class="dash" stroke="var(--svg-stroke)" stroke-width="1"/>
+<line x1="560" y1="40" x2="560" y2="450" class="dash" stroke="var(--svg-stroke)" stroke-width="1"/>
+<line x1="850" y1="40" x2="850" y2="450" class="dash" stroke="var(--svg-stroke)" stroke-width="1"/>
+<!-- 1 -->
+<path d="M95,70 L300,70" class="ar-tok"/>
+<text x="197" y="62" text-anchor="middle" class="svg-m">placeCallByToken(T-8842)</text>
+<!-- 2 -->
+<rect x="215" y="88" width="170" height="40" class="box priv"/>
+<text x="300" y="113" text-anchor="middle" class="svg-s">查本地表 T-8842 → 真号</text>
+<!-- 3 -->
+<path d="M300,150 L560,150" class="ar-real"/>
+<text x="430" y="142" text-anchor="middle" class="svg-m">placeCall(tel:真号, extras{token})</text>
+<!-- 4 -->
+<rect x="425" y="170" width="270" height="92" class="box sys"/>
+<text x="560" y="190" text-anchor="middle" class="svg-t">startOutgoingCall → placeOutgoingCall</text>
+<text x="560" y="210" text-anchor="middle" class="svg-s">managed? 非紧急? 调用 uid = 特权 App?</text>
+<text x="560" y="230" text-anchor="middle" class="svg-s">白名单 + 配额 → 拒绝: markCallAsDisconnected</text>
+<text x="560" y="250" text-anchor="middle" class="svg-s">允许: call.setCollectionToken(token)</text>
+<!-- 5 -->
+<path d="M560,280 L850,280" class="ar-real"/>
+<text x="705" y="272" text-anchor="middle" class="svg-s">真号拨出（不改）</text>
+<!-- 6 outlets -->
+<rect x="425" y="300" width="270" height="92" class="box sys"/>
+<text x="560" y="320" text-anchor="middle" class="svg-t">出口脱敏（仅带 token 的 Call）</text>
+<text x="560" y="340" text-anchor="middle" class="svg-s">ParcelableCallUtils → InCallUI / 蓝牙 / 车机</text>
+<text x="560" y="360" text-anchor="middle" class="svg-s">CallLogManager → call_log（跳过 CallerInfo）</text>
+<text x="560" y="380" text-anchor="middle" class="svg-s">PhoneStateBroadcaster → PHONE_STATE</text>
+<path d="M425,346 L95,346" class="ar-tok"/>
+<text x="260" y="338" text-anchor="middle" class="svg-s">UI / 通话记录只见 T-8842</text>
+<!-- 7 -->
+<rect x="425" y="408" width="270" height="36" class="box sys"/>
+<text x="560" y="431" text-anchor="middle" class="svg-s">setCallState(DISCONNECTED) → 结算配额、清 token</text>
+</svg>
+<figcaption>图 3 · 外呼时序。红色是真号，蓝色是 token；真号从特权 App 进入 Telecom 后只往 RIL 方向走，往应用层的每条路都在 Telecom 内换回 token。</figcaption>
+</figure>
+
+<h3>3.2 源码细节（讲方法名，不讲行号）</h3>
+<ul>
+<li><b>汇合点为什么是 <code>CallsManager.placeOutgoingCall</code></b> <span class="ok">✅</span>：签名 <code>placeOutgoingCall(Call call, Uri handle, GatewayInfo gatewayInfo, boolean speakerphoneOn, int videoState)</code>（lineage-17.1 约 1874 行），广播拨号（<code>ACTION_CALL</code>）、<code>CallRedirection</code>、会议添加通话三条路都收敛到它，并在这里 <code>call.setHandle(uriHandle)</code>。调用方信息（<code>callingPackage</code>、extras）在更早的 <code>startOutgoingCall(Uri handle, PhoneAccountHandle, Bundle extras, UserHandle, Intent, String callingPackage)</code> <span class="ok">✅</span> 里可取——Call 对象就是在那里创建的，所以「校验调用 uid + 从 extras 取 token 挂到 Call」放 <code>startOutgoingCall</code>，「拒绝 / 换号」放 <code>placeOutgoingCall</code>。</li>
+<li><b>Telecom 跑在 system_server</b> <span class="ok">✅</span>：<code>Telecomm/AndroidManifest.xml</code> 的 <code>&lt;application android:process="system"&gt;</code>（只有 <code>:ui</code> 组件是独立进程）。所以 Telecom 的代码和策略服务<b>同进程同 SELinux 域</b>，find 服务只需 <code>allow system_server</code>；只有短信侧的 <code>com.android.phone</code> 是 <code>radio</code> 域、真跨进程。很多人以为 Telecom 是独立 system_app——这是反杀点。</li>
+<li><b>出口为什么是这三处</b> <span class="ok">✅</span>：
+  <ul>
+  <li><code>ParcelableCallUtils.toParcelableCall</code>：取 <code>call.getHandle()</code>（presentation 为 ALLOWED 时）打包给<b>所有</b> InCallService——拨号器 UI、<code>BluetoothInCallService</code>、Android Auto；改一处三类客户端全覆盖。</li>
+  <li><code>CallLogManager.logCall</code>：用 <code>call.getCallerInfo()</code> + <code>logNumber</code> 组 <code>AddCallArgs</code> 写 <code>call_log</code>；App 不是写入方。</li>
+  <li><code>PhoneStateBroadcaster.sendPhoneStateChangedBroadcast</code>：取 <code>call.getHandle().getSchemeSpecificPart()</code> 交给 <code>TelephonyRegistry.notifyCallState</code>；后者的 <code>broadcastCallStateChanged</code> 只把 <code>EXTRA_INCOMING_NUMBER</code> 发给持 <code>READ_PHONE_STATE</code>+<code>READ_CALL_LOG</code> 的包和默认拨号器。</li>
+  </ul></li>
+<li><b>CallerInfo 的二次泄露</b> <span class="ok">✅</span>：<code>CallLogManager</code> 把 <code>CallerInfo</code> 传给 <code>CallLog.addCall</code>，后者（<code>frameworks/base/.../provider/CallLog.java</code>）会 <code>values.put(CACHED_NAME, ci.name)</code>，并调 <code>updateNormalizedNumber</code> 反写联系人数据。所以脱敏时<b>传 null 的 CallerInfo</b>，否则从另一条路漏出身份。</li>
+<li><b>token 挂在 Call 上而不是每个出口去问服务</b>：一通电话 3–4 个出口，每个都发 Binder 既慢又可能拿到不一致结果；准入时一次拿到、挂在 <code>Call.mCollectionToken</code>，出口直接读。</li>
+<li><b>token 是服务端工单号</b>：特权 App 经 <code>placeCall</code> 的 extras 带进来，framework <b>不需要维护真号↔token 映射表</b>，审计天然按工单号聚合，催收员在通话记录里看到的就是工单号。</li>
+<li><b>fail-closed + 紧急豁免</b>：受控设备（系统属性 <code>persist.sys.cuishou.managed=true</code>）上策略服务不可用 → 拒绝拨号；非受控设备 → 原样放行，保证误刷到普通机器不会把 911 也拦了。<code>call.isEmergencyCall()</code> <span class="ok">✅</span> 在 hook 之前就豁免。</li>
+<li><b>配额</b>：拨出时查余量，挂断时在 <code>setCallState</code>（<span class="ok">✅</span> private，约 3001 行）检测 DISCONNECTED 结算。并发两路都过准入的窗口存在，但一人一机实际打不出并发；严格做法是准入时预占。</li>
+</ul>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4 · 短信链路</h2>
+<h3>4.1 为什么汇合点在 <code>IccSmsInterfaceManager</code></h3>
+<p><code>ISms</code> 的所有入口（Android 10 上是 <code>SmsController</code> <span class="ok">✅</span>：<code>sendTextForSubscriber</code>、<code>sendMultipartTextForSubscriber</code>、<code>sendStoredText</code>…）经 <code>IccSmsInterfaceManager</code> 收敛到 <code>SmsDispatchersController</code>，GSM/CDMA/IMS 共用。关键：<b>调用在 Binder 线程同步进入，<code>Binder.getCallingUid()</code> 在这一层还可用</b>；再往下是异步分发，uid 丢了。所以来源校验必须放这里。</p>
+
+<figure>
+<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="短信四个入口收敛">
+<rect x="20" y="20" width="190" height="44" class="box app"/><text x="115" y="47" text-anchor="middle" class="svg-m">sendText</text>
+<rect x="20" y="76" width="190" height="44" class="box app"/><text x="115" y="103" text-anchor="middle" class="svg-m">sendMultipartText</text>
+<rect x="20" y="132" width="190" height="44" class="box app"/><text x="115" y="159" text-anchor="middle" class="svg-m">sendStoredText</text>
+<rect x="20" y="188" width="190" height="44" class="box app"/><text x="115" y="215" text-anchor="middle" class="svg-m">sendStoredMultipartText</text>
+<text x="115" y="258" text-anchor="middle" class="svg-s">SmsManager → SmsController</text>
+<text x="115" y="276" text-anchor="middle" class="svg-s">（phone 进程）</text>
+<rect x="300" y="60" width="300" height="130" class="box sys"/>
+<text x="450" y="88" text-anchor="middle" class="svg-t" font-weight="700">IccSmsInterfaceManager</text>
+<text x="450" y="112" text-anchor="middle" class="svg-s">Binder 线程 · getCallingUid() 可用</text>
+<text x="450" y="136" text-anchor="middle" class="svg-s">4 个口各插一个 checkOutgoingSms</text>
+<text x="450" y="160" text-anchor="middle" class="svg-s">拒绝 → returnUnspecifiedFailure(sentIntent)</text>
+<path d="M210,42 L300,90" class="ar"/><path d="M210,98 L300,110" class="ar"/><path d="M210,154 L300,140" class="ar"/><path d="M210,210 L300,160" class="ar"/>
+<rect x="680" y="60" width="260" height="130" class="box plain"/>
+<text x="810" y="88" text-anchor="middle" class="svg-t" font-weight="700">SmsDispatchersController</text>
+<text x="810" y="112" text-anchor="middle" class="svg-s">GSM / CDMA / IMS 分发</text>
+<text x="810" y="136" text-anchor="middle" class="svg-s">异步，uid 已丢</text>
+<text x="810" y="160" text-anchor="middle" class="svg-s">persistMessage=false 不落库</text>
+<path d="M600,125 L680,125" class="ar"/>
+<text x="620" y="236" text-anchor="middle" class="svg-s">只堵 sendText 会被「发草稿箱里存好的短信」（sendStoredText）绕过，</text>
+<text x="620" y="256" text-anchor="middle" class="svg-s">四个口必须全堵</text>
+</svg>
+<figcaption>图 4 · 短信发送的四个并列入口在 <code>IccSmsInterfaceManager</code> 收敛，这是最后一个还能拿到调用方 uid 的位置。</figcaption>
+</figure>
+
+<h3>4.2 四个口全堵 <span class="ok">✅</span></h3>
+<p>lineage-17.1 的 <code>IccSmsInterfaceManager</code> 里：<code>sendTextInternal</code>（private，<code>sendText</code>/<code>sendTextWithOptions</code> 都走它）、<code>sendMultipartTextWithOptions</code>（public，<code>sendMultipartText</code> 转调它）、<code>sendStoredText</code>、<code>sendStoredMultipartText</code>——发送前调 <code>checkOutgoingSms(收件人, 正文)</code>，<code>!allowed</code> 就 <code>returnUnspecifiedFailure(sentIntent)</code>。长短信把 parts 拼成全文再复核一次，防分段绕过。另有 <code>sendDataInternal</code>（数据短信）直接拒。</p>
+
+<h3>4.3 内容规则</h3>
+<ul>
+<li>归一化：NFKC、全角转半角、去分隔符、同音/拆字替换表——防「拆字绕过」</li>
+<li>三档：block（威胁、辱骂、冒充公检法）直接拒；review 放行 + 标记人工复核；warn 仅提示</li>
+<li>结构检查：正文含电话号码 / URL / 第三方姓名 → block；长度上限；同正文日重复上限</li>
+<li>规则服务端签发，设备侧执行</li>
+</ul>
+
+<h3>4.4 接收与落库</h3>
+<ul>
+<li>策略发送强制 <code>persistMessage=false</code>，明文地址不进 sms 表</li>
+<li>自研默认短信 App（<code>config_defaultSms</code> overlay 指定 <span class="ok">✅</span>）；借款人回信<b>不展示给催收员</b>，转客服处理</li>
+<li>短信号码在 UI 上的隐藏定为 App 层职责，framework 不改 <code>SmsProvider</code>（改动面大、收益小）</li>
+</ul>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5">5 · 来电：一律拒接</h2>
+<p>催收场景不需要接电话。Android 10 的 <code>CallsManager.onSuccessfulIncomingCall</code> <span class="ok">✅</span> 组一个 filter 列表：<code>DirectToVoicemailCallFilter</code> → <code>AsyncBlockCheckFilter</code> → <code>CallScreeningServiceController</code>，交给 <code>new IncomingCallFilter(...).performFiltering()</code>（Android 11 才改成 <code>CallFilterGraph</code>）。自定义 filter 插在列表最前，返回 <code>shouldAllowCall=false, shouldReject=true</code>。</p>
+
+<figure>
+<svg viewBox="0 0 960 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="来电过滤与 call_log 分支">
+<rect x="20" y="30" width="150" height="50" class="box plain"/><text x="95" y="60" text-anchor="middle" class="svg-t">来电（真号）</text>
+<rect x="220" y="30" width="200" height="50" class="box sys"/><text x="320" y="52" text-anchor="middle" class="svg-t">自定义 filter（列表首位）</text><text x="320" y="70" text-anchor="middle" class="svg-s">白名单外 → shouldReject</text>
+<path d="M170,55 L220,55" class="ar-real"/>
+<rect x="470" y="30" width="220" height="50" class="box sys"/><text x="580" y="60" text-anchor="middle" class="svg-t">onCallFilteringComplete</text>
+<path d="M420,55 L470,55" class="ar"/>
+<rect x="740" y="20" width="200" height="40" class="box bad"/><text x="840" y="45" text-anchor="middle" class="svg-s">shouldAddToCallLog=true</text>
+<text x="840" y="78" text-anchor="middle" class="svg-s">→ logCall(BLOCKED_TYPE) 写真号 ✗</text>
+<rect x="740" y="100" width="200" height="40" class="box bad"/><text x="840" y="125" text-anchor="middle" class="svg-s">shouldShowNotification=true</text>
+<text x="840" y="158" text-anchor="middle" class="svg-s">→ 未接来电通知带号码 ✗</text>
+<rect x="740" y="180" width="200" height="40" class="box sys"/><text x="840" y="205" text-anchor="middle" class="svg-s">两者都 false → 本地不留痕 ✓</text>
+<path d="M690,45 L740,40" class="ar"/><path d="M690,58 L740,118" class="ar"/><path d="M690,70 L740,198" class="ar"/>
+<text x="330" y="140" text-anchor="middle" class="svg-s">来电事件只上报服务端做审计</text>
+<rect x="20" y="170" width="640" height="60" class="box plain"/>
+<text x="340" y="196" text-anchor="middle" class="svg-t">「不显示」≠「不落库」：被拒来电默认会以 BLOCKED 类型把真号写进 call_log</text>
+<text x="340" y="218" text-anchor="middle" class="svg-s">onCallFilteringComplete: if (shouldAddToCallLog) logCall(incomingCall, BLOCKED_TYPE, …)</text>
+</svg>
+<figcaption>图 5 · 来电拒接的三个分支。要同时置 <code>shouldAddToCallLog=false</code> 和 <code>shouldShowNotification=false</code>，否则前面的出口脱敏对来电不生效（来电的 Call 上没有 token）。</figcaption>
+</figure>
+
+<div class="callout bad">
+<b class="h">关键细节 <span class="ok">✅</span></b>
+<code>onCallFilteringComplete</code> 里 <code>if (result.shouldAddToCallLog) mCallLogManager.logCall(incomingCall, Calls.BLOCKED_TYPE, result.shouldShowNotification, result)</code>——被拒来电会以 BLOCKED 类型把<b>真号</b>写进 <code>call_log</code>；只有 <code>shouldAddToCallLog=false</code> 时才看 <code>shouldShowNotification</code>，为 true 则 <code>MissedCallNotifier</code> 弹通知。两者都置 false，来电事件只上报服务端做审计，本地不留痕。
+</div>
+<p>可选设计（没做）：对命中借款人库的来电自动回一条模板短信引导走客服链接，由特权 App 以系统身份发、配额记系统不记员工。</p>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6">6 · 加固 / 门禁 / 权限</h2>
+<figure>
+<svg viewBox="0 0 960 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="加固层次">
+<rect x="20" y="20" width="920" height="46" class="box sys"/><text x="40" y="48" class="svg-t" font-weight="700">构建期</text><text x="480" y="48" text-anchor="middle" class="svg-t">user build：ro.debuggable=0 · adbd 不起 · 自签 platform key · 隐藏开发者选项入口</text>
+<rect x="20" y="80" width="920" height="46" class="box priv"/><text x="40" y="108" class="svg-t" font-weight="700">运行期</text><text x="480" y="108" text-anchor="middle" class="svg-t">系统 App 开机即起 TYPE_APPLICATION_OVERLAY 门禁 · 登录员工账号才消失 · 号码离开公司网络即清</text>
+<rect x="20" y="140" width="920" height="46" class="box bad"/><text x="40" y="168" class="svg-t" font-weight="700">不做</text><text x="480" y="168" text-anchor="middle" class="svg-t">root / 系统完整性检测（检测代码跑在被检测的系统里，循环论证）· 锁 BL / AVB（红米刷第三方 ROM 必须解锁）</text>
+<text x="480" y="214" text-anchor="middle" class="svg-s">威胁模型：防普通催收员，不防专业攻击者；真正的保险是「设备上没有登录态 = 没有号码」</text>
+</svg>
+<figcaption>图 6 · 加固只做两层，第三层主动说明为什么不做。</figcaption>
+</figure>
+
+<ul>
+<li><b>user build</b>：<code>ro.debuggable=0</code>，adbd 不起；隐藏 Settings 里开发者选项入口。</li>
+<li><b>开机门禁</b>：系统 App 开机即起，<code>TYPE_APPLICATION_OVERLAY</code> 悬浮层盖住全屏，登录员工账号才消失。它在所有应用窗口之上、状态栏/通知栏之下 <span class="warn">⚠️ 把握高</span>（核实：<code>WindowManager.LayoutParams</code> 的窗口类型层级，或 <code>WindowManagerPolicy</code>/<code>WindowManagerService</code> 的 z-order 表）——Home 键按了也还在；通知栏能拉下来，但从快捷设置点进 Settings 会开在层下面操作不了。面试官问「为什么不做 HOME + Lock Task」：自定义 ROM 上我们本来就是系统 App，overlay 两天做完；Lock Task 要 Device Owner provisioning，当时没必要。如果重做会用 HOME + Lock Task，更干净。</li>
+<li><b>签名与权限</b> <span class="ok">✅</span>：特权 App 要 <code>SEND_SMS</code>/<code>RECEIVE_SMS</code>/<code>CAPTURE_AUDIO_OUTPUT</code>（<code>signature|privileged</code>）这类权限 → 编 ROM 时自己 <code>make_key</code> 生成 platform / shared / media / releasekey 四套，特权 App 用 platform key 签，放 <code>/system/priv-app</code>，<code>privapp-permissions-*.xml</code> 白名单授予；默认短信 App 通过 <code>config_defaultSms</code> overlay 指定。</li>
+<li><b>SEPolicy</b>：新增 service type + <code>service_contexts</code> 条目；<code>allow radio ... find</code>（短信侧跨进程）；系统属性要加 <code>property_contexts</code> 和对应 <code>_prop</code> 类型；新类型要挂 <code>system_server_service</code> 等 attribute 才过 neverallow <span class="warn">⚠️</span>（核实：<code>system/sepolicy/private/service.te</code> 里既有服务类型的声明方式）。</li>
+<li><b>号码存储</b>：每日登录下发到特权 App 私有目录（FBE 保护，无 root 读不到）；<b>离开公司网络即清空并要求重新登录</b>——把号码的有效范围绑在办公场所。</li>
+<li><b>BL 解锁怎么办</b>：红米本来就是解锁的；刷机等于设备解绑，没有登录态拿不到任何号码。</li>
+</ul>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7">7 · 如果重做（被问「有什么不足」时用）</h2>
+<ol>
+<li>催收 App → framework 全程 token，真号由策略服务在拨号瞬间向服务端即时换取，用完即删、永不落盘（当前是预下发到特权 App）。</li>
+<li>一次性 ticket：准入签发、60 秒过期、汇合点凭 ticket 换号，没 ticket 直接调底层 API 也发不出去。</li>
+<li>Telecom↔策略服务用 <code>LocalServices</code> 进程内调用替代 Binder——注意接口类要放 <code>framework.jar</code>，Telecom 作为 APK 由自己的 classloader 加载，看不到 <code>services.jar</code> 里的类 <span class="warn">⚠️</span>（核实：system_server 里 <code>LoadedApk</code> 为 Telecom 创建的 classloader 的 parent 链）。</li>
+<li>通话录音：<code>AudioRecord(VOICE_CALL)</code> + <code>CAPTURE_AUDIO_OUTPUT</code>；强制点在 audioserver 的 <code>AudioPolicyService::getInputForAttr</code> <span class="ok">✅</span>（lineage-17.1 <code>AudioPolicyInterfaceImpl.cpp</code> 约 408 行 <code>captureAudioOutputAllowed</code> 对 VOICE_UPLINK/DOWNLINK/CALL 源的检查）；Android 10 没有 <code>CALL_AUDIO_INTERCEPTION</code> <span class="ok">✅</span>。能否录到对端取决于 vendor HAL，要真机验证。</li>
+<li>Device Owner + Lock Task 替代 overlay；Keystore 加密本地号码表。</li>
+<li>准入时预占配额，消除并发窗口。</li>
+</ol>
+
+<!-- ============ 陷阱 ============ -->
+<h2 id="trap">⚠ 面试陷阱</h2>
+<ol>
+<li><b>把蓝图说成实际。</b>即时换取、ticket、录音、Device Owner 都是设计；当年落地的是「预下发 + 特权 App 换号 + framework 出口脱敏 + 短信四口 + 来电拒接 + user build / overlay 门禁」。</li>
+<li><b>「不显示」≠「不落库」。</b>被拒来电的 <code>call_log</code>、<code>CallerInfo</code> 的 <code>CACHED_NAME</code>，都是「看不见但在盘上」。</li>
+<li><b>Telecom 不是 system_app</b>，它跑在 system_server。说错这个会被懂 SELinux 的人抓住。</li>
+<li><b>只堵 <code>sendText</code>。</b><code>sendStoredText</code> 是绕过口。</li>
+<li><b>加固吹过头。</b>红米 + LineageOS 做不了锁 BL / AVB；主动说威胁模型，别等被问。</li>
+<li><b>「通话内容违规检查」</b>是录音留存事后审核，不是实时 ASR。</li>
+<li><b>版本混用。</b>Android 10 没有 <code>CallFilterGraph</code>（是 <code>IncomingCallFilter</code> 列表）、没有 <code>CALL_AUDIO_INTERCEPTION</code>；<code>SmsController</code> 在 10 上已经叫这个名字。</li>
+<li><b>「<code>startOutgoingCall</code> 时还没有 Call 对象」</b>——错，Call 就是在那里创建并返回 <code>CompletableFuture&lt;Call&gt;</code> 的；汇合点选 <code>placeOutgoingCall</code> 是因为它是三条拨号路径的收敛点，不是因为 Call 对象的有无。</li>
+</ol>
+
+<!-- ============ 加分 ============ -->
+<h2 id="bonus">🔬 资深加分点</h2>
+<ul>
+<li>Telecom 跑在 system_server 进程这个事实，以及它对 SELinux 规则的直接影响（外呼不需要跨域 allow，短信需要 <code>allow radio</code>）。</li>
+<li><code>IccSmsInterfaceManager</code> 层 <code>getCallingUid</code> 可用、再往下异步丢 uid——选汇合点的依据。</li>
+<li><code>CallLog.addCall</code> 里 <code>CACHED_NAME</code> / <code>updateNormalizedNumber</code> 的二次泄露。</li>
+<li>token 挂 Call 对象，消除每个出口的 Binder 调用。</li>
+<li>非受控设备 fail-open、受控设备 fail-closed、紧急号码 hook 前豁免——三句话说清「误刷到普通机器也不会把 911 拦掉」。</li>
+<li>自签 platform key + priv-app + privapp-permissions 这条「系统权限是怎么拿到的」链。</li>
+<li><code>TelephonyRegistry.broadcastCallStateChanged</code> 对 <code>EXTRA_INCOMING_NUMBER</code> 的 <code>READ_CALL_LOG</code> 门槛——说明你知道 framework 本身已经在限制号码扩散，你的脱敏是在它之上再加一层。</li>
+</ul>
+
+<!-- ============ 追问链 ============ -->
+<h2 id="qa">追问链自测</h2>
+<div class="card">
+<p class="q">1. 为什么不直接换个拨号器 App？</p>
+<p class="a">因为 <code>placeCall</code> 的参数就是真号，进了 Telecom 之后 <code>call_log</code>、<code>PHONE_STATE</code>、蓝牙/车机的 <code>ParcelableCall</code> 都不是 App 能拦的，所以 App 层只能做显示层隐藏；其中 <code>call_log</code> 一个月上千条明文真号是最硬的理由。</p>
+<p class="q">2. 真号到底存在哪？手机丢了怎么办？</p>
+<p class="a">特权 App 私有目录，FBE 保护；离开公司网络即清空、需重新登录，所以没登录态的设备等于空手机。威胁模型是防员工不防专家。</p>
+<p class="q">3. token 谁生成的，催收员怎么对上案子？</p>
+<p class="a">服务端工单号，特权 App 拨号时放 extras 带进 Telecom，挂在 Call 上；通话记录显示的就是工单号，所以 framework 不需要自己维护映射表。</p>
+<p class="q">4. 借款人回拨怎么办？</p>
+<p class="a">来电一律在系统侧拒接，不到应用层；因为被拒来电默认会以 BLOCKED 类型写 <code>call_log</code>，所以 <code>shouldAddToCallLog</code> 和 <code>shouldShowNotification</code> 都置 false，事件只上报服务端。</p>
+<p class="q">5. 特权 App 的 <code>SEND_SMS</code> 这些权限怎么拿的？</p>
+<p class="a">自签 platform key + <code>/system/priv-app</code> + <code>privapp-permissions</code> 白名单；默认短信 App 走 <code>config_defaultSms</code>。</p>
+<p class="q">6. 你改的 jar 在 boot classpath 上，怎么验证回归？</p>
+<p class="a">调试期用 eng build，<code>adb sync + reboot</code> 迭代，每次整机验证电话 / 短信 / 紧急呼叫；发版切 user build 重刷 system 分区，adbd 关掉。</p>
+<p class="q">7. 策略服务挂了会怎样？</p>
+<p class="a">受控设备 fail-closed，宁可打不出去也不漏号；非受控设备原样放行；紧急号码永远豁免，因为 <code>isEmergencyCall</code> 的判断在 hook 之前。</p>
+<p class="q">8. Telecom 和你的策略服务怎么通信？跨进程吗？</p>
+<p class="a">不跨。Telecom 的 manifest 写了 <code>process="system"</code>，和 system_server 同进程同域，所以 find 服务只要 <code>allow system_server</code>；真正跨进程的是短信侧的 <code>com.android.phone</code>（radio 域），要单独 <code>allow radio ... find</code>。</p>
+</div>
+
+<!-- ============ 串词 ============ -->
+<h2 id="speech">口述自测串词（约 90 秒）</h2>
+<div class="card speech">
+<p>这个项目是给海外催收团队做的定制手机，核心目标是催收员拿不到借款人真实号码，防止他们用私人手机暴力催收。我们基于 Redmi 7A 刷 LineageOS 17.1，也就是 Android 10，我负责 framework 改动和 ROM 编译刷机。</p>
+<p>设计上分三层：催收 App 只拿工单号，没有任何通信权限；一个 platform 签名的特权 App 持有当天登录时服务端下发的「工单号到真号」表，由它真正去调 <code>placeCall</code> 和 <code>SmsManager</code>；framework 在 Telecom 和 Telephony 里做强制。外呼的汇合点是 <code>CallsManager.placeOutgoingCall</code>，因为广播拨号、重定向、会议添加通话三条路都收敛到这，我在那里做准入和配额校验，把工单号挂到 Call 对象上，然后在三个出口把真号换回工单号——<code>ParcelableCallUtils</code> 覆盖拨号器 UI 和蓝牙车机，<code>CallLogManager</code> 覆盖通话记录并且要传空的 <code>CallerInfo</code> 防联系人名泄露，<code>PhoneStateBroadcaster</code> 覆盖状态广播。短信汇合点在 <code>IccSmsInterfaceManager</code>，因为那一层还在 Binder 线程、<code>getCallingUid</code> 可用，四个发送口全堵上，包括容易漏的 <code>sendStoredText</code>，内容做归一化加三档规则。来电一律在系统侧拒接，并且不写 <code>call_log</code>，因为被拒来电默认会以 BLOCKED 类型把真号写进去。</p>
+<p>为什么不在 App 层做？因为 <code>placeCall</code> 的参数就是真号，进了 Telecom 之后 <code>call_log</code>、广播、蓝牙这些消费者 App 管不了，尤其 <code>call_log</code> 会持久化上千条明文号码。改 framework 是把「真号不进应用层、不落盘」做成系统不变量。</p>
+<p>加固上我们的威胁模型是防普通员工不防专家：user build 关 adbd、隐藏开发者选项、开机 overlay 门禁要求登录员工账号，号码离开公司网络就清。如果重做，我会把真号解析改成拨号瞬间向服务端即时换取、加一次性 ticket，用 Device Owner 加 Lock Task 替代 overlay。</p>
+</div>
+
+<!-- ============ 修正记录 ============ -->
+<h2 id="fix">自检修正记录（相对对话里的文字版）</h2>
+<table>
+<tr><th style="width:60px">#</th><th>修正</th><th style="width:120px">依据</th></tr>
+<tr><td>1</td><td>Android 10 的 <code>ISms</code> 实现叫 <code>SmsController</code>，不是 <code>UiccSmsController</code>（后者在 10 上已不存在）。</td><td>lineage-17.1 <code>opt/telephony</code> 目录</td></tr>
+<tr><td>2</td><td>来电过滤列表第三项是 <code>CallScreeningServiceController</code>，不是 <code>CallScreeningServiceFilter</code>。</td><td><code>CallsManager.java</code> 约 618–638 行</td></tr>
+<tr><td>3</td><td>删除「<code>startOutgoingCall</code> 时还没建好 Call 对象」的说法——Call 正是在那里创建的；改为「调用方 uid / extras 在 <code>startOutgoingCall</code> 取，拒绝 / 换号在 <code>placeOutgoingCall</code> 做」。</td><td><code>CallsManager.java</code> 1263 / 1874 行</td></tr>
+<tr><td>4</td><td><code>CACHED_NAME</code> / <code>updateNormalizedNumber</code> 的位置从「<code>CallLogManager</code>」改为「<code>CallLog.addCall</code>（frameworks/base）」，<code>CallLogManager</code> 只是把 <code>CallerInfo</code> 传过去。</td><td><code>CallLog.java</code> 771 / 819 行</td></tr>
+<tr><td>5</td><td>「呼叫中心中继作为备选提过」改为对比项，并标 ❓——没有证据当年评估过。</td><td>对话背景</td></tr>
+<tr><td>6</td><td><code>CALL_AUDIO_INTERCEPTION</code> 不在 Android 10 从「把握中」升为 ✅；<code>config_defaultSms</code>、<code>READ_CALL_LOG</code> 门槛、Telecom <code>process="system"</code>、<code>placeOutgoingCall</code> 签名、BLOCKED_TYPE 分支均核对为 ✅。</td><td>lineage-17.1 各文件</td></tr>
+<tr><td>7</td><td>新增术语表（Binder、uid、SELinux 域、boot classpath、FBE、AVB 等），正文不再裸用。</td><td>—</td></tr>
+</table>
+
+<p class="footnote">仍标 ⚠️ 需你核实的两处：overlay 窗口与通知栏的 z-order 关系；Telecom APK 的 classloader 是否能看到 services.jar 的类（只影响「如果重做」第 3 条的措辞）。</p>
+
+</div>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('themeBtn');
+  function cur(){return root.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+  try{var saved=localStorage.getItem('cs-theme');if(saved)root.setAttribute('data-theme',saved);}catch(e){}
+  btn.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('cs-theme',n);}catch(e){}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Demo VHAL 的 init 服务定义。
+#
+# - service 名（vendor.vehicle-hal-demo）全局唯一；init 日志、`getprop init.svc.<name>` 用它。
+# - class early_hal：在 early-init 之后很早就拉起。CarService、watchdog 等都在等 VHAL，
+#   用 hal/main 会让整个车机启动变慢，甚至与依赖方死等。
+# - user vehicle_network / group system inet：与 AOSP 默认实现保持一致，
+#   sepolicy 里的 hal_vehicle_default 域是按这个身份设计的。
+# - 没写 `oneshot`：进程崩溃后 init 会按默认策略自动重启它。
+service vendor.vehicle-hal-demo /vendor/bin/hw/android.hardware.automotive.vehicle@V3-demo-service
+    class early_hal
+    user vehicle_network
+    group system inet

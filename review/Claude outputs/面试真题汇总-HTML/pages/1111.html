@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-11-11 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1109.html'>← 1109</a><a href='1116.html'>1116 →</a><span class='note'>面试复盘-20261111-27问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-11-11 面试 · 27 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261111-1705.m4a，总长 52:35。<strong>录音从你回答第 1 题的中途开始</strong>（自我介绍和第 1 题题干不在录音里），52:08 面试官说「面试就这样」结束，<strong>没有反问环节，没有任何评价</strong>。转写：transcript_20261111.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原；这次分两段转写后合并，时间戳已对齐）。<br />
+一位面试官，录音里没有公司介绍。按时间和内容就是 11-10 说的车载导航岗（JD：车载导航应用及导航引擎开发）。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去源码/官方文档核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p><strong>这场大概率不过，而且原因主要不是忘了，是定位。</strong> 面试官当场下了三次结论，都是负的：05:13「所以你没有做过多屏的地图」（你答「呃，对」）；11:28 前后对你的 EV 回答说「很虚」（⚠️ 这句转写不清，但紧跟着 11:42「这是 EV 算路的核心逻辑吗」→ 你「那没有了」）；46:46「所以你是没有负责引擎这一块的」（你答「对对对」）。结尾没有评价、没给反问机会。</p>
+<p><strong>核心问题：地图部分 27 分钟，你把自己讲成了「透传的人」。</strong> 「透传」说了 16 次，「引擎做的」「我们没有权限」「引擎那边 C++ 写的」反复出现。JD 写的是「导航应用及导航引擎开发」，面试官每一问都在找「上层到底控制了什么」，你每一答都在说「不是我们控制的」。11–25 分钟他把同一个问题（扎点碰撞/聚合规则谁定、怎么定）换了五种问法，你始终没给出一个具体规则。</p>
+<p>这里要分两件事看：<br />
+- <strong>改不了的</strong>：你确实没写过引擎 C++、没做过 EV 能耗模型。如果这个岗要的是引擎开发，那是岗位不匹配，不是答得差。<br />
+- <strong>改得了的</strong>：上层该懂的通用机制（扎点优先级/碰撞盒/聚合/锚点、EV 算路三要素、算路的业务流程）你当场一句都没讲出来，而这些不需要引擎权限也能讲。这是这场真正丢分的地方。</p>
+<p><strong>技术硬伤按严重度：</strong></p>
+<ol>
+<li><strong>多屏前后矛盾（第 4、5 题）</strong>——02:58 你说「多屏做过」并讲了 Presentation；03:40 追问不同屏样式怎么适配，你转去讲仪表在 QNX、只传数据；05:13 面试官总结「所以你没做过多屏的地图」，你承认。两分钟内自己推翻自己，比直接说「没做过」伤害大。</li>
+<li><strong>扎点碰撞/聚合规则（第 11 题，4 分半，面试官重述 3 次，17:14「你有没有理解我要问的点」）</strong>——你先讲矢量瓦片 level（跑题），再讲「按绕行时间和空闲桩数算优先级透传给引擎」，被追「怎么计算」「不同 level 聚合多少个怎么控制」时答不出。</li>
+<li><strong>样式配置文件 + 左飘右飘（第 13、14 题）</strong>——「没读过」「我已经忘了」；「左飘右飘」这个词没听懂，反问了两次。面试官原话：「做底图的，你不去了解这个配置文件的？」</li>
+<li><strong>EV 算路（第 7 题）</strong>——先答「没有接触」，被问「你们不是有电车吗」后改口讲沿途搜充电站。能耗模型、SOC 预测、充电规划一个词没出现。</li>
+<li><strong>算路业务流程（第 6 题）</strong>——他问业务流程，你答了算法原理（A*、双向、分层）。算法这段比 11-10 复习时的「答空」进步很大，但答非所问。09:27 面试官：「只说起点终点，每个做过的人都能说」。</li>
+<li><strong>AIDL 修饰符（第 18 题）</strong>——oneway 之外的 in/out/inout 不记得；面试官提示后把它和驱动的 read/write 混在一起；「什么时候用哪个」答不出。</li>
+<li><strong>Binder 同步/异步摇摆（第 17 题）</strong>——先说「原生是异步的」，被反问「Binder 通信是异步的吗」后改口「同步的」。</li>
+<li><strong>JNI 注册方式（第 26 题，问了 3 遍）</strong>——答成了 so 的动态链接/静态链接。其实你描述的「包名+类名+方法名拼接」就是静态注册，但没叫出名字，也没提 RegisterNatives。</li>
+<li><strong>JNI 内存管理（第 27 题）</strong>——面试官提示了 string 要释放你也没接上；「用完置为 null」在 JNI 里不释放引用，是错的。</li>
+<li><strong>子线程 Service（第 21 题）</strong>——说成「HandlerService」，是 IntentService。</li>
+</ol>
+<p><strong>做对的事（别丢）：</strong><br />
+- <strong>Binder 机制（第 15 题，2'36"）</strong>：mmap、一次拷贝、Proxy→transact→IPCThreadState→ioctl→驱动→唤醒 binder 线程→BBinder→onTransact→reply，链路完整，是全场最好的一题。<br />
+- <strong>算路原理（第 6 题）</strong>：11-10 复习时这题是空的，今天讲出了启发值、成本权重、双向扩展、分层路网，一天补上了。矢量瓦片 + 缩放级别（15:36）也用上了。<br />
+- <strong>架构演进（第 19 题）</strong>：MVC→MVP→MVVM→MVI 的动机链讲通了，MVI 说出了「意图驱动、统一状态、单向数据流」，11-09 那场这三个词一个都没有。问题是讲了 4'15"，太长。<br />
+- <strong>Service 绑定流程（第 20 题）</strong>、<strong>广播 ANR（第 22 题）</strong>：主线对。<br />
+- 第 14 题直说「坦白说我忘了」，比硬编好。</p>
+<p><strong>表达统计</strong>（全文 12722 字，含面试官，这场面试官说得多）：嗯 163 / 然后 88 / 「的话」82 / 就是 76 / 呃 67 / 其实 44 / 相当于 39 / 可能 37。「嗯」每百字 1.28（11-09 是 1.15，略升）；「相当于」0.31（11-09 是 0.20，回升了——39 次里有 15 次出在 13–25 分钟被追问图层的那 12 分钟）；「就是」0.60（11-09 是 0.81，降了）。两处长沉默：26:43–27:07（24 秒）、35:42–36:22（40 秒），都是你说完「忘了/不记得」之后面试官在想换什么题。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>面试官反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00:00（开头缺）</td>
+<td>地图项目架构/分层</td>
+<td>≥2'00"</td>
+<td>追问身份</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02:06</td>
+<td>是在百度里，还是百度的定制项目</td>
+<td>10"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>02:16</td>
+<td>具体负责的核心模块：算路、引导还是定位</td>
+<td>40"</td>
+<td>打断：「但你自己负责了哪些」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>02:58</td>
+<td>多屏做过吗，底图多屏怎么实现</td>
+<td>40"</td>
+<td>追问样式</td>
+</tr>
+<tr>
+<td>5</td>
+<td>03:40</td>
+<td>不同屏底图样式不一致怎么适配（HUD/中控/副屏）</td>
+<td>1'50"</td>
+<td><strong>「所以你没有做过多屏的地图」</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>05:43</td>
+<td>算路的业务流程</td>
+<td>2'15"</td>
+<td>「对算路的了解就这么多？」</td>
+</tr>
+<tr>
+<td>7</td>
+<td>08:15</td>
+<td>EV 算路接触过吗；怎么知道到不了终点</td>
+<td>3'30"（多轮）</td>
+<td><strong>「很虚」「这是 EV 算路的核心逻辑吗」</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>11:49</td>
+<td>上层在算路里做了哪些核心逻辑；说一下图层处理</td>
+<td>1'10"</td>
+<td>追问定制</td>
+</tr>
+<tr>
+<td>9</td>
+<td>13:01</td>
+<td>定制过图层吗，上层改不了吗</td>
+<td>1'30"</td>
+<td>追问具体场景</td>
+</tr>
+<tr>
+<td>10</td>
+<td>14:36</td>
+<td>车厂自有充电桩要用自定义扎点 icon，怎么实现</td>
+<td>40"</td>
+<td>追问碰撞</td>
+</tr>
+<tr>
+<td>11</td>
+<td>15:21</td>
+<td>搜出几十个充电桩，缩放时的碰撞/聚合/压盖规则怎么定义</td>
+<td><strong>4'30"</strong>（重述 3 次）</td>
+<td><strong>「你有没有理解我要问的点」</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>19:49</td>
+<td>车厂对碰撞规则不满意怎么办；参与方、周期</td>
+<td><strong>5'00"</strong>（多轮）</td>
+<td>「不都有个配置文件放那写完就行了吗」</td>
+</tr>
+<tr>
+<td>13</td>
+<td>25:03</td>
+<td>引擎的地图样式 JSON 配置文件读过吗</td>
+<td>50"</td>
+<td>「做底图的不了解这个配置文件？」</td>
+</tr>
+<tr>
+<td>14</td>
+<td>25:56</td>
+<td>原生左飘气泡改成右飘怎么做</td>
+<td>50"</td>
+<td>沉默 24 秒后换方向</td>
+</tr>
+<tr>
+<td>15</td>
+<td>27:07</td>
+<td>Binder 机制</td>
+<td>2'36"</td>
+<td>追问优缺点</td>
+</tr>
+<tr>
+<td>16</td>
+<td>30:10</td>
+<td>Binder 优缺点；项目里怎么用</td>
+<td>1'30"</td>
+<td>追问 set</td>
+</tr>
+<tr>
+<td>17</td>
+<td>31:42</td>
+<td>set 是异步的？Binder 通信是异步的吗</td>
+<td>2'00"</td>
+<td>抓住改口</td>
+</tr>
+<tr>
+<td>18</td>
+<td>33:47</td>
+<td>还有什么修饰符；in/out/inout 什么时候用</td>
+<td>2'00"</td>
+<td>沉默 40 秒后换方向</td>
+</tr>
+<tr>
+<td>19</td>
+<td>36:41</td>
+<td>Android 架构设计（MVC/MVP/MVVM/MVI）</td>
+<td><strong>4'15"</strong></td>
+<td>没追</td>
+</tr>
+<tr>
+<td>20</td>
+<td>41:14</td>
+<td>Service 了解吗</td>
+<td>2'10"</td>
+<td>追问线程</td>
+</tr>
+<tr>
+<td>21</td>
+<td>43:35</td>
+<td>Service 在主线程还是子线程；要在子线程跑用什么</td>
+<td>50"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>22</td>
+<td>44:28</td>
+<td>BroadcastReceiver 里能做耗时任务吗</td>
+<td>55"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>23</td>
+<td>45:37</td>
+<td>现在是离职状态？</td>
+<td>5"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>24</td>
+<td>46:00</td>
+<td>简历上「地图引擎/绘制引擎跨端统一重构」是什么</td>
+<td>1'00"</td>
+<td><strong>「所以你没有负责引擎这一块」</strong></td>
+</tr>
+<tr>
+<td>25</td>
+<td>47:18</td>
+<td>那 JNI 开发涉及过吗</td>
+<td>45"</td>
+<td>追问注册</td>
+</tr>
+<tr>
+<td>26</td>
+<td>48:08</td>
+<td>JNI 方法注册有几种方式</td>
+<td>2'00"（问了 3 遍）</td>
+<td>换题</td>
+</tr>
+<tr>
+<td>27</td>
+<td>50:15</td>
+<td>JNI 内存管理要注意什么</td>
+<td>1'35"</td>
+<td>提示「string 要销毁」后结束</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 地图项目架构（00:00，开头缺，当时 ≥2'00"）</strong><br />
+问题：合格，偏长，结尾自己埋了雷。 三层讲清楚了（业务 UI 层 Java / SDK 层 Java+JNI / 引擎 so C++）。问题在最后 30 秒主动强调「引擎我们只有查看权限、没有编辑权限」——这句话给整场定了调，后面面试官每个问题都在验证「那你到底做了什么」。权限可以说，但要放在「我做了什么」之后，而且换成正面说法。<br />
+更好：先说三层，再说「我做什么」；权限放最后一句，用正面说法。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>车机地图分三层。最上面是业务 UI 层，Java 写，负责各车厂的定制需求、和车机其他模块的交互——语音、仪表、方向盘按键这些。中间是 SDK 层，Java 加 JNI，把引擎的算路、导航、底图能力封装成接口给上层，同时把车身信号喂给引擎。最下面是引擎，C++ 的 so，负责算路、匹配、渲染。我的工作在上面两层，具体是底图显示、图层控制、模式切换和导航态这几块；引擎代码我能读，定位问题时会跟到引擎里，修改是引擎组做。</p>
+</blockquote>
+<p class="q"><a id="q2"></a><strong>2. 是在百度里还是定制项目（02:06，当时 10"）</strong><br />
+问题：答对了，但只答了「对，是百度」。 这是面试官在确认你的身份和位置，可以顺手把自己在哪一层说掉，省得他下一题再问。<br />
+更好：一句话答完，顺带说清自己在哪两层。<br />
+口述（<strong>15 秒</strong>）：</p>
+<blockquote>
+<p>是百度车机地图团队，面向车厂做量产项目的定制和交付。三层里我做上面两层：业务 UI 层和 SDK 层。</p>
+</blockquote>
+<p>核实：❓ 合同主体如果是外包或驻场，按实际说，别含糊。</p>
+<p class="q"><a id="q3"></a><strong>3. 你具体负责的核心模块（02:16，当时 40"）</strong><br />
+问题：开头错了，被打断。 你先说「所有模块都要负责，组里四五个人…」，面试官打断「但你自己负责了哪些」。他问的是「你」，第一句就该是模块名。<br />
+更好：第一句就是模块名，用「我」开头。<br />
+口述（<strong>20 秒</strong>）：</p>
+<blockquote>
+<p>我主要负责三块：底图显示和图层控制、巡航/算路/导航几个模式的切换、以及导航态的上层业务。算路和定位我是使用方，原理了解，没有改过引擎实现。</p>
+</blockquote>
+<p class="q"><a id="q4"></a><strong>4. 底图多屏怎么实现（02:58，当时 40"）</strong><br />
+问题：全场第一个硬伤的前半段。 你答「做过，用 Presentation，通过 DisplayManager 找到副屏，把 SurfaceView 放过去」——方案本身没错，错在第一句的「做过」：两分钟后你自己承认没做过多屏地图。先要你定一个事实 ❓：<strong>副屏上用 Presentation 显示底图，你到底做没做过？</strong> 下面按你 11-10 的口径（仪表在 QNX、地图只传数据）写成「没量产做过，了解方案」。<br />
+更好：先交代实际情况，再讲方案；不要先说「做过」。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>先说实际情况：我们项目的仪表在 QNX 上，地图只给它传导航数据，所以 Android 侧同一个引擎出多路底图，我没有量产做过，下面是我了解的方案。Android 拿第二块屏有两种方式：一种是 Presentation，通过 DisplayManager 拿到副屏的 Display，在上面放一个 SurfaceView，把 Surface 交给引擎画；另一种是用 launchDisplayId 直接把 Activity 起到副屏。Presentation 依附 Activity，Activity 退到后台它就没了，所以车机上常驻的副屏内容，更常见的是在 Service 里用副屏的 display context 加窗口。引擎这边要支持多个地图实例，每个实例绑自己的 Surface。</p>
+</blockquote>
+<p class="q"><a id="q5"></a><strong>5. 不同屏底图样式不一致怎么适配（03:40，当时 1'50"）</strong><br />
+问题：硬伤的后半段，答非所问。 他举了很具体的例子（HUD 只显示简单的路、中控显示 POI、副屏元素更少），问的是「同一份地图怎么出不同样式」。你先反问是不是日夜间，然后转去讲仪表在 QNX 用合成器和 OpenGL 画、Android 只透传数据，最后被总结「所以你没有做过多屏的地图」。你当场说的「HUD 通过 MCU 做」我没法核实 ❓，口述里没用。<br />
+更好：直接答「多实例 + 每个实例一套样式」，再说自己项目的仪表走的是数据方案。<br />
+口述（<strong>50 秒</strong>）：</p>
+<blockquote>
+<p>核心是一个引擎、多个地图实例：每个实例有独立的相机、样式和图层开关，瓦片和路线数据共享。不同屏的差异就落在每个实例加载的样式配置和图层开关上：中控是全量，POI、路况、路线都显示；副屏减元素，只留路线和关键 POI；HUD 和仪表更简，只留路线、车标、转向箭头，底图的面和线基本去掉，帧率也降下来省 GPU。日夜间是另一个维度，每套样式各有日夜两版。我们项目里仪表这一路走的是另一种方案：不出底图，只传转向、距离、限速这些数据，QNX 侧自己画，好处是仪表不依赖 Android 是否存活。</p>
+</blockquote>
+<p>核实：⚠️ 「引擎支持多实例、每实例独立样式」是地图引擎的通用设计，百度车机引擎是否这样、接口叫什么，我不知道，被追问就说「具体接口我没用过」。</p>
+<p class="q"><a id="q6"></a><strong>6. 算路的业务流程（05:43，当时 2'15"）</strong><br />
+问题：算法讲对了，但答非所问。 他问「业务流程」，你用一句「把经纬度和航向透传给引擎」带过业务，然后花两分钟讲引擎算法。算法部分（成本权重、启发式、双向、分层）基本对，这是进步。但面试官要的是上层这条业务链，所以才有后面那句「起点终点每个人都能说」。另外「所谓最短路线就是成本最低」「再去做启发值」表述有点混：启发值是 A* 里对「当前点到终点剩余成本」的估计，用来决定先扩展谁，不是算完成本之后再做的一步。<br />
+更好：先讲业务五步，再讲引擎原理。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>我分业务流程和引擎原理两层说。业务流程五步。第一步组请求：起点带定位和航向，终点用 POI，加途经点、偏好——躲拥堵、少收费、不走高速——还有车辆信息，比如车牌限行、能源类型。第二步发起：在线优先，超时或者服务端 5xx 就切离线，我们是弹一个带倒计时的卡片，用户点了或者倒计时到了自动离线重算。第三步处理结果：引擎回多条路线，每条带里程、时间、收费和分段路况，上层解析成路线面板，同时把路线画到路线图层，视口缩到全览。第四步选路：点路线或点面板切换高亮，确认后进导航态。第五步重算：导航中偏航、前方路况变化、用户改偏好或加途经点都会触发，失败了走和第二步同一套兜底。引擎原理我没改过但读过：本质是带权图最短路，权重是时间、距离、收费、路况的综合成本；用 A* 靠启发函数往终点方向扩展，长距离用双向搜索加分层路网——起终点附近走全量路网，中间上到高速国道的高层网络。</p>
+</blockquote>
+<p class="q"><a id="q7"></a><strong>7. EV 算路（08:15，当时 3'30"）</strong><br />
+问题：硬伤。 三个问题：(1) 第一句「没有接触」，面试官追「你们不是有电车吗」后才改口，等于让他把答案撬出来；(2) 讲的是「沿途搜充电站 + 加途经点」，这是 EV 算路外围的一个功能，核心（能耗模型、到达电量预测、充电规划）一个词没有；(3) 被问「怎么知道到不了终点」只答了「车机把剩余续航传给地图」，这是比较里程，不是预测电量。</p>
+<p>你当场先说没接触、后面又描述了流程，<strong>哪些是你亲手做的你自己定 ❓</strong>；口述最后一句按「做过续航判断 + 沿途搜充电站」写，不属实就删。<br />
+更好：第一句不说「没接触」；先讲 EV 的三要素，再老实划出自己做到哪。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>EV 算路和燃油车的区别不在最短路算法本身，在三件事。第一是能耗模型：按每个路段的距离、速度、坡度，加上空调、气温、载重估算耗电，下坡还有能量回收，所以路段成本里多了一维电量。第二是可达性：从当前电量沿路线逐段扣，算出到终点的剩余电量，低于保底值就判定到不了；地图上的续航范围圈也是这个模型算出来的。第三是充电规划：到不了就自动选充电站插成途经点，选站看绕行代价、桩功率、空闲数、品牌偏好，还要算充电时长——充电不是线性的，后段很慢，所以一般不充满就走，目标是行驶加充电的总时间最短，并且到每一站、到终点的电量都不低于保底。导航中实际能耗和预测偏差大了要重新规划。我自己项目里做到的是外围这部分：车机把剩余续航给地图，算完路判断到不了，就沿路线搜充电站、提示用户加途经点再重算；能耗模型和自动充电规划在引擎和云端，我没做过。</p>
+</blockquote>
+<p>核实：✅ 以上是行业通用的 EV routing 思路；百度车机里对应的接口、字段名我不知道 ❓。</p>
+<p class="q"><a id="q8"></a><strong>8. 上层在算路里做了什么；说一下图层处理（11:49，当时 1'10"）</strong><br />
+问题：及格。 分层说对了（底图、路况、扎点、路线、转向箭头），但顺序和压盖关系没讲，结尾又落在「我们不直接操作，通过模式去做」。<br />
+更好：先说上层的三件事，再从下到上讲图层，最后讲按模式管理。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>算路这块上层做三件事：路线结果的解析和面板展示、多路线的选择和高亮、以及路线相关的图层控制。图层从下到上大致是：底图面线、路况、路线、路线上的标注——比如路名、红绿灯、路线标签气泡、扎点——起终点途经点和搜索结果，最上面是车标和转向箭头。上层不直接逐个开关图层，而是按模式管理：巡航态、算路全览态、导航态各自对应一组图层开关、视口和视角，切模式时一次性切过去，避免状态不一致。</p>
+</blockquote>
+<p class="q"><a id="q9"></a><strong>9. 定制过图层吗，上层改不了吗（13:01，当时 1'30"）</strong><br />
+问题：差。 「引擎自己全部聚合进去了」「上层只能透传」——面试官问的是你能控制什么，你答的全是不能控制什么。即使绘制在引擎，上层能设的东西也不少。<br />
+更好：先列上层能控制的，再说什么情况才需要动引擎。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>绘制在引擎，但上层能控制的有这几样：扎点的图标、锚点、显示的缩放级别范围、优先级、是否参与碰撞；路线的颜色、宽度这类样式参数；每个图层的显隐。车厂定制大部分落在这一层——换图标、调优先级、加一类业务扎点，上层通过 SDK 接口把数据和参数给引擎就行。只有引擎现有接口表达不了的，比如要一种全新的碰撞或聚合策略，才需要提给引擎组改。</p>
+</blockquote>
+<p>核实：❓ 「优先级 / 是否参与碰撞 / 级别范围」这几个参数在你们 SDK 里是否都开放给了上层，你要自己确认；没开放的那项就别说。</p>
+<p class="q"><a id="q10"></a><strong>10. 车厂自有充电桩用自定义扎点 icon（14:36，当时 40"）</strong><br />
+问题：答了一半。 「把图标透传过去」是对的，缺的是怎么区分、怎么保证它压在别人上面。<br />
+更好：讲清三步：怎么识别、换图标、提优先级。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>搜索结果里带运营商或品牌字段，上层按品牌判断，是车厂自有的就换成定制图标，并且把这类扎点的优先级调高，保证和普通充电桩重叠时它显示在上面、不被碰撞掉。图标按选中/未选中、日间/夜间各一套，通过 SDK 的扎点接口交给引擎画。</p>
+</blockquote>
+<p class="q"><a id="q11"></a><strong>11. 几十个扎点缩放时的碰撞/聚合/压盖规则（15:21，当时 4'30"）</strong><br />
+问题：全场最差的一题。 4 分半里面试官把问题重述了 3 次。你第一轮讲矢量瓦片的缩放级别（他没问这个）；第二轮说「按绕行时间、空闲桩数算优先级透传」，被追「怎么计算」「不同 level 聚合成几个怎么控制」答不上；最后落到「碰撞逻辑都是引擎做」。他要听的是规则本身——哪怕是引擎做的，你也应该知道规则长什么样。<br />
+更好：直接给规则：碰撞、聚合、压盖顺序各一句机制，再说业务上按什么排序。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>分三件事：碰撞、聚合、压盖顺序。碰撞是屏幕空间的事：每个扎点有一个碰撞盒，就是图标加文字在屏幕上的矩形，还有一个优先级；相机一变，按优先级从高到低依次往屏幕上放，放之前查有没有和已放的碰撞盒相交，相交了就隐藏，或者降级成一个小圆点，或者换个方向再试——气泡的左飘右飘就是这种候选方向。聚合是按缩放级别做的：级别低的时候把屏幕距离小于阈值的点合成一个带数字的聚合点，放大后距离拉开就散成单点，阈值和各级别是否聚合可以配。压盖顺序是 z 轴：车标最高，然后是路线标签、起终点、选中的扎点、普通搜索结果，最下面是底图自带的 POI，业务扎点和底图 POI 冲突时让底图 POI 让位。优先级怎么排是业务规则，充电桩我会按品牌是否自有、空闲桩数、距离或绕行时间排。我们项目里碰撞和聚合的执行在引擎，上层给的是每个点的优先级和图标。</p>
+</blockquote>
+<p>核实：✅ 碰撞盒 + 优先级贪心放置、按级别距离聚合，是地图 SDK 的通用做法。❓ 你们引擎当时是否支持聚合、阈值是否可配，按实际说。</p>
+<p class="q"><a id="q12"></a><strong>12. 车厂对碰撞规则不满意怎么办；参与方、周期（19:49，当时 5'00"）</strong><br />
+问题：差，而且把自己架到了很被动的位置。 你答「提需求给引擎改，大概三个多月，引擎会有延迟」。面试官的反应是连续质疑：「新加一类 marker 引擎要动吗」「优先级不都有个配置文件写完就行了吗」。「三个多月」这个数字如果不是你确切记得的，不要报 ❓；报了就得解释为什么一个优先级要改三个月。<br />
+更好：先分「配置能解决」和「要改引擎」两类，再说自己的角色。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>分两类。能用配置或参数解决的——调优先级、换图标、改显示级别、关掉某类扎点的碰撞——上层或者改样式配置就能做，评审加开发测试一两周内的事（❓周期按你实际经历填）。配置表达不了的，比如要一种新的避让策略，才走引擎需求：我们上层先把问题复现、把车厂要的效果和现有能力的差距写清楚，引擎组评估排期，产品、引擎、上层、测试四方参与，跟主线版本走，周期就按月算了。我的角色是前面这段：判断这个需求落在哪一层，尽量在上层和配置层解决，不轻易动引擎。</p>
+</blockquote>
+<p class="q"><a id="q13"></a><strong>13. 地图样式配置文件读过吗（25:03，当时 50"）</strong><br />
+问题：硬伤。 「没读过」「忘了里面是什么」。你负责底图和图层，这个文件是绕不过去的。就算具体字段忘了，它「是什么、管什么」应该能说。<br />
+更好：说清它是什么、管什么，再承认字段记不清。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>样式文件是数据和渲染之间的那层配置：矢量瓦片里只有几何和属性，画成什么样由样式定——每个图层用哪类要素、在哪些缩放级别显示、颜色线宽、图标和文字、优先级和是否避让，日间夜间各一套。改样式不用动引擎代码。我当时改它的次数不多，具体字段名现在说不准，但定位显示类问题时会先查样式里这个要素在当前级别有没有配置。</p>
+</blockquote>
+<p>核实：❓ 百度车机引擎的样式文件具体格式和字段我不知道，这段是按矢量地图样式的通用结构写的。<strong>你回去要做的是：回忆或找资料确认当时那个文件叫什么、放在哪（你当场说「assets 下面」）、你改过哪一项。</strong> 能说出一个真实改过的例子，这题就过了。</p>
+<p class="q"><a id="q14"></a><strong>14. 左飘气泡改右飘（25:56，当时 50"）</strong><br />
+问题：没听懂术语。 你先问是不是转向，又问是不是卡片。「左飘/右飘」指扎点或路线标签的气泡相对锚点向左还是向右展开。坦白说忘了这点是对的。<br />
+更好：先确认术语，再答锚点和背景图两处改动。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>左飘右飘是气泡相对锚点的展开方向。改方向要动两样：一是锚点，左飘的锚点在气泡右下角、右飘的在左下角；二是气泡背景图，尖角方向要对应换一张。如果是引擎自带的标签气泡，一般在样式配置里把方向或者候选方向改掉；如果是上层自己加的扎点，就是换图加改 anchor。多个气泡会互相遮挡时，通常是配多个候选方向让碰撞检测自己选。</p>
+</blockquote>
+<p>核实：⚠️ 这是通用做法；你们项目里这个气泡是引擎标签还是上层扎点、配置项叫什么 ❓。</p>
+<p class="q"><a id="q15"></a><strong>15. Binder 机制（27:07，当时 2'36"）</strong><br />
+问题：全场最好的一题，链路完整。 三处要修：(1) 开头「申请一块物理地址映射到用户空间的虚拟地址」没说清是<strong>谁的</strong>——是接收方进程启动时 mmap 的那块缓冲区，发送方的数据被 copy_from_user 一次拷进这块缓冲区，接收方在用户空间直接可见，所以叫一次拷贝；(2)「BinderReply」应是 BC_REPLY / BR_REPLY 这对命令；(3) 2'36" 可以压到 1'30"，开头先给一句总括。<br />
+更好：开头一句总括，1 分半讲完，点明拷贝进的是接收方的缓冲区。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>Binder 是 C/S 结构的 IPC，核心是一次拷贝加内核里的对象引用管理。每个进程启动时打开 binder 驱动并 mmap 一块接收缓冲区，大约 1M，这块内存内核和进程用户空间同时映射。调用时，客户端拿到的是 BinderProxy，里面是一个 handle；AIDL 生成的 Proxy 把参数写进 Parcel，调 transact，到 native 的 IPCThreadState，用 ioctl 的 BINDER_WRITE_READ 把 BC_TRANSACTION 发给驱动。驱动通过 handle 找到 binder_ref、再找到服务端的 binder_node 和目标进程，在目标进程的缓冲区里分配空间，copy_from_user 把数据拷进去——就这一次拷贝——然后把事务挂到目标进程的 todo 队列，唤醒一个空闲的 binder 线程。服务端线程收到 BR_TRANSACTION，交给 BBinder，再上到 Java 的 Binder.execTransact、Stub 的 onTransact，按方法号调到实现。返回值走 BC_REPLY 原路回去，驱动唤醒客户端线程；同步调用期间客户端线程一直阻塞在 ioctl 上。</p>
+</blockquote>
+<p>核实：✅ 缓冲区大小 1M-8K、BC_/BR_ 命令对、handle→binder_ref→binder_node。核实路径：frameworks/native/libs/binder/ProcessState.cpp、IPCThreadState.cpp。</p>
+<p class="q"><a id="q16"></a><strong>16. Binder 优缺点；项目里怎么用（30:10，当时 1'30"）</strong><br />
+问题：及格偏下。 优点只说了一次拷贝，缺点只说了大小限制。安全性（内核给的 UID/PID）是 Binder 相对 socket 最常被问的优点，没提。「项目里怎么用」讲的 get/set/register 是对的。<br />
+更好：优点三条（性能、安全、易用），缺点三条（大小、阻塞、线程池），再说项目用法。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>优点三个：性能，一次拷贝，比 socket、管道的两次少，比共享内存好管理；安全，调用方的 UID、PID 是内核填的、伪造不了，服务端可以直接鉴权；易用，面向对象的 C/S 模型，AIDL 生成代码，还有死亡通知。缺点：单次事务数据受缓冲区限制，整个进程约 1M 共用，传大了抛 TransactionTooLargeException，大数据要走共享内存或传 fd；同步调用会阻塞调用线程，对端慢就可能拖出 ANR；服务端 binder 线程池默认上限 16 个，被占满后新请求排队。项目里的用法基本是三类接口：get 同步取值，set 下发，register 注册回调接收变化；大块数据不走 Binder 本体。</p>
+</blockquote>
+<p class="q"><a id="q17"></a><strong>17. set 是异步的吗；Binder 通信是异步的吗（31:42，当时 2'00"）</strong><br />
+问题：改口被抓。 你先说「原生是异步的」，被反问后改成「同步的，异步用 oneway」。其实你前面的意思（set 的业务结果要等回调确认）是对的，只是把「业务语义异步」和「Binder 调用异步」混成了一句。另外这段你说 car service「不管是 AIDL 还是 HIDL」交给 VehicleService——你 11-06 已定稿是 AIDL，不要再带 HIDL。「50 到 100 毫秒」如果不是实测数字就别报 ❓。<br />
+更好：一开口就分两层：Binder 调用默认同步，业务语义上 set 是异步确认。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>分两层说。Binder 调用本身默认是同步的：调用线程阻塞到服务端返回。加了 oneway 才是异步：发出去就返回，不等结果。业务语义上，set 一个车身属性是『请求已下发』而不是『已生效』——链路要经过 car service、VehicleService、再到 QNX 和 MCU，所以 set 调用返回不代表状态变了，真正的结果靠之前 register 的属性变化回调来确认，界面也是在回调里刷新，不在 set 之后直接改。</p>
+</blockquote>
+<p>核实：⚠️ 原生 CarPropertyManager 的 setProperty 是同步 Binder 调用；Android 14 起另有 setPropertiesAsync / getPropertiesAsync 这组异步接口——我记得是 API 34 加的，去 packages/services/Car 的 CarPropertyManager.java 核实后再说。</p>
+<p class="q"><a id="q18"></a><strong>18. 还有什么修饰符；in/out/inout 什么时候用（33:47，当时 2'00"）</strong><br />
+问题：硬伤，纯记忆题丢分。 oneway 记得，in/out/inout 不记得，提示后说成「对应驱动里的 read/write」——不是，它是 AIDL 层参数的数据流向标记，决定生成代码里谁序列化、谁回写。<br />
+更好：三个方向各一句，再给选择原则。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>AIDL 参数有三个方向标记。in：数据从客户端到服务端，客户端把对象序列化过去，服务端改了也不会回传。out：数据从服务端到客户端，客户端传过去的只是个空壳，服务端填好后写回，客户端再读回来。inout：两个方向都走。基本类型、String 和接口类型只能是 in，可以省略；Parcelable、List、Map、数组必须显式写。选哪个看数据往哪流：只是传参用 in；要服务端帮我填一个缓冲区或结果对象用 out；既要传初值又要拿修改结果才用 inout。原则是能 in 就 in，因为 out 和 inout 多一次序列化。另外 oneway 方法不能有返回值，也不能带 out、inout 参数。</p>
+</blockquote>
+<p>核实：✅ 核实方式：随便写一个带 out 参数的 AIDL，看生成的 Proxy/Stub 里 _data 和 _reply 各写了什么，10 分钟。</p>
+<p class="q"><a id="q19"></a><strong>19. Android 架构设计 MVC/MVP/MVVM/MVI（36:41，当时 4'15"）</strong><br />
+问题：内容及格，比 11-09 明显进步，但 4'15" 太长，且有两处错。 (1)「MVP 通过状态值更新 View」——MVP 是 Presenter 持有 View 接口、直接调接口方法更新，没有状态值这个概念，这也正是它泄漏和生命周期问题的来源；(2)「LiveData 在 Activity 结束时通过 clear 把回调删除」——是 LiveData 的观察者绑定了 LifecycleOwner，owner 到 DESTROYED 时自动移除，和 ViewModel 的 onCleared 是两回事。结尾「MVI 的 state 太大导致 Compose 重组，要区分稳定状态」这句是对的，11-09 那场正好说反，这次纠正过来了。<br />
+更好：每个架构只说「解决了什么、留下什么问题」，90 秒内讲完。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>这几个架构是一条演进线，每一步解决上一步的一个问题。MVC 里 Activity 既是 View 又是 Controller，业务和 UI 混在一起，越写越大。MVP 把业务逻辑抽到 Presenter，Presenter 通过 View 接口回调更新界面；问题是 Presenter 持有 View 引用，要手动处理生命周期和泄漏，接口也越写越多。MVVM 用 ViewModel 加可观察数据，LiveData 或 StateFlow：ViewModel 不持有 View，View 订阅数据；LiveData 感知生命周期，页面销毁自动解除订阅，ViewModel 在配置变更时存活。它的问题是状态分散，一个页面十几个 LiveData，容易出现状态之间不一致。MVI 把它收敛成单向数据流：View 发 Intent，ViewModel 处理后产生一个新的不可变 UiState，View 只根据这一个 State 渲染，和 Compose 的声明式天然契合。代价是 State 大了以后每次 copy 都可能引起多余重组，所以要拆分状态、保证传给子 Composable 的参数是稳定的。我实际用的时候小页面 MVVM 就够，状态多、交互复杂的页面才上 MVI。</p>
+</blockquote>
+<p class="q"><a id="q20"></a><strong>20. Service 了解吗（41:14，当时 2'10"）</strong><br />
+问题：流程对，但开口方式不对。 这是个开放题，你直接从 bindService 的 AMS 流程讲起，中间还带了一整段进程启动（zygote fork、ActivityThread.main、attach）。应该先用 20 秒把「是什么、两种启动方式、生命周期」说了，再讲流程。「热加载」这个词用错了，别用。「PMS 的 resolveIntent」这里应是 resolveService。<br />
+更好：先用 20 秒讲是什么、两种用法、生命周期，再讲绑定流程；进程启动一句带过。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>Service 是没有界面的组件，用来在后台执行任务或者对外提供接口，默认运行在主线程。两种用法：startService，生命周期是 onCreate、onStartCommand，直到 stopSelf 或 stopService 才 onDestroy，和调用方无关；bindService，onCreate、onBind，返回一个 Binder 给调用方，所有连接都解绑后销毁，跨进程接口就是这种。Android 8 以后后台应用不能随便 startService，要用前台服务并且及时调 startForeground。绑定流程：调用方 bindService 到 AMS，AMS 解析出目标 Service，进程没起就先让 zygote fork 进程，进程起来 attach 到 AMS 之后，AMS 通过 ApplicationThread 通知它创建 Service、回调 onCreate，再通知绑定、回调 onBind；onBind 返回的 Binder 由应用 publish 给 AMS，AMS 再转给调用方的 ServiceConnection，回调 onServiceConnected。车机上我们的地图服务和 car service 对外都是这种绑定方式。</p>
+</blockquote>
+<p>核实：✅ 主线：bindServiceLocked → bringUpServiceLocked → realStartServiceLocked → scheduleCreateService / scheduleBindService → publishService。⚠️ 方法名随版本有调整，核实路径 frameworks/base/services/core/java/com/android/server/am/ActiveServices.java。</p>
+<p class="q"><a id="q21"></a><strong>21. Service 在哪个线程；要在子线程跑用什么（43:35，当时 50"）</strong><br />
+问题：前半对，后半名字错。 「主线程」✅。「HandlerService」不存在，是 <strong>IntentService</strong>；「任务接口忘了叫什么」是 onHandleIntent。<br />
+更好：说对名字 IntentService，补一句已废弃和现在的做法。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>Service 的生命周期回调都在主线程。要在子线程干活，老的方案是 IntentService：它内部起一个 HandlerThread，每个 start 进来的 Intent 排队到这个线程的 onHandleIntent 里串行执行，全部处理完自己 stopSelf。它在 Android 11 被废弃了，现在的做法是普通 Service 里自己开协程或线程池，可延迟的后台任务用 WorkManager。</p>
+</blockquote>
+<p class="q"><a id="q22"></a><strong>22. BroadcastReceiver 里能做耗时任务吗（44:28，当时 55"）</strong><br />
+问题：对。 主线程、有 ANR 超时、onReceive 走完才取消超时消息，都对。差的是数字和「那要耗时怎么办」。<br />
+更好：补上超时数字和「那要耗时怎么办」。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>不能。onReceive 在主线程执行，而且有超时：前台广播 10 秒、后台广播 60 秒，超了就 ANR。另外 onReceive 一返回，系统就认为这个 Receiver 用完了，进程可能被回收，所以也不能在里面直接开线程了事。要做耗时操作，短的用 goAsync 拿到 PendingResult，在子线程做完再 finish，但仍然受超时限制；长的交给 WorkManager 或者启动一个前台服务去做。</p>
+</blockquote>
+<p class="q"><a id="q23"></a><strong>23. 现在是离职状态？（45:37，当时 5"）</strong><br />
+问题：答「对，现在离职了」，没问题。 这种题一句答完、不主动解释原因是对的。<br />
+更好：一句答完，不解释；被追问原因再用定稿口述。<br />
+口述（<strong>10 秒</strong>）：</p>
+<blockquote>
+<p>对，目前是离职状态，在看机会。</p>
+</blockquote>
+<p>核实：到岗时间按实际说 ❓。如果他接着问离职原因，用 0808 / 0826-1502 两份里定稿的动机口述，不要现场组织。</p>
+<p class="q"><a id="q24"></a><strong>24. 「地图引擎/绘制引擎跨端统一重构」是什么（46:00，当时 1'00"）</strong><br />
+问题：被简历反噬。 简历标题写的是引擎重构，你一开口就说「大头在引擎侧，上层做兼容」，面试官总结「所以你没有负责引擎」，你连说三个「对」。<strong>建议改简历这一条的标题</strong>，让它说的就是你做的那部分（上层/JNI 层对统一引擎的适配），否则每场都会被这样问一次。<br />
+更好：第一句先划清「引擎组做合并，我做上层适配」，再讲自己的三件事。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>背景是车机和手机原来各有一套引擎，公司要合成一套。引擎本体的合并是引擎组做的，我负责的是车机上层对新引擎的适配：一是 JNI 接口层，新引擎的接口和数据结构变了，要重新对齐、把回调重新接上；二是车机独有能力的补齐，车身信号、多车型差异这些手机没有的部分，通过编译配置和接口扩展加回来；三是回归，保证算路、导航、底图这些主链路切到新引擎后行为一致。C++ 引擎代码我读、不改。</p>
+</blockquote>
+<p>核实：❓ 这三条是按你当场说的「上层做兼容、车机信号手机没有、编译做差异化」整理的，你实际做了哪几条就留哪几条。</p>
+<p class="q"><a id="q25"></a><strong>25. JNI 开发涉及过吗（47:18，当时 45"）</strong><br />
+问题：及格。 类型转换、封装成 Java 对象、注册回调，说到了。可以更具体一点，顺手把下一题的词带出来。<br />
+更好：按接口、数据转换、回调三类说，带出「引用」和「线程」两个词，给下一题铺路。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>做过，主要三类工作。一是接口：Java 的 native 方法和引擎 C++ 接口之间的桥接。二是数据转换：引擎回来的结构体转成 Java 对象，涉及 FindClass、NewObject、字段赋值，jstring 和 char* 之间的转换。三是回调：引擎在自己的线程里回调，要 attach 到 JVM、拿到 JNIEnv，再调 Java 层的监听方法，这里要管好全局引用和线程。</p>
+</blockquote>
+<p class="q"><a id="q26"></a><strong>26. JNI 方法注册有几种方式（48:08，当时 2'00"）</strong><br />
+问题：硬伤，概念混了，问了 3 遍。 你答的是 so 的「动态链接/静态链接」和 System.loadLibrary——那是库怎么加载；他问的是 Java 的 native 方法怎么和 C 函数对应上。讽刺的是你第一句描述的「全限定类名加方法名拼接」正是静态注册，只是没叫出名字。<br />
+更好：直接答「两种：静态注册和动态注册」，各讲机制和优缺点。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>两种。静态注册：C 函数按固定规则命名，Java_包名_类名_方法名，第一次调用这个 native 方法时虚拟机按名字去 so 里查符号。好处是简单，缺点是名字长、首次调用有查找开销、改包名类名就得跟着改。动态注册：在 JNI_OnLoad 里调 RegisterNatives，传一张表，每项是 Java 方法名、方法签名、C 函数指针，加载 so 时就一次绑定好。函数名可以随便起，查找更快，也不用导出那么多符号，系统源码和大一点的工程基本都用动态注册。</p>
+</blockquote>
+<p>核实：✅ 核实：任意 framework JNI 文件（如 frameworks/base/core/jni/ 下）都是 JNINativeMethod 数组 + RegisterNatives。</p>
+<p class="q"><a id="q27"></a><strong>27. JNI 内存管理要注意什么（50:15，当时 1'35"）</strong><br />
+问题：硬伤。 沉默了十几秒，面试官提示「转成 string 的时候总得把传进来的 string 销毁吧」，你接的是 malloc 和析构函数，没接上他给的点（GetStringUTFChars 要配 ReleaseStringUTFChars）。最后说「用完置为 null 来释放」——JNI 里引用置空不会释放，必须调 Delete 系列函数。<br />
+更好：按引用、Get/Release 配对、native 堆、线程四类说。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>四类。第一，引用：局部引用在 native 方法返回时自动释放，但在循环里大量创建、或者在 native 自己起的线程里，要手动 DeleteLocalRef，否则会把引用表撑爆；要跨方法、跨线程持有的 Java 对象必须 NewGlobalRef，用完 DeleteGlobalRef，忘了就是泄漏，回调监听器最容易出这个问题。第二，成对的 Get/Release：GetStringUTFChars 配 ReleaseStringUTFChars，Get 数组 Elements 配对应的 Release，不 Release 就泄漏。第三，native 堆：malloc、new 出来的要自己 free、delete，Java 对象持有 native 指针的话要有明确的 release 接口，不能只靠 GC。第四，线程：JNIEnv 是线程私有的不能缓存跨线程用，要缓存 JavaVM；native 线程用之前 AttachCurrentThread，退出前 Detach。另外缓存 jclass 要转成全局引用，jmethodID 不是引用可以直接存。</p>
+</blockquote>
+<p>核实：✅ 以上都是 JNI 规范内容。⚠️ 局部引用表上限：我记得 Android 8 之前是 512、之后不再有固定上限；全局引用上限 51200。数字别在面试里主动报，被问到再说「老版本 512」。</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>按「下次面导航岗一定还会问」排序，每条都是 30 分钟内能做完的动作：</p>
+<ol>
+<li><strong>把「透传」从词汇表里删掉。</strong> 这场 16 次。替换句式：「这块引擎提供能力，我在上层做 A、B、C」。先把第 9 题口述念三遍，这是模板。</li>
+<li><strong>扎点四件套：优先级、碰撞盒、聚合、锚点</strong>（第 10、11、14 题）。今晚把第 11 题口述背到不看稿能讲；再打开任意一个地图 SDK 的 Marker 文档，把 anchor、zIndex、碰撞、聚合四个接口各看一眼，对上号。</li>
+<li><strong>样式配置文件</strong>（第 13 题）。只做一件事：回忆并写下「那个文件叫什么、在哪、我改过哪一项」，三句话。写不出来，下次就按第 13 题口述的通用版说，并主动说明字段名记不清。</li>
+<li><strong>多屏口径定稿</strong>（第 4、5 题）。先回答那个 ❓：副屏 Presentation 底图做没做过。定了之后只留一个版本。</li>
+<li><strong>EV 算路三要素：能耗模型、可达性、充电规划</strong>（第 7 题）。11-10 复习的常见模块清单里没有它，加进去。</li>
+<li><strong>算路题先讲业务五步，再讲算法</strong>（第 6 题）。算法你已经会了，把顺序倒过来。</li>
+<li><strong>AIDL in/out/inout</strong>（第 18 题）。写一个带 out 参数的 AIDL 看生成代码，10 分钟，一次就记住。</li>
+<li><strong>JNI 两题</strong>（第 26、27 题）：静态/动态注册、四类内存注意点。你简历写 JNI 层开发，这两题是标配。</li>
+<li><strong>IntentService 这个名字</strong>（第 21 题），以及广播 ANR 的 10 秒 / 60 秒。</li>
+<li><strong>简历「引擎跨端统一重构」这条改标题</strong>（第 24 题），改成你做的那部分。</li>
+<li><strong>长答超时</strong>：第 19 题 4'15"、第 15 题 2'36"。架构题按上面 90 秒版练。11-06、11-09 两场的性能题也是同一个问题（近 5 分钟），这场没问到，不代表好了。</li>
+<li><strong>开头别答成「我们」</strong>（第 3 题）。问「你负责什么」，第一句必须是「我负责 X」。</li>
+</ol>
+<p>和前几天复习的对照：11-10 那 18 题里答空的四道，今天命中两道（算路原理、地图数据形态），都讲出来了；偏航判定、电子地平线没被问。今天上午按另一份 JD 复习的 14 题（坐标系、多车型适配、AudioFocus）这场一题没中。这场真正考的是<strong>图层/扎点定制 + EV + JNI</strong>，三块都不在之前的复习清单里。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li><strong>录音不完整</strong>：开头没有自我介绍和第 1 题题干，第 1 题题目是按回答内容反推的；所以这场没法评自我介绍（之前连续几场的信贷开头问题这次无数据）。</li>
+<li><strong>面试官的「很虚」</strong>（11:28–11:37）：转写原文是「…来自解方很虚的呀」，语句不通，我按「这个解法很虚」理解 ⚠️；即使去掉这句，11:42「这是 EV 算路的核心逻辑吗」+ 你答「那没有了」也足够支撑结论，所以结论没依赖它。</li>
+<li><strong>车厂名</strong>：14:36 前后转写里「现代」「现在」混着出现，分不清面试官是在说「现代（车厂）」还是「现在」，文中一律写成「车厂」❓。</li>
+<li><strong>第 4/5 题</strong>：初稿把 Presentation 多屏写成你做过的；复查发现你当场自己承认没做过多屏地图，且与 11-10 口径（仪表在 QNX、只传数据）一致，改成「没量产做过 + 了解方案」，并留了 ❓ 让你定。你当场说的「HUD 通过 MCU 做」我没法核实，口述里删了。</li>
+<li><strong>第 6 题</strong>：初稿写了「终点用 POI 的引导点而不是中心点」「红绿灯数」，前者是通用做法但不是你说过的、后者不确定你们结果里有，复查后都删了，只保留你 11-11 口径里确认过的在线失败切离线 + 倒计时卡片。</li>
+<li><strong>第 7 题</strong>：能耗模型/可达性/充电规划是通用知识 ✅；最后一句「我项目里做了续航判断 + 沿途搜」来自你当场的描述，但你同一题开头说的是「没有接触」，两句冲突，标了 ❓。</li>
+<li><strong>第 9、11、12 题</strong>：口述里「上层能设优先级/碰撞开关/级别范围」「聚合阈值可配」「一两周」都不是你说过的事实，是通用做法，逐条标了 ❓；你当场报的「三个多月」我没有采用也没有否定，提示你确认。</li>
+<li><strong>第 14 题</strong>：锚点方向复查了一遍——左飘是气泡在点的左侧展开，所以锚点在气泡的右下角；右飘相反。方向没问题，未改。</li>
+<li><strong>第 15 题</strong>：你当场的「copy_from_user 拷到物理内存、虚拟地址直接拿到」大意对，但没说是接收方的缓冲区，口述里补明确了；「BinderReply」改为 BC_REPLY/BR_REPLY。</li>
+<li><strong>第 16 题</strong>：「线程池上限 16」= 默认最多 15 个非主 binder 线程 + 1 个主 binder 线程 ✅；oneway 的异步缓冲区只有一半这条没写进口述，避免超时。</li>
+<li><strong>第 17 题</strong>：setPropertiesAsync 的引入版本我记得是 Android 14（API 34），没有当场查证，标 ⚠️；car service 链路按你 11-06 定稿只写 AIDL。</li>
+<li><strong>第 19 题</strong>：你当场两处错（MVP「状态值更新」、LiveData「clear 删除回调」）在评价里点出并在口述里改正；「单一 State 可能引起多余重组」与 11-09 复盘的纠偏一致。</li>
+<li><strong>第 20 题</strong>：「PMS resolveIntent」改为解析 Service；前台服务「及时调 startForeground」没写具体秒数（官方文档是 5 秒 ✅，口述里省略以免背数字）。</li>
+<li><strong>第 21 题</strong>：IntentService 废弃版本是 API 30（Android 11）✅。</li>
+<li><strong>第 22 题</strong>：前台 10 秒 / 后台 60 秒 ✅；goAsync 仍受超时约束 ✅。</li>
+<li><strong>第 27 题</strong>：局部引用上限的版本分界标 ⚠️，并建议不主动报数字。</li>
+<li><strong>问题计数</strong>：追问按同一话题合并，共 27 题；第 4、5 题各一段口述；36:22–36:41 面试官起了个「导航这块…」的头又自己改问架构，没单独计题。</li>
+<li><strong>表达统计</strong>：全文含面试官的话，没有说话人分离，所以密度是整场的而不是你个人的；和 11-09 的对比口径一致（那场也含面试官）。「就是」下降写进了结论，不只列负面。</li>
+<li><strong>格式修正（11-11 晚）</strong>：第一版的逐题部分和之前几场的格式不一致，且第 4、5 题合并成了一段口述、第 2、23 题只有一句话没有口述。已改成和 11-09 那份相同的「问题 / 更好 / 口述（时长）」结构，27 题每题一段独立口述；第 4、5 题拆开后，「没量产做过」的交代只放在第 4 题，第 5 题直接答样式方案，两段连着说不重复。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

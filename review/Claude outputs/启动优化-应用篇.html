@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空调应用启动优化 · 应用篇</title>
+<style>
+  :root{--ink:#1f2328;--muted:#57606a;--line:#d0d7de;--bg:#ffffff;--soft:#f6f8fa;--blue:#0969da;--red:#cf222e;--green:#1a7f37;--amber:#9a6700;--purple:#8250df;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 16px 80px;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;max-width:1040px;margin:0 auto}
+  h1{font-size:26px;margin:32px 0 6px;line-height:1.3}
+  h2{font-size:21px;margin:48px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:17px;margin:28px 0 8px;color:var(--blue)}
+  h4{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);margin:0 0 20px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--soft);padding:1px 5px;border-radius:4px}
+  pre{background:#0d1117;color:#e6edf3;padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.55}
+  pre code{background:none;color:inherit;padding:0}
+  table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+  th{background:var(--soft)}
+  .box{border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--soft);padding:10px 14px;margin:14px 0;border-radius:4px}
+  .say{border-left-color:var(--green)}
+  .say::before{content:"🗣 口述";font-weight:600;color:var(--green);display:block;margin-bottom:4px}
+  .trap{border-left-color:var(--red)}
+  .trap::before{content:"⚠ 面试陷阱";font-weight:600;color:var(--red);display:block;margin-bottom:4px}
+  .pro{border-left-color:var(--purple)}
+  .pro::before{content:"🔬 资深加分点";font-weight:600;color:var(--purple);display:block;margin-bottom:4px}
+  .ev{border-left-color:var(--amber)}
+  .ev::before{content:"📎 证据";font-weight:600;color:var(--amber);display:block;margin-bottom:4px}
+  .tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-right:4px}
+  .ok{color:var(--green)} .warn{color:var(--amber)} .no{color:var(--red)}
+  .toc{columns:2;column-gap:28px;font-size:14px}
+  .toc a{color:var(--blue);text-decoration:none}
+  svg{max-width:100%;height:auto;display:block;margin:12px auto}
+  .svgwrap{border:1px solid var(--line);border-radius:6px;padding:8px;background:#fff;overflow-x:auto}
+  .qa dt{font-weight:600;margin-top:10px}
+  .qa dd{margin:2px 0 0 0;color:#333}
+  .small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<h1>空调应用启动优化 · 应用篇</h1>
+<p class="sub">点击到首帧：8977ms（问题发现）→ 2536ms（温启动基线）→ 955ms（修复后实测）｜基线：某主机厂车机项目，高通 8155，Android 11（SDK 30），空调（HVAC）应用｜数据来源：2026-09-18 两份 + 09-20 一份 Perfetto trace｜配套：《系统篇》讲整机开机</p>
+
+<div class="box">
+<b>怎么读。</b>先定三个场景（§1），再看全链路图（§2），然后按节点拆场景一（§3）和场景二（§4），§5 是修复后对照。每个节点固定：<b>发生什么 → 耗时 → 证据 → 根因 → 改法 → 口述</b>。证据等级 <span class="ok">✅ trace 实测</span>／<span class="warn">⚠️ 推断，标了核实方式</span>／<span class="no">❓ 未定位</span>。修复的真实落地状态在 §6，口述要和它一致。
+</div>
+
+<h2 id="toc">目录</h2>
+<div class="toc">
+<a href="#terms">0. 术语表</a><br>
+<a href="#model">1. 心智模型与三个场景</a><br>
+<a href="#flow">2. 全链路流程图</a><br>
+<a href="#s1">3. 场景一：上电首启 8977ms 逐节点</a><br>
+<a href="#s2">4. 场景二：预启动后首次点击 2536ms</a><br>
+<a href="#s2a">4.3 根因 A：Lottie × AssetManager 锁车队</a><br>
+<a href="#s2b">4.4 根因 B：dexopt 与解释执行</a><br>
+<a href="#verify">5. 修复后实测对照（0920）</a><br>
+<a href="#gain">6. 收益总表与落地状态</a><br>
+<a href="#method">7. 方法论</a><br>
+<a href="#trap">8. ⚠ 面试陷阱</a><br>
+<a href="#pro">9. 🔬 资深加分点</a><br>
+<a href="#chain">10. 追问链自测</a><br>
+<a href="#speech">11. 口述自测串词</a><br>
+</div>
+
+<h2 id="terms">0. 术语表（两篇共用，应用篇补充项加粗）</h2>
+<table>
+<tr><th style="width:26%">术语</th><th>一句话解释</th></tr>
+<tr><td>thread_state：Running / R / R+ / S / D</td><td>真在跑 / 想跑没 CPU / 被抢占 / 睡眠等锁或 binder / 不可中断等 IO</td></tr>
+<tr><td><b>冷 / 温 / 热启动</b></td><td>官方口径：冷 = 进程不存在，要 fork + bindApplication + 建 Activity；温 = 进程在、Activity 要新建；热 = Activity 在后台，拉到前台即可</td></tr>
+<tr><td><b>bindApplication</b></td><td>主线程切片：进程 attach 到 AMS 后，加载 APK、创建 Application、ContentProvider、跑 <code>Application.onCreate</code></td></tr>
+<tr><td><b>serviceCreate / serviceStart</b></td><td>主线程切片：<code>Service.onCreate</code> / 每次 <code>startService</code> 对应一次 <code>onStartCommand</code>，startId 由 AMS 按收到顺序分配</td></tr>
+<tr><td><b>activityStart / activityResume</b></td><td>主线程切片：<code>Activity.onCreate</code>（含 setContentView 的 inflate）/ <code>onResume</code></td></tr>
+<tr><td><b>Choreographer#doFrame</b></td><td>主线程一帧：input → animation → traversal（measure/layout/draw）；首个 doFrame 完成 ≈ 首帧</td></tr>
+<tr><td><b>Displayed / wm_activity_launch_time</b></td><td>ATMS 报的启动耗时：从 launching 切片起点到首帧。<b>起点是"启动过渡开始"而不是"点击"</b>，开机期会被 launcher 的过渡污染</td></tr>
+<tr><td><b>launching: &lt;pkg&gt;</b></td><td>A11 里 system_server 异步轨道上的启动切片（A12 才有独立 App Startups 轨道），长度 = 框架认定的启动耗时</td></tr>
+<tr><td><b>inflate</b></td><td>把 XML 布局解析成 View 树；每个 View 要反射构造 + 解析属性，大布局几百 ms 很常见</td></tr>
+<tr><td><b>ViewStub</b></td><td>占位 View，<code>inflate()</code> 时才真正解析目标布局；DataBinding 下是 <code>ViewStubProxy</code></td></tr>
+<tr><td>dexopt / 编译 filter / vdex / odex</td><td>filter 从轻到重 verify → quicken → speed-profile → speed；vdex 存校验结果，odex 存机器码。quicken 有 vdex 没机器码</td></tr>
+<tr><td><b>VerifyClass</b></td><td>ART 加载类时做字节码校验；有 vdex 就跳过，没有就运行期逐类做（trace 里一个个 VerifyClass 切片）</td></tr>
+<tr><td><b>JIT compiling</b></td><td>运行期把热方法编成机器码，在 Jit thread pool 线程上跑，占 CPU</td></tr>
+<tr><td><b>bg-dexopt</b></td><td>BackgroundDexOptService，JobScheduler 任务，条件是设备空闲 + 充电；车机频繁断电可能永远跑不到</td></tr>
+<tr><td><b>monitor contention 切片</b></td><td>ART 在等锁超阈值时打的切片，名字里带 owner 线程、持锁方法、waiters 数、被阻塞方法</td></tr>
+<tr><td><b>AssetManager</b></td><td>资源读取入口；<code>open()</code>/<code>getResourceText()</code> 等都在同一把实例锁下</td></tr>
+<tr><td><b>Lottie composition</b></td><td>Lottie 把 JSON 解析后的动画模型；<code>LottieCompositionFactory</code> 按 asset 名缓存</td></tr>
+<tr><td>ACTION_BOOT / OPEN_PANEL</td><td>前者是厂商开机编排器发给空调 Service 的预启动意图；后者是 dock 点击经消息总线转成的 startService 意图</td></tr>
+</table>
+
+<h2 id="model">1. 心智模型与三个场景</h2>
+<p><b>原理版。</b>应用启动就是一条串行链：<b>点击 → 系统排队 → 进程创建 → Application 初始化 → （本案多一段 Service 初始化）→ Activity 创建与布局 → 首帧</b>。优化的套路只有三种：<b>删</b>（这件事启动时根本不用做）、<b>挪</b>（挪出主线程 / 挪到首帧之后 / 挪到预启动阶段）、<b>变轻</b>（预编译、预解码、少 inflate、少 IPC）。而判断先动哪一段，靠主线程 thread_state：等 CPU 多就去系统篇，Running 多才在应用里挖。</p>
+<p><b>本案启动方式</b>（设计如此，不做评价）：dock 在 systemui 进程 → 内部消息总线发 <code>OPEN_APP</code> → 变成一条 <code>startService(HvacService, OPEN_PANEL)</code> → <b>应用自己</b>在 <code>onStartCommand</code> 里 <code>startActivity(T1VHvacActivity)</code>。所以主线程上依次出现 bindApplication → serviceCreate → serviceStart → activityStart。开机时编排器还会先发一个 <code>ACTION_BOOT</code> 把进程预启动。</p>
+<table>
+<tr><th>场景</th><th>官方口径</th><th>trace</th><th>进程 / Activity</th><th>点击→显示</th><th>角色</th></tr>
+<tr><td>一：上电首启，开机 8.7s 时点</td><td>冷启动</td><td>0918-120530（debug 包，/data 安装）</td><td>进程不存在</td><td><b>8977ms</b></td><td>问题发现、系统侧排查入口</td></tr>
+<tr><td>二：编排器已预启动，首次点</td><td><b>温启动</b></td><td>0918-164152（debug 包 + fix#1/#3）</td><td>进程在、Activity 未建</td><td><b>2536ms</b></td><td>应用侧主战场、优化基线</td></tr>
+<tr><td>二′：同一 trace 第二次点</td><td>热启动</td><td>同上</td><td>Activity 在后台</td><td>~272ms</td><td>无需优化</td></tr>
+<tr><td>三：修复后验证</td><td>温启动</td><td>0920-120035（release 包 + fix#1/#3/#4）</td><td>同场景二</td><td><b>~955ms（−62%）</b></td><td>结果</td></tr>
+</table>
+<div class="box say">这个案例我讲三个场景。第一个是上电首启时点击，9 秒，里面一半是系统排队和等 CPU，这让我去做了整机分析。第二个是生产环境真正的场景：开机编排器已经把空调进程预启动了，用户第一次点——按官方口径这是温启动，2.5 秒，其中 73% 在 Activity 的 onCreate 里，这是应用侧能改的主战场。第三个是修复后实测，955 毫秒，降了 62%。</div>
+<div class="box trap">别把场景二叫"冷启动"。进程已经存在，Activity 要新建，官方叫 warm start。面试官如果懂 Macrobenchmark 的 StartupMode.COLD/WARM/HOT，口径错了会直接扣分。要说"冷启动"就指场景一。</div>
+
+<h2 id="flow">2. 全链路流程图</h2>
+<div class="svgwrap">
+<svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="12">
+  <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+  <text x="500" y="24" text-anchor="middle" font-size="14" font-weight="600">点击 → 首帧：三个进程、十个节点（场景一实测，trace 相对 ms）</text>
+  <!-- lanes -->
+  <rect x="20" y="40" width="960" height="70" fill="#f6f8fa" stroke="#d0d7de"/><text x="30" y="58" font-weight="600">systemui（dock）</text>
+  <rect x="20" y="120" width="960" height="70" fill="#f6f8fa" stroke="#d0d7de"/><text x="30" y="138" font-weight="600">system_server（AMS / ATMS / zygote 请求）</text>
+  <rect x="20" y="200" width="960" height="120" fill="#f6f8fa" stroke="#d0d7de"/><text x="30" y="218" font-weight="600">空调应用进程（主线程）</text>
+  <!-- systemui nodes -->
+  <rect x="40" y="68" width="110" height="34" rx="4" fill="#fff" stroke="#1a7f37"/><text x="95" y="82" text-anchor="middle">① 触摸 8726</text><text x="95" y="96" text-anchor="middle" font-size="10">deliverInputEvent 43ms</text>
+  <rect x="160" y="68" width="130" height="34" rx="4" fill="#fff" stroke="#1a7f37"/><text x="225" y="82" text-anchor="middle">dock onActionUp</text><text x="225" y="96" text-anchor="middle" font-size="10">消息总线 OPEN_APP</text>
+  <!-- black hole -->
+  <rect x="300" y="60" width="200" height="48" rx="4" fill="#ffebee" stroke="#cf222e" stroke-dasharray="4 3"/><text x="400" y="78" text-anchor="middle" fill="#cf222e">② 黑洞 2156ms ❓</text><text x="400" y="94" text-anchor="middle" font-size="10">消息滞留 + AMS 串行拉起队列 + 8 核满</text>
+  <!-- system_server nodes -->
+  <rect x="300" y="148" width="130" height="34" rx="4" fill="#fff" stroke="#9a6700"/><text x="365" y="162" text-anchor="middle">ACTION_BOOT 编排</text><text x="365" y="176" text-anchor="middle" font-size="10">Start proc 10925</text>
+  <rect x="440" y="148" width="110" height="34" rx="4" fill="#fff" stroke="#9a6700"/><text x="495" y="162" text-anchor="middle">③ fork+attach</text><text x="495" y="176" text-anchor="middle" font-size="10">453ms</text>
+  <rect x="720" y="148" width="110" height="34" rx="4" fill="#fff" stroke="#9a6700"/><text x="775" y="162" text-anchor="middle">⑦ startActivity</text><text x="775" y="176" text-anchor="middle" font-size="10">AMS 往返 346ms</text>
+  <!-- app nodes -->
+  <rect x="440" y="228" width="120" height="34" rx="4" fill="#fff" stroke="#0969da"/><text x="500" y="242" text-anchor="middle">④ bindApplication</text><text x="500" y="256" text-anchor="middle" font-size="10">1543ms · 54% 等 CPU</text>
+  <rect x="570" y="228" width="120" height="34" rx="4" fill="#ffebee" stroke="#cf222e"/><text x="630" y="242" text-anchor="middle">⑤ serviceCreate</text><text x="630" y="256" text-anchor="middle" font-size="10">1314ms · 弹窗 inflate</text>
+  <rect x="700" y="228" width="100" height="34" rx="4" fill="#fff" stroke="#0969da"/><text x="750" y="242" text-anchor="middle">⑥ serviceStart×2</text><text x="750" y="256" text-anchor="middle" font-size="10">startId 1=BOOT 2=点击</text>
+  <rect x="560" y="272" width="150" height="34" rx="4" fill="#ffebee" stroke="#cf222e"/><text x="635" y="286" text-anchor="middle">⑧ activityStart</text><text x="635" y="300" text-anchor="middle" font-size="10">1959ms · 24 次 inflate 1042ms</text>
+  <rect x="720" y="272" width="110" height="34" rx="4" fill="#fff" stroke="#0969da"/><text x="775" y="286" text-anchor="middle">⑨ resume+积压</text><text x="775" y="300" text-anchor="middle" font-size="10">42 + 448ms</text>
+  <rect x="840" y="272" width="130" height="34" rx="4" fill="#fff" stroke="#0969da"/><text x="905" y="286" text-anchor="middle">⑩ 首帧 doFrame</text><text x="905" y="300" text-anchor="middle" font-size="10">659ms → Displayed 17696</text>
+  <!-- arrows -->
+  <line x1="150" y1="85" x2="160" y2="85" stroke="#57606a" marker-end="url(#ar2)"/>
+  <line x1="290" y1="85" x2="300" y2="85" stroke="#57606a" marker-end="url(#ar2)"/>
+  <line x1="365" y1="148" x2="365" y2="108" stroke="#cf222e" stroke-dasharray="3 3"/>
+  <line x1="430" y1="165" x2="440" y2="165" stroke="#57606a" marker-end="url(#ar2)"/>
+  <line x1="495" y1="182" x2="495" y2="228" stroke="#57606a" marker-end="url(#ar2)"/>
+  <line x1="560" y1="245" x2="570" y2="245" stroke="#57606a" marker-end="url(#ar2)"/>
+  <line x1="690" y1="245" x2="700" y2="245" stroke="#57606a" marker-end="url(#ar2)"/>
+  <line x1="775" y1="228" x2="775" y2="182" stroke="#57606a" marker-end="url(#ar2)"/>
+  <line x1="775" y1="182" x2="700" y2="272" stroke="#57606a" stroke-dasharray="3 3"/>
+  <line x1="710" y1="289" x2="720" y2="289" stroke="#57606a" marker-end="url(#ar2)"/>
+  <line x1="830" y1="289" x2="840" y2="289" stroke="#57606a" marker-end="url(#ar2)"/>
+  <text x="500" y="345" text-anchor="middle" fill="#57606a" font-size="11">红框 = 应用侧已修复段；虚线红框 = 系统侧未定位段；黄框 = 系统/框架侧。</text>
+</svg>
+</div>
+
+<h2 id="s1">3. 场景一：上电首启 8977ms 逐节点</h2>
+<div class="svgwrap">
+<svg viewBox="0 0 1000 150" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">
+  <text x="500" y="20" text-anchor="middle" font-size="13" font-weight="600">8977ms 分段（宽度按比例）</text>
+  <!-- total width 940 for 8977ms: scale 0.1047 -->
+  <g transform="translate(30,40)">
+    <rect x="0" y="0" width="4.5" height="40" fill="#1a7f37"/>
+    <rect x="4.5" y="0" width="225.7" height="40" fill="#cf222e" opacity="0.55"/><text x="117" y="25" text-anchor="middle" fill="#fff">黑洞 2156（系统 ❓）</text>
+    <rect x="230.2" y="0" width="47.4" height="40" fill="#9a6700" opacity="0.6"/><text x="254" y="25" text-anchor="middle" fill="#fff" font-size="10">fork 453</text>
+    <rect x="277.6" y="0" width="161.5" height="40" fill="#0969da" opacity="0.5"/><text x="358" y="25" text-anchor="middle" fill="#fff">bindApp 1543（54% 等 CPU）</text>
+    <rect x="439.1" y="0" width="137.6" height="40" fill="#cf222e" opacity="0.85"/><text x="508" y="25" text-anchor="middle" fill="#fff">svcCreate 1314 ✔</text>
+    <rect x="576.7" y="0" width="36.2" height="40" fill="#57606a" opacity="0.5"/><text x="595" y="25" text-anchor="middle" fill="#fff" font-size="10">346</text>
+    <rect x="612.9" y="0" width="205.1" height="40" fill="#cf222e" opacity="0.85"/><text x="715" y="25" text-anchor="middle" fill="#fff">activityStart 1959 ✔</text>
+    <rect x="818" y="0" width="120.4" height="40" fill="#0969da" opacity="0.7"/><text x="878" y="25" text-anchor="middle" fill="#fff">resume+首帧 1150</text>
+    <text x="0" y="60" fill="#57606a">8726 触摸</text>
+    <text x="230" y="60" fill="#57606a">10925</text>
+    <text x="439" y="60" fill="#57606a">12922</text>
+    <text x="613" y="60" fill="#57606a">14582</text>
+    <text x="818" y="60" fill="#57606a">16547</text>
+    <text x="900" y="60" fill="#57606a">17696 首帧</text>
+    <text x="0" y="85" fill="#57606a">系统侧 ≈ 2.6s（黑洞 + fork）｜混合 ≈ 1.5s（bindApp，等 CPU 0.83s）｜应用侧 ≈ 4.8s（svcCreate + activityStart + 首帧）</text>
+  </g>
+</svg>
+</div>
+
+<h3>节点① 触摸 → systemui 收到事件（8725.9 → 8768.7ms，43ms）<span class="tag ok">✅ 正常</span></h3>
+<p><code>deliverInputEvent</code> 切片落在 systemui 主线程，eventTimeNano 换算回 trace 时间就是手指触屏时刻；DOWN/UP 间隔 110ms 是一次完整点按（用户说"只点了一下"，trace 证实）。输入管线 43ms 正常。dock 的 <code>onActionUp: enable = true</code> 在 8842ms。</p>
+<div class="box say">我从触摸事件开始计时，不从 am start 开始。因为测试同学说的"点了没反应"包含 launcher/systemui 自己没准备好那段，从 am start 起算会漏掉。配置里加 input 分类才能看到 deliverInputEvent。</div>
+
+<h3>节点② 黑洞：点击后 2156ms 系统无动作（8768.7 → 10925.0ms）<span class="tag no">❓ 未定位</span></h3>
+<div class="box ev">
+能证明的：① 拉起进程的是编排器的 ACTION_BOOT 而不是点击——<code>am_proc_start ... Type="service" Component={HvacService}</code>，且 HvacService 收到的 <b>startId=1 是 ACTION_BOOT、startId=2 才是点击的 OPEN_PANEL</b>（startId 由 AMS 按收到顺序分配），所以点击的 startService 到 AMS 的时间晚于编排器（≥10.8s）；② 同窗口 AMS 在串行拉起其他应用（设置 9226、VR 控制 9357、FTP 10622、空调 10925、HVAC 适配 11152），且 8 核 96~100% 饱和（tinymix 1824ms、日历 1477、地图 1278、systemui 1259）；③ 同期还有 8 次无效的 TtsAdapterService startService 添乱。<br>
+不能证明的：点击消息在 systemui → 消息总线 → startService 这段<b>具体滞留在哪</b>——该消息框架无日志埋点。launcher 侧的 <code>OPEN_APP</code> 日志甚至在 14360ms 才出现（比 Activity 创建还晚），说明消息链内部时序复杂。
+</div>
+<p><b>假设</b>（⚠️）：点击时进程不存在，点击本身又不走直接建进程的快路径，消息在框架内排队直到编排器轮到空调。<b>给平台的建议</b>：① 空调在编排顺序里提前（驾驶员上车第一批操作）或开机预拉起——进程在，点击就是温启动，fork 后那 5.5s 大部分消失；② dock→OPEN_APP→startService 链路补 Trace/日志埋点，下次就能定位滞留点。</p>
+<div class="box say">点击之后有 2.1 秒系统没任何动作。我能证明两件事：一是拉起进程的不是这次点击而是开机编排器，证据是 Service 收到的 startId 顺序——1 号是编排器的 ACTION_BOOT，2 号才是点击；二是这段时间 AMS 在串行拉起别的应用、8 核全满。但点击消息具体滞留在消息总线哪一环，没有埋点，我没定位到，这是我提给平台的两件事之一：补埋点，以及把空调在编排里提前或预拉起。</div>
+<div class="box trap">这段要主动说"没定位"，不要把假设讲成结论。面试官追问"为什么不自己去 systemui 加埋点"，答：systemui 和消息总线不在我的仓库，我提了需要埋点的具体位置（dock onActionUp → 发 OPEN_APP → 收到 → startService 四个点）。</div>
+
+<h3>节点③ fork → bindApplication 开始（10925 → 11378ms，453ms）<span class="tag">系统侧</span></h3>
+<p>process 表 fork 时刻 10925.12 ↔ <code>Start proc</code> 日志对齐（RTC 偏移校准，误差 &lt;0.5ms）。PostFork 29.5ms、ActivityThreadMain 74ms、attachApplication binder 往返 11224ms。453ms 在稳态下通常 100~200ms，这里慢是 CPU 饱和。</p>
+<div class="box say">fork 到 bindApplication 开始 453ms，稳态一般一两百毫秒，多出来的是等 CPU。我用 fork 时刻和 am_proc_bound 两个锚点把 RTC 时钟的日志对齐到内核时钟，误差半毫秒以内，这样日志和切片才能放一起看。</div>
+
+<h3>节点④ bindApplication（11378 → 12921ms，1543ms）<span class="tag">混合</span></h3>
+<div class="box ev">主线程状态：R 640ms + R+ 194ms = <b>834ms（54%）在等 CPU</b>；Running 446ms；S 179ms；D 82ms。应用自己的部分（日志对齐）：Application.onCreate 11891 → VDRouter init → 六个 PresenterHandler.build()（12144~12307）→ VehicleBus subscribe ×7（12349~12845）→ PhoneLink init + 4 个 registerListener（12753~12854），全在主线程。主线程 binder transaction 全程 456 次共 838ms。</div>
+<p><b>根因</b>：一半是系统 CPU 风暴（归系统篇）；另一半是 Application.onCreate 串行 init 十几项，多数会 bindService 和读 SharedPreferences。</p>
+<p><b>改法</b>（应用侧，本轮未实施，列为待办）：合并订阅（7 次 subscribe → 1 次批量）；能延后的 init 延到首帧后或按需；SharedPreferences 预热到子线程；给每个 init 加 <code>Trace.beginSection</code> 让下次 trace 有业务语义。</p>
+<div class="box say">bindApplication 1.5 秒，但主线程状态一拆，54% 是 Runnable——有活干但拿不到 CPU，这不是应用代码的锅，所以我没在这里花时间改代码，而是去做了整机分析。应用自己真跑的 446 毫秒里是十几个串行 init 和 456 次 binder，这是待办：合并订阅、延后非必要 init。</div>
+
+<h3>节点⑤ serviceCreate = HvacService.onCreate（12922 → 14236ms，1314ms）<span class="tag no">★已修复 fix#1</span></h3>
+<div class="box ev">
+&gt;20ms 子切片（全在主线程）：<code>t1v_hvac_pop_mask.png</code> 解码 <b>257ms</b>；低温弹窗 inflate <b>396ms</b>（内含字体 text_font_regular.xml 330ms）；驻车空调条件弹窗 inflate <b>354ms</b>（内含 text_font_medium.xml 283ms，其中打开 ttf 114ms）。合计 ≈1007ms，占 77%。日志对齐：<code>HvacSettingConfigManager.init → setupGlobalDialog</code> 开机就 initDialog 两个弹窗。主线程状态 R 664 + R+ 130（等 CPU）、Running 351、D 164（读 png/ttf）。
+</div>
+<p><b>根因</b>：Service 启动时无条件 inflate 两个"可能要弹"的驻车空调弹窗，弹窗布局带字体和一张全屏背景图。这段还挡在 Activity 前面（Activity 要等 serviceStart 处理点击后才拉起）。</p>
+<p><b>改法 fix#1 弹窗懒加载</b>：两个 Dialog 类加 <code>ensureInitialized()</code>（mDialog==null 时才 initDialog），<code>showDialog()/updateDialogView()</code> 入口调用；<code>setupGlobalDialog()</code> 不再无条件 init，只在"原本正在显示"时销毁重建（换肤场景）；主界面 300ms 空闲预热改调 ensureInitialized()。<b>实测 serviceCreate 1314 → 296ms</b>（场景二 trace 验证，残余是 VerifyClass）。顺带修了"退出空调界面后语音触发弹窗静默失败"的隐性 bug。</p>
+<div class="box say">Service 的 onCreate 1.3 秒，77% 是开机就 inflate 两个驻车空调弹窗——每个弹窗带一套字体加载，加一张全屏遮罩图解码 257 毫秒。这些弹窗绝大多数开机根本不会弹。改成懒加载，show 的时候才 init，换肤时只在"正在显示"的情况下重建。实测这段从 1314 降到 296 毫秒，而且它本来挡在 Activity 前面，所以用户直接感知得到。</div>
+
+<h3>节点⑥ serviceStart ×2 → startActivity（14236 → 14582ms，346ms）</h3>
+<div class="box ev"><code>serviceStart startId=1 act=ACTION_BOOT</code>（5.5ms）→ <code>startId=2 (has extras) OPEN_PANEL</code>（43ms）→ 应用 <code>HvacService.startT1VActivity</code> → ATMS <code>START u0 ...T1VHvacActivity</code> 14262 → <code>wm_create_activity</code> 14272 → activityStart 14582。AMS 走一圈 320ms（CPU 饱和期）。</div>
+<div class="box say">startId 顺序就是在这里看到的：1 号 ACTION_BOOT、2 号才是点击。点击的命令排在开机命令后面处理，然后应用自己 startActivity，AMS 走一圈 320 毫秒。</div>
+
+<h3>节点⑧ activityStart = onCreate + setContentView（14582 → 16542ms，1959ms）<span class="tag no">★已修复 fix#3，待办 fix#2</span></h3>
+<div class="box ev">
+主线程状态 Running 1670ms（<b>85% 真在跑代码</b>）、R 162 + R+ 43、D 38 ——这段不是等 CPU。<br>
+主布局 inflate 824ms，内含 <code>t1v_car_model_bg.png</code> 125ms；<code>pop_mask.png</code> 第 2 次解码 85.6ms（15868ms，来自驻车子界面 init 时 RingtoneDialog.initDialog）；合计 24 次 inflate 共 1042ms，CommonImageView×17 265ms、LottieCheckBox 51ms；<code>getOrCreateTabView cache miss, inflate tab 0</code>；binder ×105 85ms；字体缺失报错 ×2（<code>number_font_regular.xml</code> Font asset not found，白走失败路径）。
+</div>
+<p><b>根因</b>：① 首页 Tab 里的<b>驻车空调子树</b>通过 <code>&lt;include&gt;</code> 引入、启动时 <code>invisible</code> 却跟着 inflate，且其 <code>init()</code> 开机就 initDialog 铃声弹窗（触发 pop_mask 第 3 次解码）；② pop_mask.png 是 2560×1440 <b>纯色</b> PNG（白天 #99000000、夜间 #CC000000），17KB 文件解码成 14.7MB 位图，每个 Resources 上下文各解码一次（257/85.6/85.6ms）；③ 视图树本身大（17 个 CommonImageView）。</p>
+<p><b>改法</b>：</p>
+<ul>
+<li><b>fix#3 驻车子界面 ViewStub 懒加载</b>：<code>&lt;include&gt;</code> 改 <code>&lt;ViewStub&gt;</code>（保持 Z 序在最顶）；<code>ensureParkingViewInflated()</code> 在首次进入驻车模式时同步 inflate、否则 600ms 空闲预热；5 处访问改为 <code>mParkingBinding?.</code> 判空；destroy 时置 null。回归点：开机即驻车模式走 initView 同步 inflate；前 600ms 驻车状态变化时回调已注册、触发时同步 inflate 并补齐状态；换肤走 Activity 重建无残留。预期 −150~300ms。</li>
+<li><b>fix#2 pop_mask 改 color</b>（方案已修正，未实施）：原假设"mdpi 在高分屏放大慢"<b>作废</b>——车机 density=160，mdpi 就是无缩放目录。真问题是纯色大图。改法：<code>colors.xml</code>/<code>values-night</code> 加 <code>t1v_hvac_pop_mask_color</code>，<code>styles.xml</code> 的 windowBackground 改 <code>@color/</code>，删两张 PNG。收益：首次显示 −85~257ms + 省 14.7MB×N 位图内存。</li>
+<li>字体缺失 bug 修掉；car_model_bg.png（2.5MB 真实车模图，首帧必需）只剩 webp/异步预解码，收益不确定暂不动。</li>
+</ul>
+<div class="box say">Activity 的 onCreate 1.96 秒，这段 85% 是真在跑代码，24 次 inflate 一共 1 秒。我找到两个具体问题：一是首页里驻车空调子界面用 include 引进来、启动时 invisible 但照样 inflate，而且它的 init 还顺手把铃声弹窗也建了；改成 ViewStub，首次进驻车模式再建，或者 600 毫秒空闲时预热。二是一张全屏遮罩图，2560×1440 的纯色 PNG，17KB 解码成 14.7MB，被三个 Resources 上下文各解码一次——我一开始以为是 mdpi 目录在高分屏放大慢，后来查了 density 是 160、mdpi 就是无缩放，假设作废，真正的改法是换成 color 资源。</div>
+<div class="box pro">"假设作废"这件事值得主动讲：一开始的 mdpi 密度假设看起来很合理，但 <code>wm size / density</code> 一查就推翻了。愿意推翻自己的假设、给出推翻的证据，比一次猜对更能体现排查能力。</div>
+
+<h3>节点⑨⑩ resume → 首帧（16547 → 17696ms，1150ms）</h3>
+<div class="box ev"><code>activityResume</code> 42ms → <code>topResumedActivityChangeItem</code> 16590 → 到 17037 之间 <b>448ms 主线程处理积压消息/binder，无长切片</b> → 首个真实 <code>Choreographer#doFrame</code> 659ms（traversal 657ms，视图树太大）→ 17696 首帧完成。14286ms 处有个 0.93ms 的空 doFrame 是 Service 阶段弹窗窗口加入，不是界面首帧。</div>
+<p><b>根因</b>：resume 后主线程队列里积压了 bindApplication/serviceCreate 期间塞进来的消息（状态回调、binder 回包）；首帧 traversal 657ms 是视图树大 + 解释执行。</p>
+<p><b>改法</b>：减少启动期注册的回调洪水（合并订阅，见节点④）；视图树瘦身（fix#3 已减一部分）；预编译（§4.4）让 measure/layout 的业务代码跑快。</p>
+<div class="box say">resume 之后到首帧还有 1.15 秒：448 毫秒是主线程在消化前面积压的消息，659 毫秒是第一帧的 traversal，视图树太大。这段没有单独的修法，靠前面减回调、减视图树和预编译一起压。</div>
+
+<h3>节点⑪ 为什么 <code>Displayed +16s749ms</code> 不能引用<span class="tag no">⚠ 必讲陷阱</span></h3>
+<div class="box ev"><code>wm_activity_launch_time ... time=16749</code> 恰好等于 <code>launching: com.xxx.launcher</code> 切片的时长（972.8ms 起、16748.8ms 长，Token 一致）：开机时 launcher 的启动过渡一直没结束，WMS 把空调的启动并入了这个过渡，Displayed 从 launcher 过渡开始的 972.8ms 起算而不是从点击起算。场景二/三的 "Displayed +19s288ms / +22s741ms" 同样被污染。</div>
+<div class="box say">系统日志报的 Displayed 是 16.7 秒，我没拿它汇报，因为它等于 launcher 启动过渡切片的长度——开机时 launcher 的过渡一直没结束，WMS 把空调的启动并进去了，起点是 launcher 过渡开始而不是我的点击。真实值要从触摸事件到首个 doFrame 结束，自己算，8977 毫秒。</div>
+
+<h2 id="s2">4. 场景二：预启动后首次点击 2536ms（温启动）</h2>
+<h3>4.1 全链路（trace 0918-164152，已含 fix#1/#3）</h3>
+<table>
+<tr><th>时间</th><th>事件</th><th>段耗时</th><th>占比</th></tr>
+<tr><td>17144.5</td><td>触摸 UP（DOWN 17013）</td><td>—</td><td></td></tr>
+<tr><td>17267.1</td><td>HvacService serviceStart startId=2 OPEN_PANEL</td><td>点击→服务收到 <b>122ms</b></td><td>4.8%（对比场景一 2156ms，<b>系统链路已不是瓶颈</b>）</td></tr>
+<tr><td>17299.9 / 17310 / 17446</td><td>应用 startActivity → ATMS START → wm_create_activity → wm_restart_activity</td><td>服务→START 33ms；建 record + 暂停 launcher 158ms</td><td>6.2%</td></tr>
+<tr><td>17457.7</td><td><b>activityStart，dur=1859ms</b></td><td>1859ms</td><td><b>73.3%</b></td></tr>
+<tr><td>19321 / 19375</td><td>activityResume 52ms；首个 doFrame 284ms（measure 89+35，draw 42）；RenderThread setSurface 67ms（含 Creating EGLContext 56ms）+ DrawFrame 71ms</td><td>364ms</td><td>14.4%</td></tr>
+<tr><td>19680.7</td><td>Displayed（自算）</td><td><b>2536ms</b></td><td></td></tr>
+</table>
+<p>第二次点击（Activity 已在后台）：UP 35487.6 → OPEN_PANEL 35507 → wm_new_intent → activityNewIntent 145ms → onResume 完成 → doFrame 25ms，共 <b>~272ms</b>，无优化必要。</p>
+
+<h3>4.2 activityStart 1859ms 内部六段</h3>
+<table>
+<tr><th>段</th><th>区间</th><th>耗时</th><th>内容</th></tr>
+<tr><td>① 类加载/校验 + AppCompat 初始化</td><td>17457→17814</td><td>~356ms</td><td>VerifyClass T1VHvacActivity 46ms、AppCompatDelegateImpl 45ms、FragmentManager 17ms；命名切片稀疏，其余是解释执行的类初始化</td></tr>
+<tr><td>② 根布局 inflate</td><td>17814→17956</td><td>~106ms</td><td>abc_screen 27 + t1v_hvac_activity ConstraintLayout 70</td></tr>
+<tr><td>③ 首页 Tab inflate</td><td>18011→18580</td><td><b>568ms</b></td><td>car_model_bg.png 105ms、font-zh/text_font_medium.xml 75ms、~10 个 CommonImageView 各 10~17ms、VentilateView 23ms（驻车子树已不在其中 ✓ fix#3 生效）</td></tr>
+<tr><td>④ initializeHomeTab + presenter 挂接 + 第一轮状态回调</td><td>18580→18784</td><td>~204ms</td><td>initHvacBottomData、onXXXStatus 连环回调</td></tr>
+<tr><td>⑤ <b>AssetManager 锁竞争</b></td><td>18784.7→19067.4</td><td><b>283ms</b></td><td>§4.3</td></tr>
+<tr><td>⑥ 第二轮状态回调</td><td>19067→19317</td><td>~250ms</td><td>onWindSpeedStatus… 到 initView 收尾</td></tr>
+</table>
+<p>按切片家族聚合：inflate 675ms ｜ 锁竞争 288ms ｜ VerifyClass 286ms（296 类）｜ binder 81ms ｜ 其余 ~530ms 无命名切片的解释执行 Java。线程状态：Running 1405ms、S 346ms（含锁等待）、<b>Runnable 仅 80ms——这次不是 CPU 饥饿，是纯粹算得慢 + 锁等待</b>。</p>
+<div class="box say">生产场景是进程已预启动、用户第一次点，2.5 秒。这次点击到 Service 收到只要 122 毫秒，系统链路不是瓶颈了；73% 在 Activity 的 onCreate，而且主线程 Runnable 只有 80 毫秒——不是等 CPU，是算得慢。命名切片能解释 1.3 秒：inflate、锁、VerifyClass；还有 500 毫秒"无名"的纯 Java 执行。有名切片解释不了的时间，就是深挖的入口，顺着挖出了两个根因：一个锁车队，一个没有 AOT。</div>
+
+<h3 id="s2a">4.3 根因 A：Lottie × AssetManager 锁车队（应用侧，−283ms，fix#4）</h3>
+<pre><code>monitor contention with owner lottie-2-thread-3 (35)
+  at java.io.InputStream android.content.res.AssetManager.open(java.lang.String, int)(AssetManager.java:872)
+  waiters=6
+  blocking from java.lang.CharSequence android.content.res.AssetManager.getResourceText(int)(AssetManager.java:567)</code></pre>
+<table>
+<tr><th>字段</th><th>含义</th><th>本案</th></tr>
+<tr><td><code>owner &lt;线程&gt; (&lt;tid&gt;)</code></td><td>谁拿着锁</td><td>Lottie 线程池 3 号</td></tr>
+<tr><td><code>at &lt;方法&gt;</code></td><td>持锁者正在哪个方法里</td><td><code>AssetManager.open()</code> 打开 JSON</td></tr>
+<tr><td><code>waiters=N</code></td><td>除我之外还有几个在排队</td><td>6 个——车队已排起</td></tr>
+<tr><td><code>blocking from &lt;方法&gt;</code></td><td>本切片所属线程（受害者）卡在哪</td><td>主线程 <code>getResourceText()</code> 读一个字符串资源</td></tr>
+</table>
+<div class="box ev">布局 attach 后 <b>5 个 Lottie JSON 同时开始异步加载</b>：auto_state_off 24ms、heat_max_state_off <b>181ms</b>（底栏 LottieCheckBox）、wind_face_state_off <b>126ms</b>、wind_foot 12ms、wind_window 28ms（后三个来自 AnimationView，XML 里 <code>visibility=gone</code>）。5 个线程在 AssetManager 实例锁上互相排队 130~320ms，主线程被卷入 282.7ms。thread_state 此段为 S，交叉验证是锁等待不是 CPU。</div>
+<p><b>根因</b>：AnimationView 基类在 <code>onAttachedToWindow</code> 时无条件 <code>updateAniSource()</code> 加载 JSON，不看可见性；<code>AssetManager.open()</code> 和 <code>getResourceText()</code> 都要拿同一把实例锁（<code>synchronized(this)</code>，A11 AssetManager.java ✅）。"放到子线程"不等于"不影响主线程"——共享锁把异步工作重新串回主线程。</p>
+<p><b>改法 fix#4</b>（1 个文件 2 处）：① <code>onAttachedToWindow()</code> 未选中分支加 <code>visibility == VISIBLE</code> 条件；② 覆写 <code>setVisibility()</code>：<code>VISIBLE &amp;&amp; isAttachedToWindow &amp;&amp; !isSelected &amp;&amp; playSourcePath == null</code> 时补加载并显示末帧（保留"可见即显示末帧"契约，用 isAttachedToWindow 短路保证构造期安全）。LottieCheckBox 未动（启动时可见需要加载）。<b>为什么不用"ACTION_BOOT 预热 composition"方案</b>：AnimationView 在 detach/取消选中时会主动 <code>LottieCompositionFactory.clearCache()</code>（动画内嵌 base64 序列帧位图大，内存策略如此），预热缓存随时被清，不可靠，且预热会常驻大位图违背该类的内存设计。<b>实测</b>：启动期 lottie 并发 5→2（0920 trace 里 wind_mode 加载 0 次，余下 LottieCheckBox 各 &lt;1ms——车队消失后 open 本身极快），主线程锁等待 283ms → <b>0</b>。</p>
+<div class="box say">主线程有一段 283 毫秒的 monitor contention：它只是想读一个字符串资源，却在 AssetManager 的锁上排队，切片写着 waiters=6，持锁的是 Lottie 的工作线程。顺着查，布局 attach 后 5 个 Lottie 动画同时异步加载 JSON，AssetManager 的 open 和 getResourceText 是同一把实例锁，5 个线程互相排队，主线程也被卷进去。讽刺的是其中 4 个动画在 XML 里是 gone 的，根本不该启动时加载。改法是不可见不加载、首次 setVisibility(VISIBLE) 再补加载。我没用预热方案，因为这个控件 detach 时会主动清 Lottie 缓存，预热不可靠。修完主线程锁等待归零。</div>
+<div class="box pro">面试官常追问"异步为什么还卡主线程"。核心一句：<b>线程隔离不等于资源隔离</b>。AssetManager、SharedPreferences 的 apply 队列、SQLite 连接池、类加载锁，都是跨线程共享的串行点。排查方法就是看 monitor contention 切片的 owner 和 at 字段，而不是看调用栈在哪个线程。</div>
+
+<h3 id="s2b">4.4 根因 B：dexopt 与解释执行（系统性，最大头）</h3>
+<h4>4.4.1 开发机上的发现</h4>
+<div class="box ev">
+① bindApplication 2981ms 中 <code>OpenDexFilesFromOat → Dex file open from Zip</code> 占 <b>1212ms</b>（3 个 dex：782+70+266）——ART 想找 oat 文件没找到，退化成从 APK zip 里解 dex；正常 preopt 过的应用这里是 mmap odex 几 ms。<br>
+② VerifyClass 全程 ~<b>1187ms / 1222 个类</b>（bind 前 417/288 类、中段 247/269、点击后 522/665）——没有 vdex，类校验全推迟到运行时。<br>
+③ 点击后 2.2s 窗口 JIT 编译 <b>295 次 / 603ms</b>——没有 AOT 机器码，热点全现编。<br>
+三条线索互相印证 → run-from-apk + 纯解释 + JIT。它还解释了那 ~500ms 无名时间：所有业务代码在解释器里跑，慢 3~10 倍。
+</div>
+<h4>4.4.2 bugreport 交叉验证后的修正（⚠ 面试必须讲对）</h4>
+<p>开发机上 svhvac 装在 <code>/data/app/~~…/</code>（adb install），bg-dexopt（JobScheduler，空闲 + 充电）刚刷机还没跑过。但测试车机 0908 bugreport 显示生产包是 <code>/product/app/SVHvac/SVHvac.apk</code> 预装，dexopt 状态 <b><code>[status=quicken] [reason=prebuilt]</code></b>——<b>有 vdex（VerifyClass 风暴在生产车机不存在），但 quicken 同样没有机器码，仍全程解释执行</b>。本机的 dex-from-zip + VerifyClass 全套症状是 adb install 到 /data 遮蔽了 product 版本造成的。</p>
+<p><b>结论修正</b>：生产设备的优化点是 <b>quicken → speed-profile / speed 预编译</b>（解释执行放大效应仍在）；VerifyClass / dex-from-zip 两项收益只适用于 data 安装场景。</p>
+<h4>4.4.3 原理：ART 编译体系一页纸</h4>
+<table>
+<tr><th>filter</th><th>产物</th><th>运行时</th><th>用在哪</th></tr>
+<tr><td>verify</td><td>vdex（校验结果）</td><td>解释 + JIT，不用运行期校验</td><td>安装时默认（A11 install 默认是 verify/quicken ⚠️ 随版本变）</td></tr>
+<tr><td>quicken（A12 已移除）</td><td>vdex + 轻量指令优化</td><td>仍解释 + JIT</td><td>本案生产包状态</td></tr>
+<tr><td>speed-profile</td><td>vdex + odex（只编 profile 里的热方法）+ art（预加载类）</td><td>热路径机器码，其余解释</td><td>推荐：体积与速度平衡，需要 baseline profile</td></tr>
+<tr><td>speed</td><td>vdex + odex（全编）</td><td>几乎全机器码</td><td>开机必起、体积不敏感的系统应用</td></tr>
+</table>
+<p>运行期 ART 对一个方法的三态：解释执行 → 被调用够多/循环够多进 JIT → 编成机器码放 JIT code cache（进程死了就没了，但会把 profile 写到 <code>/data/misc/profiles/</code> 供下次 bg-dexopt 用）。车机频繁断电 + bg-dexopt 要"空闲+充电"，这个闭环在车机上<b>可能永远转不起来</b>，所以必须出厂时做好。</p>
+<h4>4.4.4 验证与修复</h4>
+<pre><code>adb shell dumpsys package dexopt | grep -A3 svhvac       # 看 status / reason
+adb shell cmd package compile -m speed -f com.xxx.svhvac  # 临时验证收益，重启后再抓 trace
+# 正式：ROM 构建时给开机必起应用配 speed-profile（带 baseline profile）或 speed；
+# system_server: PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed</code></pre>
+<p>预期：开发机场景 bind 的 1212ms dex 解压→~0、VerifyClass ~1.2s→~0；生产场景解释执行放大的 ①④⑥ 段大幅缩短，JIT 干扰消失。0920 release 包实测（§5）VerifyClass 已降到 66.7ms/20 类（dex open 47ms，安装状态健康），但 JIT 窗口内仍 141 次/366ms——因为还是 quicken。</p>
+<div class="box say">我在开发机上看到三个信号：bindApplication 里 1.2 秒从 APK zip 解 dex、全程 1.2 秒 VerifyClass、点击后 300 次 JIT，指向"没有任何 AOT 产物"。但我没直接下结论，去拿了测试车机的 bugreport 交叉验证，发现生产包是 /product 预装、状态 quicken、reason prebuilt——有 vdex，所以 VerifyClass 风暴在生产机上不存在，是我 adb install 到 /data 遮蔽了预装版本造成的；但 quicken 同样没有机器码，解释执行的放大效应还在。所以给平台的正式建议是开机必起应用做 speed-profile 预编译。为什么不靠 bg-dexopt：它要空闲加充电，车机频繁断电这个闭环可能永远转不起来。</div>
+<div class="box trap">旧版 30 秒口述（"这个应用没有任何 AOT 编译产物"）是按修正前写的，<b>别背</b>。正确版本要带"开发机 vs 生产机"的区分，否则懂 ART 的面试官一句"预装包怎么会没 vdex"就把你问住。</div>
+
+<h2 id="verify">5. 修复后实测对照（0920，release 包 + fix#1/#3/#4）</h2>
+<table>
+<tr><th>指标</th><th>修复前（0918 温启动）</th><th>修复后（0920 release）</th></tr>
+<tr><td>点击 → Displayed（自算）</td><td>2536ms</td><td><b>~955ms（−62%）</b></td></tr>
+<tr><td>activityStart</td><td>1859ms</td><td><b>714.6ms</b></td></tr>
+<tr><td>serviceCreate</td><td>296ms（已含 fix#1）</td><td>266.8ms</td></tr>
+<tr><td>主线程 lottie 锁等待</td><td>282.7ms</td><td><b>0</b>（全 trace 无 ≥20ms contention）</td></tr>
+<tr><td>启动期 lottie JSON 加载</td><td>5 个 10~181ms（锁车队）</td><td>wind_mode 0 次；9 个 LottieCheckBox 各 &lt;1ms</td></tr>
+<tr><td>VerifyClass</td><td>1187ms / 1222 类（data 安装）</td><td>66.7ms / 20 类（release 预装状态健康）</td></tr>
+<tr><td>fix#1/#3 懒加载日志时刻</td><td>—</td><td>23363 / 23651ms，均在 Displayed（23305.8）<b>之后</b> ✓ 时序符合设计</td></tr>
+</table>
+<p><b>剩余 714ms activityStart 构成</b>：inflate 362ms（含 <code>res/ih.png</code> 102.6ms——资源混淆后的 car_model_bg；<code>res/B7.xml</code> 64ms——字体）+ 解释执行业务代码 ~350ms（JIT 窗口内仍 141 次/366ms，quicken 无 AOT）。<b>下一步</b>：car_model_bg 预解码 + 字体预热（~165ms，挪到 ACTION_BOOT 预启动阶段做）、dexopt speed-profile、fix#2 pop_mask。三项落地后预计 &lt;600ms。</p>
+<div class="box say">修完用 release 包在同一场景复测：点击到显示从 2536 降到 955 毫秒，62%；Activity onCreate 从 1859 降到 715；主线程锁等待归零；懒加载的日志都出现在首帧之后，说明时序对。剩下的 715 里 inflate 362，其中车模背景图 100 多、字体 64，这两个可以挪到预启动阶段预热；另外 350 毫秒是解释执行，要靠预编译。</div>
+
+<h2 id="gain">6. 收益总表与落地状态</h2>
+<table>
+<tr><th>#</th><th>项</th><th>归属</th><th>收益</th><th>状态（截至 09-20 记录）</th><th>口述措辞</th></tr>
+<tr><td>fix#1</td><td>驻车弹窗懒加载</td><td>应用</td><td>serviceCreate 1314→296ms</td><td>已实施 + 实机验证；记录为"工作区未提交"</td><td>"我做了并验证了"</td></tr>
+<tr><td>fix#3</td><td>驻车子界面 ViewStub</td><td>应用</td><td>activityStart −150~300ms</td><td>已实施、编译通过、曾按要求撤回；0920 验证包含它</td><td>"做了并验证了，合入时间按团队安排"</td></tr>
+<tr><td>fix#4</td><td>AnimationView 不可见不加载 Lottie</td><td>应用</td><td>主线程锁等待 283→0</td><td>已实施 + 实机验证</td><td>"我做了并验证了"</td></tr>
+<tr><td>fix#2</td><td>pop_mask PNG → color</td><td>应用</td><td>−85~257ms + 14.7MB×N 内存</td><td>方案已修正，<b>未实施</b></td><td>"方案定了，排在下一批"</td></tr>
+<tr><td>待办</td><td>car_model_bg 预解码 + 字体预热（挪到 ACTION_BOOT）</td><td>应用</td><td>~165ms</td><td>提案</td><td>"下一步"</td></tr>
+<tr><td>待办</td><td>Application.onCreate 合并订阅 / 延后 init</td><td>应用</td><td>bind 自身 446ms 的一部分 + 回调洪水</td><td>提案</td><td>"下一步"</td></tr>
+<tr><td>待办</td><td>number_font_regular.xml 缺失</td><td>应用</td><td>微小，明确 bug</td><td>提案</td><td></td></tr>
+<tr><td>平台</td><td>quicken → speed-profile 预编译</td><td>平台集成</td><td>−800ms 量级（开发机）/ 解释执行放大段（生产）</td><td>提案 + <code>cmd package compile</code> 可验证</td><td>"给平台的第一优先级"</td></tr>
+<tr><td>平台</td><td>空调编排提前 / 预拉起；dock→OPEN_APP 链路补埋点</td><td>平台</td><td>场景一黑洞 2156ms</td><td>提案</td><td>"提了，附证据"</td></tr>
+<tr><td>平台</td><td>开机 CPU 风暴（系统篇 P1~P15）</td><td>平台</td><td>bind/serviceCreate 等 CPU 的 1.6s 收窄</td><td>清单</td><td>见系统篇</td></tr>
+</table>
+<div class="box trap">面试里"做了"和"提了"分开说。能拍胸脯的是 fix#1/#3/#4 + 0920 实测 2536→955ms；fix#2 和平台项是方案。如果你离开前 fix 已合入主线，按实际说"已合入"；不确定就说"验证通过，合入按团队节奏"。</div>
+
+<h2 id="method">7. 方法论</h2>
+<h3>7.1 抓</h3>
+<ul>
+<li>从<b>触摸事件</b>起算：配置加 <code>atrace_categories: "input"</code>，否则 T0 在 trace 里不存在；加 <code>log_ids: LID_EVENTS</code> 才有 <code>wm_*</code>/<code>am_*</code> event log；duration 90s（开机到 launcher 可点要二三十秒）。</li>
+<li>用<b>手指</b>点 dock，不用 <code>adb shell input tap</code>（那样复现不出"launcher 没准备好"）；记下点了几次、几秒出界面、出来后多久能操作，分析时对齐。</li>
+<li>测生产场景<b>不要</b>加 <code>-r</code>（重置 dexopt）——那是模拟"刚装未 AOT"，和测试同学的机器不是一个场景。</li>
+<li>稳态冷启动对照组：<code>am force-stop</code> + <code>am start -W</code> + appstart 配置；<b>上电首启 − 稳态 = 开机环境成本</b>，差值占大头就去系统篇。</li>
+<li>给应用加 <code>Trace.beginSection</code>：attachBaseContext、Application.onCreate 每个 init、ContentProvider.onCreate、首 Activity onCreate/inflate、首次 bindService 回调。release 包同样有效，只在 trace 打开时有开销。</li>
+</ul>
+<h3>7.2 看</h3>
+<ol>
+<li>A11 搜 <code>launching: &lt;pkg&gt;</code> 切片找框架认定的启动区间（但开机期会被污染，见 §3 节点⑪）。</li>
+<li>主线程 thread_state 四类分布定方向（Running → 挖代码；Runnable → 系统篇；S → 锁/binder；D + VerifyClass/JIT → IO/预编译）。</li>
+<li>点 binder transaction 跳对端，看在等谁。</li>
+<li>dalvik 分类：VerifyClass / JIT compiling / Lock contention / GC 占比。</li>
+<li>"有名切片解释不了的时间"是深挖入口。</li>
+</ol>
+<h3>7.3 量化</h3>
+<p><code>trace_processor_shell --run-metrics android_startup</code> 在 A11 trace 上能跑（认 launching 切片），出 to_first_frame / time_activity_manager / dex2oat 分项，每版存一份做回归；细项用 SQL（slice / thread_state / android_logs 表），本案 queries.sql / evidence*.sql / q1~q4.sql。</p>
+<div class="box say">抓的时候我从触摸事件起算，配置要开 input 分类和 events 日志；用手指点不用 adb tap；生产场景不重置 dexopt。看的时候先看 launching 切片，再看主线程四种状态定方向，然后点 binder 跳对端、看 dalvik 分类。量化用 android_startup metric 做版本回归，细节用 SQL。另外先做一个对照实验：上电首启减稳态冷启动，差值就是开机环境成本，决定先改应用还是先找系统。</div>
+
+<h2 id="trap">8. ⚠ 面试陷阱汇总</h2>
+<table>
+<tr><th>陷阱</th><th>正确说法</th></tr>
+<tr><td>把场景二叫冷启动</td><td>进程在、Activity 新建 = 温启动；冷启动只指场景一</td></tr>
+<tr><td>引用 Displayed +16s749ms</td><td>被 launcher 过渡污染，等于 launching:launcher 切片长度；自算触摸→首帧 8977ms</td></tr>
+<tr><td>"应用没做 dexopt"一刀切</td><td>开发机 data 安装才是 run-from-apk；生产预装是 quicken（有 vdex 无机器码），优化点是 speed-profile</td></tr>
+<tr><td>"mdpi 在高分屏放大慢"</td><td>density=160，mdpi 无缩放，假设作废；真问题是纯色大图解码</td></tr>
+<tr><td>把黑洞 2156ms 讲成已定位</td><td>只证明了"拉起进程的是编排器不是点击"（startId 顺序），滞留点无埋点未定位</td></tr>
+<tr><td>"异步加载不会卡主线程"</td><td>共享锁把异步串回主线程；看 monitor contention 的 owner/at/waiters</td></tr>
+<tr><td>把 bindApplication 1.5s 全算应用的</td><td>54% Runnable 是等 CPU，归系统；应用真跑 446ms</td></tr>
+<tr><td>用预热 composition 方案讲 Lottie 修复</td><td>该控件 detach 时主动 clearCache，预热不可靠；用"不可见不加载"</td></tr>
+<tr><td>说 fix#2 做了</td><td>方案已定未实施</td></tr>
+<tr><td>只讲改了什么不讲回归</td><td>每个 fix 都有回归扫描：开机即驻车模式、前 600ms 状态变化、换肤重建、ValueMonitor 非粘性等</td></tr>
+</table>
+
+<h2 id="pro">9. 🔬 资深加分点</h2>
+<ul>
+<li><b>startId 顺序当证据</b>：AMS 按收到顺序分配 startId，用它证明"谁先到达 AMS"，不需要任何埋点。</li>
+<li><b>RTC 与 boottime 两套时钟的校准</b>：用 fork 时刻和 am_proc_bound 两个独立锚点，误差 &lt;0.5ms；开机 4.6s 有一次 +53 年跳变，所以必须校准。</li>
+<li><b>"有名切片解释不了的时间"是入口</b>：2536ms 里命名切片只解释 1.3s，剩下 500ms 才挖出解释执行。</li>
+<li><b>推翻自己的假设并给出证据</b>（mdpi 密度、dexopt 缺失两次）。</li>
+<li><b>懒加载的时序验证</b>：不是"改了就完"，0920 trace 里确认懒加载日志在 Displayed 之后，证明预热没抢首帧。</li>
+<li><b>不选预热方案的理由</b>来自读控件的内存策略（detach clearCache），而不是拍脑袋。</li>
+<li><b>release 资源混淆后的切片名</b>（<code>res/ih.png</code> = car_model_bg）要能对回去——说明看过 release 包的 trace。</li>
+<li><b>对照实验思维</b>：上电首启 − 稳态冷启动 = 开机环境成本，先定方向再动手。</li>
+<li><b>修 fix#1 顺带发现隐性 bug</b>（退出界面后语音触发弹窗静默失败）——性能改动也要看功能回归。</li>
+</ul>
+
+<h2 id="chain">10. 追问链自测</h2>
+<dl class="qa">
+<dt>Q1 怎么确定 2.5 秒里哪段该先改？</dt>
+<dd>先看主线程 thread_state：Runnable 只有 80ms，说明不是等 CPU，在应用里挖；再按切片家族聚合，inflate 675、锁 288、VerifyClass 286，剩 500 无名；锁那段有明确 owner，改动最小收益确定，先改；inflate 看哪些 View 启动时不可见，ViewStub；无名的那 500 是解释执行，归预编译。</dd>
+<dt>Q2 ViewStub 和 include 的区别？懒加载会不会丢事件？</dt>
+<dd>include 在父布局 inflate 时就解析子布局；ViewStub 是个 0 尺寸占位，inflate() 时才解析并替换自己。丢事件的风险在"子树没建时状态已变"：本案子树自己的监听在 init 里注册，创建时同步调 updateParkingHvacState/updateRemainTime 补齐当前状态；外层 MainView 的驻车状态回调一直在，触发时同步 inflate 再分发。另外 ValueMonitor 非粘性不回放，不会误触发。</dd>
+<dt>Q3 monitor contention 切片怎么读？</dt>
+<dd>四段：owner 是谁拿锁、at 是持锁者在哪个方法、waiters 是还有几个排队、blocking from 是本线程卡在哪。配 thread_state 为 S 交叉验证是锁不是 CPU。</dd>
+<dt>Q4 quicken 和 speed-profile 的差别？为什么不直接 speed？</dt>
+<dd>quicken 有 vdex 没机器码，仍解释执行；speed-profile 按 profile 只编热方法，odex 小、启动快；speed 全编，odex 大、构建慢。开机必起的几个系统应用可以 speed，其余 speed-profile 带 baseline profile。</dd>
+<dt>Q5 为什么不等 bg-dexopt？</dt>
+<dd>它是 JobScheduler 任务，条件空闲 + 充电（A11），车机频繁断电、也没有"充电"概念，可能永远不触发；而且首次体验就是第一次开机，等不起。出厂预编译是唯一可靠路径。</dd>
+<dt>Q6 Displayed 为什么不可信？那你用什么？</dt>
+<dd>它从 launching 切片起点算，开机期 launcher 的过渡没结束被并入，起点变成 launcher 过渡开始。我用 deliverInputEvent 的 eventTimeNano 做起点、首个真实 doFrame 结束做终点，自己算。</dd>
+<dt>Q7 一张 17KB 的 PNG 为什么解码 257ms？</dt>
+<dd>解码时间看像素数不看文件大小：2560×1440×4 字节 = 14.7MB，纯色也要逐像素填；再加上 CPU 饱和。改成 color 资源连解码都没有。</dd>
+<dt>Q8 修复后 955ms 里还能压哪？</dt>
+<dd>inflate 362 里车模图 103 + 字体 64 挪到预启动阶段预热；解释执行 350 靠 speed-profile；pop_mask 改 color 再省首次弹窗时间。目标 600ms 内。</dd>
+</dl>
+
+<h2 id="speech">11. 口述自测串词（约 2 分钟）</h2>
+<div class="box say">
+我做过车机空调应用的启动优化。背景是测试反馈开机后点空调要好几秒。我用 Perfetto 从触摸事件开始量，而不是用系统的 Displayed——因为开机期 launcher 的启动过渡没结束，Displayed 把空调的启动并进去了，报 16.7 秒，实际从触摸到首帧是 9 秒。<br><br>
+这 9 秒我分三类：2.1 秒是点击后系统没动作——拉起进程的是开机编排器不是这次点击，证据是 Service 收到的 startId 顺序；1.5 秒 bindApplication 里 54% 是 Runnable 在等 CPU；剩下 4.8 秒是应用自己的。等 CPU 那部分让我去做了整机分析，那是另一个故事。应用自己的部分，Service 的 onCreate 开机就 inflate 两个驻车弹窗，带字体和一张全屏遮罩图，1.3 秒；Activity 的 onCreate 24 次 inflate，首页里 invisible 的驻车子界面也跟着建。<br><br>
+但生产上真正的场景是进程已经被预启动了、用户第一次点，按官方口径是温启动，2.5 秒，73% 在 Activity onCreate，主线程 Runnable 只有 80 毫秒——不是等 CPU，是算得慢。命名切片解释了 1.3 秒，剩 500 毫秒无名，顺着挖出两个根因。一个是锁车队：主线程读一个字符串资源要在 AssetManager 的锁上排 6 个人，持锁的是 Lottie 线程，5 个动画同时异步加载 JSON，其中 4 个在 XML 里是 gone 的。另一个是解释执行：开发机上看到从 APK 解 dex、1.2 秒 VerifyClass、300 次 JIT，我没直接下结论，拿测试车机的 bugreport 核实，生产包是预装 quicken——有 vdex 没机器码，所以 VerifyClass 是我 adb install 遮蔽预装包造成的假象，但解释执行是真的，而且车机断电频繁 bg-dexopt 可能永远跑不到，必须出厂预编译。<br><br>
+我做了三个应用侧修复：弹窗懒加载、驻车子界面 ViewStub、动画控件不可见不加载。用 release 包复测，2536 降到 955 毫秒，62%，主线程锁等待归零，懒加载日志都在首帧之后。给平台提了两条：speed-profile 预编译，以及把空调在编排里提前或预拉起、dock 到 startService 的链路补埋点——那 2.1 秒的滞留点我没定位到，这是老实话。剩下的 955 里还有车模图和字体 165 毫秒可以挪到预启动阶段，目标 600 以内。
+</div>
+
+<h2>附：自检修正记录</h2>
+<ul class="small">
+<li>术语表与 §1 统一"冷/温/热"口径，场景二明确标为温启动，全篇不再把它叫冷启动。</li>
+<li>§4.4 dexopt 一节按 0920 修正后的结论重写，旧 30 秒版明确标"别背"。</li>
+<li>§3 节点⑧ 中 fix#2 的"mdpi 密度"原假设标为作废并给出原因（density=160）。</li>
+<li>§6 落地状态按 hvac-app-fix-records.md 原话：fix#1 未提交、fix#3 曾撤回、fix#2 未实施；口述措辞列对应。</li>
+<li>AssetManager 锁为实例锁（synchronized(this)）而非"全局锁"，原分析文档用词"全局锁"已改。</li>
+<li>A11 install 默认 filter 标 ⚠️ 随版本变，不下定论。</li>
+<li>流程图 SVG 中 ⑦ startActivity 归 system_server 泳道（ATMS），应用侧的调用在 ⑥ serviceStart 内。</li>
+<li>OEM 名称脱敏；应用内部类名/资源名保留（面试讲细节需要）。</li>
+</ul>
+
+</body>
+</html>

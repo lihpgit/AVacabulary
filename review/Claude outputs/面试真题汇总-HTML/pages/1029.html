@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-10-29 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1028.html'>← 1028</a><a href='1030.html'>1030 →</a><span class='note'>面试复盘-20261029-20问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-10-29 面试 · 20 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261029-1501.m4a，有效时长 02:43–34:40（约 32 分钟）。转写：transcript_20261029.txt/.srt/.json。<br />
+⚠ 转写没有说话人分离。按话题切换把面试官分成 A（05:22–21:15，偏性能/framework）和 B（21:57–33:21，偏 ROM/系统应用，26:28 又看了一遍简历）——这个分界点是推的，自己确认。<br />
+时长标注是口述的建议时长；类名后 ✅ = 记忆确定，⚠️ = 要去 cs.android.com 核实，❓ = 你自己的事实，填不出来就别说。<br />
+岗位（面试官最后自述）：framework 各模块修改 + 借助 AI 做智能硬件需求 + 可能多屏 + Launcher/Settings/SystemUI 系统应用。结束时没有给评价。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>这场丢分在两处，第一处比第二处重：</p>
+<p><strong>1. 时间分配失控。</strong> Q6 冷启动 + Q7 内存抖动两题讲了 <strong>11 分钟</strong>（整场 1/3），<strong>两次被打断</strong>，第二次面试官直接说「你回答要点就可以了，不用过多阐述别的」——全场最强的负面信号。之后 B 面试官 11 个问题平均 1 分钟，其中 <strong>6 个答「不清楚」</strong>。前面讲太长，后面没时间展示会的东西。</p>
+<p><strong>2. 系统岗常识题覆盖不足。</strong> B 问的全是 ROM 岗「常识题」（PMS 扫描、sharedUserId、WindowToken、SystemUI 模块、预置可卸载、z-order、Display、Widget 进程），不深，但只答出了 z-order，还自己补了一句「基于经验值」。其中 <strong>sharedUserId 和 Widget 进程</strong>是应用开发也该会的，答不出最伤。</p>
+<p>10-28 复盘已说过、今天又出现的两件事：自我介绍又以信贷开头（开头 30 秒是「金融牌照 / Google Play 合规」，对 framework 岗零价值）；car service 又讲了「socket 连 QNX」版本，和简历核实过的「JNI 读底层」版本不是一套——<strong>定一个</strong>。</p>
+<p>表达统计（7788 字）：嗯 98 / 呃 49 / 「的话」57 / 「就是」58 / 「可能」45 / 「相当于」15。「可能」每百字 0.58 个，是今天新冒头的口头禅，配上「我理解」「应该是」「好像」，所有答对的题都被自己打了折。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>面试官</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02:57</td>
+<td>A</td>
+<td>自我介绍</td>
+<td>1'40"</td>
+<td>看简历</td>
+</tr>
+<tr>
+<td>05:26</td>
+<td>A</td>
+<td>离职原因</td>
+<td>20"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>05:49</td>
+<td>A</td>
+<td>最近一份工作做了哪些 framework 模块定制</td>
+<td>30"</td>
+<td>「了解」</td>
+</tr>
+<tr>
+<td>06:15</td>
+<td>A</td>
+<td>framework 其他哪些模块熟悉</td>
+<td>1'</td>
+<td>—</td>
+</tr>
+<tr>
+<td>07:26</td>
+<td>A</td>
+<td>PMS 了解吗</td>
+<td>1'</td>
+<td>—</td>
+</tr>
+<tr>
+<td>08:26</td>
+<td>A</td>
+<td>三方应用热启动正常、冷启动卡顿怎么分析</td>
+<td>5'30"</td>
+<td><strong>11:03 打断「从系统层面」</strong></td>
+</tr>
+<tr>
+<td>14:18</td>
+<td>A</td>
+<td>内存抖动原因</td>
+<td>5'30"</td>
+<td><strong>19:55 打断「回答要点就可以」</strong></td>
+</tr>
+<tr>
+<td>20:04</td>
+<td>A</td>
+<td>LeakCanary 原理</td>
+<td>50"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>21:15</td>
+<td>A</td>
+<td>权限分类</td>
+<td>40"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>21:57</td>
+<td>B</td>
+<td>系统启动后应用扫描过程</td>
+<td>1'</td>
+<td>追问「指扫描权限吗」</td>
+</tr>
+<tr>
+<td>23:12</td>
+<td>B</td>
+<td>sharedUserId 区别</td>
+<td>50"（含 20 秒沉默）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>24:06</td>
+<td>B</td>
+<td>WMS 了解吗</td>
+<td>1'20"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>25:29</td>
+<td>B</td>
+<td>ActivityRecord 与 WindowToken 关系</td>
+<td>50"</td>
+<td>看简历</td>
+</tr>
+<tr>
+<td>26:44</td>
+<td>B</td>
+<td>SystemUI 包含哪些模块</td>
+<td>50"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>27:43</td>
+<td>B</td>
+<td>预置应用可卸载怎么实现</td>
+<td>1'20"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>29:05</td>
+<td>B</td>
+<td>MTK 还是高通</td>
+<td>5"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>29:17</td>
+<td>B</td>
+<td>Launcher 定制</td>
+<td>30"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>29:53</td>
+<td>B</td>
+<td>Layer z-order 大小</td>
+<td>45"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>30:55</td>
+<td>B</td>
+<td>Display / 多屏</td>
+<td>1'30"</td>
+<td>追问「一个主板两个屏」</td>
+</tr>
+<tr>
+<td>32:35</td>
+<td>B</td>
+<td>Widget 与三方应用是否同进程</td>
+<td>40"</td>
+<td>「没别的问题了」</td>
+</tr>
+<tr>
+<td>33:21</td>
+<td>—</td>
+<td>反问</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>A 面试官（性能 / framework）</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（02:57–04:38，1 分 40 秒）</strong><br />
+意图：岗位是 framework + 系统应用，他要听到「改过 framework、编过 ROM、做过系统服务」。<br />
+当时：信贷开头 + 合规检测，car service 讲了 socket/QNX 和 CAN 信号适配。<br />
+答（60–70 秒）：</p>
+<blockquote>
+<p>我是李海鹏，11 年 Android，三段经历都在系统层附近。最近一段在海外信贷，和这个岗位相关的是：基于 AOSP 定制了一台催收专用手机，在 Telecom 和短信的系统服务层做号码脱敏和发送拦截，特权应用放 packages/apps 下源码编，SELinux 策略、编译、刷机都是自己做的。中间三年在百度阿波罗智联做现代车机地图定制，35 个车型带 3 个人，除了地图本身，还负责地图和车机系统的交互——硬按键、亮灭屏、多屏、档位轮速信号，以及用 Perfetto 定位长续航下的卡顿和 GC 抖动。最早在信恒创做通用车机，系统是 AOSP 不是 AAOS，自研了一套 car service：对下拿 CAN 信号按车型做解析适配，对上用 AIDL 给应用提供统一接口。所以我对这个岗位的理解是 APP 到 HAL 之间这一层，三段经历叠起来正好是这个位置。</p>
+</blockquote>
+<p>（car service「对下」那半句故意没写 socket 还是 JNI，定了再填。）</p>
+<p class="q"><a id="q2"></a><strong>2. 离职原因（05:26）</strong><br />
+当时：「公司出了新政策…助贷公司都在审查…资方不能提供资金…项目撤销」——听的人要自己拼。<br />
+意图：只想确认不是被裁/能力问题，20 秒内结束。<br />
+答（20 秒）：</p>
+<blockquote>
+<p>去年 10 月国内助贷新规落地，母公司进入合规审查，审查期间资金方停止出资，海外项目作为非核心业务整体关停、团队解散。我的方向一直是系统层，所以这次优先看 framework 相关的岗位。</p>
+</blockquote>
+<p>❓ 「助贷新规 / 审查 / 资方停止出资」按真实情况改，但结构保持「政策 → 公司动作 → 项目结果 → 我的选择」四步，别让对方问第二遍。</p>
+<p class="q"><a id="q3"></a><strong>3. 最近一份工作做了哪些 framework 模块定制？（05:49）</strong><br />
+当时：电话短信脱敏 + 通话录音上传合规检测，30 秒。内容够，缺「改在哪一层」的锚点。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>三块，都在 frameworks 和 packages/services 层。一是 Telecom：在 CallsManager ✅ 到 InCallUI、CallLog、通知这几个出口统一做真实号码到工单 ID 的替换。二是短信：在 IccSmsInterfaceManager ✅ 按 calling UID 限制只有特权应用能发，收到的短信只投递给特权应用。三是通话录音：通话建立后从系统侧录音，交给特权应用上传后台做合规检测。配套一个平台签名的特权应用，packages/apps 下源码编，privapp 权限白名单和 SELinux 策略自己配。</p>
+</blockquote>
+<p>❓ 录音具体挂在哪（Telecom 的 Call 状态回调？InCallService？）今天没说，面试前定一个说法。</p>
+<p class="q"><a id="q4"></a><strong>4. framework 其他哪些模块比较熟悉？（06:15）</strong><br />
+当时：前 20 秒在找词，然后 OCR 内存、相机兼容、AMS、InputManager 混着讲。<br />
+意图：想画你的「模块地图」。按「改过 / 排查过 / 没碰过」三档答，诚实又有结构。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>分三档。改过源码的：Telecom、Telephony 的短信链路、自研 car service 这种系统服务。排查问题时深入过的：AMS/ATMS 的 Activity 启动和进程启动链路，做地图启动优化时走过；InputManagerService 到 ViewRootImpl 的事件分发，排查按键和多屏触控时走过；WMS 和 SurfaceFlinger 的合成链路，用 Perfetto 看 VSync、latch、present 定位掉帧；PMS 只在开机锁竞争时碰过一次。了解原理但没改过的：电源管理、SystemUI、Launcher。</p>
+</blockquote>
+<p class="q"><a id="q5"></a><strong>5. PMS 了解吗？（07:26）</strong><br />
+当时：开头「没有专门做过处理」，然后讲了 persistent 应用并发启动时 PMS 清单扫描锁竞争。方向对，自己先扣了分。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>PMS 没专项改过，主干知道。它在 system_server 的 bootstrap 阶段起来，构造函数做三件事：读 /data/system/packages.xml 恢复安装状态；按目录扫描系统应用，Android 8 以后用 ParallelPackageParser ✅ 多线程解析 Manifest，每个包生成 PackageSetting；再扫 /data/app，更新权限，判断要不要 dexopt。运行时对外提供 resolveIntent、getPackageInfo 这些查询，核心数据是 mPackages 这张表，老版本一把大锁 ✅，开机阶段 persistent 应用和 Launcher 并发查包会在这把锁上等——这就是我们地图启动时碰到的锁竞争。Android 12 引入 snapshot，读操作走 Computer 快照不抢写锁 ⚠️，就是解这个问题的。</p>
+</blockquote>
+<p>（⚠ 搜 <code>PackageManagerService.Computer</code> / <code>snapshotComputer</code> 核实版本。）</p>
+<p class="q"><a id="q6"></a><strong>6. 三方应用热启动没问题、冷启动明显卡顿，怎么分析？（08:26；11:03 被打断「这是应用层面的，你从系统层面」）</strong><br />
+当时：5 分 30 秒。前半段讲应用内分段打点和 SDK 分级，被打断；后半段 persistent 并发、CPU 争抢、锁、Binder、dex2oat、startup profile。料不少，顺序反了——他说了「三方应用」，你改不了它的代码，他要的是系统侧。<br />
+答（90 秒，三步，每步说完停）：</p>
+<blockquote>
+<p>先定义差异：热启动进程和 Activity 都在，只走 onRestart/onResume；冷启动多了 Zygote fork、bindApplication、类加载和 dex 验证、资源加载、首帧绘制，问题一定在这几段里，而且三方应用代码改不了，只能从系统侧看。<br />
+第一步定位：<code>am start -W</code> 看 TotalTime ✅，logcat 的 Displayed 行；抓 Perfetto，看 system_server 里 startProcess 到 Zygote fork 的耗时，再看应用主线程 bindApplication、activityStart 这两段里线程是 Running、Runnable 还是 Sleeping。<br />
+第二步按状态分流：Runnable 多是 CPU 争抢——开机后 persistent 应用、bg-dexopt 在抢核，看启动 boost 有没有生效，ATMS 启动 Activity 时会给 PowerHAL 发 LAUNCH mode ✅；Sleeping 多看它等什么——等 Binder 就去 system_server 对端看 AMS/PMS 的锁，等 I/O 就看 blkio，冷启动要读 APK、odex、资源，刚开机页缓存是冷的；Running 但长，多半是解释执行——<code>dumpsys package</code> 看它的 dexopt 状态 ✅，是 verify 还是 speed-profile，没 AOT 的话 JIT 开销全在冷启动上，系统侧可以对关键应用在开机或安装时 <code>cmd package compile -m speed-profile</code> ✅ 预编译。<br />
+第三步是系统侧能调的：Zygote 预加载和 USAP 池、关键应用的编译策略、启动 boost、LMK 阈值——内存紧把进程杀了，用户以为的热启动其实全是冷启动。</p>
+</blockquote>
+<p class="q"><a id="q7"></a><strong>7. 内存抖动了解吗？一般什么原因？（14:18；19:55 被打断「你回答要点就可以了」）</strong><br />
+当时：5 分 30 秒。前 40 秒答对了，然后滑进地图缩放案例（CreateMap/AllocGC、GPU completion、Bitmap 复用、WaitForGcToComplete、瓦片分级……）。案例本身好，但这是一道 30 秒的定义题。<br />
+答（35 秒）：</p>
+<blockquote>
+<p>内存抖动是短时间大量分配又很快丢弃的小对象，分配速度超过回收速度，触发频繁的 young GC；表现是 Profiler 里内存锯齿、Perfetto 里 HeapTaskDaemon 频繁跑、主线程出现 WaitForGcToComplete ✅。常见原因：循环或 onDraw、onTouch 这种高频回调里 new 对象，字符串拼接、自动装箱、Bitmap 反复创建、集合扩容。定位用 Profiler 的 Record Allocations 或 Perfetto 的 Java heap sampling，按分配量排序找调用栈；解决就是复用——对象池、Bitmap inBitmap、StringBuilder、SparseArray 避免装箱。我在车机地图缩放卡顿上完整处理过一次，需要的话可以展开。</p>
+</blockquote>
+<p>（最后一句是钩子，把案例的开关交给他。）</p>
+<p class="q"><a id="q8"></a><strong>8. LeakCanary 原理（20:04）</strong><br />
+当时：50 秒，方向全对，缺专有名词，「引用队列」没说清。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>四步。一、监听：通过 ActivityLifecycleCallbacks 和 Fragment 生命周期回调，onDestroy 时把对象交给 ObjectWatcher，包成 KeyedWeakReference ✅，关联一个 ReferenceQueue。二、判定：等 5 秒 ✅，对象没进队列就主动 Runtime.gc() 再查，还在就记为 retained。三、dump：retained 到阈值（前台 5 个、后台 1 个 ✅）调 Debug.dumpHprofData 生成 hprof。四、分析：LeakCanary 2 用 Shark ✅ 解析 hprof，从 GC root 出发 BFS 找最短强引用链，输出 leak trace。线上我们不跑它，拿到 hprof 用 Profiler 看引用链。</p>
+</blockquote>
+<p class="q"><a id="q9"></a><strong>9. 权限分类（21:15）</strong><br />
+当时：「不是很了解，危险权限、运行时权限、普通权限」——「危险」和「运行时」是同一类，被说成两类。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>按 protectionLevel 分四档。normal：安装时自动授予，INTERNET、VIBRATE。dangerous：运行时申请、按权限组弹窗，CAMERA、LOCATION、SMS、CONTACTS。signature：申请方和定义方签名一致才给，系统定义的那些要平台签名，比如 WRITE_SECURE_SETTINGS。privileged（老叫 signatureOrSystem）：priv-app 加 privapp-permissions 白名单 ✅ 才授予，白名单对不上在 enforce 模式下拒绝授予 ⚠️。另外一类特殊权限走 AppOps，用户要去设置页手动开：SYSTEM_ALERT_WINDOW、MANAGE_EXTERNAL_STORAGE。做预置应用主要打交道的是后两档。</p>
+</blockquote>
+<h2>B 面试官（ROM / 系统应用）</h2>
+<p class="q"><a id="q10"></a><strong>10. 系统起来后对系统应用和三方应用的扫描过程？（21:57）</strong><br />
+当时：绕到 SELinux、MAC，最后「不清楚」。SELinux 那个联想其实沾边——PMS 扫描时确实按签名给包分配 seinfo ✅——但主干没说。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>扫描在 PMS 构造函数里同步做，是开机耗时大头之一。顺序：先读 packages.xml 拿上次的安装记录；按分区顺序扫目录——/system/framework、priv-app、app、/vendor、/product、/system_ext 和 apex；每个目录走 scanDirTracedLI ✅，Android 8 以后 ParallelPackageParser ✅ 多线程解析 Manifest，生成 PackageSetting，校验签名，按签名从 mac_permissions.xml 分配 SELinux 的 seinfo ✅；然后扫 /data/app 的三方应用，同包名的系统应用如果 data 里版本更高就用 data 的 ✅；最后更新全部权限、判断 OTA 后要不要重新 dexopt，写回 packages.xml。Android 11 解析器从 PackageParser 换成 ParsingPackageUtils ⚠️，12 以后 PMS 拆成一堆 helper，流程不变。</p>
+</blockquote>
+<p class="q"><a id="q11"></a><strong>11. 设了 sharedUserId 和没设有什么区别？（23:12）</strong><br />
+当时：答到「数据可以共享」，沉默 20 秒，「我忘了」。必须拿下的题。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>设了 sharedUserId 且签名相同的应用会分配同一个 Linux UID。效果三点：一是文件、数据库这些私有数据互相可读写，不用走 ContentProvider；二是 process 名相同时可以跑在同一个进程；三是权限按 UID 合并 ✅，一个应用申请到的其他几个也有。系统应用常用 android.uid.system，等于跑在 UID 1000 下，拿到系统权限和 system_app 的 SELinux 域 ✅。代价是发布后不能改——改了等于换身份，升级失败——所以 Android 10 标记为 deprecated ✅，13 加了 sharedUserMaxSdkVersion ⚠️ 让新安装的不再共享。</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. WMS 了解吗？（24:06）</strong><br />
+当时：从「我在哪碰到过」讲：setView → addToDisplay → relayout 拿 Surface、IMS 找焦点窗口。方向对，没先说 WMS 是什么。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>WMS 管四件事。一是窗口增删改：应用 ViewRootImpl.setView 时通过 Session.addToDisplay ✅ 加 WindowState，relayout ✅ 时 WMS 向 SurfaceFlinger 申请 SurfaceControl 返回给应用。二是层级：Android 10 以后是一棵 WindowContainer 树 ✅——DisplayContent → DisplayArea → Task → ActivityRecord → WindowState，Z-order 由树的位置决定，再映射成 SurfaceFlinger 的 layer。三是焦点和输入：维护焦点窗口，把所有窗口的 InputWindowHandle 同步给 InputDispatcher ✅，触控按窗口区域和焦点分发——这是我排查按键和多屏触控时走过的。四是动画和过渡：老版本 WindowAnimator，11 以后逐步迁到 WMShell 的 Transitions ⚠️。它和 ATMS 从 10 起共用 WindowManagerGlobalLock ✅。</p>
+</blockquote>
+<p class="q"><a id="q13"></a><strong>13. ActivityRecord 和 WindowToken 的关系？（25:29）</strong><br />
+当时：反问是 ATMS 的还是 WMS 的，然后「不清楚，我也不敢瞎说」。反问对，后半句丢分——这是 WMS 岗标准题。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>WindowToken 是 WMS 里「一组窗口的归属者」，用一个 IBinder 做 key，每个 WindowState 必须挂在某个 token 下。Activity 的窗口归属 ActivityRecord：老版本 ATMS 的 ActivityRecord 和 WMS 的 AppWindowToken 是两个对象，靠 ActivityRecord.appToken 这个 IBinder 对应 ✅——启动 Activity 时 ATMS 调 WMS 的 addAppToken 建 AppWindowToken，App 侧 Activity 窗口的 attrs.token 带的就是这个 binder，addWindow 时 WMS 用它找到 token 把窗口挂上去。Android 11 开始合并，ActivityRecord 直接 extends WindowToken ⚠️，自己就是窗口树节点，挂在 Task 下。非 Activity 窗口有自己的 token：输入法、壁纸（WallpaperWindowToken ✅）、Toast 和系统窗口。</p>
+</blockquote>
+<p>（⚠ 「合并在 11」是记忆，看 <code>ActivityRecord extends WindowToken</code> 首次出现的 tag。）</p>
+<p class="q"><a id="q14"></a><strong>14. SystemUI 了解吗？包含哪些模块？（26:44）</strong><br />
+当时：确认「是一个应用是吧」，说没做过，按车机猜了 dock 栏 / 状态栏 / 主界面。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>没定制过，结构知道。SystemUI 是 priv-app，跑在 com.android.systemui 进程，UID 是 android.uid.systemui ✅；SystemUIApplication 按 config_systemUIServiceComponents ✅ 这个列表启动一组组件，老版本基类叫 SystemUI，13 以后叫 CoreStartable ⚠️。主要模块：StatusBar、NavigationBar、QuickSettings、Notification 通知面板、Keyguard 锁屏、VolumeUI、PowerUI 低电提醒、GlobalActions 电源菜单、Screenshot、ScreenDecorations 圆角刘海；Recents 从 10 起挪到 Launcher3 的 Quickstep ✅；PIP、Bubbles、分屏从 11 起挪到 WMShell ✅。车机有单独的 CarSystemUI ✅，主要差异是 SystemBar 四边可配、锁屏那套基本去掉、加了用户切换和 HVAC 入口。</p>
+</blockquote>
+<p class="q"><a id="q15"></a><strong>15. 预置应用要支持可卸载，怎么实现？（27:43）</strong><br />
+当时：系统签名、SELinux、product 列表，然后「不清楚，root 下好像能直接删」。这是 ROM 岗常规需求。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>两种口径。真可卸载：不能放 /system，system 只读、PMS 不允许删系统包。做法是 apk 预置到一个只读目录，首次开机由系统服务或 init 脚本调 pm install 装到 /data/app，之后它就是普通三方应用，用户能卸载；恢复出厂 data 清空，开机再装一遍。高通、MTK 各有现成的 removable 预置机制 ⚠️。伪可卸载：包留在 /system，用 DELETE_SYSTEM_APP ✅ 按用户卸载——packages.xml 里这个 user 的 installed 置 false、删它的 data，用户看不到了，apk 还在，pm install-existing ✅ 可恢复。要让设置页显示「卸载」而不是「停用」，走这条。</p>
+</blockquote>
+<p>（⚠ 厂商方案名别报，说「用过厂商的 removable 预置目录」即可。）</p>
+<p class="q"><a id="q16"></a><strong>16. 平台是 MTK 还是高通？（29:05）</strong><br />
+当时：「高通」。够了。<br />
+答（10 秒）：</p>
+<blockquote>
+<p>高通，❓型号。BSP 由 Tier1 交付，我们在上面编 AOSP，fastboot 刷 img。</p>
+</blockquote>
+<p class="q"><a id="q17"></a><strong>17. Launcher 定制做过吗？（29:17）</strong><br />
+当时：没做过，提了 Launcher bindService 拉起 car service。诚实，可以加一句知道的结构。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>没专门定制过，接触过两处：一是车机 Launcher 启动时 bindService 拉起我们的 car service 并监控生命周期；二是❓地图嵌在 Launcher 首页那种形态——AAOS 的 CarLauncher 用 TaskView ✅（11 以前叫 ActivityView）把地图 Activity 嵌进来，我们是地图侧。Launcher3 的 Workspace、Hotseat、AllApps、Quickstep 结构知道，没改过。</p>
+</blockquote>
+<p>（❓ 第二处只在你们的地图确实被嵌进 Launcher 时说。）</p>
+<p class="q"><a id="q18"></a><strong>18. Layer 的 z-order 越大越高还是越小越高？（29:53）</strong><br />
+当时：停 10 秒，答对「越大越高」，补了「只是基于经验值」。答对的题别自己打折。<br />
+答（25 秒）：</p>
+<blockquote>
+<p>越大越靠上。SurfaceFlinger 里 Transaction.setLayer(z) 的 z 越大越在上面 ✅；WMS 里窗口按 type 算基础层级，状态栏、系统覆盖层这些 type 的数值大于应用窗口 ✅，同一父节点下按子节点顺序递增。SurfaceView 是特例：默认 sub-layer 是 -2 ✅，在宿主窗口下面挖洞显示，setZOrderMediaOverlay 是 -1，setZOrderOnTop 才到宿主上面 ✅——车机地图用 SurfaceView 时被控件遮挡的问题就在这。</p>
+</blockquote>
+<p class="q"><a id="q19"></a><strong>19. Display / 多屏了解吗？（30:55）</strong><br />
+当时：讲地图通过 SurfaceView 把内容给 persistent service 传到另一块屏；追问「一个主板两个屏」时说 display service 里设备号 0 再配 1、2、3，WMS 选屏分发。方向对，散。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>系统侧是 DisplayManagerService ✅：物理屏通过 LocalDisplayAdapter 从 SurfaceFlinger/HWC 拿到 DisplayDevice，虚拟屏走 VirtualDisplayAdapter，每个映射成一个 LogicalDisplay，displayId 0 是默认屏 ✅；WMS 为每块屏建一个 DisplayContent ✅，各有窗口树。应用把内容放到副屏有三种方式：一是直接在那块屏上启动 Activity，ActivityOptions.setLaunchDisplayId ✅；二是 Presentation ✅，往副屏投一个窗口；三是跨进程传 Surface——Surface 是 Parcelable，可以通过 AIDL 给另一个进程渲染，AAOS 的仪表导航就是这个思路，InstrumentClusterRenderingService ✅。我们当时是第三种❓：地图把渲染输出通过 Surface 交给 persistent service 显示到副屏。输入这边，InputReader 按 input-port-associations ✅ 把触控设备绑定到 displayId，InputDispatcher 按 displayId 在对应 DisplayContent 里找目标窗口，10 以后支持 per-display focus ⚠️。</p>
+</blockquote>
+<p class="q"><a id="q20"></a><strong>20. 三方应用创建的 Widget，和三方应用是同一进程吗？（32:35）</strong><br />
+当时：「好像不是……系统控制的……我不清楚」。应用开发基础题。<br />
+答（35 秒）：</p>
+<blockquote>
+<p>不是一个进程，分两边。逻辑在三方应用进程：AppWidgetProvider 是 BroadcastReceiver，收到 onUpdate 后构造 RemoteViews；RemoteViews 是 Parcelable，通过 AppWidgetManager 交给 system_server 里的 AppWidgetService ✅；再推给宿主——通常是 Launcher——Launcher 进程里 AppWidgetHostView 把 RemoteViews inflate 成真实 View 显示 ✅。所以 UI 在 Launcher 进程，数据和回调在三方应用进程，点击通过 PendingIntent 跨回去。列表类 Widget 的 RemoteViewsService ✅ 是三方应用进程里被 Launcher bind 的服务。三方应用进程被杀，Widget 显示还在，因为 View 在 Launcher 里。</p>
+</blockquote>
+<p class="q"><a id="q21"></a><strong>21. 反问（33:21）</strong><br />
+当时：问了「这是什么岗位」，面试官答：framework 各模块修改 + 借助 AI 做智能硬件需求 + 可能多屏 + Launcher/Settings/SystemUI。最后说「我的经验一直在某一个应用上，没有特别全」——这句是自己给自己判结。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>想了解两点：一是近期主线是 framework 改动多还是系统应用定制多；二是智能硬件那部分是新设备接入还是现有车机上加功能。（听完后）我的经历是 Telecom/短信这种 framework 改动和自研系统服务，系统应用定制是短板，但 AOSP 编译刷机、预置应用、SELinux、权限白名单这些工程链路是通的，上手系统应用的成本主要在读代码。</p>
+</blockquote>
+<hr />
+<h2>下一步（每条 ≤30 分钟）</h2>
+<ol>
+<li><strong>把 Q11、Q20、Q13 三条口述闭卷说三遍，录音回听。</strong> 这三题是「系统岗常识」，下次再答不出就是硬伤。</li>
+<li><strong>给每类题定时长上限并练「停」：</strong> 定义题 30 秒、原理题 60 秒、场景题 90 秒，说完停，让对方追。Q7 的案例做成「一句钩子」而不是 5 分钟。</li>
+<li><strong>car service 版本定稿：</strong> socket+QNX 还是 JNI，只留一个，写进简历口述稿。</li>
+</ol>
+<h2>自检修正记录</h2>
+<ul>
+<li>Q9 初稿把「危险权限」和「运行时权限」分开列了——已合并为一档。</li>
+<li>Q14 初稿有一句「我们当年的 dock 栏就是 CarSystemUI 的 bottom bar」，是推测（GM 项目基于 AOSP 不是 AAOS），已删。</li>
+<li>Q15 初稿写了高通/MTK 的具体方案名，不确定，改成「厂商 removable 预置机制 ⚠️」。</li>
+<li>Q2 「助贷新规」是按之前说的「信贷新政」推的具体名，标 ❓。</li>
+<li>Q5 的 Android 12 snapshot、Q13 的 Android 11 合并、Q14 的 CoreStartable 版本，均为记忆，已标 ⚠️。</li>
+<li>面试官 A/B 分界点（21:57）是按话题推的，已在开头标注。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

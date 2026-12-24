@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-07-29 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='0730.html'>0730 →</a><span class='note'>面试复盘-20260729-3问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-07-29 面试 · 3 问与重答口述稿（残片）</h1>
+<blockquote>
+<p>来源：录音机-20260729-1616.m4a，总长 06:52，<strong>是一场面试的中段残片</strong>：录音从面试官闲聊对方平台（「AOSP 用的 Android 几…很早，Android 9」）开始，自我介绍和前面的题都没录到；06:39 对方说「啊，没有」后录音结束，后面的题和反问也没录到。转写：transcript_20260729_1616.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官。公司/岗位线索：车机系统应用岗，对方原话「咱们这边主要是做服务开发的」「（framework 经验）没有要求说一定要有」；平台 AOSP 基于 Android 9 ⚠️——这意味着他们那套系统上没有 Android 10 的 ATMS 拆分、没有 12 的 Task 层级，聊启动流程、多屏时要按 9 的结构说。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去 cs.android.com 核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>录到的三题全是<strong>应用层后台任务这一条线</strong>：有哪些 API、WorkManager 准不准、Handler 延时为什么不准。面试官没给评价，但两处反应是信号：Q1 他纠正你「不一定是应用，SDK 也可以，只要能启动」（02:19）——说明你把题往 framework 定制上带了；Q3 结尾「那你说的这个就是阻塞了」「没理解上去哼」（06:08、06:31）——他替你说出了结论，你没有自己收口。</p>
+<p><strong>1. Q1 题意确认做了一半。</strong> 你先问「界面不可见但要在后台运行是吧」（01:22，✅ 好习惯），列了 Service、广播，然后就滑到「以为你说 framework，那我想到的是定制」「可以在 system_server 起 AMS 的时候直接定制」（02:57–03:22）。对方问的是普通应用的后台任务 API，是一道应用层广度题，不需要项目经验。</p>
+<p><strong>2. Q2 一句话带过。</strong> 「跟 Handler 一样都不准确」方向对，但他追了一句「也不准确吗？」你没给出 WorkManager 为什么不准（约束、Doze、最早不早于语义）。</p>
+<p><strong>3. Q3 机制讲了一半，主因没讲。</strong> 你说了「延时 + 当前时间入队、休眠等待、唤醒有耗时」，这些是「到点醒」这一步的开销，不是不准的主因。主因是主线程串行、前面的消息把它顶后了——这句是面试官替你总结的。</p>
+<p><strong>做对的事（别丢）：</strong> 先确认题意（01:22）；Q2 没硬编，承认记不住精确闹钟的 API 名（04:43）；Q3 知道 Looper 是休眠等待而不是忙等。</p>
+<p><strong>表达统计</strong>（录到的 1108 字，含面试官）：嗯 18（每百字 1.62）/ 呃 9 / 就是 9 / 的话 6 / 可能 6 / 相当于 0。样本太短，不作结论。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00</td>
+<td>（面试官闲聊：你们 AOSP 用的 Android 几？→ Android 9；framework 经验少没关系，我们主要做服务开发）</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>01:06</td>
+<td>手机上要在后台做任务，有哪些可用的 API？→ 不一定是应用，SDK 也可以，只要能启动</td>
+<td>2'40"</td>
+<td>「不一定是个应用…它是个 SDK 也可以啊」「为什么要写在 AMS？」❓</td>
+</tr>
+<tr>
+<td>04:06</td>
+<td>你说的后台任务是指 WorkManager、PendingIntent 这类吗？WorkManager 的延时是准确的吗？</td>
+<td>40"</td>
+<td>「也是准确的吗？」追问一次</td>
+</tr>
+<tr>
+<td>04:50</td>
+<td>（顺接）Handler postDelayed 为什么不准？原理是什么？</td>
+<td>1'20"</td>
+<td>「那你说的这个就是阻塞了」「没理解上去」</td>
+</tr>
+<tr>
+<td>06:39</td>
+<td>（录音结束）</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>（03:57 面试官那句转写为「为什么要写带信」❓，按上下文推测是「为什么要写在 AMS 里」，即对你把题带到 framework 定制的质疑。）</p>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 在 Android 上做后台任务，有哪些可用的 API？（01:06，当时 2'40"）</strong><br />
+当时：确认题意 ✅ → 「Service、广播、可能性 provider」→ 「一定是个应用嘛」被纠正 → 「以为你说 framework，想到了定制」→ 「可以在 system_server 启动 AMS 的时候直接定制」。被面试官拉回两次，没给出一个按场景分层的答案。<br />
+答（75 秒，先确认一句再分三档）：</p>
+<blockquote>
+<p>先确认一下：是普通应用在后台跑任务，不是系统里加常驻服务，对吧？那按「要跑多久、能不能等、进程死了要不要还跑」分三档。<br />
+一，进程活着、几秒到几分钟内要做完：Service。Android 8 以后应用退后台几分钟内后台 Service 就会被系统停掉，所以用户要感知的任务用 startForegroundService 挂通知，Android 14 开始还要在 manifest 里声明 foregroundServiceType。<br />
+二，可以延后、要满足条件、进程被杀了也得执行：WorkManager。它底下按系统版本用 JobScheduler 或 AlarmManager 实现，支持约束——有网、充电、空闲——支持链式任务和重试，周期任务最短 15 分钟。<br />
+三，必须在某个时刻触发：AlarmManager。setExactAndAllowWhileIdle 能穿 Doze，但 Android 12 以后精确闹钟要 SCHEDULE_EXACT_ALARM 权限，用户可以在设置里关掉，所以要有降级逻辑；真正的闹钟类应用用 setAlarmClock，用户可见。<br />
+另外 Handler.postDelayed 和协程 delay 也算，但只适合进程活着、还在前台或刚退后台的短延时，Doze 一来就不可靠。如果是系统应用，可以走电池白名单或者 persistent 进程，那是另一条路，不属于普通应用的选项。</p>
+</blockquote>
+<p>（Android 8 后台执行限制、14 的 foregroundServiceType 强制声明、12 的 SCHEDULE_EXACT_ALARM ✅；WorkManager 周期最短 15 分钟 ✅。）</p>
+<p class="q"><a id="q2"></a><strong>2. WorkManager 的延时是准确的吗？（04:06，当时 40"）</strong><br />
+当时：「做延时任务…延时不是准确的，跟 Handler 一样都不准确；要准确的处理，API 名我忘了」。结论对，没讲为什么。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>不准确，而且设计上就不保证准。setInitialDelay 的语义是「最早不早于这个时间」，真正执行要等约束满足、系统给它调度预算，Doze 里会被推到维护窗口统一执行；周期任务最短 15 分钟，还有一个 flex 窗口。它解决的是「一定会执行、进程死了也执行」，不是「准时执行」。要准时就用 AlarmManager 的 setExact 系列，同时要想好用户关了精确闹钟权限时怎么降级到 setWindow 或 setAndAllowWhileIdle。</p>
+</blockquote>
+<p class="q"><a id="q3"></a><strong>3. Handler postDelayed 为什么不准？原理是什么？（04:50，当时 1'20"）</strong><br />
+当时：「延时时间加当前时间入队」✅ →「休眠等待，唤醒的时候有耗时」→「通过文件修改再处理」（应该是想说 eventfd 唤醒 ❓）→「本来就有一个启动时间」。讲的是「到点醒」这一步的开销，面试官两次把你拉回「那不就是阻塞了」——不准的主因你没说出口。<br />
+答（75 秒，先说机制再说四个不准的来源）：</p>
+<blockquote>
+<p>postDelayed 底下是 sendMessageAtTime，when 等于 SystemClock.uptimeMillis 加 delay，消息按 when 插进 MessageQueue。Looper 取消息时如果队头还没到期，就算一个超时传给 nativePollOnce，底下是 epoll_wait 带 timeout，线程睡过去；到期、有新消息入队、或者有 fd 事件就醒。所以「到点醒」这一步本身是准的，误差在毫秒级。<br />
+不准来自四个地方。一，单线程串行：到点了但主线程正在跑一个耗时消息，必须等它跑完，Handler 不会抢占，这是最主要的原因。二，醒了之后排在它前面、when 更小的消息要先处理，比如 ViewRootImpl 的 traversal。三，线程调度延迟，主线程醒了未必马上拿到 CPU，车机上低优先级进程更明显。四，计时基准：uptimeMillis 在 CPU 深睡时是停的，手机进了 deep sleep 这段时间不算，所以要跨休眠计时得用 elapsedRealtime 或者交给 AlarmManager。<br />
+所以结论就是刚才说的——本质是主线程被前面的消息阻塞，不是定时器不准。</p>
+</blockquote>
+<p>（MessageQueue.next 里 nextPollTimeoutMillis = msg.when − now ✅；uptimeMillis 排除 deep sleep ✅；epoll 唤醒走 nativeWake 写 eventfd ✅。）</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>对照 11-03 那场的五个「不知道」（系统属性三前缀、SystemUI/Launcher 时序、Compose 动机、分屏原理、火焰图/bootchart）和 11-02/11-03 定位的问题：</p>
+<ol>
+<li><strong>题意不确认就往熟悉的方向带</strong>——这场的 Q1 和 11-03 Q8（启动流程先按应用启动答）是同一个毛病。11-03 已有改善（05:03 主动确认 car service 指什么），但确认之后要<strong>留在对方的题里</strong>，不要确认完又滑回 framework 定制。</li>
+<li><strong>应用层基础广度题没有现成口径</strong>：后台任务 API 分层、Android 8/12/14 对后台和闹钟的三次收紧。这类题和 11-03 的五个「不知道」一样，不需要项目经验，30 分钟能补一张卡。至今没补。</li>
+<li><strong>Handler 延时「不准的四个来源」</strong>：11-03 的 Q6/Q8 已经能讲 Looper/epoll，但「为什么不准」这个追问方向还没有固定口径。补进 Handler 文档的追问链里。</li>
+<li>这场录到的三题都没落在 11-03 的五个「不知道」上，交叉为空；但这家平台是 AOSP Android 9、做「服务开发」，如果录全了，大概率会问到 persistent/系统属性这类——那正是 11-03 丢分的地方。</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>残片：录音 00:00 开始时已在面试中段，06:39 结束时面试未完，所以<strong>没有自我介绍、反问、面试官评价</strong>的数据；「一句话结论」只基于录到的三题。</li>
+<li>Q1 面试官 02:19「它是个 SDK 也可以啊，只要它能启动」和 03:57「为什么要写带信」❓，后者按上下文解读为「为什么要写在 AMS 里」，无法 100% 确认；若解读错，不影响口述内容。</li>
+<li>Q1 口述里 Android 14 foregroundServiceType 强制声明是针对 targetSdk 34 的 ✅；SCHEDULE_EXACT_ALARM 在 Android 14 上对多数应用默认不授予 ⚠️，口述里没展开，被追问再说。</li>
+<li>Q3 当时他说的「通过这个文件修改再进行处理」我解读为 eventfd 唤醒机制 ❓，是推测。</li>
+<li>「AOSP 基于 Android 9」来自 00:00 面试官原话「很早啊，安卓 9 吧，应该是」，面试官自己也不确定，标 ⚠️。</li>
+<li>表达统计样本只有 1108 字且含面试官，不与其他场次比较。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

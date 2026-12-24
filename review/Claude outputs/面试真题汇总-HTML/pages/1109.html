@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-11-09 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1106.html'>← 1106</a><a href='1111.html'>1111 →</a><span class='note'>面试复盘-20261109-25问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-11-09 面试 · 25 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261109-1709.m4a，总长 40:46，面试本体 00:25–40:38（约 40 分钟）。转写：transcript_20261109.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官，没报公司名。从 38:37–40:25 的介绍看：<strong>公司做音频硬件产品线（耳机、音响、投影仪），这个岗做配套手机 App + 云端：蓝牙私有协议控 EQ/OTA、AI 云助手/翻译/录音摘要、用户运营</strong>。就是你 11-07 说的那个「跨端（Flutter/RN）+ 蓝牙/IoT」岗 ✅（JD 对得上）。<br />
+<strong>全场没问一个 Flutter/RN 问题，也没问一个蓝牙问题</strong>——38 分钟全是你简历上的项目 + Kotlin/Compose/协程应用层基础。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去源码/官方文档核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p><strong>面试官零评价。</strong> 结尾只有「我这边的问题就到这里」「那就今天先到这里」，没有「匹配」「不错」「会评估」任何一个词。全场他给出的反馈信号有三处，都是负的：25:13 你反问「是不是我理解错了？」他没接，直接「那我问一下你现在的技术栈」换题；35:45「你可能没听清，我说的是作用域有几种类型」你两次都没对上；37:08「原因是什么呢？」你答了一句「await 是作用域的线程调度」他就不追了。</p>
+<p><strong>这场的核心问题：你准备的和他问的是两套东西。</strong> 你 11-08 的策略是「直说没做过 Flutter，主打原生深度 + 刚跑通的 BLE demo」，结果 40 分钟里 Flutter 和蓝牙一个字没被问到，BLE demo 你也一个字没提（反问环节是唯一机会，你用来说了「我跟岗位匹配度不是很高」）。他实际考的是<strong>应用层 Kotlin 基础</strong>：Compose 跳过重组的机制、MVI 和 MVVM 的区别、Compose/View 互操作、协程的作用域类型和 async 异常——这些在你过去 17 场复盘里几乎没出现过（前面都是车机岗，问的是 framework），所以是真空区，不是发挥失常。</p>
+<p><strong>技术硬伤按严重度：</strong></p>
+<ol>
+<li><strong>Compose 怎么判断跳过重组（第 9 题，两次追问）</strong>——你答「有一个集合保存状态值标记脏数据，我了解的就这么多」。你简历和自述里「Compose 重组与稳定性」是深度方向之一，这题答不出来和简历不符，面试官会据此怀疑简历其他部分。正确答案是 Composer 把每次调用的参数存在 slot table，编译器插件对每个参数生成 <code>$changed</code> 位掩码比较，参数类型稳定且 equals 相等就 <code>skipToGroupEnd()</code>；触发重组靠 snapshot 系统记录 State 读、写时 invalidate 对应 RecomposeScope。</li>
+<li><strong>作用域有几种类型（第 21 题，三次往返）</strong>——他先问「有几种模式」你答 Dispatchers 四种；他纠正「作用域」你答 launch/async；他提示「你刚说的 supervisor」你说「这个概念我没对上」。他要的是 Job vs SupervisorJob、coroutineScope vs supervisorScope、viewModelScope/lifecycleScope 这组。而你第 20 题刚说完「SupervisorJob 名字记不清」——两题连着暴露同一个洞。</li>
+<li><strong>怎么避免内存持续上升（第 12 题）</strong>——他问的是「除了复用，怎么防常驻内存持续上升」，这是泄漏/缓存无上界的问题；你答「分配了内存肯定会涨，避免不了，是不是我理解错了」。面试官不答你，直接换题。这是全场最差的一个信号。</li>
+<li><strong>async 外层 try-catch 为什么无效（第 23 题）</strong>——你答对了「要 await 才抛」，但「为什么」答成「await 是作用域的线程调度」。正确是异常被存进 Deferred 的完成状态、await 时 rethrow；且非 supervisor 作用域下异常同时已经传给了父 Job。</li>
+<li><strong>Compose/View 混用问题（第 14 题）</strong>——答成 Kotlin 调 Java 的空安全。他问的是 ComposeView/AndroidView 互操作：ViewCompositionStrategy、嵌套滚动、主题桥接、RecyclerView 里的 ComposeView。</li>
+<li><strong>MVVM vs MVI（第 7 题）</strong>——没说出「单向数据流」「不可变单一 State」「Intent → reduce」任何一个词；并且说 MVI 单一状态「避免 Compose 频繁重组」——方向反了，单一大 State 每次 copy 反而容易引发过度重组，要靠拆 state 和 stable 参数传递来控制。</li>
+<li><strong>多国差异怎么区分（第 6 题后半）</strong>——没答。他问「印尼、菲律宾、墨西哥的差异和共性能力怎么区分」，你只讲了三层架构和 MVI。</li>
+<li><strong>最复杂问题又讲了 4'53"（第 10 题）</strong>——和 11-06 同一道题（那次 5'20"），11-06 复盘已经写了 2 分钟版，这次没用上。叙述里「优化后 Running 少了但 Sleeping/Runnable 多、是抢 CPU、并发 GC」这一段逻辑是混的：Runnable 多是等 CPU，Sleeping 多是等锁/等 GC，两者原因不同，你合成了一句。</li>
+</ol>
+<p><strong>表达问题：</strong>自我介绍第七次信贷开头（1'18"，车机从第 27 秒开始，car service 只有 20 秒）——这次倒问题不大，因为这家确实是 App 岗；但「上一家公司的话是在优赛那边做的新信贷项目」这个开头句七场没变过，而且全程没有一句对着 JD 说。「这个相对来说偏业务性的」（05:27）、「这个有点偏原理」（17:11）两句是开答前先降低预期，删掉。三次自认不会的说法：「我了解的就这么多」「名字记不清楚了」「这个概念我没有对上」——不会可以说，但要给一句「我知道它解决什么问题」再收。</p>
+<p><strong>做对的事（别丢）：</strong>脱敏链路第八次讲（03:21–05:08），这次加了短信侧的 callingUid 鉴权和来电拦截后上传客服，面试官一句「也就是说你们专门定制了一个安卓系统」是全场唯一的正面确认；协程状态机原理（第 15 题）讲对了 Continuation、label、COROUTINE_SUSPENDED、resumeWith 这条链，是全场最完整的一题；异常传播到父再取消兄弟（第 19 题）一句答对；扩展函数字节码（第 24 题）一句答对；排查合规问题那套「十个节点一个个查」的方法论本身是清楚的。</p>
+<p><strong>表达统计</strong>（全文 11664 字，含面试官，面试官约占 25%）：嗯 134 / 就是 94 / 「的话」69 / 呃 65 / 「也就是」35 / 相当于 23 / 可能 19。「嗯」每百字 1.15（11-06 是 1.55，降了）；「相当于」0.20（11-06 是 0.25，继续降）；「就是」0.81（11-06 是 0.78，持平）——这场短答多，「就是」堆在每个短答的开头。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>面试官反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00:35</td>
+<td>自我介绍</td>
+<td>1'18"</td>
+<td>「你最近这家优赛是做信贷 App 是吧」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02:02</td>
+<td>信贷 App 和 ROM 定制是一起的吗</td>
+<td>40"</td>
+<td>继续追</td>
+</tr>
+<tr>
+<td>3</td>
+<td>03:09</td>
+<td>ROM 定制具体做了什么</td>
+<td>1'47"</td>
+<td>「也就是说你们专门定制了一个安卓系统」✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td>05:15</td>
+<td>合规问题怎么排查、做了哪些措施</td>
+<td>2'39"</td>
+<td>追问工程化</td>
+</tr>
+<tr>
+<td>5</td>
+<td>08:10</td>
+<td>怎么把合规经验工程化成检测工具</td>
+<td>1'24"</td>
+<td>「也就是通过检查权限去规避是吧」（总结得比你说的小）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10:04</td>
+<td>App 0→1 整体架构；印尼/菲律宾/墨西哥差异和共性能力怎么区分</td>
+<td>2'41"</td>
+<td>没追差异，转问 MVI</td>
+</tr>
+<tr>
+<td>7</td>
+<td>13:14</td>
+<td>MVVM 和 MVI 核心区别</td>
+<td>1'05"</td>
+<td>转问声明式</td>
+</tr>
+<tr>
+<td>8</td>
+<td>14:33</td>
+<td>Compose 声明式 vs 命令式核心区别</td>
+<td>1'29"</td>
+<td>追问跳过机制</td>
+</tr>
+<tr>
+<td>9</td>
+<td>16:13 / 17:00</td>
+<td>怎么判断不需要重组；通过什么标记</td>
+<td>57"（2 次追问）</td>
+<td>「就了解这么多」后换题</td>
+</tr>
+<tr>
+<td>10</td>
+<td>17:30</td>
+<td>过往最复杂的问题</td>
+<td><strong>4'53"</strong></td>
+<td>追问优化了什么</td>
+</tr>
+<tr>
+<td>11</td>
+<td>22:39</td>
+<td>优化的是对象、减少分配还是改数据结构</td>
+<td>1'13"</td>
+<td>追问</td>
+</tr>
+<tr>
+<td>12</td>
+<td>24:06</td>
+<td>除了复用，怎么避免常驻内存持续上升</td>
+<td>51"</td>
+<td><strong>你反问「是不是我理解错了」，他不答直接换题</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td>25:13</td>
+<td>现在的技术栈</td>
+<td>23"</td>
+<td>「旧项目还有原生 Java+View 吧」</td>
+</tr>
+<tr>
+<td>14</td>
+<td>25:46</td>
+<td>Compose 和 View 混用遇到过什么问题</td>
+<td>57"</td>
+<td>换题</td>
+</tr>
+<tr>
+<td>15</td>
+<td>27:06</td>
+<td>对协程的了解</td>
+<td>2'07"</td>
+<td>追问具体流程</td>
+</tr>
+<tr>
+<td>16</td>
+<td>29:23</td>
+<td>launch 里 log A → delay(500) → log B 的完整流程</td>
+<td>1'43"</td>
+<td>追问线程</td>
+</tr>
+<tr>
+<td>17</td>
+<td>31:59</td>
+<td>A 和 B 在同一线程吗；Dispatchers.IO 呢</td>
+<td>38"</td>
+<td>追问 withContext</td>
+</tr>
+<tr>
+<td>18</td>
+<td>32:46</td>
+<td>withContext 切线程底层实现；和 launch 的区别</td>
+<td>1'03"</td>
+<td>换题</td>
+</tr>
+<tr>
+<td>19</td>
+<td>34:11</td>
+<td>多个并行任务一个崩了其他受影响吗</td>
+<td>15"</td>
+<td>追问</td>
+</tr>
+<tr>
+<td>20</td>
+<td>34:43</td>
+<td>不想传导怎么做</td>
+<td>15"</td>
+<td>「SupervisorJob 吧，名字记不清」→ 追问</td>
+</tr>
+<tr>
+<td>21</td>
+<td>35:08 / 35:45 / 35:58</td>
+<td>作用域有几种类型</td>
+<td>1'04"（3 次往返）</td>
+<td>「你可能没听清」「不是，你刚说的 supervisor」→ 放弃</td>
+</tr>
+<tr>
+<td>22</td>
+<td>36:22</td>
+<td>要捕获异常怎么做</td>
+<td>13"</td>
+<td>追问</td>
+</tr>
+<tr>
+<td>23</td>
+<td>36:50 / 37:08</td>
+<td>async 外层 try-catch 有效吗；为什么</td>
+<td>29"</td>
+<td>「原因是什么呢」后不再追</td>
+</tr>
+<tr>
+<td>24</td>
+<td>37:32</td>
+<td>扩展函数编译成字节码怎么体现</td>
+<td>20"</td>
+<td>「我这边问题到这里」</td>
+</tr>
+<tr>
+<td>25</td>
+<td>38:15</td>
+<td>反问</td>
+<td>2'07"（含他介绍 1'30"）</td>
+<td>「那就今天先到这里」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（00:35，当时 1'18"）</strong><br />
+问题：第七次信贷开头，而且这场你明知道 JD 是「手机 App + 蓝牙/IoT」，介绍里没有一句对着 JD 说：没提 App 架构能力，没提 BLE demo，没提「Flutter 没做过但原生深」这句你 11-08 定好的话。<br />
+更好：App 岗就先讲 App：0→1 架构、Compose、性能；再把 ROM 和 car service 压成「和系统、硬件打交道的底子」一句；最后主动交代蓝牙和 Flutter。<br />
+口述（<strong>80 秒</strong>）：</p>
+<blockquote>
+<p>我做 Android 11 年。最近两年在做海外信贷 App，从 0 到 1 搭了三个国家的应用，Kotlin + Compose，提现这种状态多的模块用 MVI 收口；同时负责 Google Play 合规和账号风控，把一直被下架的问题排查到位了。再往前是百度车机地图，主要是和车机系统交互、长续航下的性能定位，用 Perfetto 定位过 GC 抖动和渲染阻塞。更早做过一套 car service 中间件。系统层我也动过：做过 LineageOS ROM 定制，改 Telecom、Telephony 做号码脱敏，所以 framework 改动、编译、刷机都自己做过。针对咱们这个岗位我直说两点：Flutter/RN 没有生产经验；蓝牙我最近用原生 BluetoothGatt 写了个 demo，连过 ESP32，走 notify 收帧解析，GATT 这层的坑踩了一遍，私有协议这块我有信心快速接上。</p>
+</blockquote>
+<p class="q"><a id="q2"></a><strong>2. 信贷 App 和 ROM 定制是一起的吗（02:02，当时 40"）</strong><br />
+问题：答得对，但先后关系说了两遍：「先排查下架 → 再开发新应用 → 开发时发现要 ROM → 所以先做 ROM → 大部分功能做完再做应用」。<br />
+更好：三件事按时间一句一件。<br />
+口述（<strong>25 秒</strong>）：</p>
+<blockquote>
+<p>不是一起的，是三个阶段。进去先排查应用反复被下架和封号的问题，把合规和账号链路理顺；然后因为菲律宾催收只能走运营商通话、不能用 SIP（❓「s 协议」按 SIP 理解，你确认），做了一台脱敏催收手机的 ROM 定制；ROM 稳定后再从 0 到 1 做新的信贷 App。</p>
+</blockquote>
+<p class="q"><a id="q3"></a><strong>3. ROM 定制具体做了什么（03:09，当时 1'47"）</strong><br />
+问题：内容稳，这次加了短信鉴权和来电拦截后上传客服，面试官当场确认。只有一点：开头「相当于不是应用了，就相当于首先我们根据需求捋了一下」绕了 10 秒才进正题。<br />
+更好：第一句就给结论「改了三处」，然后按呼出、呼入、短信讲。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>目标是催收员用这台手机打电话、发短信，但全程看不到债务人的真实号码。改了三处。呼出：一个特权系统应用从服务端取工单和真实号码发起呼叫，在 Telecom 进程的 CallsManager 拿到 Call 对象那一步，把真实号码替换成工单号，这样 InCallUI、通话记录、通知这些从 Telecom 取数据的地方全都看不到原号。呼入：在 Telephony 把 Connection 交给 CallsManager 后、进 incoming call filter 那一层加一个过滤，命中债务人号码直接拒接并把信息上传服务端，由客服统一回拨。短信：在 Telephony 进程的短信发送入口按 callingUid 鉴权，只允许我们的特权应用发短信，收到的短信同样拦截上传。整机基于 LineageOS 编译刷机。</p>
+</blockquote>
+<p class="q"><a id="q4"></a><strong>4. 合规问题怎么排查（05:15，当时 2'39"）</strong><br />
+问题：开头「这个相对来说偏业务性的」先降预期；方法论（十个节点一个个查）是对的，但 2 分 39 秒里背景讲了 40 秒，四类原因是散着出来的，没有结论句。<br />
+更好：一句定位问题性质 → 排查方法 → 四类根因 → 结果。<br />
+口述（<strong>70 秒</strong>）：</p>
+<blockquote>
+<p>问题是三个国家的 App 反复被下架、开发者账号被封，公司分不清是研发、产品还是运营的问题。我的做法是把从产品需求到上架的链路拆成十来个节点，一个节点一个节点排。最后查出四类原因：一是产品需求本身不合规，国内信贷那套采集个人信息的做法在海外是违规的，要砍需求；二是授权和数据声明不规范，同意之前就采集数据、Data Safety 表单和实际行为对不上；三是账号环境，有同事用数据中心 IP 的 VPS 登开发者账号，IP 被欺诈平台标记过，Google 直接关联风险；四是设备指纹，同一账号多设备、IP 频繁变化，信用评分被拉低。四类都整改后账号和应用稳定下来了。❓最后一句按事实说，如果之后还出过一次就说「从月均 N 次降到 0」。</p>
+</blockquote>
+<p class="q"><a id="q5"></a><strong>5. 怎么工程化成检测工具（08:10，当时 1'24"）</strong><br />
+问题：你答的是「root + Xposed hook 高风险 API，看每个节点拿了哪些权限」——这是一个检测手段，不是工程化。面试官总结成「就是检查权限去规避」，比你想表达的小一圈。<br />
+更好：把做过的那层讲成「输入 → 输出 → 怎么用」，再说前后该补的两层。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>落地的是运行时检测这一层：机器 root 后用 Xposed hook 一组高风险 API——定位、短信列表、通讯录、设备标识——每次调用记下调用栈和当时所处的业务节点，比如是在用户同意数据声明之前还是之后、登录前还是授信后。把核心流程跑一遍就能出一份「哪个节点拿了什么」的报告，拿去和 Data Safety 表单逐项对，不一致的要么改代码要么改声明，主要抓的是无意引入的第三方 SDK 行为。如果再往前做我会把两头补上：前面加静态的，自定义 Lint 加 merged manifest 的权限 diff 进 CI，新增权限或敏感 API 调用直接拦；后面把账号、设备、IP 的运营规范写成上架 checklist。</p>
+</blockquote>
+<p class="q"><a id="q6"></a><strong>6. 0→1 架构 + 多国差异（10:04，当时 2'41"）</strong><br />
+问题：两问只答了一问。架构讲了三层 + MVVM/MVI，但「印尼、菲律宾、墨西哥的差异和共性能力怎么区分」没答；而且「代码不能复用、每个应用从零写」和「抽共性」两句放一起，面试官听到的是矛盾。<br />
+更好：先回答差异怎么分，再讲分层。差异 = 配置 + 策略；共性 = 下沉；「不能复用」要解释是针对 Play 查重的包级隔离，不是不抽象。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>先说多国。差异分两种：一种是数据级的——接口域名、合规文案、证件类型、还款渠道、权限集合，这些做成按国家下发的配置，App 启动按 country code 拉；另一种是逻辑级的——比如某个国家监管要求的授信步骤、本地证件号校验规则，这些定义成接口，每个国家一个实现类，启动时按国家注入，业务代码只依赖接口。共性的东西——网络层的请求体 AES 加密加公钥交换、埋点、风控 SDK 对接、设备信息采集——下沉到基础库。再说一个特殊约束：Google Play 对批量马甲包查重很严，所以每个国家的 App 是独立包名、独立签名、独立账号，基础库也是每个 App 一份拷贝并改混淆规则，而不是共享一个 aar，这是为了过查重，不是没有抽象。单个 App 内部三层：壳工程只做路由和初始化；业务模块按首页、授信、提现拆；底下是基础库。MVVM 为主，提现模块状态组合多，用 MVI 把状态收成一个 UiState 给 Compose。❓「监管要求的授信步骤、证件号校验」换成你项目里真实的差异点。</p>
+</blockquote>
+<p class="q"><a id="q7"></a><strong>7. MVVM vs MVI（13:14，当时 1'05"）</strong><br />
+问题：说了「I 是意图」「单一数据源」，没说单向数据流、不可变 State、reduce；并且「MVI 单一状态避免 Compose 频繁重组」方向反了。<br />
+更好：一句核心差异 + 各自代价 + 什么时候选哪个。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>核心区别是状态的组织方式。MVVM 里 ViewModel 暴露多个 LiveData 或 StateFlow，View 分别观察，状态是分散的、双向的，页面复杂了容易出现几个字段组合不一致，一次性事件还得用 SingleLiveEvent 之类的补丁。MVI 是单向数据流：View 只发 Intent，ViewModel 里 reduce 成一个不可变的 UiState，View 只渲染这一个 State，一次性事件单独走 Channel。好处是状态可追溯、可回放，任何时刻 UI 都能由一个对象完整描述；代价是样板代码多，State 大了每次 copy 整个对象。和 Compose 搭配要注意：单一大 State 不是减少重组，反而容易让读它的 composable 全部重组，所以要把 State 拆成字段往下传、字段类型保持 stable，Compose 才能按参数跳过。所以我们只在提现这种状态组合多的模块用 MVI，简单页面还是 MVVM。</p>
+</blockquote>
+<p class="q"><a id="q8"></a><strong>8. 声明式 vs 命令式（14:33，当时 1'29"）</strong><br />
+问题：主体对（UI = f(state)、手动同步易不一致、重组可跳过），但 1 分半里「也就是」「相当于」反复，最后一句「但是前的」没收尾。<br />
+更好：三句。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>命令式是你持有 View 引用、数据变了自己去 setText、setVisibility，状态和 UI 的同步靠人维护，状态一多就漏改、不一致。声明式是 UI 等于 state 的函数，你只描述「在这个状态下界面长什么样」，state 变了框架重新执行函数并算出差异，不存在手动同步这一步。代价转移到了框架：Compose 要靠重组和跳过机制保证只重新执行受影响的部分，所以写法上要关注状态读取的范围和参数稳定性。</p>
+</blockquote>
+<p class="q"><a id="q9"></a><strong>9. Compose 怎么判断跳过重组（16:13 / 17:00，当时 57"）</strong><br />
+问题：第一次把「怎么做到跳过」听成「怎么检测频繁重组」答了 Layout Inspector；追问「通过什么标记」答「有一个集合存状态值标记脏数据，就了解这么多」。这是简历上「Compose 重组与稳定性」方向的核心题，答不出来比不会协程更伤。<br />
+更好：分两层——怎么触发重组（snapshot 读记录 + invalidate scope），怎么决定跳过（slot table 存参数 + <code>$changed</code> 位掩码 + 稳定性）。<br />
+口述（<strong>110 秒</strong>）：</p>
+<blockquote>
+<p>分触发和跳过两层。触发：composable 执行时读到的每个 State 都会被 snapshot 系统记录到当前的 RecomposeScope 上，State 被写入时，Compose 找到所有读过它的 scope 标记 invalid，下一帧 Recomposer 只重新执行这些 scope，而不是整棵树。跳过：编译器插件给每个 composable 加了 <code>$composer</code> 和 <code>$changed</code> 参数，<code>$changed</code> 是位掩码，每个参数占几位表示「调用方确定没变 / 确定变了 / 不确定」。函数体开头生成一段判断：对每个参数，如果位掩码说可能变了，就和上一次存在 slot table 里的值做 equals 比较，全部相等且函数本身可跳过，就 <code>skipToGroupEnd()</code> 直接复用上次结果。能不能跳过取决于参数类型的稳定性：基本类型、String、函数类型稳定；全 val 且字段都稳定的 data class 推断为稳定；接口、List 这类因为运行时可能是可变实现被判不稳定，只要有一个不稳定参数这个函数就永远不跳过。实际工作里的手段是三个：给跨模块的类加 @Stable/@Immutable 或用 stability 配置文件；用编译器 metrics 报告看哪些函数 not skippable；Layout Inspector 看重组计数和跳过计数。另外新版本的 strong skipping 模式对不稳定参数改成按引用相等比较，lambda 也自动 remember（⚠️ 默认开启的版本我要核实，面试里说「新版本默认开了」即可）。</p>
+</blockquote>
+<p class="q"><a id="q10"></a><strong>10. 最复杂问题（17:30，当时 4'53"）</strong><br />
+问题：和 11-06 第 6 题是同一道，当时 5'20"，这次 4'53"，11-06 复盘里已经有 2 分钟版，没用上。叙述仍然是「方法论 → 分段 → 工具 → 根因」，结论在第 2 分半才出现；「优化后 Running 少了但 Sleeping/Runnable 多、抢 CPU、并发 GC」这段把两种线程状态的原因混成一句。<br />
+更好：先给一句结论（两条根因），再按「怎么定位 → 怎么改 → 结果」各一段，2 分钟内。<br />
+口述（<strong>2 分钟</strong>）：</p>
+<blockquote>
+<p>百度车机地图长时间路测后的卡顿问题，最后定位到两条根因：一是主线程每帧创建大 Bitmap 没复用，单帧 15 到 20 毫秒；二是缩放地图时上千个坐标点转换和绘制对象的分配速度超过回收速度，引发并发 GC，主线程被 GC 抢 CPU。定位分三步。第一步缩小范围：在 Looper 上挂 Printer 测主线程每条消息耗时，配合 Choreographer 的 doFrame 回调，把一帧拆成输入分发、measure/layout/draw、RenderThread 几段，确认耗时在 draw 和 RenderThread 两段。第二步抓 Perfetto 看掉帧那几帧：主线程状态是 Running，栈顶是 createBitmap，这是第一条。改完复测，主线程 Running 时间下来了，但出现大量 Runnable 和 Sleeping——Runnable 是在等 CPU，Sleeping 是在等锁，同时 GC 线程在跑，说明是并发 GC 在抢核、主线程分配时在等。第三步用 Profiler 的 allocation tracking 按分配次数排序，确认是缩放时坐标转换产生的临时对象。改法：Bitmap 按显示尺寸解码并用 inBitmap 复用；坐标对象做对象池，用完清空放回；缩放改成分级渐进绘制，先画粗粒度再逐帧补细节，把一次性分配摊到多帧。结果 ❓按你实际数字说：掉帧率从多少降到多少、GC 次数降了多少。</p>
+</blockquote>
+<p class="q"><a id="q11"></a><strong>11. 优化了什么（22:39，当时 1'13"）</strong><br />
+问题：答得基本对（Bitmap 压缩 + 复用、对象池），但「把次数做一个调整」没说清是什么次数；对象池没提上限。<br />
+更好：三条各一句，带为什么。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>三件事。对象层面：Bitmap 按实际显示尺寸解码不解全图，并用 inBitmap 复用同尺寸位图，这条解决单帧耗时。分配层面：坐标转换产生的临时对象做对象池，池有上限、用完清空放回，分配速度降下来之后并发 GC 频率跟着降。数据结构层面：把缩放时「一次性把上千个点全部转换」改成分级，先按低精度画，再逐帧补充，相当于把分配摊平到多帧。没有改坐标本身的数据结构，因为那是引擎侧 C++ 的事。</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. 怎么避免常驻内存持续上升（24:06，当时 51"）</strong><br />
+问题：你把「持续上升」理解成「分配必然上涨」，答「避免不了，是不是我理解错了」，面试官不答直接换题。他问的是泄漏和缓存无上界——和抖动是两个问题。<br />
+更好：先分开两个概念，再给泄漏、缓存、监控三个手段。<br />
+口述（<strong>70 秒</strong>）：</p>
+<blockquote>
+<p>内存抖动和持续上升是两个问题。抖动是锯齿，分配快回收快，GC 频繁但基线不变，刚才的复用和对象池解决的是这个。持续上升是基线一直抬，GC 完也不降，只有两种原因：泄漏，或者缓存没有上限。泄漏靠 LeakCanary 和 heap dump：在 MAT 或 Profiler 里看支配树，找从 GC Root 到 Activity 的引用链，最常见的是静态持有 Context、匿名内部类 Handler、监听器注册了没反注册、协程没随生命周期取消。缓存靠上限和释放：Bitmap 用 LruCache 按字节算容量，收到 onTrimMemory 主动清；对象池本身也要有上限，否则池就是泄漏。监控靠趋势：线下用 Profiler 看 Java heap 曲线、做一次 GC 后基线是否回落；线上采 PSS 和 Java heap 的时间序列，基线连续抬升就触发 dump 上报。</p>
+</blockquote>
+<p class="q"><a id="q13"></a><strong>13. 技术栈（25:13，当时 23"）</strong><br />
+问题：够短，可以不改。只是「晚吃的也比较多」转写不出来，大概是「玩得比较多」，这种词面试里别用。<br />
+口述（<strong>15 秒</strong>）：</p>
+<blockquote>
+<p>主力是 Kotlin + Compose，协程做并发。老项目里 Java + View 体系也一直在维护，两套都熟。</p>
+</blockquote>
+<p class="q"><a id="q14"></a><strong>14. Compose 和 View 混用的问题（25:46，当时 57"）</strong><br />
+问题：先反问「编译打包时？」，然后答成 Kotlin 调 Java 的空安全——那是 Kotlin/Java 互操作，不是 Compose/View 互操作。<br />
+更好：先点两个入口（ComposeView、AndroidView），再给四个真踩过的坑。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>混用有两个入口：View 树里嵌 Compose 用 ComposeView，Compose 里嵌 View 用 AndroidView。踩过的坑主要四个。一是生命周期：Fragment 里的 ComposeView 默认策略是 detach 即销毁 composition，Fragment 进回退栈时 View 已经 detach 但 Fragment 还活着，再回来状态丢了，要改成 DisposeOnViewTreeLifecycleDestroyed。二是主题：MaterialTheme 和 AppCompat 的 XML 主题不互通，颜色和字体要么自己桥接，要么用 themeadapter 库读 XML 主题生成 Compose 的 ColorScheme。三是嵌套滚动：Compose 的 LazyColumn 放在 CoordinatorLayout 或 View 的 NestedScrollView 里手势不联动，要用 rememberNestedScrollInteropConnection 接上。四是 AndroidView 的 update 块每次重组都会执行，里面如果无条件 setXxx 会重复触发 View 的 listener，要先比较再设。另外 RecyclerView item 里放 ComposeView 早期版本不能复用，现在支持了 RecyclerView 的回收复用（⚠️ 版本我要查）。</p>
+</blockquote>
+<p class="q"><a id="q15"></a><strong>15. 协程原理（27:06，当时 2'07"）</strong><br />
+问题：全场最完整的一题，链路对。两处小瑕疵：「在异常调用完成的时候会调 resumeWith」应为「异步」；2 分钟偏长，压到 60 秒。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>协程不是新的线程模型，是编译器把 suspend 函数改写成状态机。每个 suspend 函数编译后多一个 Continuation 参数，函数体按挂起点切成几段，用一个 label 字段记录执行到哪一段，局部变量存进 Continuation 对象里。调用一个挂起函数时，如果它能立刻返回结果就直接往下走；如果它要等异步结果，就返回一个特殊标记 COROUTINE_SUSPENDED，状态机 return，当前线程被释放。异步完成后，回调调用 Continuation 的 resumeWith，把结果或异常传进来，状态机根据 label 从下一段继续执行。所以挂起的本质是「函数 return 了，但它的执行状态保存在堆上的对象里，等人来 resume」，不阻塞线程。</p>
+</blockquote>
+<p class="q"><a id="q16"></a><strong>16. launch / delay 流程（29:23，当时 1'43"）</strong><br />
+问题：label 和 resumeWith 说对了，但 delay 怎么实现、线程什么时候释放、谁来恢复没讲清，「应该」「我记得」出现四次。<br />
+更好：按时间线五步说，每步落到一个类。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>五步。第一，launch 创建一个 StandaloneCoroutine，把 block 包成 DispatchedContinuation 交给 dispatcher dispatch，Main 就是 Handler.post 到主线程。第二，主线程取到任务执行 invokeSuspend，label 是 0，打印 A。第三，执行 delay(500)：delay 内部是 suspendCancellableCoroutine，拿到当前 context 里的 Delay 实现——Android Main 下是 HandlerContext，调 handler.postDelayed 500 毫秒；Default/IO 下是 DefaultExecutor 的延时队列——然后返回 COROUTINE_SUSPENDED，label 改成 1，invokeSuspend return，主线程空出来处理别的消息。第四，500 毫秒后延时任务触发，调 continuation.resume，DispatchedContinuation 把恢复动作 dispatch 回原来的 dispatcher。第五，线程再次执行 invokeSuspend，label 是 1，跳到 delay 之后那一段，打印 B。关键是中间这 500 毫秒没有任何线程被占着。</p>
+</blockquote>
+<p class="q"><a id="q17"></a><strong>17. 同一线程吗（31:59，当时 38"）</strong><br />
+问题：答对了方向，但「应该是」「不是，那这个就要看」来回修正。<br />
+口述（<strong>25 秒</strong>）：</p>
+<blockquote>
+<p>取决于 dispatcher。Main 下一定是主线程，因为恢复也是 post 回同一个 Looper。Default 和 IO 下不保证：挂起时线程已经释放，恢复时是线程池里任意一个空闲 worker，A 和 B 可能在不同线程。所以协程里不能依赖 ThreadLocal，要用 ThreadContextElement 这种随协程走的方式。</p>
+</blockquote>
+<p class="q"><a id="q18"></a><strong>18. withContext 实现 &amp; 与 launch 区别（32:46，当时 1'03"）</strong><br />
+问题：讲了「IO/Default 投线程池、Main 走 Handler」，这是 dispatcher 的 dispatch，不是 withContext 的实现；和 launch 的区别没答。<br />
+口述（<strong>70 秒</strong>）：</p>
+<blockquote>
+<p>withContext 是一个挂起函数，不创建并发。它把当前 context 和传入的 context 合并成新 context，判断 dispatcher 变没变：没变就直接在当前线程继续执行 block，不切线程；变了就创建一个 DispatchedCoroutine，把 block dispatch 到新 dispatcher 执行，当前协程挂起等待；block 执行完，结果通过原来的 Continuation resume 回原 dispatcher。所以它是「切过去、执行、切回来」，串行的，有返回值，异常直接抛给调用方。launch 是创建一个新协程并发执行，立刻返回 Job，不挂起调用方，异常走结构化并发传给父 Job。另外 Default 和 IO 共用同一个 CoroutineScheduler 线程池，Default 并行度是 CPU 核数，IO 是上限 64 的 LimitingDispatcher；所以 IO 和 Default 之间 withContext 切换是不换线程的，只是换了并行度配额。</p>
+</blockquote>
+<p class="q"><a id="q19"></a><strong>19. 异常传播（34:11，当时 15"）</strong><br />
+问题：答对。补一句方向。<br />
+口述（<strong>20 秒</strong>）：</p>
+<blockquote>
+<p>默认会。子协程异常会先取消自己，再把异常传给父 Job，父 Job 取消所有其他子协程，然后再往上传，一直到根。所以一个 launch 里的子任务挂了，兄弟任务全部被取消。</p>
+</blockquote>
+<p class="q"><a id="q20"></a><strong>20. 不传导怎么做（34:43，当时 15"）</strong><br />
+问题：「SupervisorJob 吧，名字记不清」——名字说对了却自己打了折扣。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>用 SupervisorJob 或 supervisorScope。SupervisorJob 改的是传播方向：子协程失败只取消自己，不影响父和兄弟，父取消时子还是会被取消。写法上要么建作用域时 CoroutineScope(SupervisorJob() + Dispatchers.Main)，viewModelScope 内部就是这样；要么局部用 supervisorScope { } 包住一组并行任务。注意 SupervisorJob 下子协程的异常没人处理了，要配 CoroutineExceptionHandler，否则 launch 的异常会直接崩进程。</p>
+</blockquote>
+<p class="q"><a id="q21"></a><strong>21. 作用域有几种类型（35:08 / 35:45 / 35:58，当时 1'04"）</strong><br />
+问题：三次没对上：答 Dispatchers → 答 launch/async → 「概念没对上」。他提示了「你刚说的 supervisor」，答案就是上一题的延伸。<br />
+更好：按「Job 类型 → scope builder → 现成 scope」三组说。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>作用域的类型本质上是它持有的 Job 的类型，分两种：普通 Job，异常双向传播；SupervisorJob，异常只向下不向上。对应两个 builder：coroutineScope { } 和 supervisorScope { }，前者任一子失败全部取消，后者子之间独立。再往上是现成的几个：GlobalScope 没有父 Job、生命周期跟进程，基本不用；MainScope() 是 SupervisorJob + Main；viewModelScope 是 SupervisorJob + Main.immediate，onCleared 时取消；lifecycleScope 跟 Lifecycle 走，还提供 repeatOnLifecycle。自定义的话就是 CoroutineScope(SupervisorJob() + dispatcher + CoroutineExceptionHandler)，选哪种取决于一组任务要不要同生共死。</p>
+</blockquote>
+<p class="q"><a id="q22"></a><strong>22. 捕获异常（36:22，当时 13"）</strong><br />
+问题：答对方向（CoroutineExceptionHandler），但「类似 UncaughtExceptionHandler」「加在根作用域」没说清它的局限。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>两种。局部的就在协程体里 try-catch，但不要吞 CancellationException，要 rethrow。全局的用 CoroutineExceptionHandler 装在作用域或根协程的 context 里，它只对 launch 这种根协程的未捕获异常生效，装在子协程上没用；而且它只是兜底记录，不能阻止协程被取消。async 的异常不走 handler，走 await。</p>
+</blockquote>
+<p class="q"><a id="q23"></a><strong>23. async 外层 try-catch 为什么无效（36:50 / 37:08，当时 29"）</strong><br />
+问题：「要 await 才抛」对；「为什么」答成「await 是作用域的线程调度」，不是原因。<br />
+口述（<strong>50 秒</strong>）：</p>
+<blockquote>
+<p>因为 async 的语义是把结果封装进 Deferred，异常也是结果的一种：block 抛异常时 Deferred 的状态变成 CompletedExceptionally，并不向调用 async 的那行代码抛，所以包在 async 外面的 try-catch 什么都拿不到；await() 内部检查到状态是 CompletedExceptionally 才把它 rethrow 出来，所以 try-catch 要包 await。但还有一层：在普通作用域下，async 失败的同时已经把异常传给父 Job 了，父会取消所有兄弟，你 catch 住 await 也救不回作用域。所以要让 try-catch await 真正有效，得在 supervisorScope 里，或者作用域用 SupervisorJob。</p>
+</blockquote>
+<p class="q"><a id="q24"></a><strong>24. 扩展函数字节码（37:32，当时 20"）</strong><br />
+问题：答对了核心（接收者作为第一个参数的静态方法），只有一句，可以多给两个推论。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>编译成所在文件对应类的 public static 方法，接收者作为第一个参数传进去，比如 StringExt.kt 里的 fun String.foo() 编译成 StringExtKt.foo(String)。由此推出几个特性：静态解析，按编译期声明类型选函数，没有多态；访问不了接收者的 private 成员；和成员函数同名时成员优先；扩展属性没有 backing field，只能有 getter/setter。Java 侧按静态方法调用。</p>
+</blockquote>
+<p class="q"><a id="q25"></a><strong>25. 反问（38:15，当时 2'07"）</strong><br />
+问题：第一句「我看了简历，我跟咱们岗位匹配度不是很高」——你替面试官下了结论。你准备的 BLE demo 和「没做 Flutter 但原生深」这句，全程唯一能说的地方就是这里，没说。<br />
+更好：问三个和岗位有关的实质问题，借问题带出 BLE demo。<br />
+口述（<strong>50 秒</strong>，三个问题）：</p>
+<blockquote>
+<p>想了解三点。第一，蓝牙这边私有协议是跑在 BLE GATT 上还是经典蓝牙 SPP 上？我最近用原生 BluetoothGatt 做了个 demo，连 ESP32 走 notify 收帧解析，想知道咱们的协议栈和 OTA 是哪一套。第二，App 现在是原生还是 Flutter/RN？如果是跨端，原生这边主要承担什么——蓝牙、音频这类平台能力是不是在原生层做 plugin？我 Flutter 没有生产经验，原生和系统层比较深，想知道这个分工怎么安排。第三，AI 那块端侧有没有规划，比如音频预处理或唤醒放端侧？我做过端侧人脸检测加云端识别的链路。</p>
+</blockquote>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<ol>
+<li><strong>Compose 跳过重组机制</strong>（第 9 题）。简历方向题答空。今天把 <code>$changed</code> 位掩码、slot table、稳定性推断这三个词讲到能画图。核实路径：compose-compiler 的 ComposableFunctionBodyTransformer；官方「Stability in Compose」文档；strong skipping 默认开启的版本。</li>
+<li><strong>协程作用域 / Job / SupervisorJob / async 异常这一组</strong>（第 20–23 题）。四题连着丢，是同一个洞。今天的四段口述一起背，再写一个 20 行的 demo 跑一遍 async + try-catch 在 coroutineScope 和 supervisorScope 下的区别。</li>
+<li><strong>内存抖动 vs 内存持续上升</strong>（第 12 题）。两个概念分开，口述背下来。</li>
+<li><strong>Compose/View 互操作</strong>（第 14 题）。四个坑里 ViewCompositionStrategy 和 NestedScrollInterop 要自己在 demo 里复现一次。</li>
+<li><strong>MVI 的三个词</strong>：单向数据流、不可变 UiState、reduce；以及「单一 State 不等于少重组」这句纠偏。</li>
+<li><strong>多国差异</strong>（第 6 题）。配置 + 策略那套话 11-02/11-03 的信贷题里都没出过，是新的，定稿。</li>
+<li><strong>性能题 2 分钟版</strong>（第 10 题）。11-06 写了没练，今天这版背到 2 分钟内，先说结论。</li>
+<li><strong>自我介绍</strong>：第七次信贷开头。这场 App 岗信贷开头反而合理，问题是没有对着 JD 说话。以后介绍前先问自己「这家 JD 第一行是什么」，最后 15 秒一定对着它。</li>
+<li><strong>反问环节不自我否定</strong>。「匹配度不高」「我还以为」这类话删掉；准备好的东西（BLE demo）没地方说就在反问里带出来。</li>
+<li><strong>三句口头禅</strong>：「这个相对来说偏业务性的」「这个有点偏原理」「是不是我理解错了」。前两句是开答前降预期，第三句是把判断权交给对方，都删。</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>第 3 题：你当场说「在 SmsManager 里判断 callingUid」。SmsManager 是调用方进程里的 API 类，在那里鉴权挡不住别的应用；真正的鉴权点在 phone 进程的短信服务端（SmsController / IccSmsInterfaceManager，⚠️ 类名随版本变，去 frameworks/opt/telephony 查）。口述里改成「Telephony 进程的短信发送入口按 callingUid 鉴权」。来电过滤那一层你说的「in cost filter」我还原为 incoming call filter；Android 11 起是 IncomingCallFilterGraph，之前是 IncomingCallFilter 链 ⚠️，口述里不报类名。</li>
+<li>第 2 题：「菲律宾必须用 LTE 通话、不允许用 s 协议」——「s 协议」我按 SIP 理解 ❓，你确认。</li>
+<li>第 5 题：初稿把「Lint + CI 门禁」写成你做过的，复查后改成「落地的是 Xposed 这层，另外两层是该补的」，避免被追问细节时露馅。</li>
+<li>第 6 题：初稿用了 OJK、CURP 两个具体例子，不是你说过的，复查后改成泛称并加了 ❓ 替换提醒。</li>
+<li>第 9 题：<code>$changed</code> 每个参数我记得占 3 位，口述里写「几位」避免报错数字；strong skipping 默认开启的 Compose compiler 版本我不确定，标 ⚠️。</li>
+<li>第 10 题：你当场的「Running 少了但 Sleeping/Runnable 多、抢 CPU、并发 GC」我没照抄，拆成 Runnable=等 CPU、Sleeping=等锁两条，这是修正不是复述；根因「分配速度大于回收速度」保留。</li>
+<li>第 14 题：ComposeView 默认策略在新版是 DisposeOnDetachedFromWindowOrReleasedFromPool，旧版是 DisposeOnDetachedFromWindow，口述里用「detach 即销毁」概括没报名字；RecyclerView 里 ComposeView 的复用支持是 Compose 1.2 配合 RecyclerView 1.3 的 PoolingContainer ⚠️ 版本不确定，口述只说「现在支持了」。</li>
+<li>第 16 题：Default/IO 下 delay 的实现是 DefaultExecutor（因为 Default dispatcher 不实现 Delay 接口），Main 下是 HandlerContext.postDelayed，这两条我记为 ✅；Main.immediate 时如果已在主线程 isDispatchNeeded 返回 false 不 post，口述没展开。</li>
+<li>第 18 题：IO 并行上限 64 是默认值（可被 kotlinx.coroutines.io.parallelism 改），✅；IO↔Default 切换不换线程 ✅（官方文档明确写了）。</li>
+<li>第 22 题：「CoroutineExceptionHandler 只对根协程生效、装在子协程上无效」✅；「async 根协程的异常不走 handler」✅。</li>
+<li>第 25 题：面试官说的「通过那个 s 协议去控制 EQ、OTA」我按 SPP 理解 ❓，所以口述第一问才会问「GATT 还是 SPP」。</li>
+<li>问题计数：追问按同一话题合并，共 25 题；第 9 题 2 次追问、第 21 题 3 次往返、第 23 题含「为什么」各算一题，和之前计法一致。</li>
+<li>表达统计：「嗯」每百字 1.15 和「相当于」0.20 都比 11-06 降了，一句话结论里写进去了，不只列负面。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

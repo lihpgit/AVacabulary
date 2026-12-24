@@ -1,0 +1,5870 @@
+{
+ "items": [
+  {
+   "id": "1",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "Binder 同步和异步调用怎么实现；oneway 是做什么的、你为什么用 oneway（追问：set 是异步的吗、Binder 通信是异步的吗）",
+   "sub": [
+    "追问（11-19）：为什么不直接用线程池；异步你也拿不到值，延迟才 100 多毫秒，为什么要 oneway"
+   ],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    },
+    {
+     "s": "0803",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    },
+    {
+     "s": "1023-1458",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 23,
+     "label": "23",
+     "g": "b"
+    },
+    {
+     "s": "1102",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    },
+    {
+     "s": "1111",
+     "q": 17,
+     "label": "17",
+     "g": "b"
+    },
+    {
+     "s": "1117-1459",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    },
+    {
+     "s": "1119",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    },
+    {
+     "s": "1119",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1119",
+     "q": 8,
+     "label": "8",
+     "g": "b"
+    },
+    {
+     "s": "1119",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "Binder 通信原理 / AIDL 底层实现原理",
+   "sub": [
+    "追问：一次拷贝发生在哪端；进程 A 的参数怎么转换到进程 B"
+   ],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "0803",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    },
+    {
+     "s": "0806",
+     "q": 16,
+     "label": "16",
+     "g": "g"
+    },
+    {
+     "s": "1023-1458",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    },
+    {
+     "s": "1111",
+     "q": 15,
+     "label": "15",
+     "g": "g"
+    },
+    {
+     "s": "1202",
+     "q": 17,
+     "label": "17",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "3",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "两个进程 AIDL 通信怎么保证不断掉；服务端崩溃重启后应用怎么重连，心跳还是通知",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 28,
+     "label": "28",
+     "g": "m"
+    },
+    {
+     "s": "1104",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "1106",
+     "q": 14,
+     "label": "14",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "4",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "进程间通信方式有哪些",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "0806",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 16,
+     "label": "16",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "5",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "AIDL / Binder 有没有数据量限制；数据量大、阻塞了怎么解决；高频大数据量怎么传",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 13,
+     "label": "13",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 21,
+     "label": "21",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "6",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "大数据跨进程传输：SharedMemory 接过吗；100MB 瓦片数据从哪传到哪",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 15,
+     "label": "15",
+     "g": "b"
+    },
+    {
+     "s": "1030",
+     "q": 25,
+     "label": "25",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "7",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "AIDL 有几个修饰关键字，各做什么；in / out / inout 什么时候用",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    },
+    {
+     "s": "1111",
+     "q": 18,
+     "label": "18",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "8",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "Binder 的优缺点；项目里怎么用",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1111",
+     "q": 16,
+     "label": "16",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "9",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "Binder 线程池默认最大线程数",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 14,
+     "label": "14",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "10",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "回调注册有上限吗；恶意应用一直注册怎么办",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 24,
+     "label": "24",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "11",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "怎么控制客户端对数据的改变",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 22,
+     "label": "22",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "12",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "从 Launcher 点图标到 App 完整启动的流程 / App 启动经过哪些服务 / Activity 启动流程",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 4,
+     "label": "4",
+     "g": "g"
+    },
+    {
+     "s": "0804",
+     "q": 12,
+     "label": "12",
+     "g": "g"
+    },
+    {
+     "s": "0806",
+     "q": 13,
+     "label": "13",
+     "g": "g"
+    },
+    {
+     "s": "1103",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "13",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "HAL 层了解多少、自己做过 HAL / native service 开发吗、C/C++ 读不读",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 13,
+     "label": "13",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 15,
+     "label": "15",
+     "g": "b"
+    },
+    {
+     "s": "1106",
+     "q": 9,
+     "label": "9",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "14",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "framework 哪些模块熟（AMS / WMS / PMS / IMS）；实际跟踪过哪些流程；针对不同 service 各举一个案例",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1021",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1029",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "1202",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "15",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "进程管理和内存管理机制；低内存杀进程，oom_adj 越大越容易被杀还是越小",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 13,
+     "label": "13",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "16",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "Launcher 接触多少、做过哪些定制",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0806",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "1029",
+     "q": 17,
+     "label": "17",
+     "g": "m"
+    },
+    {
+     "s": "1116",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "17",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "项目用的 Android 版本是几",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1102",
+     "q": 4,
+     "label": "4",
+     "g": "g"
+    },
+    {
+     "s": "1106",
+     "q": 22,
+     "label": "22",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "18",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "系统启动到 Launcher 界面显示的流程",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1103",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "19",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "SystemUI 和 Launcher 哪个先启动",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1103",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    },
+    {
+     "s": "1202",
+     "q": 15,
+     "label": "15",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "20",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "系统启动后应用扫描过程（PMS）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "21",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "DecorView 为什么交给 Activity、怎么交回（窗口添加流程）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1021",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "22",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "ActivityRecord 与 WindowToken 的关系",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "23",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "Layer 的 z-order 大小",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 18,
+     "label": "18",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "24",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "SystemUI 包含哪些模块",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 14,
+     "label": "14",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "25",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "Widget 与三方应用是否同进程",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 20,
+     "label": "20",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "26",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "预置应用可卸载怎么实现",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 15,
+     "label": "15",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "27",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "sharedUserId 的区别",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 11,
+     "label": "11",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "28",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "权限分类",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "29",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "系统属性 ro. / persist. / sys. 的区别",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1103",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "30",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "persistent 进程和普通进程的区别，举例",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1103",
+     "q": 14,
+     "label": "14",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "31",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "电源管理做过吗、了解吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 14,
+     "label": "14",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "32",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "ART 运行机制",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 12,
+     "label": "12",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "33",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "分屏：两个进程渲染到一屏了解吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1103",
+     "q": 18,
+     "label": "18",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "34",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "你们区分 CE / DE 分区吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1022",
+     "q": 19,
+     "label": "19",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "35",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "车机系统是怎么构建出来的、编译过程",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1000",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "36",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "说几个用过的相对高端的 adb 命令",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1103",
+     "q": 17,
+     "label": "17",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "37",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "后台做任务有哪些可用的 API；WorkManager 的延时准确吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0729",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "38",
+   "cat": "Framework 与系统",
+   "grp": "四大组件",
+   "title": "Service 的启动方式 / Service 了解吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1111",
+     "q": 20,
+     "label": "20",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "39",
+   "cat": "Framework 与系统",
+   "grp": "四大组件",
+   "title": "Service 跑在主线程还是子线程；要在子线程跑用什么（IntentService）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1111",
+     "q": 21,
+     "label": "21",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "40",
+   "cat": "Framework 与系统",
+   "grp": "四大组件",
+   "title": "BroadcastReceiver 里能做耗时任务吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1111",
+     "q": 22,
+     "label": "22",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "41",
+   "cat": "Framework 与系统",
+   "grp": "四大组件",
+   "title": "ContentProvider 增删改查跑在什么线程，使用时注意什么",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "42",
+   "cat": "Handler / 线程 / 基础",
+   "grp": null,
+   "title": "Handler 消息机制原理",
+   "sub": [
+    "追问（12-02）：没有人给它发消息时处于什么状态"
+   ],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 5,
+     "label": "5",
+     "g": "g"
+    },
+    {
+     "s": "0806",
+     "q": 14,
+     "label": "14",
+     "g": "g"
+    },
+    {
+     "s": "1202",
+     "q": 18,
+     "label": "18",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "43",
+   "cat": "Handler / 线程 / 基础",
+   "grp": null,
+   "title": "Handler postDelayed 为什么不准",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0729",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "44",
+   "cat": "Handler / 线程 / 基础",
+   "grp": null,
+   "title": "IdleHandler",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 6,
+     "label": "6",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "45",
+   "cat": "Handler / 线程 / 基础",
+   "grp": null,
+   "title": "同步屏障的设计初衷",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 7,
+     "label": "7",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "46",
+   "cat": "Handler / 线程 / 基础",
+   "grp": null,
+   "title": "Looper 死循环为什么不卡死、不 ANR",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 8,
+     "label": "8",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "47",
+   "cat": "Handler / 线程 / 基础",
+   "grp": null,
+   "title": "Handler 为什么会泄漏，现在还用吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0806",
+     "q": 14,
+     "label": "14",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "48",
+   "cat": "Handler / 线程 / 基础",
+   "grp": null,
+   "title": "子线程能否更新 UI",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 4,
+     "label": "4",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "49",
+   "cat": "Handler / 线程 / 基础",
+   "grp": null,
+   "title": "线程池怎么用、注意什么",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 10,
+     "label": "10",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "50",
+   "cat": "Handler / 线程 / 基础",
+   "grp": null,
+   "title": "数组和链表的差异",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1458",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "51",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "View 的绘制 / 渲染流程",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 11,
+     "label": "11",
+     "g": "g"
+    },
+    {
+     "s": "0803",
+     "q": 9,
+     "label": "9",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "52",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "事件分发完整流程，为什么能拦截",
+   "sub": [
+    "追问（12-02）：从上到下都没人消费，事件最终回到哪"
+   ],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 12,
+     "label": "12",
+     "g": "g"
+    },
+    {
+     "s": "0806",
+     "q": 12,
+     "label": "12",
+     "g": "g"
+    },
+    {
+     "s": "1202",
+     "q": 19,
+     "label": "19",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "53",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "平常怎么刷新一个 View；invalidate 和 requestLayout 的区别",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0803",
+     "q": 10,
+     "label": "10",
+     "g": "g"
+    },
+    {
+     "s": "0827",
+     "q": 15,
+     "label": "15",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "54",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "RecyclerView 做过哪些优化、滑动卡顿从哪些方面入手",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    },
+    {
+     "s": "0827",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "55",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "Activity 生命周期（A 跳 B、B 透明时、弹 Dialog）与任务栈",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0806",
+     "q": 13,
+     "label": "13",
+     "g": "g"
+    },
+    {
+     "s": "0827",
+     "q": 2,
+     "label": "2",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "56",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "Compose 和传统 View 的核心区别 / 优势；Google 推 Compose 主要解决什么问题",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1103",
+     "q": 12,
+     "label": "12",
+     "g": "b"
+    },
+    {
+     "s": "1109",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "57",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "UI 现在用 Compose 还是手写 View、Compose 写了多久",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0806",
+     "q": 10,
+     "label": "10",
+     "g": "g"
+    },
+    {
+     "s": "0826-1648",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 18,
+     "label": "18",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "58",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "Compose 怎么判断不需要重组，通过什么标记",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1109",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "59",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "Compose 和 View 混用遇到过什么问题",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1109",
+     "q": 14,
+     "label": "14",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "60",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "简单介绍你用的协程和 Compose",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "61",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "自定义 View 通常有哪几种实现方式",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 12,
+     "label": "12",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "62",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "MeasureSpec 三种模式",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 13,
+     "label": "13",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "63",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "自定义 View 为什么要处理 wrap_content",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 14,
+     "label": "14",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "64",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "Canvas 的 save / restore 有什么作用",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 16,
+     "label": "16",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "65",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "动画怎么做，用过哪些第三方动画工具，Compose 里能用 Lottie 吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0803",
+     "q": 11,
+     "label": "11",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "66",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "ViewModel 如何实现配置更改后数据不丢失",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 10,
+     "label": "10",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "67",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "LiveData 粘性事件是什么，如何避免",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "68",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "Bitmap 内存占用与管理；50KB 的图片在内存里为什么不止 50KB",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "69",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "主题切换怎么做；地图不重启怎么换肤，重建还是资源替换",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 12,
+     "label": "12–13",
+     "g": "m"
+    },
+    {
+     "s": "1125",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "70",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "3D 类 UI / 渲染接触过吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1106",
+     "q": 21,
+     "label": "21",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "71",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "场景题：K 线上画指标箭头和文字，不能挡住 K 线，连接线尽量短",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 17,
+     "label": "17",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "72",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "协程原理 / suspend 关键字做了什么 / 对协程的了解",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 18,
+     "label": "18",
+     "g": "m"
+    },
+    {
+     "s": "0903",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    },
+    {
+     "s": "1023-1458",
+     "q": 11,
+     "label": "11",
+     "g": "g"
+    },
+    {
+     "s": "1109",
+     "q": 15,
+     "label": "15",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "73",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "协程和线程的本质区别，为什么协程更高效",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 18,
+     "label": "18",
+     "g": "m"
+    },
+    {
+     "s": "0806",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 19,
+     "label": "19",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "74",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "协程调度器有哪些、使用场景（追问：Dispatchers.Main 的原理）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 16,
+     "label": "16",
+     "g": "b"
+    },
+    {
+     "s": "0806",
+     "q": 6,
+     "label": "6",
+     "g": "b"
+    },
+    {
+     "s": "1124",
+     "q": 20,
+     "label": "20",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "75",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "协程异常处理与传播：多个并行任务一个崩了其他受影响吗、不想传导怎么做、怎么捕获、async 外层 try-catch 有效吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0806",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1109",
+     "q": 19,
+     "label": "19",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "76",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "Flow 冷流和热流的区别",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 17,
+     "label": "17",
+     "g": "b"
+    },
+    {
+     "s": "1023-1458",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "77",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "扩展函数原理，编译成字节码怎么体现",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    },
+    {
+     "s": "1109",
+     "q": 24,
+     "label": "24",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "78",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "协程作用域有几种类型",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1109",
+     "q": 21,
+     "label": "21",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "79",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "launch 里 log A → delay(500) → log B 的完整流程；A 和 B 在同一线程吗，换成 Dispatchers.IO 呢",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1109",
+     "q": 16,
+     "label": "16",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "80",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "withContext 切线程的底层实现，和 launch 的区别",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1109",
+     "q": 18,
+     "label": "18",
+     "g": "b"
+    },
+    {
+     "s": "1124",
+     "q": 21,
+     "label": "21",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "81",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "手写：协程并行两个网络请求、结果统一返回",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0806",
+     "q": 11,
+     "label": "11",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "82",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "高阶函数、Lambda、内联函数为什么用",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "83",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "Kotlin 和 Java 的泛型（擦除）；协变和逆变",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 19,
+     "label": "19",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "84",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "Kotlin 空安全实现原理",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0806",
+     "q": 8,
+     "label": "8",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "85",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "委托用过吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0806",
+     "q": 9,
+     "label": "9",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "86",
+   "cat": "Kotlin 与协程",
+   "grp": null,
+   "title": "Kotlin 比 Java 有优势的地方举三个",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1103",
+     "q": 11,
+     "label": "11",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "87",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "原生还是跨平台；跨平台 / 跨端 / KMP 接触过吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 11,
+     "label": "11",
+     "g": "g"
+    },
+    {
+     "s": "0806",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    },
+    {
+     "s": "0826-1648",
+     "q": 6,
+     "label": "6",
+     "g": "b"
+    },
+    {
+     "s": "0901",
+     "q": 9,
+     "label": "9",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "88",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "从 0 到 1 搭建时的项目整体架构；用过哪些架构",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0803",
+     "q": 6,
+     "label": "6",
+     "g": "g"
+    },
+    {
+     "s": "0901",
+     "q": 9,
+     "label": "9",
+     "g": "m"
+    },
+    {
+     "s": "1109",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    },
+    {
+     "s": "1116",
+     "q": 21,
+     "label": "21",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "89",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "组件化的分层和组件间通信怎么设计，举个例子（追问：framework / native 层做过类似的模块组织吗）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1106",
+     "q": 18,
+     "label": "18",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "90",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "架构模式演进 MVC → MVP → MVVM → MVI；MVVM 和 MVI 的核心区别",
+   "sub": [
+    "12-02 的问法：MVVM 相对 MVP 的优点"
+   ],
+   "occ": [
+    {
+     "s": "1109",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1111",
+     "q": 19,
+     "label": "19",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 21,
+     "label": "21",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "91",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "ServiceLoader 是什么",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1106",
+     "q": 18,
+     "label": "18",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "92",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "开发中什么场景用到了某种设计模式，举例",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0826-1648",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "93",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "多国（印尼 / 菲律宾 / 墨西哥）的差异和共性能力怎么区分",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1109",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "94",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "做过哪些性能优化 / 举一两个深入分析解决、有成就感的性能问题 / 过往最复杂的问题",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "0803",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    },
+    {
+     "s": "0806",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "0903",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    },
+    {
+     "s": "1026",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 26,
+     "label": "26",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 19,
+     "label": "19",
+     "g": "m"
+    },
+    {
+     "s": "1109",
+     "q": 10,
+     "label": "10",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "95",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "地图长时间运行卡顿案例：怎么定位、最终定位到哪、解决前后有指标吗",
+   "sub": [
+    "追问：怎么确定是 GC 不是别的原因；为什么是抖动不是泄漏；GC 次数优化前后各多少；单次暂停多久；是频繁 GC 还是单次长 GC；Java 堆还是 native 堆；什么场景出现、怎么复现；优化的是对象、减少分配还是改数据结构"
+   ],
+   "occ": [
+    {
+     "s": "0826-1648",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    },
+    {
+     "s": "1022",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    },
+    {
+     "s": "1028",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    },
+    {
+     "s": "1102",
+     "q": 12,
+     "label": "12",
+     "g": "g"
+    },
+    {
+     "s": "1106",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "96",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "内存泄漏怎么检测和修复；不用 LeakCanary 怎么定位泄漏点；分析过 hprof 吗；泄的是大对象还是小对象",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0827",
+     "q": 6,
+     "label": "6",
+     "g": "g"
+    },
+    {
+     "s": "1021",
+     "q": 11,
+     "label": "11",
+     "g": "b"
+    },
+    {
+     "s": "1022",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "97",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "内存抖动的原因；知道抖动了怎么进一步定位；用 adb 调试过内存抖动吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1021",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    },
+    {
+     "s": "1022",
+     "q": 16,
+     "label": "16",
+     "g": "b"
+    },
+    {
+     "s": "1029",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "98",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "Perfetto 具体怎么用、什么时候用；trace 抓到后怎么分析（追问：除了 GC 线程还关注哪些线程）",
+   "sub": [
+    "12-02 的问法：界面出现卡顿怎么分析"
+   ],
+   "occ": [
+    {
+     "s": "1021",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    },
+    {
+     "s": "1026",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1028",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 5,
+     "label": "5",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "99",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "ANR 是什么、哪些场景触发；ANR 和卡顿线上怎么排查；没有调用栈信息怎么排查；你的 ANR 是怎么解决的",
+   "sub": [
+    "追问（12-02）：ANR 的产生机制；哪些场景有时间限制、各是多少"
+   ],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 8,
+     "label": "8",
+     "g": "g"
+    },
+    {
+     "s": "0806",
+     "q": 17,
+     "label": "17",
+     "g": "m"
+    },
+    {
+     "s": "1028",
+     "q": 10,
+     "label": "10",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "100",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "App 启动优化怎么做 / 讲一下简历上的启动性能案例（追问：优化了多长时间；从哪个点测到哪个点；测试怎么验收）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    },
+    {
+     "s": "1022",
+     "q": 17,
+     "label": "17",
+     "g": "b"
+    },
+    {
+     "s": "1117-1927",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "101",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "分析性能问题用什么工具、什么思路；有没有用第三方工具监测 CPU 和内存；抓过火焰图、bootchart 吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0803",
+     "q": 13,
+     "label": "13",
+     "g": "g"
+    },
+    {
+     "s": "1103",
+     "q": 20,
+     "label": "20",
+     "g": "b"
+    },
+    {
+     "s": "1119",
+     "q": 11,
+     "label": "11",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "102",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "主线程耗时怎么分析；插桩只能插 Java，还用什么看根因",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1021",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "103",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "三方应用热启动正常、冷启动卡顿怎么分析",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "104",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "页面层级深、多次 measure/layout 导致掉帧，怎么排查",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1026",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "105",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "除了复用，怎么避免常驻内存持续上升",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1109",
+     "q": 12,
+     "label": "12",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "106",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "LeakCanary 原理",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "107",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "native 层会去看内核的 smaps 吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1022",
+     "q": 15,
+     "label": "15",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "108",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "做项目会关注哪些性能指标、体验指标",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0901",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "109",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "接口预期 20–50ms，20% 用户 500ms–1s，排查和优化方向",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0826-1648",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "110",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "都是应用侧的优化吗，有没有系统侧的；有没有整机交互的经验",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1022",
+     "q": 23,
+     "label": "23",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "111",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "car service 有性能问题吗，CPU 呢",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 27,
+     "label": "27",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "112",
+   "cat": "网络",
+   "grp": null,
+   "title": "定位车机系统级网络缺陷、推动厂商修复：具体什么问题、怎么做的",
+   "sub": [
+    "追问（12-02）：这个问题是不是排查难、解决其实简单；你的收获是什么，是不是只是把链路梳理了一遍"
+   ],
+   "occ": [
+    {
+     "s": "1021",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    },
+    {
+     "s": "1106",
+     "q": 17,
+     "label": "17",
+     "g": "g"
+    },
+    {
+     "s": "1125",
+     "q": 11,
+     "label": "11",
+     "g": "g"
+    },
+    {
+     "s": "1202",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "113",
+   "cat": "网络",
+   "grp": null,
+   "title": "一笔请求从客户端发起到服务端返回，经历哪几个核心步骤",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0826-1648",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "114",
+   "cat": "网络",
+   "grp": null,
+   "title": "HTTPS 证书校验和密钥交换涉及哪些加密算法；为什么业务数据用对称、密钥交换用非对称",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0826-1648",
+     "q": 3,
+     "label": "3",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "115",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "自研 car service 是什么、链路怎么走、主要有哪些功能、你做的是哪块（含「座舱这几年的工作内容」）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1458",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    },
+    {
+     "s": "1028",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 19,
+     "label": "19",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    },
+    {
+     "s": "1104",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1106",
+     "q": 8,
+     "label": "8",
+     "g": "b"
+    },
+    {
+     "s": "1116",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    },
+    {
+     "s": "1117-1927",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1124-1556",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "116",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "Android 和 QNX 怎么通信（socket 还是有协议）、双系统怎么交互；QNX 侧了解吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1026",
+     "q": 9,
+     "label": "9",
+     "g": "m"
+    },
+    {
+     "s": "1028",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1103",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    },
+    {
+     "s": "1104",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1106",
+     "q": 16,
+     "label": "16",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "117",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "多屏：一个进程显示到两个屏幕有哪些方案；导航怎么投到仪表屏 / HUD；Display 相关",
+   "sub": [
+    "追问：不同屏（中控 / 仪表 / HUD / 副屏）底图样式不一致怎么适配"
+   ],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 19,
+     "label": "19",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 17,
+     "label": "17–18",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 18,
+     "label": "18",
+     "g": "g"
+    },
+    {
+     "s": "1106",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    },
+    {
+     "s": "1111",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "1125",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "118",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "为什么不用 Android Automotive 原生 CarService，要基于 AOSP 重做一套",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1102",
+     "q": 13,
+     "label": "13",
+     "g": "m"
+    },
+    {
+     "s": "1104",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1106",
+     "q": 11,
+     "label": "11",
+     "g": "b"
+    },
+    {
+     "s": "1116",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    },
+    {
+     "s": "1119",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    },
+    {
+     "s": "1124",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "119",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "car service 下层怎么拿数据：跟 HAL / VHAL / MCU 怎么通信、CAN 数据什么格式、MCU 怎么跟整车通讯",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1103",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    },
+    {
+     "s": "1106",
+     "q": 8,
+     "label": "8",
+     "g": "b"
+    },
+    {
+     "s": "1117-1927",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    },
+    {
+     "s": "1117-1927",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "120",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "车辆信号（CAN、档位、轮速）接入做过吗，AIDL 怎么定义、怎么处理",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 20,
+     "label": "20",
+     "g": "m"
+    },
+    {
+     "s": "1104",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    },
+    {
+     "s": "1106",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 17,
+     "label": "17",
+     "g": "g"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "121",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "项目是什么平台 / SoC，高通还是 MTK",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1026",
+     "q": 8,
+     "label": "8",
+     "g": "g"
+    },
+    {
+     "s": "1029",
+     "q": 16,
+     "label": "16",
+     "g": "g"
+    },
+    {
+     "s": "1106",
+     "q": 8,
+     "label": "8",
+     "g": "b"
+    },
+    {
+     "s": "1117-1927",
+     "q": 2,
+     "label": "2",
+     "g": "g"
+    },
+    {
+     "s": "1124",
+     "q": 11,
+     "label": "11",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "122",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "信号怎么上报分发给应用，同步还是异步；方向盘按键 / 滚轮事件怎么通知到 APP",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1102",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "1106",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "123",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "car service 的权限怎么控制：车控 / 空调分开吗、校验签名吗、非系统应用怎么受控访问",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 20,
+     "label": "20",
+     "g": "m"
+    },
+    {
+     "s": "1106",
+     "q": 15,
+     "label": "15",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "124",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "car service 的启动流程；怎么暴露 AIDL 接口",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1106",
+     "q": 14,
+     "label": "14",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "125",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "原生有很多子 service（如 power），你们怎么处理；能在原生 AAOS 上跑吗；给车厂交付什么",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1106",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "126",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "信号采样率多少、各信号频率",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1106",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    },
+    {
+     "s": "1116",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "127",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "采样有没有考虑抖动：档位瞬切、假信号、平滑；20 帧里 1 帧异常怎么办",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1106",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "128",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "高频信号（GNSS）怎么做埋点和日志，降频怎么做",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1026",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "129",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "仪表屏主题切换和时序怎么控制",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 17,
+     "label": "17–18",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "130",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "车载 audio：native 层 audio 配置有概念吗；audio / camera 这类中间件做过吗，焦点抢占、报警音策略参与过哪块",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1106",
+     "q": 20,
+     "label": "20",
+     "g": "m"
+    },
+    {
+     "s": "1124-1556",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    },
+    {
+     "s": "1124-1556",
+     "q": 6,
+     "label": "6",
+     "g": "b"
+    },
+    {
+     "s": "1124-1556",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "131",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "对座舱系统的集成管理有了解吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1000",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "132",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "百度车机地图里你具体做什么、业务分哪些模块、项目架构怎么分层；是集成 SDK 还是直接开发 APK；引擎归不归你们",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0803",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "0903",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    },
+    {
+     "s": "1023-1458",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1026",
+     "q": 2,
+     "label": "2",
+     "g": "g"
+    },
+    {
+     "s": "1030",
+     "q": 8,
+     "label": "8",
+     "g": "g"
+    },
+    {
+     "s": "1111",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1116",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 16,
+     "label": "16",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "133",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "算路的业务逻辑 / 业务流程：请求要哪些参数、哪些回调接口，说几个具体 API；上层在算路里做了哪些核心逻辑",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 6,
+     "label": "6",
+     "g": "b"
+    },
+    {
+     "s": "1026",
+     "q": 6,
+     "label": "6",
+     "g": "b"
+    },
+    {
+     "s": "1111",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "134",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "图层控制控制什么；地图有哪几个基础图层；定制过图层吗、上层改不了吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1458",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "1104",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    },
+    {
+     "s": "1111",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "135",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "定位模块做了什么；前端融合还是后端融合；融合是 SDK 算的吗；标定是你们做吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1026",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "136",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "跟车路测主要做什么、印象深的问题",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1458",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 14,
+     "label": "14",
+     "g": "g"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "137",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "地图是公版还是为车厂定制，从 0 到 1 还是基于平台做定制；是在百度内部还是百度的定制项目",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0803",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    },
+    {
+     "s": "1111",
+     "q": 2,
+     "label": "2",
+     "g": "g"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "138",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "UI 层做过哪些：扎点、自定义卡片、ETA 卡片、充电站扎点怎么做；车厂自有充电桩要用自定义扎点 icon 怎么实现",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    },
+    {
+     "s": "1111",
+     "q": 10,
+     "label": "10",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "139",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "简历上的地图重构是什么（「地图引擎 / 绘制引擎跨端统一重构」）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1102",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    },
+    {
+     "s": "1111",
+     "q": 24,
+     "label": "24",
+     "g": "b"
+    },
+    {
+     "s": "1117-1927",
+     "q": 6,
+     "label": "6",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "140",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "地图类应用开发和其他应用开发有什么区别",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1102",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "141",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "EV 算路接触过吗；怎么知道到不了终点（能耗、SOC、充电规划）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1111",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "142",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "搜出几十个充电桩扎点，缩放时的碰撞 / 聚合 / 压盖规则怎么定义",
+   "sub": [
+    "追问：车厂对碰撞规则不满意怎么办；参与方有哪些、周期多长"
+   ],
+   "occ": [
+    {
+     "s": "1111",
+     "q": 11,
+     "label": "11",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "143",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "引擎的地图样式 JSON 配置文件读过吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1111",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "144",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "原生左飘的气泡改成右飘怎么做",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1111",
+     "q": 14,
+     "label": "14",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "145",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "算路慢的性能问题遇到过吗；要等诱导回来才显示算路面板怎么处理",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "146",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "导航中剩余 400 米卡住不更新，从哪些角度分析",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 8,
+     "label": "8",
+     "g": "g"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "147",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "偏航一般什么原因",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 16,
+     "label": "16",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "148",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "信号差时坐标漂移、方向箭头出错怎么处理；只有 T-Box 信号且跳变怎么解决",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 9,
+     "label": "9",
+     "g": "g"
+    },
+    {
+     "s": "1125",
+     "q": 10,
+     "label": "10",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "149",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "惯导原理",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1104",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "150",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "渲染 SDK 的大概原理，基于什么技术",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1104",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "151",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "语音交互做了哪些、用谁的语音、怎么兼容两家",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "152",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "明星语音播报怎么播，TTS 还是 MediaPlayer / AudioTrack",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "153",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "做过高德地图 SDK 吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "154",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "号码脱敏的技术链路：怎么做的、Telecom 改了哪几个地方、是原生上拦截替换还是定制流程",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 3,
+     "label": "3–5",
+     "g": "m"
+    },
+    {
+     "s": "1102",
+     "q": 4,
+     "label": "4",
+     "g": "g"
+    },
+    {
+     "s": "1104",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1117-1459",
+     "q": 1,
+     "label": "1",
+     "g": "g"
+    },
+    {
+     "s": "1119",
+     "q": 2,
+     "label": "2",
+     "g": "g"
+    },
+    {
+     "s": "1124",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 8,
+     "label": "8",
+     "g": "g"
+    },
+    {
+     "s": "1124",
+     "q": 9,
+     "label": "9",
+     "g": "g"
+    },
+    {
+     "s": "1124",
+     "q": 10,
+     "label": "10",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "155",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "信贷 App 为什么会涉及 framework / ROM 定制；ROM 定制具体做了哪些模块；LineageOS 定制是什么需求",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1029",
+     "q": 3,
+     "label": "3",
+     "g": "g"
+    },
+    {
+     "s": "1103",
+     "q": 4,
+     "label": "4",
+     "g": "g"
+    },
+    {
+     "s": "1106",
+     "q": 23,
+     "label": "23",
+     "g": "m"
+    },
+    {
+     "s": "1109",
+     "q": 3,
+     "label": "3",
+     "g": "g"
+    },
+    {
+     "s": "1116",
+     "q": 7,
+     "label": "7",
+     "g": "g"
+    },
+    {
+     "s": "1117-1459",
+     "q": 2,
+     "label": "2",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "156",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "VoIP 项目是基于开源协议栈在 APP 侧做的吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    },
+    {
+     "s": "1106",
+     "q": 10,
+     "label": "10",
+     "g": "g"
+    },
+    {
+     "s": "1124-1556",
+     "q": 10,
+     "label": "10",
+     "g": "g"
+    },
+    {
+     "s": "1124-1556",
+     "q": 11,
+     "label": "11",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "157",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "来电怎么对接；VoLTE / IMS 来电怎么兼容",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 3,
+     "label": "3",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "158",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "和直接改电话应用相比区别是什么；短信怎么处理",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "159",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "为什么不直接改数据库",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 3,
+     "label": "3–5",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "160",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "通知怎么定制；三方应用支持吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1030",
+     "q": 6,
+     "label": "6–7",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "161",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "Android 10 对通话相关权限有限制，脱敏逻辑都放在特权应用里吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1102",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "162",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "信贷项目里你负责什么；是几个 App 还是几个国家；单独负责还是多人协作",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0803",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "0804",
+     "q": 1,
+     "label": "1",
+     "g": "g"
+    },
+    {
+     "s": "0901",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    },
+    {
+     "s": "1030",
+     "q": 2,
+     "label": "2",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "163",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "合规和上架问题怎么解决：多国账号关联、马甲包重复上架、政策变化怎么跟",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 3,
+     "label": "3",
+     "g": "g"
+    },
+    {
+     "s": "0901",
+     "q": 6,
+     "label": "6",
+     "g": "b"
+    },
+    {
+     "s": "1109",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    },
+    {
+     "s": "1117-1459",
+     "q": 6,
+     "label": "6",
+     "g": "g"
+    },
+    {
+     "s": "1124-1556",
+     "q": 12,
+     "label": "12",
+     "g": "g"
+    },
+    {
+     "s": "1124-1556",
+     "q": 15,
+     "label": "15",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "164",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "风险检查工具是什么、能检测出什么；怎么把合规经验工程化成检测工具",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    },
+    {
+     "s": "1109",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "165",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "简历上的「端侧 AI」是什么，和 ML Kit 有什么区别；后面准备看端侧模型吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    },
+    {
+     "s": "1102",
+     "q": 17,
+     "label": "17",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "166",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "金融政策禁用的权限列表；短信权限怎么处理；风控要什么数据",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "167",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "行为数据埋点怎么做，用什么埋点框架",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    },
+    {
+     "s": "1117-1459",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "168",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "「转化率下降归因」解决了什么",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "169",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "OCR 上传限制、图片怎么压缩、压到多大",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "170",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "场景题：Google 审核员反馈包打不开、没有机型信息，怎么排查",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 17,
+     "label": "17",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "171",
+   "cat": "AI 相关",
+   "grp": null,
+   "title": "AI 编程工具用得怎么样：用什么工具和模型、占比多少、提效多少、最大帮助是什么",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "0806",
+     "q": 19,
+     "label": "19",
+     "g": "g"
+    },
+    {
+     "s": "0808",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    },
+    {
+     "s": "0901",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    },
+    {
+     "s": "1028",
+     "q": 18,
+     "label": "18",
+     "g": "g"
+    },
+    {
+     "s": "1102",
+     "q": 18,
+     "label": "18",
+     "g": "g"
+    },
+    {
+     "s": "1103",
+     "q": 16,
+     "label": "16",
+     "g": "m"
+    },
+    {
+     "s": "1106",
+     "q": 24,
+     "label": "24",
+     "g": "m"
+    },
+    {
+     "s": "1117-1927",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 22,
+     "label": "22",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "172",
+   "cat": "AI 相关",
+   "grp": null,
+   "title": "用 AI 做工程化提效的案例；公司有没有统一的 AI 工程体系；场景题：车控 SDK 适配量大，怎么用 AI 解决八九成",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0826-1648",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    },
+    {
+     "s": "0901",
+     "q": 12,
+     "label": "12",
+     "g": "b"
+    },
+    {
+     "s": "1023-1000",
+     "q": 16,
+     "label": "16",
+     "g": "g"
+    },
+    {
+     "s": "1102",
+     "q": 19,
+     "label": "19",
+     "g": "b"
+    },
+    {
+     "s": "1125",
+     "q": 15,
+     "label": "15",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "173",
+   "cat": "AI 相关",
+   "grp": null,
+   "title": "AI 写代码怎么约束、怎么保证质量、跑偏了怎么处理",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "0812",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "174",
+   "cat": "AI 相关",
+   "grp": null,
+   "title": "简历写「构建 MCP」，你构建过什么",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "175",
+   "cat": "AI 相关",
+   "grp": null,
+   "title": "上下文工程 / 提示词工程了解吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1000",
+     "q": 17,
+     "label": "17",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "176",
+   "cat": "AI 相关",
+   "grp": null,
+   "title": "AI 时代，问题定位还跟以前一样吗，有什么方案",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0806",
+     "q": 18,
+     "label": "18",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "177",
+   "cat": "AI 相关",
+   "grp": null,
+   "title": "对 AI 前沿动态怎么理解；AI 发展这么快，你自己的规划是什么",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0901",
+     "q": 12,
+     "label": "12",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "178",
+   "cat": "项目管理 / TPM",
+   "grp": null,
+   "title": "多车型的版本管理怎么做",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1000",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    },
+    {
+     "s": "1125",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    },
+    {
+     "s": "1125",
+     "q": 4,
+     "label": "4",
+     "g": "g"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "179",
+   "cat": "项目管理 / TPM",
+   "grp": null,
+   "title": "共性问题怎么流转、通知、管控；主线没时间怎么办，分支改还是等主线",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1000",
+     "q": 8,
+     "label": "8",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "180",
+   "cat": "项目管理 / TPM",
+   "grp": null,
+   "title": "差异化配置怎么管理；配置正确性怎么保证",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1000",
+     "q": 9,
+     "label": "9",
+     "g": "g"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "181",
+   "cat": "项目管理 / TPM",
+   "grp": null,
+   "title": "直接对接过客户吗，对接什么角色",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1000",
+     "q": 11,
+     "label": "11",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "182",
+   "cat": "项目管理 / TPM",
+   "grp": null,
+   "title": "介绍你了解的 TPM 角色和职责；PM 和 TPM 的区别；TPM 的难点",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1000",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "183",
+   "cat": "项目管理 / TPM",
+   "grp": null,
+   "title": "6 个月工期压到 3 个月、甲方不让砍需求怎么办",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1023-1000",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "184",
+   "cat": "项目管理 / TPM",
+   "grp": null,
+   "title": "场景题：客户交付中出紧急问题，疑似中间层信号问题，客户在群里态度很差，怎么分析和处理",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 19,
+     "label": "19",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "185",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "反问环节：你有什么想了解的",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 21,
+     "label": "21",
+     "g": "m"
+    },
+    {
+     "s": "0803",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "0804",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    },
+    {
+     "s": "0808",
+     "q": 7,
+     "label": "7",
+     "g": "g"
+    },
+    {
+     "s": "0812",
+     "q": 3,
+     "label": "3",
+     "g": "g"
+    },
+    {
+     "s": "0826-1502",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    },
+    {
+     "s": "0826-1648",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    },
+    {
+     "s": "0827",
+     "q": 19,
+     "label": "19",
+     "g": "g"
+    },
+    {
+     "s": "0901",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "1029",
+     "q": 21,
+     "label": "21",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    },
+    {
+     "s": "1102",
+     "q": 20,
+     "label": "20",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 21,
+     "label": "21",
+     "g": "m"
+    },
+    {
+     "s": "1104",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    },
+    {
+     "s": "1106",
+     "q": 26,
+     "label": "26",
+     "g": "g"
+    },
+    {
+     "s": "1109",
+     "q": 25,
+     "label": "25",
+     "g": "b"
+    },
+    {
+     "s": "1116",
+     "q": 23,
+     "label": "23",
+     "g": "m"
+    },
+    {
+     "s": "1117-1459",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "1117-1927",
+     "q": 10,
+     "label": "10",
+     "g": "m"
+    },
+    {
+     "s": "1119",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 23,
+     "label": "23",
+     "g": "m"
+    },
+    {
+     "s": "1124-1556",
+     "q": 20,
+     "label": "20",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 25,
+     "label": "25",
+     "g": "m"
+    }
+   ],
+   "base": 20
+  },
+  {
+   "id": "186",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "自我介绍",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0803",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "0806",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "0808",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "0826-1502",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "0827",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "0901",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "0903",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1021",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1023-1000",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1023-1458",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1026",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1028",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1029",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1102",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1104",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1106",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1109",
+     "q": 1,
+     "label": "1",
+     "g": "b"
+    },
+    {
+     "s": "1116",
+     "q": 1,
+     "label": "1",
+     "g": "b"
+    },
+    {
+     "s": "1119",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1124-1556",
+     "q": 1,
+     "label": "1",
+     "g": "b"
+    },
+    {
+     "s": "1125",
+     "q": 1,
+     "label": "1",
+     "g": "b"
+    },
+    {
+     "s": "1202",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    }
+   ],
+   "base": 19
+  },
+  {
+   "id": "187",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "空窗期在做什么、现在是否在职、几月开始找的、多久能到岗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0826-1502",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    },
+    {
+     "s": "0827",
+     "q": 18,
+     "label": "18",
+     "g": "g"
+    },
+    {
+     "s": "1022",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1030",
+     "q": 1,
+     "label": "1",
+     "g": "m"
+    },
+    {
+     "s": "1102",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 2,
+     "label": "2",
+     "g": "b"
+    },
+    {
+     "s": "1104",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    },
+    {
+     "s": "1106",
+     "q": 25,
+     "label": "25",
+     "g": "b"
+    },
+    {
+     "s": "1111",
+     "q": 23,
+     "label": "23",
+     "g": "g"
+    },
+    {
+     "s": "1124-1556",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1124-1556",
+     "q": 18,
+     "label": "18",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "188",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "工作城市：base 在外地怎么考虑、老家哪里、是否定居、家属是否随迁",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0826-1502",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "0826-1648",
+     "q": 12,
+     "label": "12",
+     "g": "b"
+    },
+    {
+     "s": "1023-1000",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    },
+    {
+     "s": "1028",
+     "q": 16,
+     "label": "16",
+     "g": "b"
+    },
+    {
+     "s": "1102",
+     "q": 2,
+     "label": "2",
+     "g": "b"
+    },
+    {
+     "s": "1103",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    },
+    {
+     "s": "1104",
+     "q": 10,
+     "label": "10",
+     "g": "g"
+    },
+    {
+     "s": "1106",
+     "q": 2,
+     "label": "2",
+     "g": "b"
+    },
+    {
+     "s": "1116",
+     "q": 2,
+     "label": "2",
+     "g": "b"
+    },
+    {
+     "s": "1116",
+     "q": 3,
+     "label": "3",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "189",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "离职原因 / 几份工作换工作的原因 / 从百度出来为什么去做信贷、为什么没留在大厂",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0808",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "0826-1502",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    },
+    {
+     "s": "1023-1000",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1029",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1104",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    },
+    {
+     "s": "1106",
+     "q": 2,
+     "label": "2",
+     "g": "b"
+    },
+    {
+     "s": "1117-1927",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    },
+    {
+     "s": "1124-1556",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1124-1556",
+     "q": 14,
+     "label": "14",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "190",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "职业规划、想往哪个方向做",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0808",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    },
+    {
+     "s": "0826-1648",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    },
+    {
+     "s": "0901",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    },
+    {
+     "s": "1023-1000",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    },
+    {
+     "s": "1028",
+     "q": 17,
+     "label": "17",
+     "g": "m"
+    },
+    {
+     "s": "1102",
+     "q": 16,
+     "label": "16",
+     "g": "m"
+    },
+    {
+     "s": "1116",
+     "q": 17,
+     "label": "17",
+     "g": "m"
+    },
+    {
+     "s": "1124-1556",
+     "q": 17,
+     "label": "17",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "191",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "你个人最突出的点；哪个项目成就最大；能体现技术能力的问题；做过的产品里最大的痛点",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 16,
+     "label": "16",
+     "g": "b"
+    },
+    {
+     "s": "0808",
+     "q": 6,
+     "label": "6",
+     "g": "g"
+    },
+    {
+     "s": "0826-1648",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    },
+    {
+     "s": "0901",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    },
+    {
+     "s": "1116",
+     "q": 19,
+     "label": "19",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "192",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "自我定位：应用层多还是 framework 多；能力处于哪个层次；这个方向你到底有多深；之前是不是都做 APP",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0812",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1022",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "1103",
+     "q": 15,
+     "label": "15",
+     "g": "b"
+    },
+    {
+     "s": "1106",
+     "q": 10,
+     "label": "10",
+     "g": "g"
+    },
+    {
+     "s": "1116",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "1116",
+     "q": 20,
+     "label": "20",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "193",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "团队多少人、怎么分工、是你主导还是别人主导、作为组长怎么排计划",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0901",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1102",
+     "q": 8,
+     "label": "8",
+     "g": "g"
+    },
+    {
+     "s": "1106",
+     "q": 23,
+     "label": "23",
+     "g": "m"
+    },
+    {
+     "s": "1125",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "194",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "期望薪资",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0804",
+     "q": 18,
+     "label": "18",
+     "g": "m"
+    },
+    {
+     "s": "0826-1502",
+     "q": 10,
+     "label": "10",
+     "g": "m"
+    },
+    {
+     "s": "1103",
+     "q": 23,
+     "label": "23",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "195",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "加班怎么看",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0730",
+     "q": 21,
+     "label": "21",
+     "g": "m"
+    },
+    {
+     "s": "1021",
+     "q": null,
+     "label": "@44:06",
+     "g": null
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "196",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "对我们公司有了解吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0826-1502",
+     "q": 9,
+     "label": "9",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "197",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "手上其他 offer 是什么类型的企业",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0826-1502",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "198",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "你清楚今天这个岗位是做什么的吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1022",
+     "q": 3,
+     "label": "3",
+     "g": "g"
+    },
+    {
+     "s": "1124-1556",
+     "q": 3,
+     "label": "3",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "199",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "性格和协同风格",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1028",
+     "q": 19,
+     "label": "19",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "200",
+   "cat": "JNI / Native",
+   "grp": null,
+   "title": "JNI 开发涉及过吗；哪个接口用 JNI 封装",
+   "sub": [],
+   "occ": [
+    {
+     "s": "0903",
+     "q": 2,
+     "label": "2",
+     "g": "m"
+    },
+    {
+     "s": "1111",
+     "q": 25,
+     "label": "25",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "201",
+   "cat": "JNI / Native",
+   "grp": null,
+   "title": "JNI 方法注册有几种方式",
+   "sub": [
+    "追问（12-02）：静态和动态最大的区别；动态注册的优点"
+   ],
+   "occ": [
+    {
+     "s": "1111",
+     "q": 26,
+     "label": "26",
+     "g": "b"
+    },
+    {
+     "s": "1202",
+     "q": 9,
+     "label": "9",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "202",
+   "cat": "JNI / Native",
+   "grp": null,
+   "title": "JNI 内存管理要注意什么",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1111",
+     "q": 27,
+     "label": "27",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "N1",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "汽车 / 座舱系统了解多少、接触过哪些模块",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1116",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N2",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "SystemUI 的进程启动、服务注册、窗口添加流程",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1116",
+     "q": 8,
+     "label": "8",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N3",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "car service 里除了 AIDL 还用到哪些技术（缓存、异步、请求 ID）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1116",
+     "q": 11,
+     "label": "11",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N4",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "自研 car service 的难点",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1116",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N5",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "项目背景：给哪个车厂、上过哪些车、Tier1 还是 Tier2、做了多久",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1116",
+     "q": 13,
+     "label": "13",
+     "g": "m"
+    },
+    {
+     "s": "1124-1556",
+     "q": 16,
+     "label": "16",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N6",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "地图集成 / 开发的难点",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1116",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "N7",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "WindowManager / WMS 了解多少",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1116",
+     "q": 16,
+     "label": "16",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N8",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "为转这个方向做了哪些准备和努力",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1116",
+     "q": 18,
+     "label": "18",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N9",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "英语水平怎么样",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1116",
+     "q": 22,
+     "label": "22",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N10",
+   "cat": "网络",
+   "grp": null,
+   "title": "服务端不可用或延迟时，客户端上报怎么重推（失败重传）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1117-1459",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N11",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "日志监控、崩溃监控怎么做，是不是实时的",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1117-1459",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N12",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "低端机 OCR / 活体崩溃：怎么发现、复现、解决；几百 K 的图为什么会崩",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1117-1459",
+     "q": 7,
+     "label": "7",
+     "g": "g"
+    },
+    {
+     "s": "1202",
+     "q": 4,
+     "label": "4",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N13",
+   "cat": "信贷出海 / 合规",
+   "grp": null,
+   "title": "OCR 和活体的前后端交互流程",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1117-1459",
+     "q": 9,
+     "label": "9",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N14",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "包内更新 / 热更新有几种技术方案",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1117-1459",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N15",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "APP 防卸载有什么方案；不刷机、不依赖锁机厂商能做吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1117-1459",
+     "q": 11,
+     "label": "11",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N16",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "随意切换桌面图标和名字怎么做（activity-alias）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1117-1459",
+     "q": 12,
+     "label": "12",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N17",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "跳转 WhatsApp 这类三方 APP 的指定页面（deep link / Intent）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1117-1459",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N18",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "地图和 ADAS 的交互（曲率、坡度）接触过吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1117-1927",
+     "q": 7,
+     "label": "7",
+     "g": "m"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "N19",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "priv-app 有什么特别；特权权限是加白名单吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1119",
+     "q": 3,
+     "label": "3",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N20",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "真实号码的缓存怎么做、怎么保证安全",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1119",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N22",
+   "cat": "Binder / IPC / AIDL",
+   "grp": null,
+   "title": "异步回调怎么保证不丢、不乱、和请求对得上",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1119",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N23",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "VoIP 客户端的技术难点；弱网与选路（追问：路由探测来得及吗、选路不该服务端给吗）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1119",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    },
+    {
+     "s": "1119",
+     "q": 13,
+     "label": "13",
+     "g": "m"
+    },
+    {
+     "s": "1119",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N24",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "请求下发给 QNX / MCU 后卡住不返回，怎么处理；这种情况多吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1124",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    },
+    {
+     "s": "1124",
+     "q": 5,
+     "label": "5",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N25",
+   "cat": "催收手机 / ROM 定制",
+   "grp": null,
+   "title": "ROM 源码怎么编（整编还是单编）、怎么刷机和验证、换机型怎么适配",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1124",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 13,
+     "label": "13",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 14,
+     "label": "14",
+     "g": "m"
+    },
+    {
+     "s": "1124",
+     "q": 15,
+     "label": "15",
+     "g": "g"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N26",
+   "cat": "非技术 / HR / 动机",
+   "grp": null,
+   "title": "讲讲你和这个岗位的匹配度",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1124-1556",
+     "q": 4,
+     "label": "4",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N28",
+   "cat": "车载 / AAOS / car service",
+   "grp": null,
+   "title": "蓝牙这块做过吗",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1124-1556",
+     "q": 9,
+     "label": "9",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N29",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "多车型屏幕分辨率不同：一个分辨率一套 HMI，还是一套代码适配多个",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1125",
+     "q": 5,
+     "label": "5",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "N30",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "桌面（Launcher）上的导航卡片怎么做",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1125",
+     "q": 7,
+     "label": "7",
+     "g": "b"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "N31",
+   "cat": "View / UI / Compose",
+   "grp": null,
+   "title": "SurfaceView、TextureView、GLSurfaceView 的区别，怎么选",
+   "sub": [
+    "12-02 的问法：频繁刷新图像的预览用什么控件"
+   ],
+   "occ": [
+    {
+     "s": "1125",
+     "q": 8,
+     "label": "8",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 23,
+     "label": "23",
+     "g": "g"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "N32",
+   "cat": "地图 / 导航",
+   "grp": null,
+   "title": "在线 / 离线切换策略：何时切离线、何时切回、检测机制、怎么提示",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1125",
+     "q": 12,
+     "label": "12",
+     "g": "m"
+    },
+    {
+     "s": "1125",
+     "q": 13,
+     "label": "13",
+     "g": "m"
+    },
+    {
+     "s": "1125",
+     "q": 14,
+     "label": "14",
+     "g": "g"
+    }
+   ],
+   "base": null,
+   "tags": [
+    "导航岗相关"
+   ]
+  },
+  {
+   "id": "N33",
+   "cat": "性能优化",
+   "grp": null,
+   "title": "内存泄漏的常见场景有哪些；底层是什么原理导致泄漏（GC Root 可达性）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1202",
+     "q": 6,
+     "label": "6",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N34",
+   "cat": "JNI / Native",
+   "grp": null,
+   "title": "Java 的类对象（有多个属性）怎么传到 C++、和 C++ 的类对接（jobject + GetFieldID 取字段）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1202",
+     "q": 10,
+     "label": "10",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N35",
+   "cat": "JNI / Native",
+   "grp": null,
+   "title": "Java 与 JNI 的类型对应：int 这些基本类型怎么对应；对象对应 JNI 里什么类型",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1202",
+     "q": 11,
+     "label": "11",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N36",
+   "cat": "JNI / Native",
+   "grp": null,
+   "title": "CMake 了解吗；怎么把 .cpp 编成 .so，CMakeLists 里重要的几步",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1202",
+     "q": 12,
+     "label": "12",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N37",
+   "cat": "JNI / Native",
+   "grp": null,
+   "title": "多个第三方 so 依赖同一个公共 so，打包报重复，编译上怎么设置（pickFirst）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1202",
+     "q": 13,
+     "label": "13",
+     "g": "b"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N38",
+   "cat": "Framework 与系统",
+   "grp": null,
+   "title": "SystemUI 之前接触过 / 改过没有",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1202",
+     "q": 15,
+     "label": "15",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N39",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "EventBus 用过没有；用多了有什么不好（从使用上说）",
+   "sub": [],
+   "occ": [
+    {
+     "s": "1202",
+     "q": 20,
+     "label": "20",
+     "g": "m"
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "N40",
+   "cat": "架构与工程",
+   "grp": null,
+   "title": "场景题：高帧率图像流（2K、每秒 20 多帧）边预览边保存，要一致、不丢、不能有延时，怎么设计；保存有什么策略",
+   "sub": [
+    "同类概念：音视频读写用的缓存队列 / 环形队列（11 月底另一场被问到过，那场没有录音复盘）"
+   ],
+   "occ": [
+    {
+     "s": "1202",
+     "q": 22,
+     "label": "22",
+     "g": "m"
+    },
+    {
+     "s": "1202",
+     "q": 24,
+     "label": "24",
+     "g": "m"
+    }
+   ],
+   "base": null
+  }
+ ]
+}

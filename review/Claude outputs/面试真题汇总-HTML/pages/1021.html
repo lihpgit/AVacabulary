@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-10-21 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='0903.html'>← 0903</a><a href='1022.html'>1022 →</a><span class='note'>面试复盘-20261021-15问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-10-21 面试 · 15 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261021-1701.m4a（49:42，线上一面，一位面试官），转写 transcript.txt/.srt/.json。问题切分沿用 面试复盘-20261021.md §7 的 15 题。<br />
+岗位：车机 framework（Tier1，OEM 不固定：长城/东风/吉利/奇瑞/赛力斯；项目地大连/武汉/重庆，HR 说的「合肥」面试官不认）。面试官点名要的三件事：<strong>应用启动全流程、窗口添加流程、窗口问题定位</strong>。<br />
+用法：每问 —— 原题（时间戳）→ 意图/题型 → 你当时答的 → 口述答法（含建议时长）。✅ 记忆确定 / ⚠️ 去 cs.android.com 核实 / ❓ 你自己的事实，填不出来就别说。<br />
+这场专用原则：开口前两秒认题型（为什么 / 怎么定位 / 你做了什么 / 列清单 / 讲清楚一点），然后「结论一句 → 机制三句 → 我亲手做的一个点 → 停」。这份稿子有一半的题是把答案答<strong>短</strong>，不是答深。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>这场的排序：</p>
+<p><strong>1. 题型判错，不是知识缺。</strong> 15 题里 10 题答偏：问「为什么」答流程（Q5），问「怎么定位」答「怎么监控」（Q6/Q8/Q10），问「你做了什么」答「系统怎么工作」（Q4/Q11/Q13），问「清单」答一条流程（Q2/Q9），「没听明白」听成「讲更深」（Q3）。4 次打断全部发生在「流程讲完 → 追一个具体点 → 答不上」的位置。</p>
+<p><strong>2. framework 经验没按「亲手改过 / 深度用过 / 只读过」分档说。</strong> 你实际亲手改过的 AOSP 是 Telecom 号码脱敏 + priv-app/persistent 配置 + 整机编译刷机，这三件在 49 分钟里加起来说了不到 40 秒，还是在被追问「举案例」之后挤出来的。面试官 33:45「大部分时间还是在做应用」的判断在自我介绍第 40 秒就形成了。</p>
+<p><strong>3. 面试官点名的三件事（启动全流程、窗口添加、窗口问题定位）零展示。</strong> 前两件你有复习文档、能串；第三件是真短板。下面 Q15 给了诚实分档的说法，文末附了 2 分钟串词。</p>
+<p><strong>做对的事（别丢）：</strong> 输入事件主链路 InputReader→Dispatcher→socketpair→ViewRootImpl ✅ 是对的；Perfetto 线程状态（Running/Runnable/Sleep）分析方向对；发热降频到小核、多屏下 binder 线程池耗尽 + SF 锁竞争，面试官给了「性能、内存还可以」；42:48 诚实说「没亲身调研」，面试官语气立刻缓和。</p>
+<p><strong>表达统计</strong>（全文约 11,000 字）：嗯 193 / 呃 114 / 「的话」120 / 「就是」102 / 「可能」88 / 「其实」58，每 18 个字一个填充词。自我介绍 1'48"，单题最长 5'05"（Q9），被打断 4 次（11:21 / 15:49 / 18:37 / 32:32）。两次没听清对方（04:05、32:52）——线上面试先复述一遍问题再答。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>问题</th>
+<th>题型</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00:59</td>
+<td>自我介绍</td>
+<td>—</td>
+<td><strong>1'48"</strong></td>
+<td>无</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02:47</td>
+<td>framework 哪些模块熟</td>
+<td>清单</td>
+<td>1'10"</td>
+<td>「没太听明白」</td>
+</tr>
+<tr>
+<td>3</td>
+<td>04:00</td>
+<td>网络那个流程再讲一遍</td>
+<td>讲清楚</td>
+<td><strong>2'25"</strong></td>
+<td>之后再没碰网络</td>
+</tr>
+<tr>
+<td>4</td>
+<td>06:33</td>
+<td>AMS/IMS 实际跟踪过的流程</td>
+<td>你做了什么</td>
+<td><strong>4'35"</strong></td>
+<td><strong>打断①</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>11:21</td>
+<td>DecorView 为什么交给 Activity？怎么交回？</td>
+<td>为什么</td>
+<td>1'20"</td>
+<td><strong>没答上</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>12:44</td>
+<td>主线程耗时怎么分析</td>
+<td>怎么定位</td>
+<td>3'05"</td>
+<td><strong>打断②</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>15:49</td>
+<td>插桩只插 Java，还用什么看根因</td>
+<td>怎么定位</td>
+<td>2'30"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>18:17</td>
+<td>Perfetto trace 抓到后怎么分析</td>
+<td>怎么定位</td>
+<td>2'05"</td>
+<td><strong>打断③</strong>「不讲 config」</td>
+</tr>
+<tr>
+<td>9</td>
+<td>20:24</td>
+<td>除 GC 线程还关注哪些线程</td>
+<td>清单</td>
+<td><strong>5'05"</strong></td>
+<td>「再深就不知道了」是你自己说的</td>
+</tr>
+<tr>
+<td>10</td>
+<td>25:30</td>
+<td>知道抖动了，进一步怎么定位</td>
+<td>怎么定位</td>
+<td>4'00"</td>
+<td>转到泄漏</td>
+</tr>
+<tr>
+<td>11</td>
+<td>29:34</td>
+<td>不用 LeakCanary 怎么定位泄漏点（追问：看代码还是 log？）</td>
+<td>你怎么做</td>
+<td>3'20"</td>
+<td><strong>打断④</strong> + MAT「没用过」</td>
+</tr>
+<tr>
+<td>12</td>
+<td>33:17</td>
+<td>其他 service？WMS？AOSP 了解到什么状态</td>
+<td>递球</td>
+<td>1'45"</td>
+<td>「大部分还是做应用」</td>
+</tr>
+<tr>
+<td>13</td>
+<td>35:03</td>
+<td>针对不同 service 举案例</td>
+<td>你做了什么</td>
+<td>3'40"</td>
+<td>无评价</td>
+</tr>
+<tr>
+<td>14</td>
+<td>38:49</td>
+<td>还有其他案例</td>
+<td>你做了什么</td>
+<td>3'30"</td>
+<td>「参与度不多」</td>
+</tr>
+<tr>
+<td>15</td>
+<td>42:48</td>
+<td>希望多展示 AOSP，没有就直说</td>
+<td>诚实分档</td>
+<td>20"</td>
+<td>「性能内存还可以，前面不要那么长」</td>
+</tr>
+<tr>
+<td>—</td>
+<td>44:06</td>
+<td>加班观 + 反问</td>
+<td>—</td>
+<td>5'30"</td>
+<td>见文末</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（00:59，当时 1'48"）</strong><br />
+意图：framework 一面，30 秒内听到「你碰过 AOSP 的哪一层、亲手改过什么」。<br />
+当时：第一句「上一家在一信做海外信贷」→ Google 账号合规 → 授信提现 → 百度 → 最后一句 car service。应用开发者画像，framework 内容垫底。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>我是李海鹏，11 年 Android，近几年集中在车机和系统定制，我对自己的定位是「应用到系统服务之间这一层」。三段经历倒着说。最近两年海外信贷，应用层一句带过，有价值的一点是基于 AOSP 定制了一台催收专用手机：framework 里改 Telecom 服务做号码脱敏，packages 下加特权应用、配 priv-app 权限和 persistent，整机编译和刷机是我自己做的。中间三年百度，现代车机地图定制，我负责和车机系统交互的部分——硬按键、亮灭屏、多屏、档位轮速信号——以及路测里的卡顿和 GC 抖动，用 Perfetto 定位过主线程、RenderThread、SurfaceFlinger 和 binder 线程池的问题。再早在信恒创做通用车机，系统是 AOSP 不是 AAOS，自研了一套 car service，对下用 JNI 拿车辆数据，对上 AIDL 给应用。启动流程、输入事件链路、WMS addWindow 这些源码我系统读过，但没在项目里改过 WMS，这点我先说清楚。</p>
+</blockquote>
+<p>（SELinux 当时你说的是「权限是不是要修改」，不是「改过」——真改过策略文件再往自我介绍里加 ❓。借贷 app 的授信/提现、Google 账号关联，这场一个字不提。）</p>
+<p class="q"><a id="q2"></a><strong>2. framework 哪些模块比较熟？（02:47，当时 1'10"）</strong><br />
+题型：清单。他要的是「几个模块 + 各自什么深度」，然后他挑一个追。<br />
+当时：直接开讲网络 socket→fwmark→路由表→网卡→驱动→modem PDN，再补 AMS/PMS/IMS。04:00「没太听明白」。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>我按亲手改过和只读过分开说。亲手改过的：Telecom，催收手机里在 CallsManager 那一层做号码替换 ✅；AMS 这边是特权应用的 persistent 启动和 priv-app 权限配置。项目里深度打交道但没改源码的：IMS，车机硬按键有两条路——走 InputReader 的标准按键和走 CAN 信号的车身按键 ❓，我做的是应用侧的分发和冲突处理；还有用 Perfetto 分析 system_server 的 binder 线程和 SurfaceFlinger。只读过源码没改过的：WMS 的 addWindow/relayout 和 Activity 启动全流程。网络那块我做过 fwmark 和策略路由的调研，属于 netd 这一层不算 service，您感兴趣我再讲。</p>
+</blockquote>
+<p>然后停，让他挑。</p>
+<p class="q"><a id="q3"></a><strong>3. 你刚说的网络流程是什么样的？我没太听明白（04:00，当时 2'25"）</strong><br />
+题型：讲清楚一点，<strong>不是讲更深</strong>。<br />
+当时：DNS→TCP→TLS→OkHttp→socket→fwmark→路由表→网卡→驱动→modem→APN→PDN→承载→QCI，一路讲到运营商侧。面试官 42:48 明说网络有专人负责，这 2.5 分钟是负分。<br />
+答（40 秒，终点是网卡）：</p>
+<blockquote>
+<p>我说的是 Android 自己这一层怎么选网，三步。应用的 socket 在 connect 之前，libc 里挂的 netd client 会向 FwmarkServer 请求给这个 socket 打一个 fwmark ⚠️，mark 里带 netId 和权限位 ✅；内核策略路由按 fwmark 匹配 ip rule，每个网络一张路由表 ✅，查到就决定出口是 wlan0 还是 rmnet ✅；默认走哪张表，是 ConnectivityService 评分选出默认网络后让 netd 下规则 ✅。这就是地图当时用 WiFi 还是 LTE 的决定点。再往下 APN/PDN 是 Telephony 和 modem 的事，我只调研过，不是我的改动。</p>
+</blockquote>
+<p>（QCI、承载、运营商分级，这场不要再出现。）</p>
+<p class="q"><a id="q4"></a><strong>4. AMS/IMS 挑一些实际跟踪过的流程（06:33，当时 4'35"）</strong><br />
+题型：你做了什么。他要听「问题 → 你怎么跟 → 在 trace 里看到什么 → 结论」。<br />
+当时：案例只有一句「测试说不跟手」，然后 4.5 分钟教科书分发链，讲到 ViewGroup 拦截和 onClick——framework 面试官不关心应用层那半截。<br />
+答（75 秒）：</p>
+<blockquote>
+<p>举地图「不跟手」那次。第一步不是看代码，是分流：事件没到，还是到了但主线程慢。Perfetto 开 input 和 view 类目，看两个东西——system_server 里 InputDispatcher 对这个窗口的 wq 计数 ✅，就是已发给应用、还没收到 finish 的事件数；和地图进程主线程的 deliverInputEvent slice ✅ 以及 aq:pending 计数 ✅。那次 wq 持续堆积、deliverInputEvent 之间间隔几百毫秒，说明事件到了是主线程消费慢，不是分发慢；反过来如果 wq 一直是空、应用侧也没有 deliverInputEvent，才去查焦点窗口和 dispatcher 本身。确定是主线程后切到 Choreographer#doFrame 看哪段长，那次落在 traversal 阶段 ❓（填你那次真实的根因，填不出就停在「traversal 阶段」）。链路本身——InputReader epoll 读 evdev、Dispatcher 找焦点窗口、socketpair 的 InputChannel 送到 ViewRootImpl——您要我可以展开，我先讲到这。</p>
+</blockquote>
+<p>（wq 堆积超过 5 秒就是 input ANR ✅，这个追问大概率会来，接得住。）</p>
+<p class="q"><a id="q5"></a><strong>5. DecorView 为什么要交给 Activity？事件到了 DecorView 怎么交回 Activity？（11:21，当时 1'20"，没答上）</strong><br />
+题型：为什么。前面 4 分钟你刚讲完这条链，这里答不上最扎眼。<br />
+当时：「有个判断…窗口是否消费…PhoneWindow…我想一下…记得有判断但不清楚流程」。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>靠的是 Window.Callback，不是 Activity 引用。Activity.attach() 里 mWindow.setCallback(this) ✅，Activity 实现了 Window.Callback。DecorView.dispatchTouchEvent 第一件事不是分发，是取 mWindow.getCallback()，callback 非空且窗口没销毁就 return cb.dispatchTouchEvent(ev) ✅——这一步就是交给 Activity。Activity.dispatchTouchEvent 里 ACTION_DOWN 先回调 onUserInteraction ✅，然后 getWindow().superDispatchTouchEvent(ev)，PhoneWindow 转给 mDecor.superDispatchTouchEvent，里面调的是 super.dispatchTouchEvent，也就是 ViewGroup 的正常分发 ✅——这一步就是交回 view 树。叫 super 是为了跳过 DecorView 自己那个 override，不然又绕回 callback 死循环 ✅。view 树都不消费才落到 Activity.onTouchEvent，Dialog 的点外部关闭就在这儿 ✅。为什么要绕一圈：给 Activity/Dialog 一个在 view 树之前和之后各一个钩子，而且 DecorView 只认 Callback 接口，不耦合 Activity，所以 Dialog 用同一套。</p>
+</blockquote>
+<p class="q"><a id="q6"></a><strong>6. 主线程耗时这块再讲一下（12:44，当时 3'05"）</strong><br />
+题型：怎么定位。<br />
+当时：Looper Printer → 编译期插桩 → 跑到 addView/setView/requestLayout/vsync/relayoutWindow，和问题无关。15:49 被打断。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>分线下线上，先说工具再说监控。线下第一手是 Perfetto：主线程 Choreographer#doFrame 下面 input、animation、traversal 哪段长，traversal 里 measure/layout/draw 哪个长 ✅；要落到方法就用 Debug.startMethodTracing 或 Profiler 的 sampled trace ✅。线上拿不到 trace 才用兜底：Looper 的 Printer 在 dispatchMessage 前后打点测每条消息耗时 ✅，超阈值时抓主线程堆栈；再细一层是编译期插桩统计 Java 方法耗时。</p>
+</blockquote>
+<p class="q"><a id="q7"></a><strong>7. 插桩只能插 Java，看不到根因，还用什么？（15:49，当时 2'30"）</strong><br />
+题型：怎么定位。<br />
+当时：「RenderThread 是 native 拿不到」→ FrameMetrics「不能确定哪个地方」→ 最后才 Perfetto。两个「拿不到」在前，正确答案在后。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>Perfetto，第一句就是它。RenderThread 虽然是 native，但 hwui 自己打了 atrace：DrawFrame、syncFrameState、dequeueBuffer、flush、eglSwapBuffers 都能看到 ✅，所以「拿不到 RenderThread」不成立。Android 12 以后还有 FrameTimeline，Expected/Actual Timeline 直接标出 jank 帧和归因是 App 还是 SurfaceFlinger ✅。线上才补 FrameMetrics 或 dumpsys gfxinfo framestats 做定性 ✅。native 代码自己的热点用 simpleperf 采样 ✅。</p>
+</blockquote>
+<p class="q"><a id="q8"></a><strong>8. Perfetto trace 抓出来之后，你怎么具体分析？（18:17，当时 2'05"，被打断）</strong><br />
+题型：怎么定位。<br />
+当时：「AI 写 SQL」→「config 要配置」→ 被打断 → 「pin 住主线程/RenderThread/SF 行看一帧」→「偏微观」。给的是怎么操作界面，没有分析入口和顺序。<br />
+答（75 秒）：</p>
+<blockquote>
+<p>从帧入手，五步。一，看 Expected/Actual Timeline 找 jank 帧，看它归因给谁 ✅。二，归因 App 就看主线程那一帧的 doFrame：input/animation/traversal 哪段超了，traversal 就看 measure/layout/draw ✅。三，主线程没问题就看 RenderThread 的 DrawFrame：syncFrameState 长是 UI 线程同步慢，dequeueBuffer 长是 SF 没还 buffer，eglSwapBuffers 长是 GPU 或 SF 阻塞 ✅。四，看主线程的线程状态：Runnable 多是 CPU 竞争，Sleeping 看 wakeup from 是谁——等锁还是等 binder，Uninterruptible 是 IO ✅。五，关联旁边的线程：HeapTaskDaemon 有没有 GC、binder 线程有没有在等、CPU 频率有没有掉。SQL 是最后一步，用来批量统计，比如所有 doFrame 的 P95。</p>
+</blockquote>
+<p class="q"><a id="q9"></a><strong>9. 除了 GC 线程，你还会关注哪些线程？（20:24，当时 5'05"）</strong><br />
+题型：清单。<br />
+当时：线程状态怎么分析 + SF/binder 案例，5 分钟，名单里只隐约出现了 SF 和 binder。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>先报名单。应用进程：主线程、RenderThread、hwuiTask、binder:pid_x、HeapTaskDaemon、Jit thread pool、自己的业务子线程 ✅。system_server：android.anim、android.display、android.ui、binder 线程 ✅。surfaceflinger 进程的主线程和 app 线程 ✅。内核侧：kswapd0、kworker、mmcqd 或 ufs 的 IO 线程、irq ✅。为什么看这些：卡顿的根因一半不在应用进程里，比如车机多屏时多个应用都在跟 SF 交互，我遇到过 binder 线程池被占满——app 进程默认 15 个 ✅——加上 SF 那边锁竞争，表现在应用主线程是 dequeueBuffer 等待。看名单里哪个线程在那一帧里异常，就是入口。</p>
+</blockquote>
+<p class="q"><a id="q10"></a><strong>10. 你知道有内存抖动了，进一步怎么分析？（25:30，当时 4'00"）</strong><br />
+题型：怎么定位。你当时把题改成了「场景过去了拿不到信息，所以做监控」。<br />
+当时：Runtime GC 计数定时采集 → 小对象超存活阈值进老年代 → Full GC → totalMemory−freeMemory →「APM 名字忘了」→ 大内存 → 时间点 + 业务日志。全程没有一个能给出分配调用栈的工具。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>目标是拿到分配调用栈。线下三条路。一，Profiler 的 Memory → Record Java/Kotlin allocations，复现抖动那几秒，按 Allocations 排序看哪个类分配最多、展开调用栈 ✅。二，Perfetto 里 HeapTaskDaemon 的 GC slice 名字就说明原因：「Alloc concurrent copying GC」是分配触发的，「Background」是后台的，抖动看到的一定是前者 ✅，再对着 GC 时刻看主线程当时在哪个 slice，就是嫌疑点。三，heapprofd 对 ART 堆采样（Android 12+ ⚠️），或者两次 am dumpheap 做 Histogram diff ✅。常见源头：onDraw 里 new、循环拼字符串、自动装箱、Iterator。线上才是 Debug.getRuntimeStat 的 gc-count / blocking-gc-count 定时采样 ✅。</p>
+</blockquote>
+<p>（术语：ART 的 CC 收集器分 young/full-heap 两种 ✅，别用 HotSpot 的「存活阈值进老年代触发 Full GC」那套，做 ART 的面试官会挑。）</p>
+<p class="q"><a id="q11"></a><strong>11. 不用 LeakCanary，你一般怎么定位泄漏点？（29:34，当时 3'20"）+ 追问 31:41「看代码还是 log？」</strong><br />
+题型：你怎么做——本人操作。<br />
+当时：线上自动化流程（阈值触发快照 → 上传 → shark → 引用链），追问后又复述流程；32:52 MAT「没用过」坐实。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>我自己的操作：怀疑哪个页面，先进出三五次，Profiler 里先点一次 GC 再 dump heap ✅——不先 GC 会把还没回收的当泄漏。Profiler 的 Leaks 过滤直接列出已 destroyed 还活着的 Activity/Fragment ✅。要看引用链就导出 hprof，hprof-conv 转标准格式进 MAT ✅：Histogram 按类找多出来的实例，Dominator Tree 看谁 retain 最多，右键 Path to GC Roots、exclude all phantom/weak/soft references ✅，从 root 往下第一个不该持有的节点就是泄漏点，常见是 static、Handler 消息队列里的 Message、没注销的监听器、匿名内部类的线程。线上才是 LeakCanary/Shark 那套自动化。</p>
+</blockquote>
+<p>（这题的真话是 MAT 你没用过。口述前先把文末「下一步」第 3 条做了，不然追问 Dominator Tree 是什么就露底。）</p>
+<p class="q"><a id="q12"></a><strong>12. 其他 service 熟吗？WMS？想听你对 AOSP 到底了解到什么状态（33:17，当时 1'45"）</strong><br />
+题型：递球。他给了一次明确的展示机会。<br />
+当时：「WMS 只做交互没专门研究」→「项目经验偏应用层，遇到问题才调研」→ car service 启动时机、催收手机系统应用配置、SELinux 各半句，没展开。先自我降级，再把真有的案例当目录念。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>我分三档说。亲手改过的是催收手机那套：framework 里 Telecom 的 CallsManager 一层做号码替换 ✅，packages/apps 下加特权应用，配 priv-app 的 privapp-permissions 白名单 ✅——这个不配，user 版 system_server 起不来 ⚠️——给它 persistent，整机编译、fastboot 刷 img、sideload 刷包是我自己做的。深度用过但没改源码的是 IMS，和 Perfetto 层面对 system_server、SurfaceFlinger 的分析。WMS 是只读过源码：addWindow、relayoutWindow、WindowState 的 mDrawState，窗口问题定位用 dumpsys window 和 Winscope 我知道怎么看，但没有一个项目里亲手修过的案例，这个我不包装。您想往哪一档追都可以。</p>
+</blockquote>
+<p class="q"><a id="q13"></a><strong>13. 针对不同 service 举案例（35:03，当时 3'40"）</strong><br />
+题型：你做了什么，STAR。<br />
+当时：bootloader→kernel→init→zygote→system_server→bootstrap/other services→systemReady→startHome→persistent 讲了 2.5 分钟，问题/做法/验证只占 20 秒，结尾「两者时机不确定」没收口。另外顺序说反了：你说 startHome 之后才 startPersistentApps。<br />
+答（70 秒）：</p>
+<blockquote>
+<p>AMS 这个案例：催收手机上有一个特权应用要开机后尽早起来、被杀自动拉起，不依赖用户点桌面。做法是放 priv-app、manifest 加 android:persistent="true" ✅——persistent 只对系统应用生效 ✅。AMS 在 systemReady 里调 startPersistentApps 直接起它的进程 ✅，进程 adj 是 PERSISTENT_PROC_ADJ，被杀后 AMS 自动重启 ✅。我当时查源码确认的是 systemReady 里的顺序：startPersistentApps 在 startHomeOnAllDisplays 之前 ⚠️，所以它不依赖 launcher；但两边都是异步起进程，谁先 ready 不保证，所以 launcher 要用它的数据时走 bindService，不假设它已经起来。验证是 dumpsys activity processes 看它的 adj 和 persistent 标记 ✅，kill 掉看是否自动重启。启动全流程 init→zygote→system_server→bootstrap/core/other services→systemReady 我熟，您要我可以串。</p>
+</blockquote>
+<p class="q"><a id="q14"></a><strong>14. 还有其他案例吗？（38:49，当时 3'30"）</strong><br />
+题型：你做了什么。<br />
+当时：地图启动偶发失败 → 外部分区晚挂载 → 系统侧查的根因 → 应用侧 SDK 优先级 + 状态机。根因是别人查的，你的动作在应用侧，面试官 42:25「参与度不多」听出来了。<br />
+答（60 秒，换案例）：</p>
+<blockquote>
+<p>换一个我亲手改的：Telecom 号码脱敏。需求是催收员拨打、通话中、通话记录、通知里都看不到真实号码。拨号走 TelecomManager.placeCall ✅ 进 Telecom 进程的 CallsManager ✅，Call 对象在这儿创建，所有展示方——InCallUI 收到的 ParcelableCall ⚠️、状态栏通知、通话结束后 CallLog 落库——数据源都是这个 Call。所以改在 Call 对外暴露号码的那一处，三个展示点一起生效，拨号应用本身不动 ❓（按你实际改的位置说）。真实号码只存在特权应用里，拨打前按工单校验当天次数。验证是刷 user 版后看 Telecom 日志和 content query call_log ✅。短信侧 SmsManager 同理。边界我说清楚：Telecom 在 packages/services/Telecomm，是独立进程 com.android.server.telecom，不在 system_server 里 ✅。</p>
+</blockquote>
+<p class="q"><a id="q15"></a><strong>15. 希望你更多展示 AOSP，没有就直接说（42:48，当时 20"）</strong><br />
+题型：诚实分档。<br />
+当时：「其他层级或 framework 我不敢说，了解不深，没亲身调研」——诚实对了，但全盘否认过头，把真有的也否了。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>直说。AOSP 里我亲手改过的是 Telecom、priv-app 和 persistent 配置、整机编译刷机；读过没改过的是 Activity 启动全流程、输入事件链路、WMS addWindow；WMS 的窗口问题定位我没有项目案例。您点的三件事里，启动流程我现在就能串 2 分钟，窗口添加我能讲 setView→addToDisplay→relayout 拿 Surface 这条，窗口问题定位是我的短板。</p>
+</blockquote>
+<hr />
+<h2>附：面试官点名的「启动全流程 + 窗口添加」2 分钟串词</h2>
+<blockquote>
+<p>⚠️ 类名按 Android 11–13 主干记，Android 12+ 的 Transition 由 Shell 参与、类名有差异，上场前按目标版本在 cs.android.com 过一遍。</p>
+<p>应用进程里 startActivity 经 Instrumentation 走 binder 到 system_server 的 ATMS ✅。ATMS 用 ActivityStarter 找或建 Task、建 ActivityRecord，先给当前 resumed 的 Activity 发 pause ✅。目标进程不存在，就让 AMS 通过 ZygoteProcess 的 socket 请求 zygote fork ✅；新进程从 ActivityThread.main 起，attach 回 AMS，AMS 发 bindApplication 建 Application ✅。然后 ATMS 下发 ClientTransaction，里面是 LaunchActivityItem 加 ResumeActivityItem，应用侧 TransactionExecutor 执行 ✅：performLaunchActivity 做 onCreate，setContentView 把 PhoneWindow/DecorView 建好但还没加到 WMS ✅；handleResumeActivity 里 onResume 之后，WindowManagerGlobal.addView 把 DecorView 交给新建的 ViewRootImpl ✅。ViewRootImpl.setView 做两件事：requestLayout 排第一次 traversal，Session.addToDisplay 走 binder 到 WMS.addWindow 建 WindowState ✅——到这里窗口在 WMS 里有了身份但没有 Surface。第一次 performTraversals 里 relayoutWindow 向 WMS 要到 SurfaceControl ✅，然后 measure/layout/draw，RenderThread 出第一帧。WMS 侧 WindowState 的 mDrawState 从 DRAW_PENDING 走到 HAS_DRAWN ⚠️，这时才移除 StartingWindow/SplashScreen，用户看到真实界面 ✅。定位工具：启动慢看 Perfetto 里 bindApplication、activityStart、Choreographer 第一帧的间隔，以及 am start -W 的 TotalTime ✅；窗口问题看 dumpsys window 的 WindowState 和 mDrawState、Winscope 的 WM/SF trace ✅。</p>
+</blockquote>
+<hr />
+<h2>反问环节（44:06–49:42）</h2>
+<ul>
+<li>加班：问法「一个月 40/60/80 小时」拿到了信息（按项目走，SOP 前约两个半月周一到周四到 9 点 + 周六，9 点后才算加班）。但「政治性加班有点离谱」这种评价留到 offer 阶段，一面不说。</li>
+<li>地点：HR 说合肥，面试官说合肥没点、项目在大连/武汉/重庆——<strong>offer 前书面确认</strong>。</li>
+<li>OEM、Tier1/Tier2 分工、部门是否按 launcher/systemui 分线——问得好，拿到了关键信息：部门里做 framework 的人最多，不细分线。</li>
+</ul>
+<hr />
+<h2>下一步（每条 ≤30 分钟）</h2>
+<ol>
+<li><strong>今天：Q5 口述闭卷说 3 遍，录音。</strong> 然后打开 cs.android.com 看 DecorView.dispatchTouchEvent 和 Activity.dispatchTouchEvent 各 10 行，把 ✅ 变成亲眼看过。</li>
+<li><strong>Q1 自我介绍录 60 秒版，framework 开头。</strong> 只练这一段，录 3 遍，第一句必须是「11 年 Android，近几年集中在车机和系统定制」。</li>
+<li><strong>MAT 30 分钟：</strong> 装好，随便 dump 一个 hprof，hprof-conv 转格式，点一遍 Histogram / Dominator Tree / Path to GC Roots（exclude weak/soft）。做完 Q11 才能说出口。</li>
+<li><strong>核实 Q13 的顺序：</strong> cs.android.com 搜 ActivityManagerService.systemReady，确认 startPersistentApps 和 startHomeOnAllDisplays 谁在前。这是你亲手做过的案例，顺序说反会被当成没做过。</li>
+<li><strong>附录串词录音 2 分钟，</strong> 对着 面试复盘-20261021.md §2② 的链路核一遍类名，Android 12+ 的差异标出来。</li>
+<li><strong>认题型练习：</strong> 拿 Q2–Q15 的 14 道原题，只做一件事——每题开口前说出题型（为什么 / 怎么定位 / 你做了什么 / 清单 / 讲清楚），不答题。5 分钟。</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>Q13：你当时说「startHome 启动以后再 startPersistentApps」。我的记忆是 ActivityManagerService.systemReady 里 startPersistentApps 在 startHomeOnAllDisplays <strong>之前</strong>，但这是记忆不是刚看的源码，标 ⚠️ 并放进「下一步」第 4 条，核实后再上场说。</li>
+<li>Q3：「netd client 在 connect 前向 FwmarkServer 请求打 mark」是 libnetd_client 的行为，hook 点是 socket()/connect() 哪一个我不完全确定，标 ⚠️；fwmark 含 netId/权限位、每网络一张路由表、ConnectivityService 决定默认网络为 ✅。</li>
+<li>Q4：InputDispatcher 的 iq/wq/oq 计数和 ViewRootImpl 的 deliverInputEvent、aq:pending 为 ✅（atrace input/view 类目）；「那次根因落在 traversal」是我按你当时说的「主线程耗时和绘制耗时」推的，标 ❓，要你填真实根因。</li>
+<li>Q10：heapprofd 对 ART 堆采样需要的最低版本我记为 Android 12，标 ⚠️；「Alloc concurrent copying GC」vs「Background concurrent copying GC」的命名为 ✅。</li>
+<li>Q12：「privapp-permissions 不配 user 版起不来」依赖 ro.control_privapp_permissions=enforce，默认值随版本和厂商变化，标 ⚠️，口述里加了「user 版」限定。</li>
+<li>Q14：CallLog 落库的类名（CallLogManager）、InCallUI 拿到的 ParcelableCall 为 Telecom 包内类名记忆，标 ⚠️；TelecomManager.placeCall、CallsManager、独立进程 com.android.server.telecom 为 ✅。「拨号应用本身不动」是 10-30 口述里的写法，是否符合你实际改动标 ❓。</li>
+<li>Q1/Q12：SELinux 当时你说的是「是不是要修改」，没说改过，自我介绍里没写、Q12 里也没写，标 ❓ 待你确认。</li>
+<li>附录：WindowState.mDrawState 的状态名（DRAW_PENDING / COMMIT_DRAW_PENDING / READY_TO_SHOW / HAS_DRAWN）为记忆，标 ⚠️；Android 12+ Transition/Shell 差异已在开头声明。</li>
+<li>时间线「当时答题时长」按转写时间戳估算，误差 ±10 秒；问题切分与 面试复盘-20261021.md §7 一致。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>PMS 应用安装完整流程：签名校验与权限计算（Android 15）</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--nbg:#eee;--acc:#1d4ed8;
+--nf:#f4f6fa;--ns:#5b6b85;--sf:#faece7;--ss:#993c1d;--st:#712b13;--pf:#e1f5ee;--ps:#0f6e56;--pt:#085041}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--nbg:#30343a;--acc:#8ab4f8;
+--nf:#23272e;--ns:#7d8799;--sf:#4a1b0c;--ss:#f0997b;--st:#f5c4b3;--pf:#04342c;--ps:#5dcaa5;--pt:#9fe1cb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line);scroll-margin-top:56px}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px;word-break:break-all}
+.flowwrap{overflow-x:auto}svg.flow{display:block;width:100%;max-width:760px;height:auto;margin:8px auto;font-family:inherit}
+svg.flow .bx{stroke-width:1}svg.flow .bx.n{fill:var(--nf);stroke:var(--ns)}svg.flow .bx.s{fill:var(--sf);stroke:var(--ss)}svg.flow .bx.p{fill:var(--pf);stroke:var(--ps)}
+svg.flow .ttl{font-size:14px;font-weight:600;fill:var(--fg)}svg.flow .ttl.s{fill:var(--st)}svg.flow .ttl.p{fill:var(--pt)}
+svg.flow .sub{font-size:12px;fill:var(--mut)}svg.flow .sub.s{fill:var(--ss)}svg.flow .sub.p{fill:var(--ps)}
+svg.flow .arr{stroke:var(--ns);stroke-width:1.5}svg.flow .ah{stroke:var(--ns)}svg.flow .grp{fill:none;stroke:var(--ns);stroke-width:1;stroke-dasharray:5 4}
+</style></head><body><div class='top'><b>PMS 安装流程</b><a href='#_1'>流程图</a><a href='#_3'>逐步讲</a><a href='#_4'>权限</a><a href='#_9'>面试陷阱</a><a href='#_11'>追问链</a><a href='#2'>口述串词</a><a href='#_12'>自检记录</a><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>PMS 应用安装完整流程：签名校验与权限计算（Android 15）</h1><blockquote>
+<p>来源：2026-12-04 晚的对话整理。源码基准是本机 <code>/Volumes/MYSSD/androidsource/android15</code>；<code>pm/</code> 指 <code>frameworks/base/services/core/java/com/android/server/pm/</code>。✅ = 对过源码，⚠️ = 凭记忆、要核实。更细的签名校验内容见 <code>录音/面试复盘-20261204-11问口述.md</code> 的专节。</p>
+</blockquote>
+<h2 id="30">口述版（30 秒）</h2>
+<p>PMS 装一个应用就是「先收文件，再验身份，最后登记」。文件通过 PackageInstaller 的 session 收进临时目录；验身份分两次，解析时验 APK 自己的签名，reconcile 时和已装的包比证书；登记是在 commit 阶段把包信息、四大组件、权限一起写进系统，然后建数据目录、编译、发广播。</p>
+<h2 id="_1">流程图</h2>
+<div class="flowwrap"><svg class="flow" viewBox="0 0 680 840" role="img" aria-label="PMS 安装一个应用的九步流程"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" class="ah" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="100" y="276" width="480" height="344" rx="12" class="grp"/><text x="116" y="294" class="sub" dominant-baseline="central">PMS 四步</text><rect x="140" y="40" width="400" height="56" rx="8" class="bx n"/><text x="340" y="58" text-anchor="middle" dominant-baseline="central" class="ttl n">1 发起安装</text><text x="340" y="78" text-anchor="middle" dominant-baseline="central" class="sub n">建 session，APK 写进临时目录，commit</text><line x1="340" y1="96" x2="340" y2="116" class="arr" marker-end="url(#arrow)"/><rect x="140" y="120" width="400" height="56" rx="8" class="bx s"/><text x="340" y="138" text-anchor="middle" dominant-baseline="central" class="ttl s">2 Session 封存并校验</text><text x="340" y="158" text-anchor="middle" dominant-baseline="central" class="sub s">验 APK 没被改过，取出证书</text><line x1="340" y1="176" x2="340" y2="196" class="arr" marker-end="url(#arrow)"/><rect x="140" y="200" width="400" height="56" rx="8" class="bx n"/><text x="340" y="218" text-anchor="middle" dominant-baseline="central" class="ttl n">3 用户确认与安装前验证</text><text x="340" y="238" text-anchor="middle" dominant-baseline="central" class="sub n">降级检查，等 Package Verifier 放行</text><line x1="340" y1="256" x2="340" y2="304" class="arr" marker-end="url(#arrow)"/><rect x="140" y="308" width="400" height="56" rx="8" class="bx s"/><text x="340" y="326" text-anchor="middle" dominant-baseline="central" class="ttl s">4 Prepare</text><text x="340" y="346" text-anchor="middle" dominant-baseline="central" class="sub s">解析 Manifest，签名预检，目录改名</text><line x1="340" y1="364" x2="340" y2="384" class="arr" marker-end="url(#arrow)"/><rect x="140" y="388" width="400" height="56" rx="8" class="bx n"/><text x="340" y="406" text-anchor="middle" dominant-baseline="central" class="ttl n">5 Scan</text><text x="340" y="426" text-anchor="middle" dominant-baseline="central" class="sub n">生成 PackageSetting，登记 appId</text><line x1="340" y1="444" x2="340" y2="464" class="arr" marker-end="url(#arrow)"/><rect x="140" y="468" width="400" height="56" rx="8" class="bx s"/><text x="340" y="486" text-anchor="middle" dominant-baseline="central" class="ttl s">6 Reconcile</text><text x="340" y="506" text-anchor="middle" dominant-baseline="central" class="sub s">和已装的包、共享 UID 比证书</text><line x1="340" y1="524" x2="340" y2="544" class="arr" marker-end="url(#arrow)"/><rect x="140" y="548" width="400" height="56" rx="8" class="bx p"/><text x="340" y="566" text-anchor="middle" dominant-baseline="central" class="ttl p">7 Commit</text><text x="340" y="586" text-anchor="middle" dominant-baseline="central" class="sub p">登记包和组件，注册并计算权限</text><line x1="340" y1="604" x2="340" y2="636" class="arr" marker-end="url(#arrow)"/><rect x="140" y="640" width="400" height="56" rx="8" class="bx n"/><text x="340" y="658" text-anchor="middle" dominant-baseline="central" class="ttl n">8 提交后处理</text><text x="340" y="678" text-anchor="middle" dominant-baseline="central" class="sub n">installd 建数据目录，dexopt 编译</text><line x1="340" y1="696" x2="340" y2="716" class="arr" marker-end="url(#arrow)"/><rect x="140" y="720" width="400" height="56" rx="8" class="bx n"/><text x="340" y="738" text-anchor="middle" dominant-baseline="central" class="ttl n">9 收尾</text><text x="340" y="758" text-anchor="middle" dominant-baseline="central" class="sub n">发安装广播，回调安装方</text><rect x="140" y="800" width="14" height="14" rx="3" class="bx s"/><text x="162" y="807" class="sub" dominant-baseline="central">签名相关</text><rect x="250" y="800" width="14" height="14" rx="3" class="bx p"/><text x="272" y="807" class="sub" dominant-baseline="central">权限相关</text></svg></div>
+<h2 id="_2">一、心智模型</h2>
+<p>把 PMS 想成一个户籍登记处，装应用是「落户」：</p>
+<ul>
+<li><strong>收材料</strong>（步骤 1–3）：材料先放在临时窗口，PMS 的登记簿不动。</li>
+<li><strong>审核</strong>（步骤 4–6）：看材料本身真不真，再看和登记簿里已有的记录冲不冲突。这三步只算结果，不改登记簿。</li>
+<li><strong>登记</strong>（步骤 7）：一次性写进登记簿。权限也在这时一起算出来。</li>
+<li><strong>善后</strong>（步骤 8–9）：分房子（数据目录）、编译、通知大家。</li>
+</ul>
+<p>「审核不改状态、登记一次写完」是 PMS 这套流程最重要的设计：前面任何一步失败，系统状态都是干净的。</p>
+<h2 id="_3">二、流程逐步讲</h2>
+<h3 id="1">1 发起安装</h3>
+<ul>
+<li>发起方（系统 PackageInstaller 应用、<code>adb install</code>、应用商店）调 <code>PackageInstaller.createSession</code>。</li>
+<li>system_server 里的 <code>PackageInstallerService</code> 建一个 <code>PackageInstallerSession</code>，APK 被写进 <code>/data/app/vmdl&lt;id&gt;.tmp</code>。</li>
+<li>调 <code>session.commit()</code>。</li>
+</ul>
+<h3 id="2-session">2 Session 封存并校验（签名第一次出现）</h3>
+<ul>
+<li><code>sealLocked</code> 封存，之后不能再写文件。</li>
+<li><code>validateApkInstallLocked</code> 解析每个 APK，带 <code>PARSE_COLLECT_CERTIFICATES</code> 标记，调到 <code>ApkSignatureVerifier.verify</code>。</li>
+<li>按 v4 → v3 → v2 → v1 找签名，找到哪个用哪个；找到了但验不过直接失败，不降级。</li>
+<li>结果是 <code>SigningDetails</code>（证书加密钥轮换记录），存在 session 里。base 和每个 split 的证书必须完全一致。</li>
+</ul>
+<h3 id="3">3 用户确认与安装前验证</h3>
+<ul>
+<li>需要用户点「安装」的在这里弹确认。</li>
+<li><code>VerifyingSession.handleStartVerify</code>：降级检查；给 Package Verifier 发 <code>ACTION_PACKAGE_NEEDS_VERIFICATION</code> 广播等它放行；按需开启 rollback。</li>
+<li>这一步叫 verify，但和签名无关。</li>
+<li>通过后建 <code>InstallingSession</code>，切到 PMS 的 Handler 线程，进入 <code>InstallPackageHelper.installPackagesTraced</code>。</li>
+</ul>
+<h3 id="4-preparepreparepackageli">4 Prepare（<code>preparePackageLI</code>）</h3>
+<ul>
+<li><code>PackageParser2.parsePackage</code> 完整解析 Manifest，得到四大组件、申请的权限、定义的权限。</li>
+<li>签名：session 已验过就直接用，否则再验一次。</li>
+<li>如果已装同名包，先做一次签名预检，不过就提前失败。</li>
+<li><strong>权限的第一道检查</strong>：新包要定义的权限如果已经被别的包定义了，比两边证书，不一致报 <code>INSTALL_FAILED_DUPLICATE_PERMISSION</code>。还禁止把一个已有权限的保护级别改成 dangerous，源码注释说这是防提权。</li>
+<li>确定 ABI，把临时目录改名成 <code>/data/app/~~随机串/包名-随机串</code>，冻结并杀掉老进程。</li>
+</ul>
+<h3 id="5-scanscanpackagenewli">5 Scan（<code>scanPackageNewLI</code>）</h3>
+<ul>
+<li>生成或更新 <code>PackageSetting</code>（路径、版本、ABI、时间戳）。</li>
+<li>预登记 appId，也就是这个应用的 UID。声明了 sharedUserId 的会拿到共享的那个。</li>
+</ul>
+<h3 id="6-reconcilereconcilepackageutilsreconcilepackages">6 Reconcile（<code>ReconcilePackageUtils.reconcilePackages</code>，签名第二次出现）</h3>
+<ul>
+<li>已装同名包：<code>verifySignatures</code> 比新旧证书。相同通过；不同就看新包的轮换记录里有没有老证书并且授了权；否则 <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>。</li>
+<li>声明了 sharedUserId：证书要和这个共享 UID 现有的对得上，否则 <code>INSTALL_FAILED_SHARED_USER_INCOMPATIBLE</code>。</li>
+<li>共享库依赖也在这步检查。</li>
+</ul>
+<h3 id="7-commit">7 Commit（权限在这里算）</h3>
+<ul>
+<li>覆盖安装先删老包的代码，保留数据。</li>
+<li><code>commitReconciledScanResultLocked</code>：证书写进 <code>PackageSetting</code>，包加入 <code>mPackages</code>，四大组件登记进解析表。</li>
+<li><code>commitPackageSettings</code> 末尾调 <code>mPm.mPermissionManager.onPackageAdded</code>（<code>InstallPackageHelper.java</code> 645 行）。这是权限计算的入口，见第三节。</li>
+<li><code>updateSettingsLI</code>：标记各用户的安装状态，调 <code>onPackageInstalled</code> 处理安装方的预授权，然后写 <code>packages.xml</code>。</li>
+</ul>
+<h3 id="8-executepostcommitstepslif">8 提交后处理（<code>executePostCommitStepsLIF</code>）</h3>
+<ul>
+<li><code>prepareAppDataPostCommitLIF</code>：让 installd 建 <code>/data/data/&lt;包名&gt;</code> 并设好 UID 和 SELinux 标签。</li>
+<li><code>DexOptHelper.performDexoptIfNeeded</code>：预编译。</li>
+</ul>
+<h3 id="9">9 收尾</h3>
+<ul>
+<li><code>POST_INSTALL</code> 消息 → <code>handlePackagePostInstall</code>：发 <code>PACKAGE_ADDED</code> 或 <code>PACKAGE_REPLACED</code> 广播，回调安装方。</li>
+</ul>
+<h2 id="_4">三、权限是怎么算出来的</h2>
+<p>这里的「权限怎么合成」按「装完以后这个应用手里有哪些权限是怎么定的」来讲，分三件事。</p>
+<p><strong>先说明一个版本差异</strong>：Android 15 用的是新的权限实现。<code>PermissionManager.USE_ACCESS_CHECKING_SERVICE = SdkLevel.isAtLeastV()</code>，为 true 时走 <code>services/permission/.../access/</code> 下的 <code>AccessCheckingService</code> 和 <code>AppIdPermissionPolicy.kt</code>；老的 <code>PermissionManagerServiceImpl.restorePermissionState</code> 是 Android 14 及以前的路径。面试时说老的类名也能被接受，但要知道 15 换了。</p>
+<h3 id="_5">第一件：登记这个包「定义」的权限</h3>
+<p>入口 <code>AppIdPermissionPolicy.onPackageAdded</code>（136 行）：</p>
+<ul>
+<li><code>adoptPermissions</code>：接管别的包转让的权限定义。</li>
+<li><code>addPermissionGroups</code>、<code>addPermissions</code>：把 Manifest 里 <code>&lt;permission&gt;</code> 声明的权限登记进全局权限表，记下是谁定义的、保护级别是什么。</li>
+<li><code>trimPermissions</code>：清掉这个包不再定义的权限。</li>
+<li>如果某个权限的定义变了，所有申请它的包都要重新算一遍。</li>
+</ul>
+<h3 id="_6">第二件：算这个包「申请」的每个权限给不给</h3>
+<p><code>evaluatePermissionState</code>（807 行），按权限的保护级别分三类：</p>
+<table>
+<thead>
+<tr>
+<th>保护级别</th>
+<th>怎么定</th>
+<th>结果标记</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normal</td>
+<td>安装即授予</td>
+<td><code>INSTALL_GRANTED</code></td>
+</tr>
+<tr>
+<td>signature / internal</td>
+<td>证书对得上才给（<code>shouldGrantPermissionBySignature</code>），或满足特权等保护标记</td>
+<td><code>PROTECTION_GRANTED</code></td>
+</tr>
+<tr>
+<td>dangerous（运行时）</td>
+<td>targetSdk &lt; 23 的老应用安装即给；其余安装时不给，等用户授权</td>
+<td><code>LEGACY_GRANTED</code> / <code>RUNTIME_GRANTED</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>signature 权限的比对对象是「定义这个权限的包」和「平台包 <code>android</code>」，要有共同的签名者并带 <code>PERMISSION</code> 能力。这是签名在安装流程里第三次起作用。</li>
+<li>特权权限（privileged）除了要装在 <code>priv-app</code>，还要过白名单（<code>checkPrivilegedPermissionAllowlistIfNeeded</code>），白名单来自 <code>/system/etc/permissions/privapp-permissions-*.xml</code>。⚠️ 白名单文件路径是记忆，没在这次读的代码里确认。</li>
+</ul>
+<h3 id="_7">第三件：安装方的预授权</h3>
+<p><code>onPackageInstalled</code>（<code>InstallPackageHelper.java</code> 2578 行附近）：</p>
+<ul>
+<li>安装时带了 <code>INSTALL_GRANT_ALL_REQUESTED_PERMISSIONS</code>（<code>adb install -g</code>）：所有申请的权限置为已授予。</li>
+<li>或者安装方在 session 参数里指定了个别权限的状态。</li>
+<li>受限权限（hard/soft restricted）要安装方加进豁免名单才能持有。</li>
+</ul>
+<h3 id="_8">权限状态挂在哪</h3>
+<p>新实现里类名就叫 <code>AppIdPermissionPolicy</code>，状态按 appId 存，不是按包存。所以共享 UID 的几个包权限是合在一起的，一个包申请到了，同 UID 的其它包也有。持久化文件是 <code>access.abx</code>。</p>
+<h2 id="_9">四、⚠ 面试陷阱</h2>
+<ol>
+<li><strong>把第 3 步的 verify 说成签名校验。</strong> 它是给 verifier 发广播。</li>
+<li><strong>说「权限在解析 Manifest 时就授予了」。</strong> 解析只是读出申请了什么；授予是在 commit 里算的，而且 dangerous 权限安装时根本不给。</li>
+<li><strong>说「权限按包存」。</strong> 按 appId 存，共享 UID 是共用的。</li>
+<li><strong>说 signature 权限是「和系统签名一样才给」。</strong> 是和「定义这个权限的包」签名一致；只有系统定义的那些才是和平台签名比。</li>
+<li><strong>只讲 prepare / scan / reconcile / commit，不讲前面的 session。</strong> 第一次签名校验在 session 阶段，漏了它就答不出「APK 完整性在哪验的」。</li>
+</ol>
+<h2 id="_10">五、🔬 资深加分点</h2>
+<ol>
+<li><strong>为什么分四步</strong>：scan 和 reconcile 不改全局状态，失败了不用回滚；commit 持有 <code>mLock</code> 一次写完，多包原子安装（比如 base 加多个 split，或 APEX 加 APK）靠的就是这个。</li>
+<li><strong>两把锁</strong>：<code>mInstallLock</code> 管磁盘上的操作（解析、改名、installd），<code>mLock</code> 管内存里的包状态。四步里都拿 <code>mInstallLock</code>，只有 reconcile 和 commit 拿 <code>mLock</code>。</li>
+<li><strong>车机定制的落点</strong>：预装应用的特权权限靠白名单 XML；想让某个应用拿 signature 权限就得用平台证书签；想禁止用户侧装应用，可以在 session 创建或 verifier 这一步拦。</li>
+<li><strong>Android 15 权限重构</strong>：从「按包恢复权限状态」改成「按 appId 的策略计算」，状态变更是不可变快照加一次性提交，和 PMS 自己的 snapshot 机制是一个思路。</li>
+</ol>
+<h2 id="_11">六、追问链自测</h2>
+<ol>
+<li><strong>问：安装时 APK 文件最终放在哪，中间经过哪？</strong> 答：先在 <code>/data/app/vmdl&lt;id&gt;.tmp</code>，prepare 阶段改名成 <code>/data/app/~~随机串/包名-随机串</code>，数据目录是第 8 步 installd 另建的。</li>
+<li><strong>问：安装到一半失败，系统里会留下什么？</strong> 答：commit 之前失败，内存状态没动，只需要删临时目录和回收预登记的 appId。</li>
+<li><strong>问：normal、dangerous、signature 三种权限安装时各怎么处理？</strong> 答：normal 直接给；signature 比证书，对得上给；dangerous 不给，等运行时用户授权，除非 targetSdk 低于 23 或安装方预授权。</li>
+<li><strong>问：<code>adb install -g</code> 做了什么？</strong> 答：带上 <code>INSTALL_GRANT_ALL_REQUESTED_PERMISSIONS</code>，在 <code>onPackageInstalled</code> 里把申请的权限全部置为已授予。</li>
+<li><strong>问：两个应用共享 UID，权限怎么算？</strong> 答：权限状态按 appId 存，两个包申请的并在一起，所以共享 UID 要求证书一致。</li>
+<li><strong>问：覆盖安装时老进程怎么办？</strong> 答：prepare 阶段 <code>freezePackageForInstall</code> 冻结包并杀进程，装完解冻。</li>
+</ol>
+<h2 id="2">七、口述自测串词（约 2 分钟）</h2>
+<blockquote>
+<p>应用安装我分三段讲。</p>
+<p>第一段是收文件。安装方通过 PackageInstaller 建一个 session，把 APK 写进 data/app 下的一个临时目录，然后 commit。session 封存以后会解析 APK，这时做第一次签名校验：ApkSignatureVerifier 按 v4 到 v1 找签名，验证 APK 没被改过，取出证书。之后是用户确认和安装前验证，验证主要是降级检查和通知 verifier。</p>
+<p>第二段是 PMS 的四步。prepare 完整解析 Manifest，检查权限有没有和别的包重复定义，已经装了同名包的话先预检一次签名，然后把临时目录改名成正式目录。scan 生成 PackageSetting、分配 UID。reconcile 做第二次签名相关的检查，拿新证书和已装的包、共享 UID 比，对不上就失败。这三步都不改系统状态。commit 才真正落地：把包和四大组件登记进去，然后算权限。</p>
+<p>权限是这样算的：先把这个包定义的权限登记进全局权限表，再逐个看它申请的权限。normal 的直接给；signature 的要和定义这个权限的包证书一致才给；dangerous 的安装时不给，等用户运行时授权。权限状态是按 UID 存的，所以共享 UID 的应用权限是共用的。</p>
+<p>第三段是善后：installd 建数据目录，做 dexopt，最后发 PACKAGE_ADDED 广播、回调安装方。</p>
+</blockquote>
+<h2 id="_12">八、自检修正记录</h2>
+<p><strong>检查出来并改掉的（都是下午那份复盘文档里的错）</strong></p>
+<ol>
+<li><strong>签名点 4 引用了旧实现的类。</strong> 复盘文档专节第 15 步原来写的是 <code>PermissionManagerServiceImpl.shouldGrantPermissionBySignature</code>。查了开关后确认 Android 15 走的是 <code>AppIdPermissionPolicy.kt</code> 里的同名方法。已在复盘文档里改正并注明更正时间，汇总 HTML 也重新生成了。</li>
+<li><strong>签名点 4 的时机写错了。</strong> 原来写「安装之后」，实际是在 commit 阶段内，由 <code>onPackageAdded</code> 触发。已一并改正。</li>
+</ol>
+<p><strong>核对过源码的</strong></p>
+<ul>
+<li><code>onPackageAdded</code> 的调用位置和里面的步骤、<code>evaluatePermissionState</code> 的三类分支和标记名、<code>onPackageInstalled</code> 的预授权逻辑、<code>USE_ACCESS_CHECKING_SERVICE</code> 的取值、<code>access.abx</code> 文件名。</li>
+<li>签名和四步流程沿用 12-04 下午核过的结论。</li>
+</ul>
+<p><strong>没核、凭记忆写的</strong></p>
+<ul>
+<li>第 1 步 session 创建和写文件的方法细节。</li>
+<li>第 8 步 installd 设 SELinux 标签、第 9 步广播的发送细节。</li>
+<li>特权权限白名单的文件路径。</li>
+<li>「资深加分点」第 2 条两把锁的分工是从方法签名和 <code>acquireLock</code> 调用看出来的，没有逐行确认每一步；第 4 条是对新实现结构的概括。</li>
+</ul>
+<p><strong>待确认</strong>：「权限怎么合成」是按「权限怎么授予」讲的。如果指的是别的（比如多个包定义同名权限怎么合并，或者 Manifest 合并），需要再补。</p></main><script>function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('zt_theme',t)}catch(e){}}</script></body></html>

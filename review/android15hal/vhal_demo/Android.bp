@@ -1,0 +1,48 @@
+// Demo VHAL (AIDL, android.hardware.automotive.vehicle V3)
+//
+// 必须放进 AOSP 源码树里编译（依赖 hardware/interfaces/automotive/vehicle 下的
+// DefaultVehicleHal / VehicleHalUtils / IVehicleHardware 等模块），
+// 用法见 README.md「集成到源码树」。
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_binary {
+    // 命名约定：<hal 包名>@V<aidl 版本>-<实现名>-service。
+    // 二进制路径 /vendor/bin/hw/android.hardware.automotive.vehicle@V3-demo-service。
+    name: "android.hardware.automotive.vehicle@V3-demo-service",
+    vendor: true,
+
+    defaults: [
+        // 提供：-Wall -Wextra -Werror、libbase/liblog/libutils、
+        // android.hardware.automotive.vehicle-V3-ndk（接口）、
+        // android.hardware.automotive.vehicle.property-V4-ndk（属性枚举）、libmath 等。
+        // 注意 -Werror 开着：这份代码必须零警告。
+        "VehicleHalDefaults",
+        // 大于 binder 事务上限的 config/value 列表走共享内存的 parcelable 支持。
+        "android-automotive-large-parcelable-defaults",
+    ],
+
+    relative_install_path: "hw",
+    init_rc: ["init/vhal-demo-service.rc"],
+    vintf_fragments: ["vintf/vhal-demo-service.xml"],
+
+    srcs: [
+        "src/DemoProperties.cpp",
+        "src/DemoVehicleHardware.cpp",
+        "src/VehicleService.cpp",
+    ],
+    local_include_dirs: ["src"],
+
+    static_libs: [
+        "DefaultVehicleHal",  // BnVehicle 实现（订阅管理、权限校验、超时、心跳）
+        "VehicleHalUtils",    // DefaultVehicleHal 依赖
+    ],
+    header_libs: [
+        "IVehicleHardware",  // IVehicleHardware.h + VehicleHalTypes.h 等
+    ],
+    shared_libs: [
+        "libbinder_ndk",
+    ],
+}

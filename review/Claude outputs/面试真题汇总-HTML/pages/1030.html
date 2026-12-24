@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-10-30 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1029.html'>← 1029</a><a href='1102.html'>1102 →</a><span class='note'>面试复盘-20261030-28问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-10-30 面试 · 28 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261030-1630.m4a，总长 37:54，录音在 37:52 被截断（最后一题「car service 崩了怎么重连」只听到问题，没有你的回答，也没有反问环节和面试官评价——如果有第二段录音，补给我）。转写：transcript_20261030.txt/.srt/.json。<br />
+⚠ 转写没有说话人分离。从文本看只能确认 <strong>一位</strong> 面试官（00:13 自报姓名、二面），全程没有第二个人自报或交接，37 分钟的提问风格也是连贯的（地图聊完说「地图我们就先聊这么多」转 car service）。你说有两位——如果第二位是中途加入的，我在文本上分不出来，你告诉我分界时间我再拆。下面按一位面试官处理。<br />
+公司名转写为「每家科技」❓，岗位「安卓应用开发工程师 · 武汉」。从提问看是 <strong>车机地图/座舱方向</strong>（标定、HUD、仪表、明星语音、偏航、car service），不是通用应用岗。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去 cs.android.com 核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>这场的问题排序：</p>
+<p><strong>1. AIDL 基本功连丢三题，而且是在「自研 car service」这个卖点上丢的。</strong> <code>oneway</code> 答成「做回调」（27:31，这是答错，不是没答）；「AIDL 数据量限制」说「忘了阈值」然后拐去讲启动锁竞争（23:40）；<code>SharedMemory</code> 没接过（29:08）。回调注册无上限（28:16）承认得诚实，但也没给出补救方案。一个声称自己写过 car service 的人，面试官最后只需要确认一件事：Binder 通信的边界你清不清楚——这三题就是在确认这个，结果是「不清楚」。</p>
+<p><strong>2. 自我介绍 2 分 25 秒、信贷开头。</strong> 这是 10-28、10-29 两份复盘都写过的同一件事，今天第三次。面试官听完第一个追问就是「湖北人？想回来？」然后直接跳到简历上的信贷——说明开头 40 秒的「谷歌账号、金融牌照、催收系统」他没接住。这是车机地图公司，百度地图三年应该是第一句。</p>
+<p><strong>3. car service 版本又是 socket/QNX 版。</strong> 02:30「VehicleService 把 HIDL 关掉、AIDL 通信、QNX 跨系统」，26:43「VehicleService 通过 socket 传 QNX，QNX 通过 SPI 传 MCU」。10-28 复盘让你找前同事确认、10-29 让你定稿——还没定。</p>
+<p><strong>做对的事（别丢）：</strong> 两次主动反问「请教一下，你说的标定/仪表是指什么」（10:31、20:29），没有瞎猜，面试官都正面解释了，这个习惯比答对更值钱；Telecom 链路 TelecomManager → CallsManager → 落库时替换 ✅ 讲得准；Binder 慢调用排查「客户端等待 vs 服务端执行慢」的二分法（35:40）是全场最像资深的一段；<code>Presentation</code> + <code>DisplayManager</code> 多屏方案 ✅。</p>
+<p><strong>表达统计</strong>（全文 10021 字，含面试官）：嗯 160 / 呃 71 / 「的话」74 / 「就是」63 / 「可能」42 / 「相当于」31 / 「应该是」9。「相当于」从昨天 15 涨到 31，每百字 0.31，成了新的口头禅——它的作用是把一句肯定句改成类比句，听感上就是「我不太确定」。换肤那题（13:58）中间有 15 秒是「我想一下…应该是…infl…嗯…」，面试官没催但听得出来。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:29</td>
+<td>自我介绍</td>
+<td><strong>2'25"</strong></td>
+<td>问「在职？在武汉？哪里人？」</td>
+</tr>
+<tr>
+<td>03:32</td>
+<td>简历上信贷安卓端都是你做的？</td>
+<td>1'30"</td>
+<td>追通话定制</td>
+</tr>
+<tr>
+<td>05:03</td>
+<td>通话有定制吗，还是原生上做拦截替换？</td>
+<td>15"</td>
+<td>追「怎么定制、改数据库？」</td>
+</tr>
+<tr>
+<td>05:31</td>
+<td>怎么定制的？改数据库还是改流程？</td>
+<td>45"</td>
+<td>追「为什么不直接改库？」</td>
+</tr>
+<tr>
+<td>06:21</td>
+<td>为什么不直接改数据库？</td>
+<td>45"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>07:13</td>
+<td>通知这块怎么定制？</td>
+<td>30"</td>
+<td>追「支持三方应用吗」</td>
+</tr>
+<tr>
+<td>07:44</td>
+<td>三方应用支持吗？</td>
+<td>10"</td>
+<td>「calling UID 判断是吧」</td>
+</tr>
+<tr>
+<td>08:09</td>
+<td>地图和语音助手都做过？</td>
+<td>15"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>08:33</td>
+<td>引擎另有团队，标定是你们做吗？</td>
+<td>1'30"（含反问）</td>
+<td>解释了「安装角标定」</td>
+</tr>
+<tr>
+<td>12:03</td>
+<td>融合是 SDK 算的？</td>
+<td>25"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12:30</td>
+<td>语音交互做了哪些？几几年？用谁的语音？怎么兼容两家？</td>
+<td>1'25"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>13:58</td>
+<td>主题切换怎么做？</td>
+<td>50"（含 15 秒停顿）</td>
+<td>追「地图不能重启怎么办」</td>
+</tr>
+<tr>
+<td>14:46</td>
+<td>地图不重启怎么换肤？重建还是资源替换？</td>
+<td>40"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>15:28</td>
+<td>跟车路测主要做什么？</td>
+<td>1'</td>
+<td>—</td>
+</tr>
+<tr>
+<td>16:33</td>
+<td>明星语音播报做过吗？怎么播的——TTS 还是 MediaPlayer/AudioTrack？</td>
+<td>1'30"</td>
+<td>「所以你们自己不播报是吧」</td>
+</tr>
+<tr>
+<td>18:07</td>
+<td>偏航一般什么原因？</td>
+<td>1'</td>
+<td>「桥上桥下是吧」</td>
+</tr>
+<tr>
+<td>19:14</td>
+<td>仪表投屏 / HUD 图层 / 多屏怎么做？</td>
+<td>55"</td>
+<td>追「仪表主题切换时序」</td>
+</tr>
+<tr>
+<td>20:12</td>
+<td>仪表屏主题切换和时序怎么控制？</td>
+<td>40"（含反问）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20:55</td>
+<td>car service 定制你做的哪块？</td>
+<td>1'40"</td>
+<td>追权限</td>
+</tr>
+<tr>
+<td>22:39</td>
+<td>权限怎么控制？车控/空调分开？校验签名吗？</td>
+<td>50"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>23:40</td>
+<td>AIDL 有没有数据量限制？</td>
+<td>1'50"</td>
+<td>追「服务端怎么控制客户端改数据」</td>
+</tr>
+<tr>
+<td>25:35</td>
+<td>怎么控制客户端对数据的改变？</td>
+<td>1'50"（含两次反问）</td>
+<td>追 oneway</td>
+</tr>
+<tr>
+<td>27:31</td>
+<td>AIDL 里 oneway 是做什么的？</td>
+<td>40"</td>
+<td><strong>追「回调注册有上限吗」</strong></td>
+</tr>
+<tr>
+<td>28:16</td>
+<td>回调注册有上限吗？恶意应用一直注册？</td>
+<td>50"</td>
+<td>「没做限制是吧」</td>
+</tr>
+<tr>
+<td>29:08</td>
+<td>接过 SharedMemory 吗？</td>
+<td>15"</td>
+<td>「没接过就不聊」</td>
+</tr>
+<tr>
+<td>29:43</td>
+<td>性能优化理解 + 项目实际场景</td>
+<td><strong>5'05"</strong></td>
+<td>没打断</td>
+</tr>
+<tr>
+<td>34:53</td>
+<td>car service 有性能问题吗？CPU？</td>
+<td>2'20"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>37:15</td>
+<td>car service 崩了重启，应用怎么重连？心跳还是通知？</td>
+<td>录音截断</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（00:29，当时 2'25"）</strong><br />
+意图：车机地图公司二面，他要听「地图项目经验 + 车机系统交互 + 车端性能」，信贷只需一句话带过。<br />
+当时：信贷 1 分钟（谷歌账号、金融牌照、催收手机），百度 1 分钟，信恒创 40 秒，倒序。<br />
+答（60–70 秒）：</p>
+<blockquote>
+<p>我是李海鹏，11 年 Android，核心经历是车机。百度阿波罗智联三年做现代车机地图定制，35 个车型，带 3 个人，负责业务 UI 层和 SDK 层——地图和车机系统的交互：档位轮速信号、硬按键、亮灭屏、多屏副屏，以及和语音助手的导航意图对接；路测跟车定位偏航、播报、长续航下的卡顿和 GC 抖动，用 Perfetto 和 Profiler 定位。更早在信恒创做通用车机，系统是 AOSP 不是 AAOS，自研了一套 car service，对下按车型适配 CAN 信号解析，对上用 AIDL 给应用统一接口，做了调用方白名单。最近两年在海外信贷，和车机关系不大，有价值的一点是基于 AOSP 定制过催收专用手机，在 Telecom 系统服务层做号码脱敏，编译刷机自己做。所以我对这个岗位的理解是应用到系统服务之间这一层。</p>
+</blockquote>
+<p>（car service「对下」那半句只写了「适配 CAN 信号解析」，socket 还是 JNI 定了再填。）</p>
+<p class="q"><a id="q2"></a><strong>2. 简历上信贷安卓端都是你做的？（03:32，当时 1'30"）</strong><br />
+当时：讲了信贷应用 + 催收定制系统，细节多（特权应用抓工单、TelecomManager 判断拨打次数、InCallUI/通话记录/通知替换）。内容对，但他只是在确认范围，不是要你讲实现。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>对，两块。一是信贷 App 本身，纯应用层，授信和提现。二是一台催收专用手机，基于 AOSP 定制：一个特权应用从服务端拉工单，系统服务层做两件事——拨打前按工单校验当天次数，通话界面、通话记录、通知里把真实号码替换成工单号，催收员全程看不到债务人号码。改动集中在 Telecom 服务，拨号应用本身没动。</p>
+</blockquote>
+<p class="q"><a id="q3"></a><a id="q4"></a><a id="q5"></a><strong>3–5. 通话定制怎么做的？改数据库还是改流程？为什么不直接改库？（05:03–07:10）</strong><br />
+当时：链路 TelecomManager → CallsManager → 落库时替换 ✅ 讲对了；「为什么不改库」答成「初衷是让催收员看不到」，绕了 45 秒。<br />
+答（合并 60 秒）：</p>
+<blockquote>
+<p>改的是流程不是数据。拨号走 TelecomManager.placeCall ✅，进 Telecom 进程的 CallsManager ✅，Call 对象在这里创建、再下发到 Telephony 的 ConnectionService ✅。所有展示方——InCallUI 通过 InCallService 拿到的 ParcelableCall ⚠️、状态栏通知、通话结束后 CallLogManager ⚠️ 落库——数据源都是这个 Call。替换不做在 Call 本身（Call.getHandle() 还要组 ConnectionRequest 下发给 Telephony，换了电话打不通），而是把工单号挂在 Call 上，在三个出口各换一行：ParcelableCallUtils、CallLogManager、PhoneStateBroadcaster ✅。入口挂一次，出口换三次。不直接改数据库有两个原因：一是脱敏目标是展示层，CallLog 库里的真实号码我们自己对账、回放要用；二是改库要同时动 CallLogProvider、ContactsProvider 和每个读库的 UI，改一处 vs 改五处。</p>
+</blockquote>
+<p class="q"><a id="q6"></a><a id="q7"></a><strong>6–7. 通知怎么定制？支持三方应用吗？（07:13、07:44）</strong><br />
+当时：通知部分答对（还是从 Telecom 取 Call）；三方应用「屏蔽，calling UID 判断」—— 10 秒答完，面试官复述确认，这题是满分节奏。保持。<br />
+答（20 秒）：</p>
+<blockquote>
+<p>通知和通话界面同源，都从 Telecom 拿 Call，替换点都在 Telecom 的出口层（ParcelableCallUtils 这一个出口同时覆盖通话界面和蓝牙等所有 InCallService）。三方拨号应用直接屏蔽：placeCall 进来时 Binder.getCallingUid() ✅ 判断，不在白名单的调用直接拒。</p>
+</blockquote>
+<p class="q"><a id="q8"></a><strong>8. 地图和语音助手都做过？（08:09）</strong><br />
+当时：「主要在地图，三方交互涉及语音控制」。够了。<br />
+答（10 秒）：</p>
+<blockquote>
+<p>主业务是地图。语音是三方对接——小度的导航意图进来，我们这边实现发起、换路、途经点。</p>
+</blockquote>
+<p class="q"><a id="q9"></a><strong>9. 引擎另有团队，标定是你们做吗？（08:33；10:31 你反问，面试官解释「车速/IMU/GPS 给 SDK，安装角标定谁做」）</strong><br />
+当时：反问是对的 ✅。但面试官解释完之后，你答的是「CAN 信号从 MCU → QNX → car service → AIDL 给我们；GPS 多源融合、航位推算」——这是数据从哪来，不是标定谁做。等于没回答。<br />
+诊断：你不知道「安装角标定」这个词。它指 IMU 装在车上的朝向和车体坐标系有偏角，DR（航位推算）前要先标出这个偏角，否则陀螺积分出来的航向是歪的。<br />
+答（40 秒，❓ 按真实情况填）：</p>
+<blockquote>
+<p>我们不做标定。信号链是 MCU 的轮速、档位、方向盘转角和 T-Box 的 GPS，经 car service 以 AIDL 给到我们，我们按引擎 SDK 的协议做单位换算和时间戳对齐后喂进去。DR 融合和安装角标定都在引擎 SO 内部完成——它是行驶中用 GPS 轨迹反推 IMU 偏角的自标定方案 ❓，我们这边的职责是保证输入频率和时序对，以及在隧道、停车场这种 GPS 失效场景回归验证 DR 效果。如果标定出问题，表现是出隧道后航向偏、匀速漂，我们会把这类 case 收集好交引擎组。</p>
+</blockquote>
+<p>（如果你们项目里标定确实有一个手动流程——比如产线标定或 App 内「标定模式」——那就说那个。）</p>
+<p class="q"><a id="q10"></a><strong>10. 融合是 SDK 算的？（12:03）</strong><br />
+当时：「SO 本地算；有前台/后台两个方案」。对，但「前台后台」没说清是什么。<br />
+答（20 秒）：</p>
+<blockquote>
+<p>对，融合在引擎 SO 里本地计算。部署有两种：引擎打进地图 App 进程，或者作为独立后台定位服务进程给多个应用共用——我们现代项目是前者。</p>
+</blockquote>
+<p class="q"><a id="q11"></a><strong>11. 语音交互：做了哪些？哪一年？用谁的语音？两家怎么兼容？（12:30–13:55）</strong><br />
+当时：发起导航、换路、途经点；「那时候没有大模型」；小度、讯飞；「不需要兼容，车厂拉分支」。没答「几几年」。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>2020 到 2023 年，大模型前的指令式语音。能力是发起导航、换路、加途经点、沿途搜索这类业务指令。语音引擎按车厂不同——现代用小度，别的厂有讯飞。我们不做运行时兼容：主线地图隔一段时间出一个版本，每个车厂深度定制拉独立分支，语音对接层在分支里实现，主线只定义导航意图的协议，分支把厂商语音的指令翻译成这套协议。</p>
+</blockquote>
+<p class="q"><a id="q12"></a><a id="q13"></a><strong>12–13. 主题切换怎么做？地图不能重启，怎么不重启换肤？重建还是资源替换？（13:58–15:25）</strong><br />
+当时：资源本地、LayoutInflater Factory、重建 Resources——方向对，但 15 秒停顿 + 「应该是」；「不重启」答成「触发一次刷新、onResume 时重建」，面试官追「重建还是资源替换」你才说资源替换。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>不走 Activity recreate，走资源替换。皮肤包是独立资源包，启动时用 AssetManager.addAssetPath ⚠️（反射）构造一个指向皮肤包的 Resources，和宿主 Resources 按资源名映射。在 LayoutInflater 上 setFactory2 ✅ 拦截 inflate，把每个 View 上需要换肤的属性——background、textColor、src——和对应资源 id 记录到一张表。切换日夜时，换掉当前 Resources 引用，遍历这张表对每个 View 重新 set 一次，整个过程不重建 View 树。地图底图不走这套，引擎有自己的日夜样式表，调一下 setMapStyle 之类的接口 ❓ 切换。触发源是车机的日夜信号——光感或时间——通过 car service 广播过来。</p>
+</blockquote>
+<p class="q"><a id="q14"></a><strong>14. 跟车路测主要做什么？（15:28）</strong><br />
+当时：业务 bug、引擎问题前期分析、定位漂移、长续航优化。1 分钟，可以。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>三件事：一是定制需求验收，按车厂的用例跑；二是收集定位和导航问题——偏航、漂移、绑路错、播报被打断——我们先定位是业务层、SDK 层还是引擎层，引擎的带 log 和轨迹交给引擎组；三是长续航稳定性，连续跑几小时看内存和帧率，这是我们自己的。</p>
+</blockquote>
+<p class="q"><a id="q15"></a><strong>15. 明星语音播报做过吗？怎么播的——TTS 还是 MediaPlayer/AudioTrack？（16:33–18:05）</strong><br />
+当时：语音包下载切换；播报是内部 SDK；监听播报完成、打断。面试官总结「所以你们自己不播报」。1 分半讲了「我们不负责」。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>做过语音包的下载、校验和切换，播报本身在公司内部的 TTS SDK 里：文本进去，SDK 合成 PCM 用 AudioTrack ❓ 播，走导航音频流，和车机的音频焦点、混音策略对接。我们这层做三件事：播报队列和优先级——偏航提示能打断普通播报；监听播报开始结束，处理和媒体音的 ducking；排查被截断、尾音问题时先用 dump 确认是焦点被抢还是 SDK 内部，再分流。</p>
+</blockquote>
+<p class="q"><a id="q16"></a><strong>16. 偏航一般什么原因？（18:07）</strong><br />
+当时：隧道、偏远地区、GPS 弱或错、DR 绑路错、高架桥上桥下。1 分钟，内容对但是列举式。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>分三层。信号层：隧道、停车场 GPS 丢失后靠 DR，轮速和陀螺误差随时间累积，出隧道那一下最容易偏；城市峡谷、高楼间多路径反射，GPS 本身就偏几十米。匹配层：高架桥上桥下、并行辅路，两条路几米之差，地图匹配选错路；路口大角度转弯时航向滞后，匹配到相邻路。数据层：路网和现场不一致——新修路、临时改道。排查时先看原始 GPS 轨迹和匹配后轨迹的差，分清是信号差还是匹配算法选错。</p>
+</blockquote>
+<p class="q"><a id="q17"></a><a id="q18"></a><strong>17–18. 仪表投屏 / HUD / 多屏怎么做？仪表主题切换时序？（19:14–20:50）</strong><br />
+当时：<code>Presentation</code> + <code>DisplayManager</code> 拿 display 数组判断副屏 ✅；面试官追「仪表主题切换时序」，你反问「我说的多屏是副屏不是仪表」✅ 然后说基于通知重新加载资源。<br />
+诊断：你的项目只做了 Android 侧副屏，这没问题，但他真正想问的「给仪表/HUD 图层」你没正面说「没做」。<br />
+答（50 秒）：</p>
+<blockquote>
+<p>我们做的是 Android 侧副屏，用 Presentation ✅：DisplayManager.getDisplays(DISPLAY_CATEGORY_PRESENTATION) ✅ 拿到副屏，在上面挂一个精简导航视图，Android 8 以后也可以用 ActivityOptions.setLaunchDisplayId ✅ 直接把 Activity 起到副屏。仪表和 HUD 不在 Android 侧，属于 QNX，我们没有做图层投送；我了解的常规做法是 Android 渲染到 VirtualDisplay 的 Surface 编码后走共享内存或视频流给 QNX 合成 ⚠️，或者只传结构化数据——转向图标、距离——由仪表自己渲染。副屏的日夜切换和主屏同源，收到车机日夜信号后两个 Window 一起走资源替换，不存在额外的时序问题。</p>
+</blockquote>
+<p class="q"><a id="q19"></a><strong>19. car service 定制你做了哪块？（20:55，当时 1'40"）</strong><br />
+当时：CAN 信号透传、SPI + 动态代理适配、统一 API；VehicleService 换 AIDL、耗时和延迟。又是 socket/QNX 版本。<br />
+答（50 秒，对下那句定稿后填）：</p>
+<blockquote>
+<p>两块。一是信号适配层：不同硬件样件 CAN 信号格式不一致，用 SPI 加动态代理按车型切解析实现，对上提供和原生 CarPropertyManager 形状接近的统一接口——档位、车窗、空调。二是通信链路：对上 AIDL，包括接口粒度设计——哪些同步 get、哪些订阅回调、哪些 oneway——和调用方白名单；对下 ❓（JNI 还是 socket，定一个）拿车辆数据，以及启动时序——car service 要在 persistent 应用之前就 ready。</p>
+</blockquote>
+<p class="q"><a id="q20"></a><strong>20. 权限怎么控制？车控/空调能分开吗？校验签名吗？（22:39–23:38）</strong><br />
+当时：白名单 by calling UID；不校验签名因为普通应用也要用。诚实，但「车控和空调分开」没答。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>当时是按 Binder.getCallingUid() ✅ 查白名单，粒度到应用，没到属性。不校验签名是因为有三方应用要接。回头看应该做两层：第一层应用级白名单；第二层属性级——参考原生 CarService 每个 property 绑定一个 car permission ✅ 的做法，把车控、空调、读写分开定义权限，车控这类高危接口要求系统签名或平台权限，空调读接口放开。这样三方应用能读状态但碰不到车控。</p>
+</blockquote>
+<p class="q"><a id="q21"></a><strong>21. AIDL 有没有数据量限制？（23:40，当时 1'50"）</strong><br />
+当时：「大小有限制，忘了固定阈值」，然后讲了启动锁竞争、分级启动、缓存+回调——这是另一个问题的答案。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>有。Binder 每个进程的事务缓冲区是 1MB ✅，这 1MB 是进程内所有并发事务共享的，不是单次；oneway 异步事务只能用其中一半 ✅。超了抛 TransactionTooLargeException ✅。所以 car service 对上的接口设计是：单次只传结构化小对象，批量数据走分页或订阅回调逐条推，不在一个 Parcel 里塞整表。大块数据——比如整车信号快照、图像——不走 Parcel，传 SharedMemory 的 fd。</p>
+</blockquote>
+<p class="q"><a id="q22"></a><strong>22. 服务端怎么控制客户端对数据的改变？（25:35，当时 1'50"）</strong><br />
+当时：两次反问「改变是指什么」，面试官举例驻车空调开关，你讲了下行指令链路 + 上行回调。面试官的问题其实是：AIDL 传过去的对象客户端能不能改、改了算不算。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>不能。AIDL 跨进程是值传递——Parcelable 序列化后在客户端反序列化成一个新对象，客户端改它只改本地副本，服务端不受影响。要改车辆状态只能走 set 接口，set 接口在服务端做权限校验，再往下发；下发是请求，不是结果——真正的状态变化要等硬件回传上行信号，服务端更新缓存再通过回调通知所有订阅方。所以客户端永远只能「请求」和「观察」，不持有可写状态。</p>
+</blockquote>
+<p class="q"><a id="q23"></a><strong>23. AIDL 里 oneway 是做什么的？（27:31）</strong><br />
+当时：「oneway 做回调」—— <strong>错</strong>。oneway 不是回调，是调用方式。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>oneway 是异步调用：调用方把事务扔进 Binder 驱动就返回，不等服务端执行，没有返回值、也收不到异常 ✅。同一个 Binder 对象上的 oneway 调用在服务端按顺序串行执行 ✅。用途是服务端回调客户端时声明 oneway，客户端处理慢或者卡死不会把服务端的 Binder 线程拖住。代价是走异步缓冲区，上限只有 512KB，高频推送要控制频率，否则 TransactionTooLargeException 会出在服务端。</p>
+</blockquote>
+<p class="q"><a id="q24"></a><strong>24. 回调注册有上限吗？恶意应用一直注册？（28:16）</strong><br />
+当时：「没做限制，确实可能内存耗尽」。诚实，缺补救。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>当时没做。应该做三层：一、用 RemoteCallbackList ✅，它按 IBinder 去重，同一个 callback 对象重复 register 不会重复入表，并且自动 linkToDeath，客户端死了自动清理；二、按 calling UID 计数，每个 UID 限 N 个，超了拒绝；三、服务端分发用 beginBroadcast/finishBroadcast ✅，回调接口方法声明 oneway，慢客户端不阻塞分发。恶意应用每次 new 一个 Binder 对象注册的话，第一层防不住，所以第二层必须有。</p>
+</blockquote>
+<p class="q"><a id="q25"></a><strong>25. 接过 SharedMemory 吗？（29:08）</strong><br />
+当时：「不清楚」。面试官给了提示「AIDL 大小有限，它可以传大数据」。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>android.os.SharedMemory ⚠️（Android 8.1 加入），底层 ashmem 或 memfd ✅，是 Parcelable，跨进程传的是 fd 不是数据，所以不受 1MB 事务限制。用法是服务端 create、map 成 ByteBuffer 写入，setProtect 改只读后通过 AIDL 把它传给客户端，客户端 map 后直接读。适合整车信号快照、点云、图像这类大块数据。我没在项目里用过，知道它解决的是 Parcel 1MB 那个边界。</p>
+</blockquote>
+<p class="q"><a id="q26"></a><strong>26. 性能优化理解 + 项目实际场景（29:43，当时 5'05"）</strong><br />
+当时：地图缩放卡顿 → Choreographer/FrameMetrics 分段 → Perfetto → 主线程 Alloc GC、WaitForGcToComplete、HeapTaskDaemon → Profiler 内存分配追踪 → 经纬度转坐标上千个对象 → 减少创建。内容是对的，问题是 5 分钟没停、一半是「嗯…呃…相当于」，面试官没打断只是因为他想听完案例。<br />
+答（90 秒，说完停）：</p>
+<blockquote>
+<p>我的方法是「先分段、再定位、最后验证」。分段：卡顿按渲染管线分成输入分发、主线程 measure/layout/draw、RenderThread、GPU，先用 FrameMetrics ✅ 看掉帧在哪一段。定位：复现后抓 Perfetto，看主线程 Running 被什么拉长。验证：改完用同一条 trace 对比。一个例子：地图缩放时掉帧，Perfetto 里主线程出现 Alloc concurrent copying GC ✅ 和 WaitForGcToComplete ✅ 切片——分配速度超过回收速度，主线程在等 GC。用 Profiler 的 Allocation tracking 按对象数排序，定位到缩放时把近千个经纬度转屏幕坐标，每帧 new 一批 Point 和中间对象。改法是对象池复用、坐标数组改 float[] 批量转换。改完 Alloc GC 切片消失，只剩 Background GC，帧时间从 30 多毫秒降到 16 以内 ❓（数字按真实的）。</p>
+</blockquote>
+<p class="q"><a id="q27"></a><strong>27. car service 有性能问题吗？CPU？（34:53，当时 2'20"）</strong><br />
+当时：Binder 慢调用排查——分清客户端等待还是服务端执行慢，看 binder transaction/reply 切片，看是否被 VehicleService 拖住。这是全场最好的一段，只需压缩。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>car service 的性能问题集中在 Binder 调用慢。排查二分：Perfetto 里客户端有 binder transaction 切片 ✅、服务端 binder reply 切片 ✅，看两者的时间差。如果客户端发出后服务端过了几十毫秒才开始执行，是服务端 Binder 线程池耗尽——默认 15 个 ⚠️——在排队，通常是启动时一堆 persistent 应用同时打进来；解法是启动分级、客户端拉一次快照后走订阅。如果服务端立刻开始但 reply 很长，看服务端线程状态——Running 是自己算得慢，Sleeping 是在等下游，car service 的下游就是 VehicleService，再去查它那一跳。另外注意 binder 线程里持锁：一个慢调用持锁会把其他线程全部拖进等待。</p>
+</blockquote>
+<p class="q"><a id="q28"></a><strong>28. car service 崩了重启，应用怎么重连？心跳还是通知？（37:15，录音截断，未答）</strong><br />
+答（40 秒）：</p>
+<blockquote>
+<p>不用心跳，用 Binder 死亡通知。客户端拿到 car service 的 IBinder 后 linkToDeath ✅，服务挂了驱动回调 binderDied，客户端标记不可用、清本地缓存，然后重连：系统服务用 ServiceManager 轮询或 waitForService ⚠️，应用服务靠 ServiceConnection.onServiceDisconnected ✅ 后指数退避重 bind。连上后两件事必须做：重新注册所有回调——服务端重启后回调表是空的；重新拉一次全量快照，因为中间丢的状态变化回调不会补发。服务端侧，重启后要先完成和 VehicleService 的初始化再对外 ready，不然客户端连上拿到的是空值。</p>
+</blockquote>
+<hr />
+<h2>下一步（每条 ≤30 分钟）</h2>
+<ol>
+<li><strong>今晚把 Q21–Q25 五条 AIDL 口述闭卷说三遍，录音回听。</strong> 这五题是「写过 car service」的入场券，下一场再丢任何一条都是硬伤。</li>
+<li><strong>自我介绍录一版 70 秒，百度地图开头。</strong> 连续三场复盘写同一条，说明不是不知道，是没练到嘴上。只练这一段，录 3 遍。</li>
+<li><strong>car service 版本定稿：</strong> 给前同事发消息，确认「VehicleService 改 HIDL→AIDL + socket 连 QNX」还是「普通 Service + JNI」，以及仪表归谁。定下来之前，口述里只说「对下拿车辆数据」，不说实现。</li>
+<li><strong>「相当于」计数练习：</strong> 任选一条口述，录音，数「相当于」出现次数，目标为 0。它每出现一次就把一句肯定句变成了类比句。</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>Q23 oneway 初稿写「异步缓冲区 1MB 的一半」，改为明确「512KB」并标注是在服务端抛异常——异步事务超限是在服务端进程的缓冲区上溢出。</li>
+<li>Q25 SharedMemory 的 API 级别（27 / Android 8.1）是记忆，标 ⚠️；「ashmem 或 memfd」是实现随版本变化，没写具体版本。</li>
+<li>Q27 Binder 线程池「默认 15」是记忆（ProcessState 的 DEFAULT_MAX_BINDER_THREADS），system_server 另有更高值，没写具体数，标 ⚠️。</li>
+<li>Q3–5 的 CallLogManager、ParcelableCall 是 Telecom 包内类名记忆，标 ⚠️；CallsManager、TelecomManager.placeCall、ConnectionService 为 ✅。</li>
+<li>Q9 「行驶中用 GPS 轨迹反推 IMU 偏角」是行业常规做法，不是你们项目的事实，标 ❓ 并给了替代说法。</li>
+<li>Q18 「VirtualDisplay 编码后给 QNX」是常规方案推断，标 ⚠️，口述里已明确说「我们没做」。</li>
+<li>开头「只能确认一位面试官」是从文本推的，已在顶部标注并请你确认。</li>
+<li>时间线里「当时答题时长」按转写时间戳估的，误差 ±10 秒。</li>
+<li>公司名「每家科技」为转写结果，标 ❓。</li>
+<li>【2026-11-02 补正】Q3–5、Q6–7 原稿「只在 Call 一处替换」为技术错误，已改为「token 挂 Call、三出口各换」，依据《催收手机-三模块实现全解》§5.2。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

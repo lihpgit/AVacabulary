@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-11-17 19:27 场 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1117-1459.html'>← 1117-1459</a><a href='1119.html'>1119 →</a><span class='note'>面试复盘-20261117-1927-10问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-11-17（晚）面试 · 10 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261117-1927.m4a，总长 24:32。录音从面试官第 1 题题干开始（没有自我介绍环节，面试官直接让你讲座舱工作内容）。19:56 面试官说「大致情况我比较清楚了」转入反问，24:22 结束。<strong>全程没有任何评价</strong>。转写：transcript_20261117_1927.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官。按 11-17 当天的记录，这是光庭的车机座舱 Android 底层系统架构方向（JD 覆盖 BSP/Kernel/HAL/Native/Framework）。面试官反问环节自己说了：三类岗位——架构师 1 个、framework 2 个、APP 2 个；客户是海外车厂、高通平台；新项目在 POC 阶段（芯片验证 + 技术选型）。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去源码/官方文档核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p><strong>先回答你问的「是不是很快就结束了、有什么硬伤」。</strong></p>
+<p>时长本身不算异常：总长 24 分半，技术提问到 19:56，反问 4 分半——30 分钟的筛选面大致就是这个节奏。<strong>真正异常的是内容：一个底层架构岗的面试官，20 分钟里没有问过一道底层技术题。</strong> 没有 Binder、没有 HAL/VHAL、没有 SELinux、没有启动流程、没有内核和驱动——JD 上写的全部没问。从 07:10 起问的全是简历走读（启动优化做了什么、跨端重构是什么、ADAS 接触过吗）、AI 工具、换工作原因，然后就收了。</p>
+<p>我的判断（⚠️ 这是推断，不是面试官说的）：<strong>他在 03:29–07:04 这 3 分半里就做完了判断，之后是在确认画像，不是在考察。</strong> 这 3 分半发生了两件事：</p>
+<ol>
+<li><strong>SPI 术语撞车，而且你没纠正。</strong> 你 01:56 说的「通过 SPI 实现」是 Java 的 ServiceLoader（Service Provider Interface）；他听成了 MCU 和 SoC 之间的 <strong>SPI 总线</strong>。03:43 他确认「你指的是 SPI 帧解析是吧」，你没有说「不是，我说的是 Java SPI」，而是顺着他的理解讲下去；他接着按 SPI 总线的理解连问了四个硬件链路问题（CAN 接 MCU？MCU 解析后走 SPI 给你们？只有一路 SPI？QNX 不处理？），你全部顺着答。直到 06:53 他<strong>自己</strong>说出「像那个 service loader 去加载不同车厂 jar 包里的实现，再通过动态代理」——是他替你把这两个 SPI 分开的。对一个底层面试官来说，这个信号很明确：候选人分不清总线 SPI 和 Java SPI，或者分得清但没意识到对方在说另一个东西。</li>
+<li><strong>car service 口径第八场被质疑，这次是懂硬件的人。</strong> 他连续说了三句否定：05:49「CAN 信号的通信协议不可能放到 Android 这边来做吧」、06:07「SPI 透传可以，不可能 CAN 信号透传，CAN 的实时性要求非常高，那怎么透传」、06:50「这是种比较以前的方式」。你的回答是「直接透传到 VHAL……我们没有压频，直接透到 car service，解析就比较重」——等于承认了他指出的全部问题，没有讲这是什么约束下的权衡，也没有讲现在会怎么设计。11-06 那场两位面试官追问 10 次以上、11-16 那场面试官把它总结成「为了节省上层开发成本」、这场被说成「以前的方式」——同一个口径连续三场被不同的人打，<strong>问题不在你记不记得，在这个口径本身讲出来就是一个「在 Android 侧解原始 CAN」的设计，底层的人一听就会问为什么。</strong></li>
+</ol>
+<p>然后反问环节把这个画像钉死了：你主动说「干十年一直在应用层，后期认可度比较低，所以想做纵向」，问「咱们的 framework 会涉及到 HAL 吗」，最后说「倾向于 framework 岗」（不是架构师岗）。他的回答其实已经告诉你结论了：21:41「不了解 HAL 的话可能会比较难」、22:28「只懂应用或者只懂 framework 都比较难」、22:35「我们希望大家纵向有一定深度」。</p>
+<p><strong>技术硬伤按严重度：</strong></p>
+<ol>
+<li><strong>SPI 撞车（第 3 题）</strong>——1 分半的硬件链路问答全建立在误解上，你没察觉。</li>
+<li><strong>car service 链路被判「以前的方式」（第 4 题）</strong>——没讲约束、没讲代价、没讲现在的设计，三句否定全部默认。</li>
+<li><strong>启动优化讲了 6 分 20 秒（第 5 题）</strong>——30 分钟的面试用掉五分之一讲一题，而且把「分区慢挂载兼容」和「启动耗时优化」两件事连着讲；面试官零追问，讲完 12 秒沉默直接换题。这题内容是你的强项，但在筛选面里这个长度等于告诉对方「这个人收不住」。</li>
+<li><strong>换工作原因（第 9 题）</strong>——又是信贷开头，然后「节前没在投……寻思做系统侧，要么做机器人，要么做车机……复习以前的项目经验……节后才开始投」。「机器人」和这个岗位没关系，「复习以前的项目经验」在底层架构岗面前是减分。0808 / 0826-1502 两份定稿口述又没用。他听完这题直接说「大致情况我比较清楚了」。</li>
+<li><strong>跨端重构（第 6 题）</strong>——「我的描述也表达有点问题」。11-11 复盘第 24 题已经建议改简历这一条，没改，这场又被问。</li>
+<li><strong>反问环节自我定性（第 10 题）</strong>——「一直在应用层」「倾向 framework 岗」「framework 会涉及 HAL 吗」，三句都在往应用层候选人的画像上加分。</li>
+</ol>
+<p><strong>做对的事（别丢）：</strong><br />
+- 第 1 题 3 分钟把三段经历讲完，结构（百度地图 → car service → 两层链路）是清楚的，car service 的「ServiceLoader + 动态代理按车厂加载解析包」这个点他后来复述了，说明听进去了。<br />
+- 第 5 题的内容本身：bootchart 看系统级时序 → Perfetto 分段（ATMS 收到 startActivity → 第一帧）→ 火焰图 → 主线程状态（Running / Sleeping / 锁等待）→ 定位到 Lottie 和布局解析同时走 AssetManager 的锁竞争 → 改文件加载。这是一条完整的定位链，是能讲给架构师听的。问题只是长度。<br />
+- 第 8 题 AI 工具：按需求拆分 / 约束补全 / 编码约束（生命周期、泄漏）/ review 四类 skills 讲，比 11-02 那场的 AI 提效题具体多了。<br />
+- 第 2 题平台（Android + QNX 双系统、8155 一类、独立 MCU）一句答清。</p>
+<p><strong>表达统计</strong>（全文 6788 字，含面试官）：嗯 87 / 然后 53 / 可能 52 / 「的话」40 / 呃 31 / 就是 29 / 相当于 22 / 其实 18。「嗯」每百字 1.28（和 11-11 持平）；「可能」0.77（11-11 是 0.29，<strong>翻倍多</strong>——52 次里 30 次出在第 5 题启动优化那 6 分钟，「可能因为」「那可能我们」「可能就要」，技术细节每句前面挂一个「可能」，听起来像在猜自己做过的事）；「相当于」0.32（持平）。这场没有超过 17 秒的沉默，最长是 07:04–07:10 他说完「以前的方式」之后的 6 秒，和 13:33–13:45 启动优化讲完后的 12 秒。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>面试官反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>00:02</td>
+<td>做了 4 年左右座舱，先讲一下工作内容</td>
+<td>2'50"</td>
+<td>追问平台</td>
+</tr>
+<tr>
+<td>2</td>
+<td>02:58</td>
+<td>两个项目同一个平台？Android + QNX 双系统？8155 一类，MCU 用瑞萨？</td>
+<td>30"</td>
+<td>接着问 SPI</td>
+</tr>
+<tr>
+<td>3</td>
+<td>03:29</td>
+<td>SPI 直接接 Android？SPI 指 SPI 帧解析？CAN 接 MCU、解析后走 SPI 给你们？只有一路 SPI？QNX 不处理？</td>
+<td>2'20"（四连问）</td>
+<td>「到 SPI 的话，说明 CAN 还是接到 MCU 这边」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>05:49</td>
+<td>CAN 通信协议不可能放 Android 吧；SPI 透传可以，CAN 透传不可能，实时性要求很高，怎么透传的</td>
+<td>1'15"</td>
+<td><strong>「这是种比较以前的方式」</strong>，然后自己说出 service loader + 动态代理</td>
+</tr>
+<tr>
+<td>5</td>
+<td>07:10</td>
+<td>启动链路这块具体做了哪些优化</td>
+<td><strong>6'20"</strong></td>
+<td>零追问，12 秒沉默后换题</td>
+</tr>
+<tr>
+<td>6</td>
+<td>13:45</td>
+<td>跨端重构指的是什么？手机地图和车机地图同步？</td>
+<td>1'00"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>14:54</td>
+<td>地图和 ADAS 互动这块接触过吗</td>
+<td>1'00"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>15:59</td>
+<td>开发中有用 AI 工具或自研 IDE 平台吗；skills 是用 agent 串起来还是各自执行</td>
+<td>2'50"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9</td>
+<td>19:02</td>
+<td>今年 8 月从北京那家出来的吧；换工作的主要原因</td>
+<td>50"</td>
+<td><strong>「大致情况我比较清楚了」</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>19:56</td>
+<td>反问：架构师岗？framework 涉及 HAL？纵向还是横向？哪个车厂？SOP 还是前期？</td>
+<td>4'20"</td>
+<td>24:22 结束</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 座舱 4 年的工作内容（00:02，当时 2'50"）</strong><br />
+问题：结构可以，但两处埋雷、一处超时。 (1) 开头「好的嗯……在那个……」停了 4 秒才开口；(2) 01:56「通过 SPI 去实现」——在一个底层面试官面前，Java 的 SPI 这个缩写必须说全称，否则一定被听成总线；(3) 02:19「VHAL 的交互改成了 AIDL 的方式，CAN 信号解析放到了 car service 里，VHAL 就偏薄了」——这句主动把「原始 CAN 在 Android 解析」这个设计亮出来了，后面 3 分半的追问全由这句引出。这题本身应该控制在 90 秒，把 car service 的设计选择留给追问再展开。<br />
+更好：先一句定位（座舱 4 年、两段、一段应用一段服务），每段三件事，不在自我介绍里主动展开架构争议点。<br />
+口述（<strong>90 秒</strong>）：</p>
+<blockquote>
+<p>座舱做了四年，两段。近的一段是百度车机地图，面向车厂的量产定制项目，Java 层加 JNI 层。我做三块：一是地图和车机其他模块的交互——方向盘按键、语音、仪表，以及把曲率、坡度这类导航数据给到车身侧；二是车厂的定制需求和三方应用交互；三是上层对 C++ 引擎的 JNI 封装——算路、导航、底图这些接口的桥接、数据转换和回调。早一段是在一家车机软件供应商做自研的 car service，功能对标原生 CarService，对上给应用一套统一的 AIDL 接口，对下通过 AIDL 调一个 native 的 VehicleService，VehicleService 走 socket 和 QNX 侧通信。这段里我负责的是 car service 和 VehicleService 这两层，包括多车厂的信号解析适配——用 Java 的 ServiceLoader 机制按车厂加载解析包，再用动态代理做统一拦截和日志。这两段加起来，我熟的是从应用到 Android 侧 HAL 边界这一段，HAL 以下的 QNX 和 MCU 当时不归我们改。</p>
+</blockquote>
+<p>核实：❓ 「车机软件供应商」按你的实际公司性质说；11-16 那场你说「可以说是 Tier1 但没有硬件、纯软件」，口述里就用这个口径。</p>
+<p class="q"><a id="q2"></a><strong>2. 两个项目同一个平台？（02:58，当时 30"）</strong><br />
+问题：答对了，而且简洁。 「不是同一个，但结构挺像」「Android + QNX 双系统」「类似 8155 这种」「MCU 另一颗」。唯一可以补的是把两边的差别一句说掉，省得他下一题再绕。<br />
+更好：一句答平台，一句答差别。<br />
+口述（<strong>20 秒</strong>）：</p>
+<blockquote>
+<p>不是同一个项目，但架构一样：都是高通 8155 一类的 SoC 上跑 hypervisor，QNX 做仪表和车身侧，Android 做座舱；CAN 总线接在独立的 MCU 上。差别在 car service 那个项目里 MCU 和 QNX 不归我们改，所以适配层放在了 Android 侧；百度地图那个项目里车机底层是车厂和 Tier1 的，我们是应用方。</p>
+</blockquote>
+<p>核实：❓ 两个项目的 SoC 型号你 11-07 说 car service 项目「记得是 8155」，百度项目的平台没说过，口述里用「一类」带过，别报具体型号。</p>
+<p class="q"><a id="q3"></a><strong>3. SPI 直接接 Android？——四连问（03:29，当时 2'20"）</strong><br />
+问题：全场最伤的一题，而且伤在没察觉。 他 03:29 问「SPI 直接接到 Android 这边？直接通过驱动把信号上来？」，03:43 又确认「你指的 SPI 是 SPI 帧解析？」——这两句已经说明他在说总线。正确的反应是立刻打断：「不是，我刚说的 SPI 是 Java 的 ServiceLoader，硬件上 SPI 总线接的是 QNX 侧。」你没有，顺着他讲了 QNX 解析、socket 透传、AIDL；他接着按总线理解连问 CAN 接哪、MCU 解析不、几路 SPI、QNX 处理不，你每一问都顺着答，还说出「正常来说标准的都是在 MCU 里面……通过 SPI 帧发到 QNX」。到 06:53 是他自己说出「service loader」把两个概念分开的。整段 3 分半，他对你的印象从「这人说的链路有点怪」变成「这人没听出来我们说的不是一回事」。<br />
+更好：第一句就澄清两个 SPI，然后主动把硬件链路从 CAN 总线讲到 car service，一次讲完，不让他分四次问。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>先澄清一下，我刚说的 SPI 是 Java 的 ServiceLoader 那个 SPI，用来按车厂加载解析实现，不是 MCU 和 SoC 之间的 SPI 总线，这两个词撞了。硬件链路是这样的：CAN 总线接在独立的 MCU 上，MCU 把 CAN 帧打包走 SPI 总线送到 SoC，SPI 这一路落在 QNX 侧；QNX 解掉 SPI 帧，拿到的是 CAN 帧——报文 ID 加数据段——不做 DBC 解析，通过 hypervisor 的虚拟网卡用 TCP socket 发给 Android 侧的 VehicleService；VehicleService 是 init 起的 native 进程，只做建联、心跳、重连和透传，通过 AIDL 给 car service；DBC 解析在 car service 里，按车厂用 ServiceLoader 加载对应的解析包。所以 Android 这边只有 VehicleService 和 car service 两层是我们的，SPI 驱动和 QNX 侧不归我们。</p>
+</blockquote>
+<p>核实：❓ 「QNX 解 SPI 帧、不解 CAN、往上给的是 CAN 帧」是你当场 03:47 和 05:20 两处说的，和 11-05/11-06 定稿的「MCU 的 CAN 信号原样透传上来、解析在 car service」一致。<strong>但你 04:46 又说了一句「QNX 再去做 DBC 解析完以后把值要么给仪表要么给 VHAL」——这句是你在描述「标准做法」还是你们项目的实际做法，转写里分不清 ❓。</strong> 这个必须定死：你们项目里 QNX 到底有没有解 DBC。如果 QNX 已经解成了「信号 ID + 值」再给 Android，那 car service 里的「解析」就只是语义映射，整个口径要改，而且面试官的「CAN 不可能透传」就是对的。</p>
+<p class="q"><a id="q4"></a><strong>4. CAN 不可能放 Android 吧 / 实时性 / 以前的方式（05:49，当时 1'15"）</strong><br />
+问题：三句否定全部默认，没有一句辩护。 他说「通信协议不可能放 Android」「CAN 实时性非常高，怎么透传」「这是比较以前的方式」。你答的是「直接透传到 VHAL……标准是两层都压频，我们没压频，直接透到 car service，解析比较重」——这是在替他补充这个设计的缺点。一个做过这个设计的人，面对质疑应该能说出三件事：<strong>为什么当时这么做（约束）、代价是什么（你知道）、现在会怎么做（你能设计）</strong>。说出这三件事，这个设计就从「以前的方式」变成「受限条件下的合理权衡 + 我知道标准答案」。<br />
+更好：承认代价，讲清约束，给出现在的设计。<br />
+口述（<strong>75 秒</strong>）：</p>
+<blockquote>
+<p>您说的问题都对，我分三层说。第一，为什么当时这么做：MCU 和 QNX 不归我们改，但上层应用已经有一套 AIDL 接口在用，多车厂的差异只能在我们能控制的 Android 侧消化，所以把解析放到了 car service。第二，代价我很清楚：Android 侧解析重；VHAL 层没法按属性做采样率控制，轮速这种高频信号全量上来，只能取各应用里最高的频率统一下发；实时性受 socket 和 Android 调度影响。所以这条链路只承载座舱类信号——显示、空调、灯光、档位、轮速这些——不承载任何安全相关的控制，控制类信号在 MCU 和 QNX 闭环。第三，现在让我设计：DBC 解析下沉到 MCU 或 QNX，QNX 给 Android 的是属性 ID 加值；VHAL 做属性映射、采样率和变化上报；car service 只做分发、缓存和权限——这就是原生 AAOS 的分层。我当时的方案是在约束下把适配层放在了能动的地方，不是不知道标准分层。</p>
+</blockquote>
+<p>核实：✅ 原生 AAOS 分层（VHAL 属性 + CarPropertyService 分发）；⚠️ 「轮速全量上来、取最高频率统一下发」是你 11-16 当场说的，和 11-11 你报的「轮速约 20 Hz」对不上（11-16 你说「极值可能到 100 Hz」），两个数字别在面试里报，说「高频信号」就行。❓ 「控制类信号在 MCU/QNX 闭环、Android 只承载座舱类」——这是合理的说法但你没说过，要确认你们项目里 Android 侧有没有下发过任何控制类 set（比如空调）；有的话这句改成「控制类 set 只做请求下发，执行和安全校验在 MCU」。</p>
+<p class="q"><a id="q5"></a><strong>5. 启动链路优化做了哪些（07:10，当时 6'20"）</strong><br />
+问题：内容是全场最好的，长度是全场最差的。 你讲了两个完全独立的问题：(a) 分区慢挂载兼容——地图被 Launcher 绑定时 data 分区还没挂好，依赖分区数据的模块初始化失败，做了模块分级 + 监听挂载完成 + 功能逐级释放；(b) 启动耗时优化——bootchart 看系统级时序，Perfetto 分段，火焰图，主线程状态，定位到 Lottie 动画和布局解析同时走 AssetManager 的锁竞争，改成从文件加载 Lottie。两个问题都讲到了细节，但 6 分 20 秒，面试官中途没插一句话，讲完沉默 12 秒直接问下一题。另外整段「可能」说了 30 次：「可能因为」「那可能我们」「可能就要去」——你在描述自己做过的事，不该用「可能」。<br />
+更好：先问他想听哪个（或者只讲耗时优化），一个问题 90 秒讲完，另一个一句话带过留给追问。<br />
+口述（<strong>90 秒，只讲耗时优化</strong>）：</p>
+<blockquote>
+<p>启动这块我做过两件事，一个是分区慢挂载的兼容，一个是启动耗时优化，我先讲耗时这个。背景是地图在车机上被 Launcher 拉起，但有时语音下发导航指令时地图还没就绪。定位分四步。第一步用 bootchart 看系统级：每个进程什么时候起、CPU 和 IO 谁占得多，确认瓶颈在我们自己进程里，不是被别人挤的。第二步用 Perfetto 分段：从 ATMS 收到 startActivity 到第一帧上屏算总时长，中间按 Application onCreate、Activity onCreate、第一帧三个点打 trace 切段，看哪一段超预期。第三步对超预期的那段看两样东西：火焰图看哪个子方法耗时；主线程的调度状态看它是在 Running 还是在 Sleeping——Sleeping 就是在等锁或等 IO，不是自己算得慢。第四步我们那次定位到的是主线程在等锁：布局 inflate 在走 AssetManager，同时 Lottie 动画也从 assets 读 JSON，两边在 AssetManager 的锁上串行。改法是 Lottie 不走 assets，改成从文件读，两条路径就不抢同一把锁了。分区挂载那个问题如果您感兴趣我再讲。</p>
+</blockquote>
+<p>核实：⚠️ AssetManager 的锁：AssetManager 对底层 native 对象的访问有一把对象锁，多线程同时读 assets 会串行，这是对的；但「Lottie 从文件读就不经过 AssetManager」要看 Lottie 读 assets 的 API 和读文件的 API 底层是否都最终走了同一个 AssetManager——你当时实测有效就按实测说，别展开到源码。⚠️ 「ATMS 收到 startActivity 到第一帧」在 Perfetto 里对应 launching 的 slice，名字按版本不同（launching: 包名 / ActivityTaskManager），别报具体 slice 名。❓ 分区慢挂载那段里的「DE/CE 分区、vold 在 boot completed 时挂载」转写不清，如果被追问，只说「车厂的数据分区挂载时机晚于 Launcher 拉起地图」，别碰 DE/CE 和 vold 的具体时序。</p>
+<p class="q"><a id="q6"></a><strong>6. 跨端重构是什么（13:45，当时 1'00"）</strong><br />
+问题：开口就认错。 「我的描述也表达有点问题」——这是简历被当场否定。内容本身（引擎合并、上层做差异化编译适配）11-11 第 24 题已经写过，这里的问题只有一个：简历这条还没改。<br />
+更好：先划清引擎组做合并、我做上层适配，再讲三件事。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>背景是百度手机地图和车机地图原来各一套引擎，公司把它们合成一套。引擎合并是引擎组做的，我负责车机上层对新引擎的适配：一是 JNI 接口层对齐，新引擎的接口和数据结构变了，重新桥接、回调重接；二是车机独有能力的差异化——车身信号、各车厂不同的算路 API 调用，通过编译配置和接口扩展区分；三是回归，保证算路、导航、底图主链路切到新引擎后行为一致。</p>
+</blockquote>
+<p>核实：❓ 简历这条标题请改成你实际做的那部分，11-11 第 24 题已经提过一次。</p>
+<p class="q"><a id="q7"></a><strong>7. 地图和 ADAS 互动接触过吗（14:54，当时 1'00"）</strong><br />
+问题：答得保守，丢了一个本来能加分的点。 「ADAS 算法单独一个模块，我们只关注信号输出是否一致、有没有抖动，具体不负责」——没问题，但你自我介绍里刚说过「给系统传曲率、坡度」，这正是地图给 ADAS 的那条数据（电子地平线）。顺手讲一句，这题就从「不负责」变成「知道边界在哪」。<br />
+更好：先说清自己做到哪，再说知道 ADAS 要地图的什么。<br />
+口述（<strong>40 秒</strong>）：</p>
+<blockquote>
+<p>ADAS 算法本身不是我们做的。地图和它的交互是单向给数据：导航态下地图把前方道路的曲率、坡度、限速、车道数、距离下一个路口的距离这些按一定距离往前推送，这就是电子地平线的思路，ADAS 拿去做预见性的巡航和限速提醒。我负责的是这些信号从地图出去的那一段：定义字段、保证推送不中断、值和导航显示一致、不抖动。ADAS 侧怎么用这些信号，以及它自己的传感器融合，我没有参与。</p>
+</blockquote>
+<p>核实：⚠️ 「电子地平线 / ADASIS」是行业通用概念；你们项目里推送的具体字段和协议 ❓，按你实际传过的说（你当场提到曲率、坡度、定位打点、车速、限速）。</p>
+<p class="q"><a id="q8"></a><strong>8. AI 工具/自研 IDE 平台；skills 用 agent 串还是各自跑（15:59，当时 2'50"）</strong><br />
+问题：及格偏上，结尾弱。 四类 skills（需求拆分、约束补全、编码约束、review）讲得具体。追问「用 agent 串起来还是各自执行」你答「没有用 agent，通过提示词触发，流程不确定」——这是实情，但可以说得更像一个工程化的回答：哪些固定、哪些由模型判断、人在哪个环节把关。<br />
+更好：承认没有串成流水线，但说清固定部分和判断部分，以及为什么。<br />
+口述（<strong>60 秒</strong>）：</p>
+<blockquote>
+<p>用的是 Claude Code。我把工作拆成几类 skill：需求拆分、需求补全确认、编码约束——Android 上生命周期、协程作用域、内存泄漏这些高风险点写成规则——以及代码 review。串联方式现在是半自动的：每个 skill 的触发条件写在描述里，由模型按当前任务判断调哪一个，不是固定流水线；人工把关在两个点，需求拆分后的确认和 review 结果的采纳。没做成固定 agent 流水线是故意的，因为需求大小差别太大，小改动直接进编码约束就够了，大需求才需要先拆。如果团队要统一，我会把这套 skill 做成项目级的配置加 hook，让触发条件和 review 门禁固定下来。</p>
+</blockquote>
+<p>核实：❓ 以上是按你当场说的整理的，「项目级配置 + hook」是你能做但没说过的，确认你愿意这么说再用。</p>
+<p class="q"><a id="q9"></a><strong>9. 换工作原因（19:02，当时 50"）</strong><br />
+问题：又是信贷开头，而且内容在减分。 「做信贷的，新政策以后项目都停了……节前本来投点，后来想想得先考虑投哪个方向……要么做 Android 系统侧，要么做机器人，要么做车机……复习以前的项目经验……节后才开始投。」问题：(1) 「机器人」和这个岗位无关；(2) 「复习以前的项目经验」等于告诉底层架构岗面试官你的车机经验是旧的；(3) 全程被动句——行业停了、所以我、后来想想。他听完直接收尾。0808 和 0826-1502 两份定稿版本是给这题用的，又没用。<br />
+更好：一句话交代节点，重心放在「回到主线」是主动选择。<br />
+口述（<strong>30 秒</strong>）：</p>
+<blockquote>
+<p>上一段做海外信贷是我职业里的一段支线，今年行业政策变化后项目收缩，我就趁这个节点回到车机和 Android 系统这条主线上——这是我 2018 年以来做得最长、也最想往下走的方向。十月以来我只看座舱和系统方向的岗位，中间把 car service 对照原生 CarService 重新梳理了一遍，也在看 HAL 这一层。</p>
+</blockquote>
+<p>核实：❓ 年份按你简历实际填；「只看座舱和系统方向」如果不属实（你也面了跨端和分期锁机岗）就改成「主要看」。</p>
+<p class="q"><a id="q10"></a><strong>10. 反问（19:56，当时 4'20"）</strong><br />
+问题：问题问得好，自我陈述在拆台。 你问的四件事（架构师岗还是什么、framework 涉及 HAL 吗、哪个车厂、SOP 还是前期）都是该问的，他也答得很实。但中间你说了三句不该说的：「我以前的公司大家都偏横向……干十年一直在应用层，后期认可度比较低，所以想做纵向」「咱们的 framework 会涉及到 HAL 吗」「倾向于 framework 岗」。第一句是把自己定性成应用层；第二句暴露对 framework 岗边界不熟；第三句在架构师岗面前主动降级。他的回答「不了解 HAL 可能会比较难」「我们按纵向分组」「只懂应用或只懂 framework 都比较难」已经是在给你结论。<br />
+更好：陈述只讲你做到了哪一层、想往哪走，不讲「认可度低」；问题问边界和 onboarding，不问「会不会涉及」。<br />
+口述（<strong>45 秒</strong>）：</p>
+<blockquote>
+<p>我想确认两件事。第一，这几个岗位里 framework 岗和架构师岗的边界：framework 岗是负责某一条纵向链路——比如 vehicle 或者 audio——从应用到 HAL 打通，还是横向负责 framework 层？第二，我的背景是 car service 到 VehicleService 这一段，是 Android 里最靠近 HAL 的位置，但 HAL 以下的 QNX 和 MCU 当时不归我们改。如果进来，vehicle 这条链路上 HAL 和驱动的部分有没有机会跟底层同事一起打通？我想做的就是纵向的这条，这也是我看这个岗位的原因。</p>
+</blockquote>
+<p>核实：❓ 车厂、平台、项目阶段他已经答了（海外车厂、高通、新项目 POC 阶段），下次同一家的面试不用再问。</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>按「下次面底层/架构岗一定还会碰到」排序，每条都是 30 分钟内能做完的动作：</p>
+<ol>
+<li><strong>SPI 这个词从口述里删掉，说「Java 的 ServiceLoader」。</strong> 车机面试官默认 SPI 是总线。今晚把第 1、3 题口述里所有「SPI」换掉再念一遍。</li>
+<li><strong>car service 口径加三层防御：约束、代价、现在的设计。</strong> 第 4 题口述就是模板。这是连续三场（11-06、11-16、11-17）被三拨不同的人打的点，不加这三层下场还会被打。先回答第 3 题核实里那个 ❓：<strong>你们项目里 QNX 到底解不解 DBC。</strong></li>
+<li><strong>启动优化题控制在 90 秒，先问对方想听哪个。</strong> 第 5 题口述按 90 秒版练到不看稿。11-06、11-09 两场性能题近 5 分钟，这场 6 分 20 秒，长答这个问题在变坏。</li>
+<li><strong>「可能」这个词。</strong> 这场 52 次，第 5 题一题 30 次。描述自己做过的事不用「可能」。练法：录第 5 题口述，回听数「可能」，目标 0 次。</li>
+<li><strong>换工作原因用定稿版本。</strong> 第 9 题的 30 秒版和 0808 / 0826-1502 的定稿对一下，取一个，以后不现场组织。</li>
+<li><strong>反问环节的三句禁语</strong>：「一直在应用层」「认可度低」「会不会涉及到 X」。换成第 10 题的两个问题。</li>
+<li><strong>简历「跨端重构」那条改标题</strong>（第 6 题）。11-11 提过，这场又中。</li>
+<li><strong>ADAS/电子地平线</strong>（第 7 题）补一句口述，你自己项目里传过曲率坡度，这是现成的加分点。</li>
+</ol>
+<p>和 11-16 那场的交叉：11-16 面试官把你定性为「偏应用」是在 14:47，这场是在 07:04 前后；两场的触发点都是 car service 链路的追问。11-16 那场面试官最后直说「岗位要求是想要做 HAL 以及驱动」，这场面试官说「只懂 framework 也比较难」——<strong>连续两个底层方向的岗位给出同一个结论，这不是某一题答错，是定位和 JD 不匹配，加上 car service 口径在懂硬件的人面前站不住。</strong> 下一步要么把 car service 口径按第 4 题那样加固到能和底层的人对话，要么把投递方向收回到 framework / 应用架构 / 车机应用这一档，别再投 BSP/HAL 为主的 JD。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li><strong>时长结论</strong>：你问「是不是很快就结束」。核对录音：总长 24:32，技术提问到 19:56，反问到 24:22。按 30 分钟筛选面，这个时长在正常范围；我把结论写成「时长正常、内容异常（零底层题）」，没有写成「提前结束」。</li>
+<li><strong>「他 3 分半就做完判断」是推断</strong>：面试官没有说过任何评价性的话，这个判断的依据是 07:10 之后题目类型的变化（从追问链路变成简历走读）和反问环节他的三句话。已在结论里标 ⚠️ 为推断。</li>
+<li><strong>SPI 撞车的证据链</strong>：01:56 你说「通过 SPI 去实现」；03:43 他问「你指的是 SPI 帧解析是吧」；04:13–04:28 他按总线连问四个问题；06:53 他自己说「service loader」。这四个时间点都核对过转写原文。你在中间没有任何一句澄清，这个也核对过。</li>
+<li><strong>第 3 题核实里的矛盾</strong>：你 04:46 说「QNX 再去做这个 DBC 解析完以后把值要么给仪表要么给 VHAL」，而 03:47 和 05:20 说 QNX 只解 SPI 帧、CAN 信号整体透传。前者的上文是「正常来说，咱们标准的都是……」，所以我判断 04:46 是在说标准做法而不是你们的实际 ⚠️，但转写里这句的主语不清，留了 ❓ 让你定。</li>
+<li><strong>「这么黑板？」（07:04）</strong>：转写不通，可能是「这么搞的？」或别的，没有采用。</li>
+<li><strong>「半小拓展的时性非常高的」（06:07）</strong>：按上下文还原为「CAN 信号对实时性要求非常高」⚠️，紧接着的「那怎么透传来呢」支持这个还原。</li>
+<li><strong>「现代」</strong>：00:12「相当于现代的一个定制项目」和 14:27「像现代车厂，还有特斯拉」——这场两处都带「车厂」或「项目」语境，判断是现代（Hyundai）✅，和 11-11 复盘里写成「车厂 ❓」的那处是同一个客户。</li>
+<li><strong>第 4 题口述里的「不承载安全相关控制」</strong>：这是我按合理设计补的，不是你说过的，标了 ❓ 并给了替换说法。</li>
+<li><strong>第 5 题的 Lottie / AssetManager 锁</strong>：你的原话是「布局加载解析的时候会加载这个 asset manager，Lottie 也会做这一块，两者有一个锁竞争」；AssetManager 有对象锁这点 ✅，但「改文件加载就绕开」是否绕开了同一把锁我没法从转写确认，标 ⚠️，建议按实测结果说。</li>
+<li><strong>第 8 题</strong>：「项目级配置 + hook」是我补的工程化说法，标 ❓。</li>
+<li><strong>表达统计</strong>：全文含面试官的话，没有说话人分离；「可能」的 52 次里有少量是面试官的（反问环节他说「可能分几个大的子系统」等，约 5 次），所以你自己的次数约 47，结论不变。</li>
+<li><strong>问题计数</strong>：第 3 题的四连问合并为一题（同一话题），第 4 题是面试官换了方向（从「链路是什么」变成「这样做合理吗」）所以单列；反问环节算一题。共 10 题。</li>
+<li><strong>公司识别</strong>：录音里没有公司名；按你 11-17 当天的记录（光庭、底层系统架构方向）和面试官自述的岗位结构（架构师 / framework / APP）、客户（海外）、平台（高通）对得上，写在页首说明里，标为「按当天记录」。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

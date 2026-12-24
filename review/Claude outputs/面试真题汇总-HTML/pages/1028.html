@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-10-28 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1026.html'>← 1026</a><a href='1029.html'>1029 →</a><span class='note'>面试复盘-20261028-19问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-10-28 面试 · 19 问与重答口述稿</h1>
+<blockquote>
+<p>岗位：中信科智联（武汉）· 商用车智能座舱 · 中间层/全链路（APP ↔ framework ↔ HAL，不含驱动和纯业务 APP）。来源：录音机-20261028-1659.m4a 转写，52 分 38 秒。<br />
+前提纠正：不是两个面试官，是三个 —— A（技术，02:43–37:30，问了 15 个技术问题）、B（管理，38:00–47:26，4 个）、C（负责人，48:48 起只做公司介绍，没提问）。<br />
+用法：每问 —— 原题（时间戳）→ 意图 → 当时答的 → 口述答法（括号里是建议时长）。❓ 处是你自己的事实，填不出来就说「职责 + 名字要查」，不要背我编的。类名后的 ✅/⚠️ 是我对该名字的把握：✅ 记忆确定，⚠️ 要去 cs.android.com 核实。<br />
+结束时面试官没给任何评价，只说「有消息联系你」。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>这场的核心问题不是表达，是<strong>覆盖面</strong>：A 面试官按 JD「全链路」从上往下扫 —— 脱敏（framework 改动）→ car service → QNX 交互 → 定位 → ANR → Perfetto → ART → HAL → 电源 → 进程/内存。前 6 题你有料但讲散了；后 4 题（ART、HAL、电源管理、进程内存）连续三个「不清楚/没做过」，这在系统岗是硬伤，面试官的沉默（31:55 之后提问间隔明显变长）就是信号。<br />
+第二个问题是「自研 car service」这个简历卖点被追到第三层（QNX 要不要解析、仪表在哪开发、做在哪一层）时你答不出来，而且你今天讲的版本（VehicleService 里 HIDL 换 AIDL、socket 连 QNX）和之前核实过的版本（预置系统应用 + 普通 Service，JNI 读底层）不是一套 —— 两个版本哪个是真的，你自己得先定下来。</p>
+<p>表达统计（全文 14,195 字，含面试官）：嗯 199 次 / 呃 110 次 / 「的话」101 次 / 「就是」119 次 / 「相当于」35 次。「的话」和「相当于」是你的口头禅，每百字 0.7 个「的话」，面试官能明显感觉到。自我介绍 2 分 00 秒（00:34–02:31），偏长且以信贷开头。最长答题：场景题 4 分 10 秒（43:11–47:23）。</p>
+<hr />
+<h2>一、开场（00:29–02:31）</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍</strong><br />
+意图：岗位是车机中间层，他要在 30 秒内听到「你做过 car service / framework 定制 / 车机地图」。<br />
+当时：倒序讲，信贷 1 分 10 秒放最前面，提了「债务人员电话号码」这种业务细节；car service 那段讲到了 HIDL→AIDL 和 socket 连 QNX，但「呃」「对。」很多。<br />
+答（60–75 秒）：</p>
+<blockquote>
+<p>我是李海鹏，11 年 Android，做过三段和车机直接相关的事。最早在信恒创做通用汽车的车机，系统基于 AOSP 不是 AAOS，我们自研了一套 car service，对下通过 JNI 拿车辆信号、对上用 AIDL 给应用提供档位、车窗这些状态，还做了调用方白名单。然后在百度阿波罗智联做现代的车机地图定制三年，35 个车型，带 3 个人，除了地图本身，还负责地图和车机系统的交互 —— 硬按键、亮灭屏、多屏、档位轮速信号、限速曲率回传，以及长续航下的卡顿和内存问题，用 Perfetto 定位到 GC 抖动那类。最近两年在海外信贷，和车机关系不大，但做过一件和 framework 相关的事：基于 AOSP 定制催收专用手机，在 Telecom 和 SMS 的系统服务层做号码脱敏，编译刷机都是自己做的。我对这个岗位的理解是 APP 到 HAL 之间的中间层，这正好是我这三段经历叠在一起的位置。<br />
+（顺序改成「车机 → 车机 → 脱敏」，信贷业务一句带过；「催收员无法查看债务人电话」这种业务描述不要出现，换成「号码脱敏」。）</p>
+</blockquote>
+<h2>二、催收手机 / Telecom 脱敏（02:43–10:14）</h2>
+<p class="q"><a id="q2"></a><strong>2. 电话脱敏具体怎么做的？（追问 04:48：是在应用层拦截系统消息把数据换掉？05:13：Telecom 改了哪几个地方？）</strong><br />
+意图：这是他第一个真正的技术问题，想看你是真改过 framework 还是只在应用层做了包装。<br />
+当时：分「催收 UI 应用 + 特权应用」讲，提到 placeCall、InCallUI、CallLog、Notification 都从「cost manager」拿数据，在那一处替换。方向对，但名字没说准，而且「相当于」「对。」把节奏切得很碎。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>分两层。应用层是一个带系统签名的特权应用，放在 packages/apps 下源码编译，真实号码只存在它内部，催收 App 拿到的只是工单 ID。它和系统服务之间通过 AIDL 通信，负责业务判断 —— 权限、次数、能不能打。<br />
+framework 层改的是 Telecom 这一条链。外呼入口是 TelecomManager.placeCall ✅，进到 packages/services/Telecomm 里的 CallsManager ✅，这里拿工单 ID 向特权应用换成真实号码再往下走。关键是 Telecom 对外的所有出口都经过同一个 Call 对象：InCallController ✅ 把 Call 打包成 ParcelableCall 发给 InCallUI，CallLogManager ✅ 写通话记录，MissedCallNotifierImpl ⚠️ 发未接来电通知。所以我们在 Call 对象往这些出口分发的地方统一做了一次「真实号码 → 工单 ID」的反向替换，一个点改完，通话界面、通话记录、通知三个出口都拿不到真实号码。<br />
+为什么不在应用层做：应用层只能管自己的 UI，第三方电话应用、系统通知、CallLog 数据库都绕得过去，必须在系统服务这个关口改。<br />
+（面试官 06:22 追的「通话记录数据库里存的不还是真实值」—— 你答对了方向，口述里把「CallLogManager 写库前就已经替换」说死，不要说「应该是」。）</p>
+</blockquote>
+<p class="q"><a id="q3"></a><strong>3. 来电是怎么对接的？（07:36）</strong><br />
+当时：说有个 call filter，挂掉后把来电信息透传给特权应用上传后台，客服处理。内容清楚，40 秒，可以。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>来电走的是另一条链：TelephonyConnectionService 把来电作为 Connection 交给 CallsManager，进 Telecom 的来电过滤阶段 —— Android 10 以后是 IncomingCallFilter 加一组 CallFilter ⚠️，官方自带的有 CallScreeningServiceFilter、BlockChecker 这些。我们在这一层加了一个自定义 filter：催收手机不接来电，直接拒接，同时把号码、时间通过 AIDL 推给特权应用上传后台，由客服统一回访。号码同样不落到 CallLog。</p>
+</blockquote>
+<p class="q"><a id="q4"></a><strong>4. VoLTE / IMS 来电怎么兼容？（08:14）</strong><br />
+意图：看你知不知道 CS 和 IMS 来电在哪一层汇合。<br />
+当时：没听清，反问了一次，然后说「都要经过 CallsManager 吧应该是」—— 答案方向对，但「吧应该是」把分丢了。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>不需要单独兼容。IMS 来电在 Telephony 层是 ImsPhoneConnection，CS 来电是 GsmCdmaConnection，但两者都由 TelephonyConnectionService 统一包装成 Telecom 的 Connection 交给 CallsManager，从 Telecom 这一层往上看是一个模型。我们的拦截在 CallsManager 和 Call 的出口，天然覆盖两种来电。差异只在 Telephony 内部，不影响我们改的位置。</p>
+</blockquote>
+<p class="q"><a id="q5"></a><strong>5. 和直接改电话应用比，区别是什么？具体改哪些地方？（08:43、09:12）→ 短信</strong><br />
+当时：讲了「改应用覆盖不了第三方和通知」，然后转到短信：SmsManager 里三四个发短信方法，按 calling UID 判断只允许特权应用发；接收也在那里改；最后说「不清楚是不是这个 SmsManager，没记清楚」。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>短信和电话思路一样，在系统服务入口做。SmsManager 是客户端壳，真正的服务端是 frameworks/opt/telephony 里的 IccSmsInterfaceManager ✅，sendText、sendData、sendMultipartText 这几个方法都汇到它这里。我们在这里用 Binder.getCallingUid 判断调用方：只有特权应用能发，其他进程直接返回失败，并且发出前内容要经过特权应用的合规检查 ❓（检查规则是关键词还是后台接口，填你们的实际做法）。接收这边在 InboundSmsHandler ✅ 分发 SMS_DELIVER / SMS_RECEIVED 之前拦截，短信内容只投递给特权应用，不进默认短信应用的数据库。<br />
+名字我说的是 Android 10/11 这个版本的，Android 11 之后外层还包了一个 SmsController ⚠️，要以当时源码为准。<br />
+（不要说「没记清楚」—— 说「以源码为准」是同一件事，听起来完全不一样。）</p>
+</blockquote>
+<h2>三、自研 car service 与双系统（10:24–15:40）</h2>
+<p class="q"><a id="q6"></a><strong>6. 自研 car service 主要有哪些功能？（10:24；追问 12:21：有没有其他扩展服务？）</strong><br />
+意图：简历卖点验证。<br />
+当时：说和原生 CarService 功能一样，对上统一 API（档位、车窗），把 VehicleService 里 HIDL 关掉换 AIDL 复用老接口，VehicleService 用 socket 连 QNX，上层用 SPI + 动态代理做信号适配。追问「扩展服务」时说「全部以 CAN 信号方式提供」—— 等于没答。<br />
+⚠️ 这一段和你之前核实过的版本（普通 Service + JNI、白名单）对不上。下面口述按核实过的版本写，如果 HIDL→AIDL 那个版本才是真的，先把它和同事确认清楚再上。<br />
+答（75 秒）：</p>
+<blockquote>
+<p>背景是 2020 年通用的项目，Tier1 交付的是 AOSP 不是 AAOS，没有原生 CarService，我们自己做了一套。形态是预置系统应用里的一个 Service，由 launcher 启动时 bindService 拉起并监控生命周期，不在 system_server 里。三块功能：对下通过 JNI 读车辆数据 ❓（JNI 之下对接的是 socket 还是串口，填真实的）；中间做信号适配，因为不同硬件样件的信号格式不一样，用 SPI 加动态代理按车型切解析实现；对上通过 AIDL 暴露档位、车窗、空调这些状态，参照原生 CarSensorManager / CarHvacManager 的接口形状重新包装，并对调用方做白名单鉴权。和 AAOS CarService 的差别主要在：没有 VHAL 和 HIDL 那一层，鉴权是自己的白名单而不是 car permission，不支持多用户。<br />
+扩展服务我们没做成独立 Manager，所有车身能力都收敛成属性读写和订阅两种接口 ❓（确认）。</p>
+</blockquote>
+<p class="q"><a id="q7"></a><strong>7. 「Android + QNX 双系统下跨系统交互」是什么意思？（12:45；追问 13:52：QNX 不也要用信号吗？14:34：解析上移到 Android 侧，QNX 不解析？14:45：仪表在 QNX 吧？15:10：仪表做在哪一层？）</strong><br />
+意图：这是他追得最深的一题，想确认你对整车软件架构有没有全貌。<br />
+当时：说 QNX 先启动、信号经 VehicleService → QNX → MCU；被追「QNX 不解析吗」时答「不需要解析」，被追「仪表在哪」时先说在 Android，又说「这块我不是很清楚、没负责」。四连追，第三问开始动摇。<br />
+诊断：你把「我负责的那条链」说成了「整车就这样」。QNX 做仪表是行业常规，面试官一听「仪表在 Android 侧」就知道你没看过全貌。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>这个项目是典型的双系统座舱：QNX 跑仪表和安全相关功能，启动快、功能安全等级高；Android 跑中控。两边各有自己的信号消费 —— QNX 侧直接从 MCU 拿 CAN 信号渲染仪表，那部分不经过我们；Android 侧的信号由 VehicleService 和 QNX 之间的 socket 通道转发 ❓（确认是 socket 还是共享内存），我们这边解析后给 car service 和应用。所以「跨系统交互」指的是中控侧需要的车身信号和控制指令要穿过 QNX 这一跳，以及反向的，比如导航的转向提示要投到仪表上时，由 Android 发给 QNX 渲染。我负责的是 Android 这一侧的解析和分发；QNX 侧仪表是另一个团队，我了解架构但没写过代码。<br />
+（最后一句主动划边界，比被追到「不清楚」好得多。）</p>
+</blockquote>
+<h2>四、旧项目验证（15:46–20:30）</h2>
+<p class="q"><a id="q8"></a><strong>8. VoIP 是全部基于开源协议栈在 APP 侧做的？（15:46）</strong><br />
+当时：说基于「linOS」第三方 SDK，信令和 RTP 在 so 里，改编解码切换后用 mk 重编 so。方向对，名字说错了。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>基于 linphone 做的，不是自研协议栈。SIP 信令是 belle-sip、媒体是 mediastreamer2，都在 native so 里；Java 层通过 linphone 的 wrapper 做业务 —— 注册、通话状态机、UI。我们改的是 native 部分：按网络质量切码率和编解码 ❓（填具体 codec，如 opus / G.729），网络切换时刷新 DNS 重新注册，音频路由。改完用 NDK 重新编 so 打进同一个 APK。<br />
+（名字就是 linphone，别再说成别的。）</p>
+</blockquote>
+<p class="q"><a id="q9"></a><strong>9. 车机地图信号差时坐标漂移、方向箭头出问题，遇到过吧？（17:24；追问 19:21：只有 T-Box 信号、信号不好时跳变怎么解决？）</strong><br />
+当时：讲了三路信号（T-Box GNSS、网络定位、车身信号融合）和优先级，漂移归因为 GNSS 断后切网络定位再切回融合的权重跳变 —— 这段是好的。追问「只有 T-Box」时说「没接触过，是 T-Box 同事定位」—— 放弃了。<br />
+答（60 秒，追问部分）：</p>
+<blockquote>
+<p>只有 T-Box 的话，T-Box 给的其实不只 GNSS，CAN 上还有轮速、方向盘转角、档位。思路三步：一是质量门控，看卫星数、HDOP、速度和航向的突变，不达标的点不直接用；二是用轮速和转角做 DR 航位推算补洞，隧道和地库就靠它续航；三是 map matching，把推算点吸附到路网，箭头方向在低速时用路网方向而不是 GNSS 航向，因为 GNSS 的 course 在低速和静止时本来就不可信。我们项目里 DR 和吸附在导航 SDK 里 ❓（确认是 SDK 做还是你们做），我做的是信号接入和门控这一层。<br />
+（「没接触过」不要说。你不负责算法，但思路要能讲。）</p>
+</blockquote>
+<h2>五、性能（20:40–31:50）</h2>
+<p class="q"><a id="q10"></a><strong>10. ANR 怎么解决的？（20:40）</strong><br />
+意图：标准题，看方法论。<br />
+当时：讲了 ANR info、CPU 占用，然后重点讲 Looper Printer 记录每个消息耗时、累计小消息超阈值的情况，最后提到 TraceCanary 插桩「机制和 Printer 一样」。3 分 30 秒，有料但无结构；漏了 ANR trace 文件本身，TraceCanary 那句不准确。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>分三步。第一步拿现场：线下是 /data/anr 下的 trace，看主线程栈、CPU 使用率、是否有 lock contention；线上 Android 11 以后用 ApplicationExitInfo 的 REASON_ANR 直接拿 trace，之前的版本靠监听 SIGQUIT 自己 dump。第二步分类，ANR 就四种成因：主线程单个耗时消息、很多小消息累计超阈值、主线程在等别的进程的 Binder 或等锁、整机 CPU 被抢导致主线程 Runnable 排不上。第三步按类定位：前两种用 Looper.setMessageLogging 挂 Printer，靠 Dispatching 和 Finished 两条日志算每个消息耗时，再累加到窗口；Binder 和锁用 Perfetto 看主线程状态，Sleeping 加 binder flow 跳到对端；CPU 抢占看 sched 和 freq 轨道。<br />
+地图项目里最多的是第二种：底图信号回调一帧上千个小消息，单个不耗时，累计超了 input 的 5 秒。处理是回调合并和批量投递。TraceCanary 是编译期方法插桩，能给到方法级栈，比 Printer 的消息粒度细，但线上开销大，我们只在灰度开。<br />
+（ANR 阈值：input 5s、前台广播 10s、后台 60s、前台 service 20s、ContentProvider 10s —— 被追问时报得出来。）</p>
+</blockquote>
+<p class="q"><a id="q11"></a><strong>11. Perfetto 卡顿定位怎么做的？（24:14）</strong><br />
+意图：工具真实度。<br />
+当时：6 分 30 秒，是全场最长的技术回答。内容真实（input → ViewRootImpl → RenderThread → SurfaceFlinger，RenderThread 等 GPU，回溯到主线程 Bitmap 分配 → 内存抖动 → 并发 GC → 读屏障拖慢小方法 → 瓦片分级加载），但没有先给结论，面试官要听 6 分钟才知道你解决了什么。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>先说结论：长续航后缩放底图卡顿，根因是主线程一帧内分配上千个坐标对象引起的内存抖动，并发 GC 让主线程反复进 Sleeping，最后用瓦片分级加载和对象复用解决，掉帧率 ❓（填数字或说「明显下降」）。<br />
+过程三步。一，抓：复现不了，用 Perfetto 的 ring buffer 常开，测试看到卡顿按键 dump 最近几十秒。二，看：先看主线程 doFrame 超长的帧，点进去看线程状态 —— Running 看自己方法栈，Runnable 看 CPU 调度，Sleeping 看在等什么；再看 RenderThread 的 DrawFrame，当时它在等 GPU 完成，顺着往前推是主线程在 doFrame 里创建 Bitmap 等纹理上传。三，证：用 heapprofd 抓 Java 堆分配，按调用栈排序，定位到经纬度转屏幕坐标那一段每帧分配量最大。<br />
+第一轮改成对象复用后分配次数和大小都降了，但 trace 里主线程还是有 Sleeping 和 GC 并发的 runnable 段，而且小方法整体变慢 —— 这是 CC 收集器的读屏障在 GC 期间的开销。第二轮从业务上压次数：瓦片分级，先加载低精度再补高精度，一帧的对象量下来，GC 频率跟着降。<br />
+（先结论、后过程、再数字。6 分钟压到 90 秒，省下的时间留给他追问。）</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. ART 运行机制能大概讲一下吗？（31:55）</strong><br />
+当时：「我想想……这块我不是很清楚，没个落点。」—— 零分，而且是你复习清单里的一级主题。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>ART 要讲三件事：代码怎么跑、怎么编、内存怎么管。<br />
+怎么跑：APK 里是 dex 字节码，ART 有解释器、JIT 和 AOT 三种执行方式。安装时 dex2oat 做 AOT，产出 odex 机器码、vdex 验证过的 dex、art 预加载的类和对象镜像三个文件。<br />
+怎么编：Android 7 以后默认是 profile 引导的 —— 安装时只 verify，运行时 JIT 编热点方法并记录 profile，设备空闲时后台 dex2oat 按 profile 做 speed-profile 编译；Android 9 以后 Play 还会下发云端 profile，首次安装就能有热点代码。所以冷启动性能和 dex2oat 的时机、profile 质量直接相关。<br />
+内存怎么管：Android 8 以后默认是 Concurrent Copying 收集器，分 region，标记和拷贝都并发，靠读屏障保证并发期间引用正确 —— 代价是 GC 期间所有访问堆的方法都慢一点，这就是我刚才 Perfetto 那个案例里看到的现象；Android 10 加了分代，年轻代 minor GC 更频繁但更便宜。应用侧能控制的就是分配速率，减少抖动比调 GC 参数有效。<br />
+（最后一句把它和上一题串起来，面试官会记住。）</p>
+</blockquote>
+<h2>六、系统层扫底（32:34–37:30）</h2>
+<p class="q"><a id="q13"></a><strong>13. HAL 层了解多吗？自己做过 HAL 开发吗？（32:34、33:49）</strong><br />
+当时：讲了车机 VehicleService 对标 HAL、地图项目只有查看权限、GM 项目要兼容老的 HIDL；被问「自己做过吗」答「没有，调研时看运行机制、出问题按日志查」。诚实，但没把「了解」讲满。<br />
+答（75 秒）：</p>
+<blockquote>
+<p>自己独立写过的 HAL 没有，但 HIDL 和 AIDL 两代都对接过。HAL 的演进是：Android 8 Treble 之前是 .so 加 hw_get_module 的 legacy HAL；8 之后是 HIDL，跑在 vendor 进程通过 hwbinder 通信，system 和 vendor 分区靠 VINTF 的 manifest 和 compatibility matrix 对版本；Android 11 开始 AIDL HAL，13 以后新 HAL 默认用 AIDL，VHAL 也是从 HIDL 2.0 迁到 AIDL 的。<br />
+车机上最重要的是 VHAL：CarService 通过 VehicleHal 这一层读写 VehiclePropValue，按 property ID 订阅，HAL 实现在 vendor 侧对接 MCU 或 CAN。我们 GM 项目没有 VHAL，自研的 car service 用 JNI 直连下层，等于自己做了 VHAL 的角色；百度项目里我们是应用，VHAL 只读。如果这个岗位要我写，我需要补的是 AIDL HAL 的接口定义、vendor 侧的编译和 VINTF 配置，这三块我知道在哪、没有动手过。<br />
+（「没做过」后面一定跟「知道在哪、差什么」。）</p>
+</blockquote>
+<p class="q"><a id="q14"></a><strong>14. 电源管理做过吗？了解吗？（34:19）</strong><br />
+当时：「没做过」「这个不了解」，还反问是不是和热管理一回事。对车机岗这是最不该空的题 —— 车机电源状态机是中间层的核心。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>没有直接负责过，但车机电源的链路我知道：MCU 管整车电源，VHAL 通过 AP_POWER_STATE_REQ / AP_POWER_STATE_REPORT 两个属性和 Android 交互，CarService 里的 CarPowerManagementService 维护状态机 —— ON、SHUTDOWN_PREPARE、SUSPEND、WAIT_FOR_VHAL 这几个状态，应用和服务通过 CarPowerManager 注册 listener，在 SHUTDOWN_PREPARE 阶段做保存和清理，然后系统走 suspend-to-RAM 或关机。Android 自身的 PowerManagerService、WakeLock、Doze 在车机上作用弱，因为电源决策权在 MCU 不在 Android。热管理是另一套，ThermalManagerService，和电源状态机不是一回事。<br />
+百度项目里我们碰到的是地图在 STR 唤醒后的恢复：定位服务重连和瓦片缓存校验 ❓（确认是否有这个场景）。</p>
+</blockquote>
+<p class="q"><a id="q15"></a><strong>15. 进程管理和内存管理机制了解吗？（34:49）</strong><br />
+当时：内存讲了 LMK 分级、page fault（说成了硬件中断）；进程讲了 persistent app、AMS systemReady 里 startPersistentApps、大小核、Binder 争抢让 AMS/PMS 锁等待 —— 这题其实是四题里答得最好的，但开头「嗯……先说内存吧」犹豫了 10 秒，结尾又说「自己没在 framework 层改过」。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>进程这边：所有应用进程从 Zygote fork，AMS 的 ProcessList 维护进程表，OomAdjuster 按组件状态给每个进程算 oom_adj —— 前台 0、可见 100、服务 500、缓存 900 往上，persistent 是 -800。算完写到 /proc/pid/oom_score_adj，真正杀进程的是 lmkd：Android 10 以后基于 PSI 内存压力信号，压力到了按 adj 从高往低杀。车机上 persistent 应用在 AMS systemReady 里由 startPersistentApps 拉起，CarService 自己就是 persistent。<br />
+内存这边：应用内看 Java 堆和 native 堆，系统看 lmkd、ZRAM 和 kswapd 回收；page fault 是缺页异常不是中断，minor fault 是页还在内存只需映射，major fault 要从磁盘读，Perfetto 里看到主线程大量 major fault 一般是冷启动或内存紧张。应用能做的是 onTrimMemory 分级释放和控制常驻进程数。<br />
+我在 GM 项目做过的和这直接相关：car service 作为常驻服务的生命周期监控和被杀后的拉起；百度项目提过地图启动时 Binder 事务太密集导致 AMS 锁争抢的优化建议给 framework 团队。</p>
+</blockquote>
+<h2>七、管理面（38:00–47:26）</h2>
+<p class="q"><a id="q16"></a><strong>16. base 武汉，你 OK 吗？（38:10）</strong><br />
+当时：说爱人在家所以哪都行，接着讲「信贷行业没了、跨行大、北京不一定匹配」—— 把「选择武汉」讲成了「北京找不到」。<br />
+答（20 秒）：</p>
+<blockquote>
+<p>OK。家在山西，爱人在老家，北京和武汉对我都是异地，武汉离家更近。而且我这次换工作是主动回车机系统方向，岗位匹配度比城市重要。</p>
+</blockquote>
+<p class="q"><a id="q17"></a><strong>17. 百度四年、信贷三年，后续职业规划怎么想？（38:54）</strong><br />
+当时：讲了去信贷是想转 PL、后来 AI 冲击业务线薄、系统侧不容易被替代。真实，但 1 分 40 秒，重点是「被动」。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>往系统和中间层深做。信贷那两年让我把合规、发版、海外业务都跑过一遍，但我最有积累的还是车机这条线 —— car service、车机地图、framework 定制。接下来三年我想把 AAOS 全链路补齐，尤其是 HAL 和电源这两块今天被问到的，目标是能独立负责一个车型从 framework 到 VHAL 的中间层。选择系统方向也有一个现实判断：业务层代码被 AI 替代得最快，系统层的问题定位和架构经验更保值。</p>
+</blockquote>
+<p class="q"><a id="q18"></a><strong>18. AI 编程工具用得怎么样？提效多少？（41:05）</strong><br />
+当时：Claude Code，20–30%，优点是快速看全项目。可以，再具体一点。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>日常用 Claude Code。提效我估计 20–30%，主要在三处：读陌生代码 —— 接手一个模块时让它先梳理调用链，比我自己翻快很多；写样板和测试；排查日志。写核心逻辑它帮不了太多，还得自己判断。我给它配了几个固定的工作流 skill，比如算法题和源码分析的固定输出格式。</p>
+</blockquote>
+<p class="q"><a id="q19"></a><strong>19. 性格/协同风格 + 场景题：客户交付中紧急问题，疑似中间层信号问题，客户在群里脾气很差，你怎么分析、怎么处理？（42:08）</strong><br />
+当时：4 分 10 秒，先说「这像 TPM 的位置」，讲了流转节点、证据充足再流转、然后讲 PDN 链路那个网络案例。案例好，但顺序是「制度 → 抱怨 → 案例」，面试官要的是「你第一步做什么」。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>我的风格是稳，先定边界再动手。这种情况分三步。第一步 30 分钟内回群：确认现象、给出初步判断方向和下一次同步时间，客户要的首先是有人接住。第二步分层取证：应用层拿复现步骤和日志时间戳，中间层拿信号的收发时序 —— 是没收到、收到了没转发、还是转发了频率不对；三层证据对齐后，责任边界自然就清楚了，再流转给对应的人，不要带着猜测流转，否则会被打回来、更耗时间。第三步不管是不是我的问题，我跟到闭环，因为客户不关心内部分工。<br />
+百度项目有一个类似的：远程地区瓦片不更新，客户认定是地图问题。我用 Wireshark 抓包发现 TCP 握手就超时，横向对比只有预装应用能通，证据给到系统方，最后确认是系统网络栈 PDN 连接释放后没恢复的缺陷。证据充足，流转一次就定了。</p>
+</blockquote>
+<h2>八、反问（47:26–52:18）</h2>
+<p>当时：你问「岗位是做什么的，问得偏系统架构」—— 这个反问很好，直接让 A 和 C 把 JD 讲透了：APP 到驱动之间的全部中间层，APP service、framework 定制、HAL 定制；东风商用车座舱，仪表 + 中控 + 控制器；武汉；15–20 人；今年建自研能力，「央企平台上的创业团队」，节奏快。你接着问了甲方、Tier1/平台 —— 也好。<br />
+下次再加一个：</p>
+<blockquote>
+<p>如果我进来，前三个月最可能接手的是哪一块 —— framework 定制还是 HAL 对接？团队现在这两块各有几个人？<br />
+（这个问题能顺便暴露他们的缺口，也让你知道要先补哪块。）</p>
+</blockquote>
+<hr />
+<h2>一句话</h2>
+<p>A 面试官在扫全链路，你在前半程讲得像应用开发、后半程四连空；下次把 ART、HAL、电源、进程内存这四题的 90 秒版本背到能脱口，把 car service 的真实版本定下来，自我介绍改成车机优先。</p>
+<h2>下一步（每条 ≤30 分钟）</h2>
+<ol>
+<li>今天：把第 12、13、14、15 题的口述各读三遍，录音回听一次。</li>
+<li>明天：给前同事发一条消息，确认 GM car service 到底是「JNI + 普通 Service」还是「VehicleService 改 HIDL→AIDL + socket 连 QNX」，以及仪表归谁。</li>
+<li>后天：cs.android.com 核实 CallsManager / InCallController / CallLogManager / MissedCallNotifierImpl / IncomingCallFilter / IccSmsInterfaceManager / SmsController 这 7 个类名和所在文件，把 ⚠️ 改成 ✅ 或改名。</li>
+<li>本周：自我介绍按第 1 题重录，控制在 75 秒内，数「的话」和「相当于」，各不超过 2 次。</li>
+</ol>
+<h2>自检修正记录</h2>
+<ul>
+<li>初稿把「两个面试官」照写，核对转写后改为三个（00:23 面试官自述三人，C 在 48:48 发言）。</li>
+<li>第 2 题初稿写「所有出口在 CallsManager 里替换」，改为「Call 对象往出口分发处」—— CallsManager 持有 Call，但 InCallController、CallLogManager 各自从 Call 读数据，替换点的准确表述是 Call 对象层面；具体在哪个方法做的以你当时的 diff 为准。</li>
+<li>第 3 题「IncomingCallFilter」：Android 12 以后重构成 IncomingCallFilterGraph，口述里用「来电过滤阶段」这种说法更稳，类名标 ⚠️。</li>
+<li>第 10 题初稿 TraceCanary 写成「和 Printer 一样」沿用了你的原话，改为「编译期方法插桩，粒度不同」。</li>
+<li>第 12 题删掉了 Android 13/14 的 userfaultfd 新收集器 —— 我对它的默认启用版本把握不够，不放进口述。</li>
+<li>第 15 题 oom_adj 数值：前台 0 / 可见 100 / 服务 500 / 缓存 900+ / persistent -800，✅；「lmkd 基于 PSI 自 Android 10」✅。</li>
+<li>第 14 题 CarPowerManagementService 状态名：AP_POWER_STATE_REQ/REPORT ✅；状态名 ON / SHUTDOWN_PREPARE / WAIT_FOR_VHAL ⚠️ 大体正确但各版本枚举有增减，核实 packages/services/Car/service/src/com/android/car/power/。</li>
+<li>第 9 题去掉了「网络定位」—— 面试官限定只有 T-Box，口述按限定条件答。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

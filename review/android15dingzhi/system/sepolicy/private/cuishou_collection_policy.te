@@ -1,0 +1,37 @@
+# cuishoudingzhi: 催收受控策略服务的 SELinux 规则。
+#
+# 作用:
+#   1) 声明新服务类型 cuishou_collection_policy_service;
+#   2) 允许 system_server 注册(add)并查找(find)该服务;
+#      Telecom 外呼代码 process="system",运行在 system_server 进程(system_server 域),
+#      靠本条即可 find,无需额外跨域规则。
+#   3) 允许 radio(com.android.phone,短信 funnel 进程)查找该服务;
+#   4) 声明受控开关属性 cuishou_prop 并授权读/写。
+#
+# 对应 service_contexts 新增条目:
+#   cuishou_collection_policy   u:object_r:cuishou_collection_policy_service:s0
+# 对应 property_contexts 新增条目:
+#   persist.sys.cuishou.managed u:object_r:cuishou_prop:s0
+
+# cuishoudingzhi-begin: 策略服务
+type cuishou_collection_policy_service, service_manager_type;
+
+allow system_server cuishou_collection_policy_service:service_manager { add find };
+# Telecom 外呼代码运行在 system_server(process="system"),上一条已覆盖其 find,无需单独规则。
+# radio 域:com.android.phone(短信发送 funnel 所在进程)需查找该服务(真跨进程)
+allow radio         cuishou_collection_policy_service:service_manager find;
+# cuishoudingzhi-end
+
+# cuishoudingzhi-begin: 受控开关属性 persist.sys.cuishou.managed(system 内部属性)
+# system_internal_prop 声明类型 cuishou_prop,并限制仅 coredomain 可访问;
+# 本方案实际读方:system_server(含 Telecom 外呼代码)与 radio(短信);均为 coredomain。
+# system_server 授读+写,radio 授读。
+# 注:类型声明放于此处即可参与 sepolicy 编译;若贵方约定 property 类型须集中在
+# property.te,可将下一行 system_internal_prop(cuishou_prop) 移至 property.te。
+system_internal_prop(cuishou_prop)
+get_prop(system_server, cuishou_prop)
+get_prop(radio, cuishou_prop)
+# 写入:示例授权 system_server(如经 DPMS/受控下发路径设置);
+# 若由 init 或其他 provisioning 域设置,请改/加对应 set_prop(<domain>, cuishou_prop)。
+set_prop(system_server, cuishou_prop)
+# cuishoudingzhi-end

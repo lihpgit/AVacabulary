@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-11-02 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1030.html'>← 1030</a><a href='1103.html'>1103 →</a><span class='note'>面试复盘-20261102-20问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-11-02 面试 · 20 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20261102-1859.m4a，总长 41:31，面试本体 00:00–40:50，之后是挂断后的环境音。转写：transcript_20261102.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+面试官一位，自报姓名转写为「吴昌」❓。公司全程没报名字；从他 28:22–34:05 的介绍看：<strong>座舱语音 + 大模型公司</strong>（强调不同于讯飞/思必驰，主业是云端 + 端侧大模型、主动服务），内部分「主产品线 / 交付线」，这个岗位 <strong>base 安徽芜湖、服务奇瑞</strong>，是交付线上的车机应用开发，明年上半年要按「双脑（端云）」策略交付。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去 cs.android.com 核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>面试官原话两句：<strong>「讲的还是蛮详细的」</strong>（21:16，卡顿定位那题）、<strong>「从技术来讲，我觉得你跟我们这边目前看起来还是比较匹配的」</strong>（28:41）。这场技术上没有被打穿——他几乎没出一道深挖题，全程是按简历走项目。所以风险不在技术，在下面四件事，按严重度排：</p>
+<p><strong>1. 动机叙事全是被动句（02:55–04:00、26:18–27:24）。</strong> 「为什么接受芜湖」你答的是「信贷停摆 → 只能回车机 → 北京不一定找得到、找到了薪资太低成本高 → 所以去其他城市」，这是「没得选才来」；职业规划里说「我尝试了做项目经理带信贷，政策一变我就没有技术栈了，都没法出去聊」（26:50）——在面试里亲口说自己「没有技术栈」，而且「项目经理」和你整场「做深技术」的叙事互相打架。面试官没追，但这些话会原样进面评。</p>
+<p><strong>2. AI 场景题答偏了（34:24–40:34，近 6 分钟，全场最长）。</strong> 这是面试官自己的痛点（每个项目两三千条车控适配需求、纯工作量），他问的是「有没有策略让 AI 解决八九成」。你先澄清需求（✅ 好习惯），然后用两分半讲百度当年「交给一个同事占 20–30% 人力专门维护」——这是人力方案，不是 AI 方案，他只好重申「所以我们考虑用 AI」；之后你给的只有一句「适配层交给 AI，人来 review」，反而是他把 pipeline（AI 生 adapter → 另一个 AI 写单测 → 通过率达标再上车 → bad case 单独处理）讲给了你。<strong>这个岗位的核心价值就在这一题</strong>，而你在这题上是被引导的一方。</p>
+<p><strong>3. 自我介绍 2'10"，信贷开头，第四次。</strong> 10-28、10-29、10-30 三份复盘都写了同一条。对方是座舱公司，他听完的第一个问题是「你这几段经历都在哪」——说明前 50 秒的催收手机他没接住，直接跳到了地域。</p>
+<blockquote>
+<p><strong>11-06 更正</strong>：本段定稿里的「JNI 读底层」已作废。本人 11-06 确认：car service 对下通过 AIDL 调 VehicleService（vendor 侧 native 进程），VehicleService 只做 socket 连 QNX、心跳重连和透传，不解析；解析在 car service 的车厂解析包里。新定稿以 面试复盘-20261104-13问口述.md Q7 为准。</p>
+</blockquote>
+<p><strong>4. car service 版本仍然是「VehicleService 改 HIDL→AIDL + socket 连 QNX」（02:00、22:55）。</strong> 10-28 让你找前同事确认、10-29 让你定稿、10-30 又提了一次，今天是第四场。你记忆里已经核实过的版本（Tier1 交付的是 AOSP、预置系统应用 + 普通 Service、JNI 读底层）和你嘴上说的版本不一致，哪天碰到一个真做过 VHAL 的面试官就露了。</p>
+<p><strong>做对的事（别丢）：</strong> 卡顿定位（17:35–21:10）是全场唯一拿到正面评价的一段，链路完整；脱敏改动点能落到类名（CallsManager / IccSmsInterfaceManager / InboundSmsHandler）；听不清就说「我没听清楚」（14:08）而不是瞎猜；面试官介绍公司时你插了三个有效问题（甲方哪家、岗位做哪块、是否涉及模型）；场景题第一反应是澄清需求（35:17）。</p>
+<p><strong>表达统计</strong>（全文 10834 字，含面试官；这场面试官讲了约三分之一，所以你自己的密度比下面数字更高）：嗯 142 / 然后 99 / 就是 79 / 呃 70 / 「的话」66 / 可能 51 / 其实 40 / <strong>相当于 39</strong> / 应该是 8。「相当于」从 10-29 的 15 → 10-30 的 31 → 今天 39，每百字 0.36，已经是你最顽固的口头禅；「就是」79 比上一场 63 反弹。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:27</td>
+<td>自我介绍</td>
+<td><strong>2'10"</strong></td>
+<td>「最近几段经历都在哪？」</td>
+</tr>
+<tr>
+<td>02:55</td>
+<td>都在北京？岗位 base 芜湖知道吗？家哪的？为什么接受芜湖？</td>
+<td>1'</td>
+<td>追「所以你一个人，爱人在…」</td>
+</tr>
+<tr>
+<td>04:13</td>
+<td>7 月离职？现在离职状态？中间看什么方向？没找到心仪的？</td>
+<td>35"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>04:56</td>
+<td>信贷 framework 号码脱敏，改了哪些地方？</td>
+<td><strong>3'20"</strong></td>
+<td>追 Android 版本</td>
+</tr>
+<tr>
+<td>08:27</td>
+<td>Android 10 以上？Android 10 对 (outgoing?) call 权限有限制吧？</td>
+<td>20"</td>
+<td>你「记不太清了」</td>
+</tr>
+<tr>
+<td>09:06</td>
+<td>所以脱敏业务逻辑都在特权应用里做的？</td>
+<td>40"</td>
+<td>「对对」</td>
+</tr>
+<tr>
+<td>09:53</td>
+<td>地图类应用开发和其他应用开发有什么区别？</td>
+<td><strong>3'30"</strong></td>
+<td>追组长角色</td>
+</tr>
+<tr>
+<td>13:45</td>
+<td>你是组长？三年半都是现代？</td>
+<td>15"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>14:05</td>
+<td>你 lead 的版本做了多久？主车型开发 + 其他车型适配？</td>
+<td>35"（含「没听清」）</td>
+<td>追规划</td>
+</tr>
+<tr>
+<td>14:42</td>
+<td>主车型做了多久？作为组长怎么规划计划？</td>
+<td>1'40"</td>
+<td>「10 个月、4 个人？」</td>
+</tr>
+<tr>
+<td>16:21</td>
+<td>10 个月带 3 人，4 个人做？</td>
+<td>50"</td>
+<td>「动态调整是吧」</td>
+</tr>
+<tr>
+<td>17:23</td>
+<td>简历上那个卡顿问题是什么、怎么解决的？</td>
+<td><strong>3'35"</strong></td>
+<td><strong>「讲的还是蛮详细的」</strong></td>
+</tr>
+<tr>
+<td>21:32</td>
+<td>car service 为啥不用 Android Automotive，基于 AOSP 重搞一套？</td>
+<td>1'40"</td>
+<td>追上报方式</td>
+</tr>
+<tr>
+<td>23:32</td>
+<td>是以 oneway 的方式异步上报分发给（应用）？</td>
+<td>35"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>24:20</td>
+<td>简历上地图重构是啥？</td>
+<td>1'40"</td>
+<td>「引擎合并后做到跨端统一是吧」</td>
+</tr>
+<tr>
+<td>26:18</td>
+<td>未来职业规划？</td>
+<td>1'</td>
+<td>「短期还是把技术做深是吧」</td>
+</tr>
+<tr>
+<td>27:33</td>
+<td>你提到端侧 AI，准备看端侧模型？</td>
+<td>45"</td>
+<td>「我们有这样的岗位，不是这个岗位但会接触到」</td>
+</tr>
+<tr>
+<td>28:22</td>
+<td>（面试官介绍公司 6 分钟，你插问 3 次）</td>
+<td>—</td>
+<td>「从技术来讲比较匹配」</td>
+</tr>
+<tr>
+<td>34:12</td>
+<td>会用 AI coding 工具吗？</td>
+<td>5"</td>
+<td>「咱俩一样」</td>
+</tr>
+<tr>
+<td>34:24</td>
+<td>场景题：车控 SDK 适配量大无技术含量，怎么用 AI 解决八九成？</td>
+<td><strong>~5'</strong>（含被重定向一次）</td>
+<td>他反过来给了 pipeline</td>
+</tr>
+<tr>
+<td>40:39</td>
+<td>反问环节</td>
+<td>「没有了」</td>
+<td>结束</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（00:27，当时 2'10"）</strong><br />
+意图：座舱语音公司的交付线岗位，他要听「车机年限 + 和车机系统/语音打交道的经验 + 带过人」。<br />
+当时：信贷 50 秒开头（催收、电话脱敏、录音上传合规），百度 40 秒，信恒创 50 秒，倒序，car service 讲到 HIDL/AIDL/SPI 动态代理的实现细节。<br />
+答（60–70 秒）：</p>
+<blockquote>
+<p>我是李海鹏，11 年 Android，核心是车机。百度阿波罗智联三年多做现代车机地图定制，35 个车型，带 3 个人，负责业务 UI 层和 SDK 层：和车机系统的交互——档位、轮速、方向盘转角这些 CAN 信号的接入，限速、曲率回传给车机；和小度语音助手的导航意图对接；路测验收阶段的偏航、播报和长续航卡顿定位。更早在信恒创做通用车机，系统是 AOSP 不是 AAOS，我们自研了一套 car service，对下适配不同车型的车辆数据，对上用 AIDL 给应用统一接口。最近两年在海外信贷，和车机关系不大，有价值的是基于 AOSP 定制过一台催收专用手机，在 Telecom 系统服务层做号码脱敏，编译刷机自己做。日常用 Claude Code 配 skill 工作流开发。</p>
+</blockquote>
+<p>（最后一句是给这家公司加的——面试官 34:12 主动问 AI 工具，说明他们在意。）</p>
+<p class="q"><a id="q2"></a><strong>2. 经历都在北京？芜湖知道吗？家哪的？为什么接受芜湖？（02:55，当时 1'）</strong><br />
+当时：「山西的」→「信贷政策全停摆 → 只能回车机或做系统 → 北京不一定找得到，找到了薪资太低成本高 → 去其他城市」。每一句都是「没办法」。<br />
+诊断：面试官要的不是你为什么离开北京，是你为什么会在芜湖待得住。答案要是主动句 + 一个和这家公司相关的理由。<br />
+答（30 秒，❓ 按真实情况填家庭部分）：</p>
+<blockquote>
+<p>知道，base 芜湖。两个原因：一是我想回车机这条线，车机岗位本身就集中在长三角和安徽，奇瑞在芜湖，做座舱的供应商也在这一圈，要做这个方向就得在这个圈子里；二是家属在老家 ❓，我本来就是两地，从北京换到芜湖对家庭没有增量成本，离山西的交通反而更方便 ❓。所以不是被动选的城市，是先选了方向再选的城市。</p>
+</blockquote>
+<p class="q"><a id="q3"></a><strong>3. 7 月离职？现在状态？中间看什么？有没有心仪的？（04:13，当时 35"）</strong><br />
+当时：「车载、framework、机器人（匹配度不高）；有 offer，有些方面不合适」。机器人那句是在稀释方向。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>7 月底离职，现在是离职状态。中间方向收敛在两条线：车机，和 Android 系统 framework。拿过 offer，没接的原因是岗位偏项目管理，既要对甲方又要做研发，我想继续做技术。</p>
+</blockquote>
+<p>（这个理由是真的，而且和 Q16 的「做深技术」一致。）</p>
+<p class="q"><a id="q4"></a><strong>4. 号码脱敏改了哪些地方？（04:56，当时 3'20"）</strong><br />
+当时：内容基本都对，但顺序是「特权应用 → placeCall → CallsManager → SmsManager → IccSmsInterfaceManager → InCallUI/通知/CallLogManager → 来电 filter → InboundSmsHandler」，边想边说，3 分 20 秒。<br />
+答（90 秒，按「三层 + 四条链路」说）：</p>
+<blockquote>
+<p>改动分三层。第一层是一个 priv-app 下的特权应用，平台签名，从服务端拉工单和真实号码，所有业务判断——今天能不能打、打了几次、录音上传——都在它里面。第二层是 Telecom，源码在 packages/services/Telecomm，但它 manifest 里是 process="system"，运行在 system_server 进程里 ✅；第三层是 Telephony，跑在 com.android.phone 进程。<br />
+去电：TelecomManager.placeCall ✅ 进 Telecom 的 CallsManager ✅，Call 对象在这里创建，我们在这一点加了校验：Binder.getCallingUid() ✅ 不在白名单直接拒，是白名单就跨进程问特权应用这单能不能打。展示：InCallService 拿到的 ParcelableCall ⚠️、状态栏通知、通话结束 CallLogManager ⚠️ 落库，数据源都是这个 Call。替换不能做在 Call 本身——Call.getHandle() 还要用来组 ConnectionRequest 下发给 Telephony，换了电话就打不通——所以是把工单号挂在 Call 上，在三个出口各换一行：ParcelableCallUtils 打包给 InCallService 时、CallLogManager 落库时、PhoneStateBroadcaster 发广播时 ✅。入口挂一次，出口换三次。<br />
+来电：CallsManager 处理 incoming 时有一条过滤链 ⚠️（Android 10 上是 IncomingCallFilter 列表，新版本改成了 IncomingCallFilterGraph，具体哪一版切的没核实），我们加了一个过滤器，所有来电直接转给特权应用上传，由客服统一处理。<br />
+短信：发送走 SmsManager → IccSmsInterfaceManager ✅，在这里校验 callingUid；接收走 InboundSmsHandler ✅，在它分发 SMS_DELIVER / SMS_RECEIVED 之前拦截，号码替换后交特权应用上传。<br />
+基于 LineageOS 的 Android 10 源码改的，拨号应用本身没动。</p>
+</blockquote>
+<p class="q"><a id="q5"></a><strong>5. Android 10 对 (outgoing) call 权限有限制吧？（08:27，当时「记不太清了」）</strong><br />
+当时：你反问「指哪一个」是对的，但他说「通话的」之后你答「记不清，因为我们用了特权应用」——等于承认不知道 Android 10 改了什么。<br />
+诊断：转写「and core」「under calland call」大概率是「outgoing call」。Android 10 确实收紧了这一块：NEW_OUTGOING_CALL 广播和 PROCESS_OUTGOING_CALLS 权限废弃，去电改写改成 CallRedirectionService（API 29）⚠️；来电筛选是 CallScreeningService。他在确认你知不知道「为什么三方应用做不了你这件事」。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>对，Android 10 开始应用层做不了这件事了：NEW_OUTGOING_CALL 广播和 PROCESS_OUTGOING_CALLS 废弃，官方给的替代是 CallRedirectionService 做去电改写、CallScreeningService 做来电筛选 ⚠️，而且只有默认拨号器或被用户选中的那一个能接。我们不受这个限制，因为改的是 Telecom 服务本身，特权应用是平台签名的 priv-app，等于我们自己就是系统的一部分。这也是为什么这件事必须做在 ROM 里而不是 App 里。</p>
+</blockquote>
+<p class="q"><a id="q6"></a><strong>6. 所以脱敏业务逻辑都在特权应用？（09:06，当时 40"）</strong><br />
+当时：纠正得准确——「业务逻辑在特权应用，替换和拦截在系统服务（CallsManager、InboundSmsHandler）」。保持。<br />
+答（20 秒）：</p>
+<blockquote>
+<p>业务逻辑在特权应用：次数、能不能打、录音上传。替换和拦截在系统服务：Telecom 的 CallsManager、Telephony 的 IccSmsInterfaceManager 和 InboundSmsHandler。系统服务只做机制，不做策略。</p>
+</blockquote>
+<p class="q"><a id="q7"></a><strong>7. 地图类应用开发和其他应用开发有什么区别？（09:53，当时 3'30"）</strong><br />
+当时：前 1 分半在讲「我们负责什么」（业务 UI 层 / SDK 层 / 引擎 SO），这不是他问的；之后给了四点：长续航、问题多、有 C++ 模块、和车机交互。缺了最核心的一条——<strong>渲染体系不一样</strong>。这正是你 8 月自评「汇总不出来」的那类题。<br />
+答（90 秒，五个维度，每个一句话）：</p>
+<blockquote>
+<p>我说五点。第一，渲染体系：地图不是 View 树，是引擎在 SurfaceView 上用 OpenGL 自己画 ⚠️，有独立渲染线程，是持续出帧不是事件驱动——所以性能问题要看引擎线程和 GPU，不只看主线程。第二，分层：业务 UI 是 Java，中间 SDK 是 Java + JNI，引擎是 C++ SO，排查问题要先在 Java 侧定界再转引擎组，跨语言。第三，长时运行：一次导航几个小时，内存泄漏、抖动、缓存增长都会被放大，很多问题路测才暴露。第四，数据链路是双向实时的：输入是定位和档位、轮速、转角这些高频 CAN 信号，输出是限速、曲率回给车机做提示，普通应用没有这一层。第五，多端和车规：中控、仪表、HUD 多屏，语音意图接入，还有驾驶分心和冷启动时长这类硬约束。</p>
+</blockquote>
+<p class="q"><a id="q8"></a><strong>8. 你是组长？三年半都是现代？（13:45）</strong><br />
+当时：「所有问题到我汇总，下发，解决不了再回到我」。够了。<br />
+答（10 秒）：</p>
+<blockquote>
+<p>对，三年多都在现代项目，带 3 个人，需求分派和疑难问题兜底在我。</p>
+</blockquote>
+<p class="q"><a id="q9"></a><a id="q10"></a><strong>9–10. lead 的版本做了多久？主车型 vs 适配？怎么规划？（14:05–16:21，当时 2'15"）</strong><br />
+当时：「没听清楚」✅ 然后「两个主版本」；规划那段讲的全是 TPM 怎么和甲方确定需求、进度报给 TPM——那是 TPM 的流程，不是你怎么规划。没有里程碑、没有拆分、没有风险。<br />
+诊断：他在看你有没有带交付的能力，这家公司的交付线就是这个形态。<br />
+答（60 秒，节点名按真实情况 ❓）：</p>
+<blockquote>
+<p>两个主版本，第二个我完整带下来，从需求到首次 SOP 大约 10 个月。我做三件事。第一，需求冻结：开工前和 TPM、甲方把大需求的范围定死，小需求按节点滚动进；第二，拆分排期：按模块拆给 3 个人——UI 定制、车机系统交互、SDK 适配——每条需求先过技术方案，依赖车机系统接口的先把接口确认下来，接口没到位的先 mock 往前走；第三，节点倒排：按样件节点和 SOP 倒推 ❓，每周同步一次风险，验收阶段甲方预期有偏差时从别的项目借人，稳定后再减。后面 30 多款车型是在主版本上做电车、油车、屏幕尺寸这类差异适配。</p>
+</blockquote>
+<p class="q"><a id="q11"></a><strong>11. 10 个月 4 个人？（16:21）</strong><br />
+当时：「人力动态调整，验收期借人，稳定后减到两三个」。对。<br />
+答（15 秒）：</p>
+<blockquote>
+<p>不固定。常态 3–4 人，验收期甲方预期有偏差时从其他项目借人，稳定后减到两三个。</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. 卡顿问题是什么、怎么解决的？（17:23，当时 3'35"，面试官「讲的还是蛮详细的」）</strong><br />
+当时：链路对、工具对、结论对。两处可以更准：你说「running 的话可能是 CPU 调度、CPU 竞争」——Running 是自己在算，<strong>Runnable</strong> 才是等 CPU；「View 的 performTraversals → draw → RenderThread → SurfaceFlinger」这段讲得有点绕。<br />
+答（90 秒，把 3'35" 压到 1'30"）：</p>
+<blockquote>
+<p>现象是长续航后缩放地图卡顿，测试只给了现象。我按渲染链路定界：输入事件从 InputDispatcher 到 ViewRootImpl，主线程 performTraversals 的 measure/layout/draw，然后 RenderThread，然后 SurfaceFlinger 合成——先确定卡在哪一段。用 Perfetto 抓到掉帧，看那几帧主线程的状态：Running 是自己在算，Runnable 是等 CPU、要看是谁抢了核，Sleeping 是等锁或等 Binder ✅。我们的是 Running——Choreographer#doFrame 的 draw 阶段里有 Bitmap 创建 ✅，然后 RenderThread 上有一段纹理上传 ⚠️也长。定位到位置后用 Android Studio Profiler 记录内存分配，按分配大小排序找最大的 Bitmap，看调用栈，是 SDK 中间层每帧新建 Bitmap。处理是两条：能复用的用 inBitmap 复用 ✅，不能复用的把尺寸降下来。改完回归路测验证，后面又做了第二轮。</p>
+</blockquote>
+<p class="q"><a id="q13"></a><strong>13. car service 为什么不用 Android Automotive？（21:32，当时 1'40"）</strong><br />
+当时：「AAOS 刚出来；已有很多车机实现了接口；CAN 解析放 car service 而不是 VehicleHAL；VehicleService 透传；HIDL 换 AIDL；socket 连 QNX」。前两点对，后面是没核实的版本。<br />
+答（45 秒，只说已核实的）：</p>
+<blockquote>
+<p>两个原因。一是时间点：2020 年 AAOS 还很早期，而且硬件平台和 BSP 是 Tier1 交付的，交付的就是 AOSP，软件侧没得选。二是多款车机的硬件数据格式不统一，需要一层统一适配。所以我们做了一个预置系统应用里的 Service：对下通过 JNI 读车辆数据，按车型用 SPI 加动态代理加载对应的信号解析实现；对上用 AIDL 暴露统一 API，调用方做白名单鉴权；由 launcher 启动时 bind 拉起并监控生命周期。</p>
+</blockquote>
+<p>（对下 JNI 之下接什么、白名单具体形式，这两点你自己也说不清，被追问就说「这块是另一位同事负责，我负责 AIDL 接口层和适配层」。<strong>不要再说 VehicleService / HIDL→AIDL / socket / QNX / SPI 总线这些</strong>，除非前同事确认了。）</p>
+<p class="q"><a id="q14"></a><strong>14. 是以 oneway 的方式异步上报分发？（23:32，当时 35"）</strong><br />
+当时：你答了「可以同步获取、设置，变化要订阅」，意思对，但没接「oneway」这个词——上一场你把 oneway 答错了，这场面试官把词送到嘴边你也没接。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>对，接口分两类。get/set 是同步 Binder 调用，调用方等结果。状态变化走订阅：客户端注册一个 AIDL 回调，服务端用 oneway 方法回调上报 ✅，服务端不等客户端处理完就返回，一个客户端卡住不影响给其他客户端分发。回调跑在客户端的 Binder 线程池上，客户端要自己切主线程 ✅。高频信号比如轮速，服务端按订阅时给的采样率节流，不然 oneway 的异步缓冲区会被打满 ✅。原生 CarPropertyManager 也是这个模型，registerCallback 带 rate，事件回调是 oneway ⚠️。</p>
+</blockquote>
+<p class="q"><a id="q15"></a><strong>15. 地图重构是啥？（24:20，当时 1'40"）</strong><br />
+当时：背景讲清了（手机百度地图和车机地图两套引擎、两个部门，为统一管理、降成本、手车互联合并到百度地图引擎），但没说你做了什么、难在哪。<br />
+⚠ 另一个问题：你简历上这条写的是「地图启动重构」，8 月的口述稿也是「分区慢挂载与地图启动流程重构」，今天面试官问「重构」你答的是引擎合并——两件事。定一个主打，口述只准备一个。<br />
+答（60 秒，引擎合并版，职责部分 ❓）：</p>
+<blockquote>
+<p>背景是百度地图和车机地图各有一套引擎、分属两个部门，为了统一维护、降成本、以及做手车互联，决定合到百度地图的引擎上。难点在车机地图这几年攒下的定制能力——多屏、CAN 信号输入、限速曲率输出、语音意图——新引擎里没有。我负责 SDK 层的重构 ❓：把车机定制能力抽成独立的接口层，和引擎能力解耦，上层业务基本不动，底层引擎整体切换。验证靠回归用例加路测 ❓。</p>
+</blockquote>
+<p class="q"><a id="q16"></a><strong>16. 未来职业规划？（26:18，当时 1'）</strong><br />
+当时：「车机或 framework；我尝试了做项目经理带信贷，政策一变就没有技术栈了，没法出去聊；端侧 AI 算一个扩展方向」。中间那句是硬伤——面试里不说「我没有技术栈」，不说「项目经理」。<br />
+答（40 秒）：</p>
+<blockquote>
+<p>短期三到五年把车机系统这条线做深，从应用到 car service 到 framework 这一层，这是我积累最多也最想继续的方向。中期希望能带一个交付方向的小团队，百度带 3 人做现代项目是这个的基础。端侧 AI 我会作为加分项跟进——做过端侧视觉推理的工程落地——但它是工具不是转型。</p>
+</blockquote>
+<p class="q"><a id="q17"></a><strong>17. 端侧 AI 准备看端侧模型？（27:33，当时 45"）</strong><br />
+当时：「面过要求很高的；做过人脸识别的量化剪枝、精度、耗时功耗、NPU/GPU/CPU 切换；大模型要训练，我没有经验」。结尾落在「没有经验」。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>做过端侧视觉推理的工程侧：模型量化部署、精度和耗时功耗的取舍、NPU/GPU/CPU 后端选择。端侧大模型这块，推理框架集成、端云协同的调度和降级策略是我能接的；模型训练不是我的方向，我会把精力放在工程落地。</p>
+</blockquote>
+<p><strong>（28:22–34:05 面试官介绍公司，不计题。记下来用于判断和反问）</strong><br />
+- 主业：座舱语音 + 大模型（云端 + 端侧），ASR / 离线 NLU 也做但不是主业；主动服务（车内摄像头 → VLM 识别 → 触发场景）。<br />
+- 组织：主产品线（共性需求 + 技术演进）/ 交付线（服务各车厂，有各自的「针对车厂的主线」）。这个岗位在交付线，服务奇瑞，base 芜湖。<br />
+- 架构演进：3+1 中枢模型下发到各 agent → ReAct 深度推理 → 下一步「双脑」端云协同，从 OS 层做端云通信，明年上半年按双脑交付。<br />
+- 客户：除理想、蔚来、小米、小鹏外基本都有合作。<br />
+- 你插的三问：甲方哪家（30:54）、岗位做哪块（31:25）、是否涉及这些模型功能（33:25）——都有效。</p>
+<p class="q"><a id="q18"></a><strong>18. 会用 AI coding 工具吗？（34:12）</strong><br />
+当时：「一直用 Claude Code」→「咱俩一样」。可以多半句。<br />
+答（15 秒）：</p>
+<blockquote>
+<p>一直用 Claude Code，配 skill 文件沉淀项目规则和工作流，比如把车厂的接口约定、编码规范写进 skill，让生成的代码一开始就符合项目约束。</p>
+</blockquote>
+<p class="q"><a id="q19"></a><strong>19. 场景题：怎么用 AI 解决八九成的车控 SDK 适配？（34:24，当时 ~5'）</strong><br />
+意图：这是他的真实痛点，也是这个岗位明年要干的活。他想听一个 pipeline，和你对「哪些环节 AI 能做、哪些必须人做」的判断。<br />
+当时：澄清需求 ✅（「意图一样还是信号不一样？」）；然后两分半讲百度「交给一个同事占 20–30% 人力专门维护」——人力方案；被他重定向后只给了「适配层交给 AI，人 review」；他讲完自己的 pipeline 后你的回应是「不同 skill 触发、预期值、线下验证」，没有形成结构。<br />
+答（2 分钟，先给判断再给 pipeline）：</p>
+<blockquote>
+<p>我的判断是：这件事能用 AI 解决大头，但关键不是让 AI 直接写代码，而是<strong>先把适配从代码问题变成数据问题</strong>。<br />
+输入两边都是结构化的：云端下发的协议是固定 schema，Tier1 的车控 SDK 有 API 文档或头文件。第一步，让模型做的是生成一张映射表——每条意图对应哪个 SDK 调用、参数怎么换算、前置条件是什么（车速、档位、安全约束）。人审的是这张表，不是代码，两三千条表审起来比两三千段代码快一个量级，而且审错了改一行。<br />
+第二步，代码从映射表生成：常规项走模板，确定性生成，不经过模型；只有复杂前置条件和特殊业务逻辑才让模型写 adapter，这部分占比小。<br />
+第三步，测试闭环：按映射表自动生成单测，SDK 用 mock 或信号回放，通过率达标再上台架、再上车；上车失败的 case 回流——既修这一条，也把它作为 few-shot 或规则写进 skill，下一个车型就不再犯。<br />
+第四步，沉淀：每个 Tier1 的 SDK 特性、每个车厂的安全约束写成独立 skill，新项目来了先选 skill 再跑 pipeline。<br />
+人在这个流程里做三件事：审映射表、处理回流的 bad case、维护 skill。这样八九成是 AI 在做，剩下一两成是真正需要判断的。</p>
+</blockquote>
+<p class="q"><a id="q20"></a><strong>20. 反问环节（40:39，当时「没有了」）</strong><br />
+当时：他刚花 6 分钟介绍公司，你说没有了。你中途问过三个，所以不算零，但结尾「没有了」显得对这个岗位没有进一步兴趣。<br />
+答（选两个问）：</p>
+<blockquote>
+<p>交付线上这个岗位，日常是驻奇瑞现场还是在自己办公室，和奇瑞的研发怎么协作？<br />
+明年上半年双脑策略落地，交付线这边需要承接端侧模型的哪一部分——是集成推理框架，还是端云调度逻辑？<br />
+团队现在几个人，主产品线的新能力下放到交付线的节奏是怎样的？</p>
+</blockquote>
+<hr />
+<h2>下一步（每条 ≤30 分钟）</h2>
+<ol>
+<li><strong>今晚把 Q2 + Q16 两段录下来说三遍。</strong> 这两段是这场唯一真正会扣分的地方，而且全是叙事问题不是知识问题——目标是整段里没有一个「没办法」「只能」「没有技术栈」。</li>
+<li><strong>Q19 的 pipeline 闭卷说一遍，录音。</strong> 下一家做座舱/语音的公司大概率还会问「AI 怎么提效」，这题要变成你的招牌题而不是弱项。</li>
+<li><strong>自我介绍录一版 70 秒，车机开头。</strong> 第四次写这条了。只练这一段，录 3 遍，听回放数「相当于」。</li>
+<li><strong>car service 版本定稿</strong>：给前同事发消息，确认「对下是 JNI 还是 socket」「有没有改 VHAL」。回复前，口述只说「对下读车辆数据」。</li>
+<li><strong>定一个「重构」</strong>：简历上写「地图启动重构」，面试里讲的是「引擎合并」——选一个，另一个从简历上拿掉或改成一句话。</li>
+</ol>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>Q5 面试官原话转写为「and core」「under calland call」，我解读为「outgoing call」并据此给出 Android 10 废弃 PROCESS_OUTGOING_CALLS / 新增 CallRedirectionService 的答案——解读本身标 ⚠️，如果他实际问的是别的权限，这条口述不适用。</li>
+<li>Q4 来电过滤链的类名：Android 10 上是 IncomingCallFilter 列表为 ✅（催收手机文档已核）；改成 IncomingCallFilterGraph 的具体版本是记忆，标 ⚠️；CallsManager、TelecomManager.placeCall、IccSmsInterfaceManager、InboundSmsHandler 为 ✅。</li>
+<li>Q7 「引擎在 SurfaceView 上用 OpenGL 自绘」是地图引擎的常规实现，百度车机地图具体用 SurfaceView 还是 TextureView、GL 还是 Vulkan 我不知道，标 ⚠️，被追问就说「引擎组的实现，我们在 SDK 层拿到的是 Surface」。</li>
+<li>Q12 初稿写「Runnable 是等 CPU、CPU 竞争」，补了「要看是谁抢了核」；「RenderThread 纹理上传」在 Perfetto 里的 slice 名记不准，标 ⚠️。</li>
+<li>Q13 删掉了你当时说的 VehicleService / HIDL→AIDL / socket / QNX / SPI 总线，只保留你记忆文档里已核实的三点；「SPI + 动态代理」是你今天自我介绍里说的，保留但归为「你的事实」。</li>
+<li>Q14 「ICarPropertyEventListener 回调是 oneway」是记忆，标 ⚠️；CarPropertyManager.registerCallback 带 rate 为 ✅。</li>
+<li>Q15 标出了「启动重构」和「引擎合并」两条叙事的冲突，没有替你选。</li>
+<li>Q2 家庭情况那句全部标 ❓，你 03:23 说「爱人在家」，面试官追问「所以你一个人，爱人在…」后转写缺失，我不知道你怎么答的。</li>
+<li>Q10 「样件节点」是车厂常规叫法，你们项目实际的节点名我不知道，标 ❓。</li>
+<li>面试官姓名「吴昌」、「意图的面试官」均为转写结果，标 ❓；公司名全程未出现。</li>
+<li>时间线「当时答题时长」按转写时间戳估的，误差 ±10 秒；表达统计含面试官发言，已在文中注明。</li>
+<li>录音 41:19 之后是挂断后的内容，不属于面试，未计入统计。</li>
+<li>【2026-11-02 晚补正】Q4 原稿写「只在 Call 对外给号码的那一处替换」，这是技术错误（Call.getHandle() 同时用于下发 ConnectionRequest），已改为「token 挂 Call、三个出口各换一行」，与《催收手机-三模块实现全解》§5.2 对齐；同时补上 Telecom 运行在 system_server（process="system"）这一事实，纠正当天语音里「Telecom 是独立进程」的说法。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

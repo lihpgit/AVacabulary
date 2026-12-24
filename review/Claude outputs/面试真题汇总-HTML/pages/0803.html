@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-08-03 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='0730.html'>← 0730</a><a href='0804.html'>0804 →</a><span class='note'>面试复盘-20260803-14问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-08-03 面试 · 14 问与重答口述稿</h1>
+<blockquote>
+<p>来源：录音机-20260803-1504.m4a，总长 46:31，录音从自我介绍第一句开始（面试官邀请自我介绍的那句没录到，缺的最多几秒），结尾完整。转写：transcript_20260803_1504.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+一位面试官，全程一个人提问。业务线索（43:42–46:20，对方原话）：乘用车主机厂座舱部门下的地图应用团队，「给我们自己公司做」；以前整包交给图商，现在自建团队基于图商 SDK 做定制开发，深改引擎的需求对方不接；要做的是引擎信号稳定性、给其他应用透传定位和导航信息、HMI 的 UI 定制；车机系统是「自己的」。公司名不重要，不写。<strong>这是同一家公司的一面，二面见 0808</strong>（主管面）。<br />
+这是国庆前的场次，复盘时间是 2026-11-04，所以「当时」和「现在」之间隔了三个月、十几场面试。<br />
+时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要去 cs.android.com 核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>这场一面是过了的（二面 0808 挂了），但 46 分钟里只有一句接近评价的话：<strong>「你能想到的就这些？」</strong>（16:12，架构题）。其余全是「嗯」「好吧」「可以」和直接下一题。过程里暴露的是两件事，而且这两件事在 11 月的面试里还在：</p>
+<p><strong>1. 项目边界讲不清，被 7 连追问（02:18–08:40，6 分 20 秒）。</strong> 「你们是自己做一个地图 App 吗 → 你具体负责什么 → 业务侧还做什么 → 是给车厂定制的？→ 公版还是定制 → 从 0 到 1 还是基于平台 → 百度不是也有公版？」七个问题其实是同一个问题：<strong>你在这个项目里到底做了哪一层、做了多少</strong>。你每一问都答了，但每一问都只答了那一问，面试官自己在 07:22 给你总结「基于公版地图给车厂做定制需求」——这个总结比你自己说的任何一句都清楚，而且是降级版的。11:48 他直接打断「这些业务我不太想了解，我只想知道……」，是同一个问题的第二次爆发。根因是自我介绍没有在 90 秒内把「分层 + 我负责哪层 + 规模」一次说完，于是对方只能靶向追问。<strong>11-02、11-03 两场自我介绍还是信贷开头，这条到 11 月没补。</strong></p>
+<p><strong>2. 性能题讲了 10 分 40 秒，没有结论（29:02–39:45，全场最长）。</strong> 事件分发链路 → 主线程插桩 → RenderThread 各阶段 → BufferQueue 满 → SF 侧多种可能 → Binder 锁和 SF 共用 → 系统内存紧张抢 CPU → 应用自己泄漏频繁 GC → 内存页回收重建 → SurfaceView 底图 16ms 内提交 4 次。十个节点，没有一个落到「我定位到了 X、改了 Y、验证了 Z」。面试官 39:45 替你收尾：「主要一个内存优化，一个 CPU，是吧」。里面「Binder 的 transaction 锁和 SurfaceFlinger 绘制共用」「GC 回收内存页后业务要重建内存页所以耗时」两段，对懂系统的人是减分项——前者没有依据，后者把 GC 和页分配混在一起了。<strong>11-03 性能案例选了网络被判「偏系统」，同一个病：案例没有「我修我验证」的闭环。</strong></p>
+<p><strong>3. 渲染流程有一处硬伤。</strong> 24:44「SurfaceFlinger 拿到 GPU 信息以后再进行一次绘制」——SF 不重绘应用内容，它做合成（HWC Device 合成或 GPU Client 合成）。这一句在一个做座舱系统的人面前，等于说「我没看过 SF 在干什么」。</p>
+<p><strong>4. 自贬收尾四次。</strong> 19:47「可能说得也不怎么顺」、20:35「大概了解就这些」、25:03「有一些细节可能不是很清楚」、27:17「动画这块可能就了解这些」。11-03 复盘统计也是四次。</p>
+<p><strong>做对的事（别丢）：</strong> Binder 一次拷贝、copy_from_user、handle 找 binder_node、唤醒服务端线程池、客户端挂起——骨架对；View 渲染从 addView → ViewRootImpl → requestLayout 等 VSync → relayoutWindow 拿 Surface → measure/layout/draw → DisplayList → RenderThread 这条线是完整的；MVVM → MVI 的演进有真实场景（提现页状态多、重组频繁）；线上内存监控讲出了 KOOM 式方案（阈值触发、fork 子进程 dump、结合业务日志）；低端机应用列表 10 秒超时兜底是具体的。</p>
+<p><strong>表达统计</strong>（全文 12290 字，含面试官；面试官讲得少，你自己的密度比下面高）：<strong>嗯 211</strong>（每百字 1.72，本场最高）/ 呃 121 / 然后 108 / <strong>「的话」101</strong>（0.82，和 11-03 的 102 几乎一样——三个月没变）/ 对 95（含面试官「对吧」）/ 就是 90 / 可能 69 / 相当于 19（11-02 是 39，这场反而低，说明这个词是 10 月之后才长出来的）。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00</td>
+<td>自我介绍（信贷开头 → 百度车机地图三层架构 → 路测验收）</td>
+<td>2'10"</td>
+<td>直接追问百度</td>
+</tr>
+<tr>
+<td>02:18</td>
+<td>百度那边是自己做一个地图 App 吗？→ 你具体负责什么？→ 业务侧还做什么？</td>
+<td>2'30"</td>
+<td>「所以你们只负责上面两层」</td>
+</tr>
+<tr>
+<td>04:54</td>
+<td>地图是按车厂定制的？→ 公版还是为某车企定制？→ 从 0 到 1 还是基于平台做定制？→ 百度不是也有公版地图？</td>
+<td><strong>3'45"</strong></td>
+<td>07:22「基于公版地图给车厂做定制需求」（替你总结）</td>
+</tr>
+<tr>
+<td>08:49</td>
+<td>宜信 App 主要负责 OCR 识别？→ 你主要负责哪些？</td>
+<td>3'</td>
+<td>10:26 你「没有听清」；11:48 <strong>「这些业务我不太想了解」</strong></td>
+</tr>
+<tr>
+<td>11:48</td>
+<td>是不是很多个应用？→ 每个 APK 一个人负责？→ 放贷 App 有哪些业务？</td>
+<td>2'</td>
+<td>「嗯」</td>
+</tr>
+<tr>
+<td>13:54</td>
+<td>从 0 到 1 搭建时的项目框架</td>
+<td>2'30"</td>
+<td><strong>「你能想到的就这些？」</strong>「MVI 对吧」</td>
+</tr>
+<tr>
+<td>16:43</td>
+<td>Binder 跨进程通信原理</td>
+<td>3'</td>
+<td>顺接下一题</td>
+</tr>
+<tr>
+<td>19:53</td>
+<td>Binder 通信的同步和异步方式</td>
+<td>40"</td>
+<td>顺接下一题</td>
+</tr>
+<tr>
+<td>20:39</td>
+<td>View 的渲染流程</td>
+<td><strong>4'25"</strong></td>
+<td>「行，这是绘制流程」</td>
+</tr>
+<tr>
+<td>25:08</td>
+<td>平常怎么刷新一个 View</td>
+<td>1'</td>
+<td>顺接动画</td>
+</tr>
+<tr>
+<td>26:11</td>
+<td>动画怎么做？→ 第三方动画工具？→ Compose 动画用得不多吧？→ Compose 场景也可以用 Lottie？</td>
+<td>2'20"</td>
+<td>「嗯，好吧」</td>
+</tr>
+<tr>
+<td>29:02</td>
+<td>工作中性能优化的经验</td>
+<td><strong>10'40"</strong></td>
+<td>39:45「主要一个内存、一个 CPU，是吧」</td>
+</tr>
+<tr>
+<td>39:52</td>
+<td>有没有用第三方工具监测 CPU 和内存？（他补：分测试环境和生产环境）→ 只看到内存异常，具体原因怎么对应？→ 快手那个？</td>
+<td>3'40"</td>
+<td>「可以」</td>
+</tr>
+<tr>
+<td>43:33</td>
+<td>反问（你问：做什么项目？要跟图商定制吗？更依赖车机生态？系统是自己的还是第三方？）</td>
+<td>3'</td>
+<td>介绍业务，无评价，「今天先到这」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（00:00，当时 2'10"）</strong><br />
+当时：「上一家公司在宜信做海外信贷……OCR、活体、授信、提现、Google 政策合规、经营牌照、DUNS 码更新……再早在百度地图车机部门做现代的车机，地图分三层 Java/SDK/引擎……我们负责上面两层……还负责路测……最近两个工作经历就这样」。信贷开头、信贷讲了 45 秒、百度部分没说规模、GM 一句没提、没有收尾定位。之后 6 分钟的追问全是这段没讲清的后果。<br />
+答（90 秒，车机开头，一次说完边界）：</p>
+<blockquote>
+<p>我叫李海鹏，做了 11 年 Android，其中 4 年多在车机。一句话定位：我是在应用和系统边界上干活的人——地图应用、跟车机系统的交互、还有 framework 定制都做过。<br />
+最长的一段是百度车机地图，给现代汽车做定制：35 个车型、156 个验收节点，带 3 个人。地图分三层，上面是 Java 业务和 UI，中间是 SDK 做检索、算路、导航的数据处理和 JNI 封装，底下是 C++ 引擎的 so 负责底图和导航渲染。我负责上面两层的开发，加路测验收，加跟车机系统的交互——硬按键、亮灭屏、档位轮速、多屏、向系统传限速曲率这些。路测里的问题我是第一收口人，上层自己改，引擎层的先定位到哪一层再流转。<br />
+再往前在信恒创做通用的车机项目，那套系统是 AOSP 不是 AAOS，我们自研了一个 car service 顶替 CarService 和 VHAL 两层的职责，给上层应用提供车辆数据。<br />
+最近两年在宜信做海外信贷 App，菲律宾、墨西哥从 0 到 1，印尼接手维护，主要是 Google Play 合规和账号风控，还为了催收合规改过一版 ROM。<br />
+我对这个岗位的兴趣是：你们是自建地图团队、系统也是自己的，地图和座舱系统的边界正好是我熟的那一块。</p>
+</blockquote>
+<p>（35/156/带 3 人 ✅ 简历数字；「硬按键、亮灭屏、档位轮速、多屏、限速曲率」是你 11 月补充的、简历上一直没写的那批工作 ✅；最后一句是针对这家的，换公司要换。）</p>
+<p class="q"><a id="q2"></a><strong>2. 百度那边是自己做地图 App 吗？你具体负责什么？业务侧还做什么？（02:18，当时 2'30"，三连追问）</strong><br />
+当时：先讲了车机地图和手机地图的拆分合并史（面试官没问），被追「你具体负责什么」才说「上面两层」，被追「业务侧还做什么」才说「底图在 SurfaceView 里由引擎画、上层搜索列表组队是 Java」。信息都对，顺序反了——他要的是先结论后展开。<br />
+答（45 秒，Q1 讲到位这题不会被问；被问就按这个说）：</p>
+<blockquote>
+<p>分三层说，我负责哪层一句话：底图、POI 扎标、导航线的渲染全在引擎的 so 里，它用一个 SurfaceView 承载，这层不是我做；SDK 层把检索、算路、导航的请求和回调做数据封装和 JNI 适配，这层是我做；业务层所有的 UI——搜索、列表、组队、换肤、车厂定制的界面——是我做。<br />
+所以边界是：渲染我不碰，渲染之上的所有数据流和界面我负责；跟引擎的接口是 JNI，跟车机系统的接口是 AIDL 和广播。规模是 35 车型 156 节点，团队 3 个人我带。</p>
+</blockquote>
+<p class="q"><a id="q3"></a><strong>3. 地图是给车厂定制的？公版还是定制？从 0 到 1 还是基于平台？百度不是也有公版？（04:54，当时 3'45"，四连追问）</strong><br />
+当时：「百度跟高德的区别是百度跟车厂深度定制」→「签一个车厂两三年、35 车型适配」→「不会从 0 到 1，内部一到两年出一个公版再适配」→「对外公版和内部公版不是一回事」。四轮下来对方总结成「基于公版地图做定制需求」——这个说法会把你定位成「做需求的」。这题要主动给出「定制」的含金量，而不是被动承认「不是从 0 到 1」。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>不是从 0 到 1 写一个地图引擎，没有人这么做。百度内部有一个所有车厂共用的基线版本，一到两年一个大版本，功能齐、什么都能改。我们在这个基线上给现代做定制，定制分三类：一是车厂的差异化需求，比如 UI、交互、和车厂自己的账号语音系统打通；二是硬件适配，车机的 CPU、GPU、内存每个车型都不一样，要按硬件上限测算能开哪些功能、调渲染和内存策略；三是和车机系统的集成——硬按键、亮灭屏、档位、多屏、向系统传限速和曲率，这部分每家车厂都不同，没有公版。<br />
+对外发布的那个「公版车机地图」是另一回事，功能少、不改需求，是引流用的。所以准确说我做的是「基线之上、面向一家车厂、覆盖应用到系统集成的全栈定制」，35 个车型、156 个验收节点就是这个工作量的体现。</p>
+</blockquote>
+<p class="q"><a id="q4"></a><strong>4. 宜信 App：主要负责 OCR？你主要负责哪些？（08:49，当时 3'，含「没有听清」一次）</strong><br />
+当时：讲了授信流程、各国政策不同、合规检测、权限检查、上架时 IP 被标高风险怎么处理、优惠券措辞模糊会被判欺诈……面试官 11:48 打断「这些业务我不太想了解」。他要的是「你负责什么」，你答的是「业务是什么」。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>不只 OCR，我是 Android 端的负责人。菲律宾和墨西哥两个 App 从 0 到 1 由我搭，印尼接手时已有 230 万注册、4 万日活。每个国家一个 App，全原生 Kotlin + Compose。<br />
+我负责三块：一是应用本身，授信 OCR、活体、信息采集、提现全链路；二是 Google Play 合规和账号风控，解决过多国账号关联下架的问题，拿过公司的个人奖；三是为催收合规做了一版 framework 定制的 ROM。</p>
+</blockquote>
+<p>（230 万/4 万是简历数字 ✅；「个人奖」✅。）</p>
+<p class="q"><a id="q5"></a><strong>5. 是不是很多个应用？每个 APK 一人负责？放贷 App 有哪些业务？（11:48，当时 2'）</strong><br />
+当时：「每个国家一个 App，两个人先搭起来，后期一个人维护」「授信 OCR 活体、个人工作信息、应用列表采集、权益卡、投放对账」。这题答得可以，就是前面被打断之后语气弱了。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>每个国家一个独立 App，三个国家三个包。节奏是两个人 1.5 到 2 个月搭起来，之后一个人维护。业务上授信阶段是 OCR、活体、个人和工作信息、应用列表采集；提现阶段是银行卡和权益卡；另外有一块是投放对账，通过 Google 的 API 拉投放数据和广告商报的量比对。业务不复杂，复杂度在合规和账号风控上。</p>
+</blockquote>
+<p class="q"><a id="q6"></a><strong>6. 从 0 到 1 搭建时的项目框架（13:54，当时 2'30"）</strong><br />
+当时：Compose + MVVM，ViewModel 里取数据、LiveData 驱动更新；提现页子组件多、状态多，Compose 重组频繁且无必要；后来新应用改 MVI，把状态合并成一个 state、用 Flow 刷新；还做了数据加密、HTTPDNS。被追「你能想到的就这些？」。方向是对的，缺的是「为什么 MVI 解决了重组问题」这一层机制——没讲机制，听起来就像在背架构名词。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>技术栈是 Kotlin + Compose，网络 OkHttp + Retrofit，本地 Room 加 MMKV，模块按业务拆：授信、提现、风控 SDK 接入各自一个 module，公共的网络、埋点、加密下沉到 core。<br />
+架构上走过一次演进。第一版 MVVM：ViewModel 里好几个 LiveData，Compose 这边一个个 observeAsState。提现页做大以后出了问题——页面二十多个子组件、十几个状态，任何一个状态变，整个 Screen 级的 Composable 都重组一次，Layout Inspector 里重组计数一直在跳，低端机能感觉到卡。<br />
+原因有两个：一是状态读取的位置太高，所有 observeAsState 都在 Screen 顶层，等于每个状态都是整页的输入；二是传给子组件的参数不稳定，List、lambda 每次都是新对象，Compose 的 skip 机制判不出「没变」。<br />
+新应用改成 MVI：ViewModel 只暴露一个 StateFlow<UiState>，UiState 是不可变 data class，Intent 进来 reduce 出新 state。它解决重组问题不是因为「只有一个状态」，而是三件事：每个子组件只拿自己那一块字段，字段是 data class 或基本类型，equals 一致 Compose 就跳过；列表换成 ImmutableList 标 @Immutable；读状态的位置下沉，能放 lambda 里读的就放 lambda 里。改完提现页重组次数降到只有变化的子树重组。<br />
+另外两块：数据加密是请求体 AES、密钥用服务端 RSA 公钥交换；DNS 走 HTTPDNS，因为东南亚运营商 DNS 劫持和解析慢是常态。</p>
+</blockquote>
+<p>（Compose skip 条件：参数稳定且 equals 相同 ✅；@Immutable/ImmutableList ✅；重组次数「降到多少」你没说过数字，别编。）</p>
+<p class="q"><a id="q7"></a><strong>7. Binder 跨进程通信原理（16:43，当时 3'）</strong><br />
+当时：「服务端启动时 open binder 驱动、申请物理内存 mmap 到用户空间」「客户端发数据驱动 copy_from_user 拷到 mmap 的那块内存，不需要再拷一次」「bindService 拿到代理，代理里保存 BpBinder 或者持有 handle」「Parcel → transact → native ioctl → 驱动通过 handle 找 binder_node → BBinder → 唤醒线程池里睡眠的线程、客户端挂起 → 返回再唤醒」。核心对。两处偏差：① open/mmap 不是「服务端启动时」才做，每个进程的 ProcessState 构造时都做，客户端也有；② 「保存 BpBinder 或者持有 handle」是模糊的——BinderProxy 持的是 BpBinder 的 native 指针，handle 在 BpBinder 里。收尾「可能说得也不怎么顺」是自贬。<br />
+答（70 秒）：</p>
+<blockquote>
+<p>一句话：Binder 是内核驱动做中转的 RPC，特点是一次拷贝加实名寻址。<br />
+内存模型：每个用 Binder 的进程在 ProcessState 构造时 open /dev/binder 并 mmap 一块缓冲区，默认 1MB 减 8KB，内核和这个进程的用户空间映射同一批物理页。客户端 ioctl 发 BINDER_WRITE_READ，驱动 copy_from_user 把 Parcel 数据直接拷进目标进程的那块缓冲区，目标进程的 binder 线程被唤醒后在用户空间直接读——所以只拷贝一次，socket 是进内核再出内核两次。<br />
+寻址：ServiceManager 是 0 号 handle，实名服务 addService 注册、getService 拿到 handle；驱动里 binder_node 是实体、binder_ref 是某个进程对它的引用，带引用计数。用户态对应 BBinder 是实体，BpBinder 持 handle，Java 层 BinderProxy 通过 mNativeData 指向 BpBinder，AIDL 生成 Proxy 和 Stub，transact 到 onTransact，Parcel 做序列化。<br />
+线程模型：服务端有 binder 线程池，默认最多 15 个加主线程；客户端同步调用时线程挂起，服务端处理完写 reply，驱动唤醒客户端。</p>
+</blockquote>
+<p>（1MB−8KB = BINDER_VM_SIZE ✅；15 = DEFAULT_MAX_BINDER_THREADS ✅；BinderProxy.mNativeData → BinderProxyNativeData.mObject 持 sp<IBinder> ✅，文件 frameworks/base/core/java/android/os/BinderProxy.java 和 core/jni/android_util_Binder.cpp。）</p>
+<p class="q"><a id="q8"></a><strong>8. Binder 通信的同步和异步方式（19:53，当时 40"）</strong><br />
+当时：「默认 transact 是同步，线程挂起；用 oneway 不等返回就是异步」。对，但只有结论，被追就没了；收尾「大概了解就这些」。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>同步是默认 transact：客户端线程发出事务后 wait，服务端 binder 线程跑完 onTransact 写 reply，驱动唤醒客户端，这期间客户端线程是挂起的。<br />
+异步是 AIDL 里给方法或接口加 oneway，编译出的 transact 带 FLAG_ONEWAY，立刻返回不等 reply，所以 oneway 方法必须是 void、不能有 out 参数、服务端异常传不回来。驱动把事务挂到目标 node 的 async_todo 队列，同一个 node 上的 oneway 串行执行。要拿结果就把一个回调 Binder 对象当参数传过去，服务端持它的代理回调你。<br />
+两个坑：同进程调 oneway 不会异步，直接本地调用；oneway 有单独的缓冲配额，是 mmap 区的一半，刷太快会 transaction failed。</p>
+</blockquote>
+<p>（async_todo 串行 ⚠️、一半配额 ⚠️，去 drivers/android/binder.c 和 binder_alloc.c 核 free_async_space；同进程 oneway 同步 ✅。）</p>
+<p class="q"><a id="q9"></a><strong>9. View 的渲染流程（20:39，当时 4'25"）</strong><br />
+当时：onCreate setContentView 创建 View 实例 → onResume 时 WindowManager.addView → WindowManagerGlobal 创建 ViewRootImpl → setView → requestLayout 请求 VSync → addToDisplay 和 WMS 交互 → VSync 回来在 Choreographer 里 performTraversals → 首次 relayoutWindow 拿 Surface → measure/layout/draw（DecorView 的 MeasureSpec 由 Window 给精确值、layout 是 final 要重写 onLayout）→ 硬件加速画到 DisplayList → sync 到 RenderThread，同步 DisplayList、大图上传 GPU → 先 dequeueBuffer → 遍历 DisplayList 录制 GPU 命令 → swap → <strong>「SurfaceFlinger 拿到 GPU 信息再进行一次绘制」</strong> → 上屏后同步通知。链路完整度在这几场里是最高的，一处硬伤：SF 做合成不重绘。收尾「有一些细节可能不是很清楚」。<br />
+答（90 秒）：</p>
+<blockquote>
+<p>分三段：主线程、RenderThread、SurfaceFlinger。<br />
+主线程：setContentView 只是建 View 树，不画。onResume 之后 ActivityThread.handleResumeActivity 调 WindowManager.addView，WindowManagerGlobal 创建 ViewRootImpl，setView 里先 requestLayout，再 addToDisplay 到 WMS 注册窗口。requestLayout 不直接画，它 scheduleTraversals：往 MessageQueue 塞一个同步屏障，向 Choreographer 要下一个 VSync。VSync 到了 doTraversal → performTraversals：第一次会 relayoutWindow 从 WMS 拿到 Surface，然后 performMeasure、performLayout、performDraw。DecorView 的 MeasureSpec 由 ViewRootImpl 按窗口大小给，match_parent 就是 EXACTLY。硬件加速下 draw 不是真画，是把每个 View 的 onDraw 录成 RenderNode 的 DisplayList。<br />
+RenderThread：ThreadedRenderer.syncAndDrawFrame，先 sync——把变化的 DisplayList 和需要上传的 Bitmap 同步到渲染线程，这一步主线程是等的；sync 完主线程就自由了，RenderThread 自己 dequeueBuffer 拿一块 GraphicBuffer，把 DisplayList 回放成 GL 或 Vulkan 命令，画进 buffer，queueBuffer 还给 BufferQueue。<br />
+SurfaceFlinger：它不重画应用内容。下一个 SF 的 VSync 到了，它 latch 每个图层最新的 buffer，交给 HWC 判断：能走硬件叠加就是 Device 合成，不能就 GPU 做 Client 合成，最后 present 到屏幕。所以应用这一帧的内容是在 RenderThread 画完的，SF 只决定「这几层怎么叠」。<br />
+之后的 invalidate 只走 performDraw 和脏区重录，不再 measure/layout。</p>
+</blockquote>
+<p>（主线程等 sync 完成 ✅；Android 12 以后 dequeue 走 BLASTBufferQueue，buffer 由应用进程持有后 transaction 给 SF ⚠️，车机版本低的话还是老的 BufferQueue 直连 SF。）</p>
+<p class="q"><a id="q10"></a><strong>10. 平常怎么刷新一个 View（25:08，当时 1'）</strong><br />
+当时：「invalidate 触发 onDraw；自定义 View 里会调 requestLayout，向上到 ViewRootImpl → performTraversals，按宽高是否变化决定是否 onDraw」。对的。补机制。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>两个入口。invalidate：标脏区，沿 parent 链 invalidateChild 一路到 ViewRootImpl，scheduleTraversals 等下一个 VSync，performTraversals 里 measure 和 layout 都跳过，只 performDraw；硬件加速下只有标了 PFLAG_INVALIDATED 的 View 重录 DisplayList，其他 View 复用上一帧的。<br />
+requestLayout：给自己和所有祖先打 PFLAG_FORCE_LAYOUT，到 ViewRootImpl 设 mLayoutRequested，下一帧 measure、layout 都走；layout 里 setFrame 发现尺寸变了才会 invalidate 触发 draw，尺寸没变不一定重画，所以自定义 View 改了内容又改了尺寸要两个都调。<br />
+子线程只在 ViewRootImpl 创建之后才会被 checkThread 拦，所以 onCreate 里子线程 setText 不报错，onResume 之后才报。</p>
+</blockquote>
+<p class="q"><a id="q11"></a><strong>11. 动画怎么做？第三方动画工具？Compose 动画用得不多？Compose 也能用 Lottie？（26:11，当时 2'20"，四连追问）</strong><br />
+当时：属性动画 ValueAnimator 反射调 setter 拆帧 ✅；Compose 里自定义 Composable；帧动画基本不用；第三方 Lottie 加载 JSON；Compose 复杂动画不如 Lottie 还得适配。面试官「嗯，好吧」。内容没错，层次太浅，而且四轮追问说明他在等一个「原理」没等到。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>三层。View 体系用属性动画：ValueAnimator 注册到 AnimationHandler，每个 VSync 在 Choreographer 的 animation 回调里算一次 fraction，经 Interpolator 和 TypeEvaluator 得到值，ObjectAnimator 通过反射或 Property 调 setter，setter 内部 invalidate。translation、alpha 这类走 ViewPropertyAnimator 更省，它批量改 RenderNode 属性，不触发 measure/layout。<br />
+Compose 用 animate*AsState、Animatable、Transition 这一套：都是 suspend 函数，底下 withFrameNanos 每帧算值写进 State，读这个 State 的 Composable 重组或者只重绘。原则是能用 graphicsLayer 和 drawBehind 的就别让它重组。<br />
+复杂的设计师动画用 Lottie：AE 导出 Bodymovin JSON，运行时解析成图层树，每帧用 Canvas 画，有 lottie-compose。信贷那边授信成功、加载这类动画全是 Lottie，因为设计师改动画不用动代码。它的代价是复杂 JSON 的 CPU 开销和首次解析耗时，大动画要预加载和缓存 LottieComposition。</p>
+</blockquote>
+<p>（ViewPropertyAnimator 直接改 RenderNode 属性 ✅；RenderThread 侧动画 RenderNodeAnimator 的启用条件 ⚠️，别主动说。）</p>
+<p class="q"><a id="q12"></a><strong>12. 工作中性能优化的经验（29:02，当时 10'40"）</strong><br />
+当时：信贷低端机 OCR/活体按机型分版本、应用列表 10 秒超时（具体，好）；百度：卡顿先排 input 链路（讲了 1 分钟 IMS 分发）→ 主线程插桩只能到 onDraw → FrameMetrics 分阶段 → Perfetto 看 sync/dequeueBuffer/录制 → buffer 槽位满阻塞 → SF 侧：buffer size、GPU、内存、「Binder 锁和 SF 绘制共用」→ 系统内存紧张 GC 抢 CPU → 应用泄漏频繁 GC、「GC 回收内存页后重建耗时」→ SurfaceView 底图 16ms 提交 4 次 BufferQueue 跟不上。十个分支，无结论。<br />
+诊断：这是「性能知识地图」不是「性能案例」。他问的是经验，经验的形状是一个闭环。「Binder 锁与 SF 共用」没有依据，「GC 回收内存页重建」把 GC 和分页混了，这两句以后不要再说。<br />
+答（2 分钟，一个闭环 + 一个一句话备用）：</p>
+<blockquote>
+<p>讲路测长续航的偶发卡顿。现象是跑几个小时后缩放地图偶发掉帧，复现不稳定，手动开 Profiler 抓不到。<br />
+第一步解决「抓得到」：车机上常驻 Perfetto 的 ring buffer 模式，低开销一直录，测试看到卡顿就触发一次 trigger，把前几十秒的 trace 落盘。<br />
+第二步定性：Perfetto 里把那几帧的主线程按段看——Choreographer doFrame 里的 input、animation、traversal，再往后 RenderThread，再往后 SF。主线程 traversal 段超了，而且线程状态是 Running 不是 Sleeping，说明不是等锁等 IO，是自己在干活；展开 slice 里是分配等待的痕迹，同时 HeapTaskDaemon 在跑并发 GC。<br />
+第三步定位：用 allocation tracking 在同一场景下按分配量排序，顶上是坐标转换——每帧把上千个经纬度点转屏幕坐标，每个点 new 一个对象，一帧上千个小对象，跑几个小时就是持续的内存抖动，GC 频率高到开始影响帧。<br />
+第四步修：点对象换成复用的数组，Projection 批量算，每帧零分配。验证用同一场景再抓一次 trace，主线程 Running 段里的 GC 等待没了，掉帧明显下降。<br />
+修完还剩一类 Runnable 偏高的帧，那是等 CPU 不是自己慢，看的是谁在抢核，那是系统侧的事，我们推给了系统组。<br />
+排查过程里我也确认过 BufferQueue 这一支——SurfaceView 底图提交频率高于 VSync 时 dequeueBuffer 会等 slot，这是引擎侧节流解决的，不是我这条线的结论。<br />
+另外低端机那边有个小的：海外金立这类机型拿应用列表要十几秒，给了 10 秒超时直接放行，转化率不受影响。</p>
+</blockquote>
+<p>（掉帧「从 N 到 M」你当场没说过数字，不编 ❓；引擎节流那句标 ❓，你当时没说解法；GC 卡顿闭环与 11-03 Q19 口径一致 ✅。）</p>
+<p class="q"><a id="q13"></a><strong>13. 第三方工具监测 CPU 和内存？测试环境和生产环境分开说。只看到内存异常，具体原因怎么对应？（39:52，当时 3'40"）</strong><br />
+当时：测试环境连电脑 Perfetto/Profiler；线上按内存占用率阈值触发，借鉴快手那个库的方案，fork 子进程 dump 上传，结合业务日志定位泄漏和不合理持有（列表数据全放集合里）。被问「抖音还是快手的」答「快手」。这题答得是全场最好的一题，补上「为什么要 fork」和名字。<br />
+答（75 秒）：</p>
+<blockquote>
+<p>测试环境能连电脑，工具全：CPU 用 Perfetto 看线程状态和 cpufreq，热点用 simpleperf 出火焰图；内存用 Android Studio Profiler 的 allocation tracking 看抖动、am dumpheap 出 hprof 看支配树，Native 用 heapprofd；渲染用 gfxinfo framestats 和 Perfetto 的 Frame Timeline。调试包挂 LeakCanary 看泄漏。<br />
+生产环境分两层。第一层是指标：每隔几秒采 Runtime 的 totalMemory 减 freeMemory 占 maxMemory 的比例，加 FD 数、线程数，上报做趋势；掉帧用 FrameMetrics 或 JankStats。第二层是现场：占用率过阈值、或者短时间涨得快，就触发一次 dump。dump 用的是快手 KOOM 的方案——fork 一个子进程，在子进程里 Debug.dumpHprofData。原因是 dumpHprofData 要暂停整个虚拟机，几百兆堆要停几秒到十几秒，主进程做不了；fork 出来的子进程是写时复制的快照，子进程停自己的 VM 不影响主进程。dump 完裁掉基本类型数组和 Bitmap 像素，压缩上传，服务端用 Shark 这类工具分析支配树。<br />
+分析时结合业务日志：当时走到哪个页面、做了什么操作。我们找过两类问题——真泄漏，比如 Activity 被静态持有；还有不是泄漏的不合理持有，比如路段列表翻过的数据全缓存在一个集合里，页面关了还在。</p>
+</blockquote>
+<p>（KOOM fork + 子进程 dump ✅；fork 前 suspend VM、fork 后父进程 resume ✅；Shark 是 LeakCanary 的分析库 ✅。）</p>
+<p class="q"><a id="q14"></a><strong>14. 反问（43:33，当时 3'）</strong><br />
+当时：「做什么项目？」「要跟图商做定制吗？」「更依赖车机生态比如车辆信号 HMI？」「系统是自己的还是第三方？」——四个问题都在摸业务，问得不差，但没有一个问题能让他多了解你。<br />
+答（三个问题，30 秒）：</p>
+<blockquote>
+<p>自建地图团队现在在哪个阶段——是在替换图商整包的过程中，还是已经上车了？第一台车什么时候 SOP？<br />
+地图和座舱系统之间的接口怎么定的：定位和导航信息透传给其他应用，是走 AIDL 的服务还是 CarProperty 那套？这决定我进来先接哪块。<br />
+引擎信号稳定性你们提到要自己保证，目前最头疼的是哪一类问题——内存、启动、还是信号丢失？</p>
+</blockquote>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>对照 11-02、11-03 两场复盘，分三类。</p>
+<p><strong>反复项（本场就有、11 月还在丢分）：</strong><br />
+1. <strong>自我介绍信贷开头。</strong> 本场第一句「上一家公司在宜信做海外信贷」，11-02 是连续第四场，11-03 第五场。三个月十几场，这一句没改过。Q1 是车机开头版，只练前 20 秒。<br />
+2. <strong>项目边界讲不清。</strong> 本场被 7 连追问、11:48 被打断；11-03 被定性「你的优势还是在应用层」。两场的根因一样：没有在 90 秒内主动给出「分层 + 我负责哪层 + 规模」，让对方自己总结，总结出来的一定是降级版。<br />
+3. <strong>性能案例没有闭环。</strong> 本场 10 分 40 秒讲成知识地图，面试官替你收尾；11-03 选了网络案例被判「偏系统」。GC 卡顿闭环 11-03 复盘已经写好，本场 Q12 是同一版，录一遍掐表。<br />
+4. <strong>自贬收尾。</strong> 本场 4 次（19:47、20:35、25:03、27:17），11-03 复盘统计也是 4 次。规律是：讲完一段技术内容，最后一句把它打折。练法：讲完就停，不加评语。<br />
+5. <strong>「的话」。</strong> 本场 101 次、11-03 102 次。三个月没变化，说明不是紧张，是习惯。<br />
+6. <strong>「Binder 锁和 SurfaceFlinger 共用」这句。</strong> 本场 36:50 说了，0806、0826、0901 三场也说了。没有依据，删。</p>
+<p><strong>本场独有、后面没再出现：</strong><br />
+7. 「SF 拿到 GPU 信息再绘制一次」——11-03 Q19/Q20 已经讲对了 SF 是合成，这条算补上了。<br />
+8. MVI 为什么减少重组讲不出机制——11 月没被问到 Compose 架构题，但 11-03 Q12「Compose 解决什么问题」答了「不知道」，是同一块知识。Q6 和 11-03 Q12 一起过。</p>
+<p><strong>11-03 的五个「不知道」在本场的状态：</strong> 系统属性三前缀、SystemUI/Launcher 时序、分屏、火焰图/bootchart 本场都没被问到，不能说「当时会」，只能说没暴露；Compose 动机本场 Q6 里擦到了边（讲了 Compose 重组问题却没讲 Compose 设计意图），到 11-03 直接变成「不知道」——这条是从 8 月到 11 月都没补的。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>面试官人数判断为 1 人 ⚠️：全程提问风格一致、无交接语，但转写无说话人分离。</li>
+<li>「同一家公司的一面，二面见 0808」是按日期相隔 5 天 + 0808 对方自述「百度地图和高德地图双供应、给自己公司做」+ 你 8 月记忆里「上汽通用一面过二面挂」三条推断的，不是转写里的直接证据 ⚠️；如果 0803 和 0808 不是同一家，这句删掉即可，不影响逐题口述。</li>
+<li>00:38–00:40「DNS…down 司码」按上下文还原为 DUNS 码（邓白氏编码）更新 ⚠️，Q1 口述里没用到。</li>
+<li>Q7 他当时说「服务端启动时 open binder」，我判为「偏差」而不是「错」：服务端确实会这么做，只是客户端也做，他的表述漏了一半。</li>
+<li>Q9 「SurfaceFlinger 再进行一次绘制」判为硬伤 ✅：SF 的职责是合成，HWC Device 合成和 GPU Client 合成都不重放应用的 DisplayList。</li>
+<li>Q9 口述里 BLASTBufferQueue 的版本节点标 ⚠️（Android 12 起默认，11 部分），车机项目版本低的话还是老 BufferQueue。</li>
+<li>Q11 RenderNodeAnimator / ViewPropertyAnimatorRT 的启用条件我不确定，口述里只写了「ViewPropertyAnimator 批量改 RenderNode 属性」这一句 ✅，RenderThread 侧动画没展开。</li>
+<li>Q12 删掉了他当时的两段论证（Binder 锁与 SF 共用、GC 回收内存页重建），替换为 GC 卡顿闭环；SurfaceView 16ms 提交 4 次那条保留为「排查中确认过的分支」，解法写成「引擎侧节流」并标 ❓，因为他当时没说解法，这是我按常规做法补的，要他确认。</li>
+<li>Q12 低端机应用列表 10 秒超时那条是他当时说的 ✅，保留作为「小案例」。</li>
+<li>Q13 KOOM 的 fork 机制细节（fork 前 suspend VM、子进程 dump、父进程 resume）✅；「裁掉基本类型数组和 Bitmap 像素」是 KOOM 的 hprof 裁剪策略 ✅。</li>
+<li>Q6 「重组次数降到只有变化的子树」是机制描述不是数字 ✅；他当时没给数字，口述里也没编。</li>
+<li>表达统计含面试官发言，面试官本场讲得少，「对」95 次里有相当部分是面试官的「对吧」，没拆分。</li>
+<li>时间线「当时答题时长」按转写时间戳估算，误差 ±10 秒。</li>
+<li>公司名按用户要求不写、不猜；「乘用车主机厂座舱部门」是面试官 43:42–46:20 的原话归纳 ✅。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

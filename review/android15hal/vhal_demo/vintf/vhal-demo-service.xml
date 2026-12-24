@@ -1,0 +1,20 @@
+<!--
+  VINTF manifest 片段：向系统声明"本设备的 vendor 提供 IVehicle/default，AIDL 版本 3"。
+
+  三个值必须同时一致，缺一不可：
+    1. 这里的 <name> + <fqname>   : android.hardware.automotive.vehicle / IVehicle/default
+    2. 进程里 AServiceManager_addService 用的名字 : <descriptor>/default
+    3. 编译时链接的 AIDL 版本     : android.hardware.automotive.vehicle-V3-ndk
+  AIDL 的 <version> 是该 HAL 实现的接口版本；声明成 3 而实际只实现了 V2 方法集，
+  VTS / 运行时 getInterfaceVersion 都会对不上。
+
+  CarService 通过 ServiceManager.waitForDeclaredService() 找 HAL，
+  找不到 VINTF 声明就会一直等下去（日志里表现为 "waiting for VHAL"）。
+-->
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.automotive.vehicle</name>
+        <version>3</version>
+        <fqname>IVehicle/default</fqname>
+    </hal>
+</manifest>

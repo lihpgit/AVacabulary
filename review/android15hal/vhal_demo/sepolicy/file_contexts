@@ -1,0 +1,16 @@
+# Demo VHAL 的可执行文件标签。
+#
+# 为什么需要这一行：
+#   AOSP 的 system/sepolicy/vendor/file_contexts 里只给下面两类文件名打了
+#   hal_vehicle_default_exec 标签：
+#     android.hardware.automotive.vehicle@V[1-3]-(default|emulator)-service
+#   我们的二进制叫 ...@V3-demo-service，不匹配，会被打成 vendor_file(默认标签)，
+#   init 拉起时不会切换到 hal_vehicle_default 域，典型表现是 logcat/dmesg 里出现
+#   与 vendor_file 相关的 avc: denied，或进程以错误的域运行、后面 addService 被拒。
+#   （具体 avc 文本以实机为准，本机未验证。）
+#   给它打上同样的 exec 标签后，init_daemon_domain 会把进程切到 hal_vehicle_default 域，
+#   该域已经拥有：注册 hal_vehicle_service、被 CarService(hal_vehicle_client) 通过 binder 调用等权限。
+#
+# 偷懒的替代做法：把二进制改名成 ...@V3-default-service，就能匹配 AOSP 现成规则、
+# 不需要本文件。代价是 module 名与原生 default 实现冲突，必须从镜像里把原生的删掉。
+/(vendor|system/vendor)/bin/hw/android\.hardware\.automotive\.vehicle@V3-demo-service u:object_r:hal_vehicle_default_exec:s0

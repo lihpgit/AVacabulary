@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-10-26 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='1023-1458.html'>← 1023-1458</a><a href='1028.html'>1028 →</a><span class='note'>面试复盘-20261026-15问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-10-26 面试 · 15 问与重答口述稿</h1>
+<blockquote>
+<p>岗位：车机地图开发（高德公版 SDK 深度定制、吉利项目、8155）。来源：录音机-20261026-1101.m4a 转写。<br />
+用法：每问四行 —— 原题（时间戳）→ 意图 → 你当时答的（一句）→ 口述答法。❓ 处是你自己的事实（类名、数字、车型），填不出来就说「职责 + 量级 + 名字要查」，不要背我编的。<br />
+原则：先答法后机制、先自己后团队、90 秒内停下来等追问。<br />
+统计：面试官共 15 个问题（13 个正题 + 1 个铺垫 + 反问），其中追问 3 个（引擎归属、前端/后端融合、降频重问）。</p>
+</blockquote>
+<hr />
+<h2>一、开场（00:09–02:31）</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍</strong><br />
+意图：30 秒内听到「你做过车机地图、做到什么深度」。他招的就是这个。<br />
+当时：倒序讲，信贷 1 分钟（封号排查、催收系统）、百度 35 秒。<br />
+答：</p>
+<blockquote>
+<p>11 年 Android，和这个岗位最相关的是百度三年：阿波罗智联，百度地图现代车机定制项目，APK 深度定制，覆盖 35 个车型 156 个验收节点，带 3 个人。做三块：一是定制需求的技术选型和开发，UI 定制、导航渲染 SDK 维护、JNI 适配；二是和车机系统的交互，硬按键、亮灭屏、多屏、挡位轮速信号，以及把限速和曲率回传给系统做预警；三是路测验收里的问题收敛，长续航卡顿和内存是最常处理的两类，Perfetto 定位到 GC 抖动、SurfaceFlinger 阻塞这些。再往前是通用车机项目，基于 AOSP 自研 car service。最近两年在海外信贷 App，授信提现两大模块加 Google Play 合规，和车机关系不大，一句带过。<br />
+（「封号排查」「催收系统避免获取敏感信息」删掉；数字只报 35/156/3 人这三个。）</p>
+</blockquote>
+<h2>二、项目验证（02:34–09:03）</h2>
+<p class="q"><a id="q2"></a><strong>2. 百度地图是集成 SDK 还是直接开发 APK？（追问 03:54：引擎不归你们管？）</strong><br />
+意图：对齐你的项目形态和他们的（高德公版 SDK 定制）像不像。<br />
+当时：三层架构，60 秒，答得好。<br />
+答：</p>
+<blockquote>
+<p>APK 深度定制，不是集成公版 SDK。三层：最上面业务 UI 和车机交互，包括车机系统、小度语音、百度账号；中间是导航 SDK，算路、引导这些固定业务逻辑，按车厂做微调，Java 加 JNI 封装；最底下引擎 SO，我们有源码、做分析、不改。你们做公版 SDK 定制的话，边界应该是在第一层和第二层之间，我们比这个再往下一层。<br />
+（最后一句主动对比，是加分，他正好接着问。）</p>
+</blockquote>
+<p class="q"><a id="q3"></a><strong>3. 简历写你主要做定位模块？</strong><br />
+意图：问「你」，不是问团队怎么分工。<br />
+当时：先讲「5 个研发不分模块」，被追一句才说「定位跟算路」。<br />
+答：</p>
+<blockquote>
+<p>对，我在项目里主要负责定位和算路这两块，其他同学分引导、渲染、语音。团队不严格按模块切，但线上定位相关的问题默认到我这。</p>
+</blockquote>
+<p class="q"><a id="q4"></a><strong>4. 定位这块简单说几个</strong><br />
+意图：验证简历，听你有没有这块的词汇。<br />
+当时：开头「我可能不是专业，也可能忘了」，内容对，词是他递的。<br />
+答：</p>
+<blockquote>
+<p>车机定位和手机最大的区别是信号源多。三路：TBox 过来的 GNSS，网络定位做兜底，车身信号 —— 轮速、方向盘转角、挡位。融合在车机前端做，不上后台：GNSS 正常时以它为主，车身信号做平滑；进隧道、地库 GNSS 丢了就靠车身信号做 DR 航位推算续航，再 map matching 吸附回路网。我们这边定制主要在信号接入这一层 —— 不同车型 TBox 的频率和格式不一样 ❓（填一个车型差异的例子），还有隧道里 DR 漂移超过阈值的收敛策略。<br />
+（「可能不是专业」永远不说。）</p>
+</blockquote>
+<p class="q"><a id="q5"></a><strong>5. 追问：你们是前端融合还是后端融合？</strong><br />
+意图：他给你词，看你接不接得住。<br />
+当时：反问「后端融合是指全部提供到后台？」<br />
+答：</p>
+<blockquote>
+<p>前端。车机侧直接拿 GNSS 加车身信号算出当前位置，不依赖网络 —— 隧道和地库没网，后端融合在车机上不成立。后端只做轨迹纠偏和统计。</p>
+</blockquote>
+<p class="q"><a id="q6"></a><strong>6. 算路也了解？说几个具体的 API</strong><br />
+意图：要名字，验证真做过。<br />
+当时：「名不记得」+ 流程。<br />
+答：</p>
+<blockquote>
+<p>接口名要查代码，职责我清楚。入口是 JNI 层统一封装的算路请求 ❓（填类名/方法名，如果记得），入参三类：起终点和途经点、算路策略 —— 躲避拥堵、少收费、不走高速、距离优先，还有车型参数，现代定制里有按车型的限高限重 ❓（确认是否有）。引擎在线算路走后台、离线用本地数据。回来是多条候选路线，每条带路线 ID、里程、时间、红绿灯数这些摘要，路段级详情按需二次请求 —— 有的车厂要显示路口名，我们才取。然后把路线 ID 交给引擎渲染。偏航由引擎判定，触发重算走同一入口。我们定制主要在策略参数和返回结构的车厂差异上。</p>
+</blockquote>
+<h2>三、工具与平台（09:05–11:50）</h2>
+<p class="q"><a id="q7"></a><strong>7. 你用 Perfetto 定位卡顿，大概讲讲具体怎么用、什么时候用</strong><br />
+意图：工具熟练度。<br />
+当时：答了启动埋点，一个字没提 Perfetto，被打断。<br />
+答：</p>
+<blockquote>
+<p>什么时候用：线上监控告诉我「哪个场景卡」，Perfetto 回答「为什么卡」。路测里长续航偶发卡顿复现不了，我们用 Perfetto 的 ring buffer 模式常开，测试同学看到卡顿按键 dump 最近几十秒的 trace，这个是我们定位 GC 抖动那次的做法。怎么看三步：主线程 track 找超长的 doFrame；点进去看那段主线程状态 —— Running 看自己方法栈，Runnable 看 CPU 频率和大小核调度，Sleeping 看在等什么；Sleeping 且有 binder transaction 就顺着 flow 箭头跳到对端线程看 reply slice。抓的时候开 gfx、view、input、sched、freq、binder_driver 这几类。举个例：主线程 Sleep，箭头跳过去是车机系统的 vehicle service ❓（填真实服务）在处理一个同步接口，几十毫秒，改成缓存加异步回调。<br />
+（启动埋点那段留到被问「启动」再说。）</p>
+</blockquote>
+<p class="q"><a id="q8"></a><strong>8. 哪个平台？高通还是 MTK？</strong><br />
+意图：确认和他们 8155 一致。<br />
+当时：8155。够了。<br />
+答：</p>
+<blockquote>
+<p>高通 8155，Android ❓ 版本，车机系统是车厂基于 AOSP 定制 ❓。多屏：主屏加仪表投屏 ❓。</p>
+</blockquote>
+<p class="q"><a id="q9"></a><strong>9. 和 QNX 交互吗？</strong><br />
+意图：看你有没有碰过虚拟化下的跨系统通信。<br />
+当时：几乎不交互，只跟车机系统拿挡位/车信号。<br />
+答：</p>
+<blockquote>
+<p>应用不直接和 QNX 通信。车身信号在 QNX 侧，车机系统的 vehicle 服务把它封装成 Binder 接口 ❓（AIDL 还是自定义）给我们，我们拿挡位、轮速、方向盘转角，反向把限速和曲率发给系统做减速预警。跨系统那一段在系统侧，我们关心的是它的时延和频率 —— 轮速是 ❓ Hz，这个决定我们 DR 的采样。</p>
+</blockquote>
+<p class="q"><a id="q10"></a><strong>10. 铺垫：导航是资源大户，性能分析应该经常做吧？</strong><br />
+意图：递话，等你接。<br />
+当时：「是的」。<br />
+答：</p>
+<blockquote>
+<p>对，三年路测里性能问题占了大头，两类最多：卡顿和内存。卡顿分三段看 —— 输入、主线程、渲染线程到 SurfaceFlinger；内存主要是 GC 抖动和引擎侧 native 峰值。可以举例。</p>
+</blockquote>
+<h2>四、案例（11:51–19:40）</h2>
+<p class="q"><a id="q11"></a><strong>11. 举几个你们做的性能优化案例</strong><br />
+意图：要案例，不要机制。90 秒一个，讲两个就停。<br />
+当时：5 分 12 秒，先讲 1.5 分钟输入事件链路，15:40 才到案例。<br />
+答：</p>
+<blockquote>
+<p>讲两个。第一个，长续航路测偶发卡顿、滑动不跟手。线上 FrameMetrics 只知道场景，复现不了，用 Perfetto ring buffer 常开抓到了：主线程 doFrame 里嵌着 GC，logcat 同时段大量 Alloc GC，堆曲线锯齿密但谷底平，判定是抖动不是泄漏。Profiler 录分配栈，落在路线回调里每帧 new 的点对象 ❓（填真实对象），改成对象复用加分段，GC 频率从每分钟几百降到个位数 ❓（量级确认）。第二个，主线程调车机系统的同步 Binder 接口。Perfetto 看主线程 Sleep，顺着 binder flow 箭头到对端，reply slice 几十毫秒，是服务端那个接口在做 IO ❓。改成启动时拿一次缓存、变更走回调，主线程不再 transact。还有启动相关的 inflate 锁、OCR 内存的，需要我再展开。<br />
+（输入事件链路一个字不讲，除非他问「事件分发怎么走」。）</p>
+</blockquote>
+<p class="q"><a id="q12"></a><strong>12. 页面层级深、多次 measure/layout 导致掉帧，你们当时怎么排查？</strong><br />
+意图：traversal 阶段的排查方法。<br />
+当时：答了 inflate 慢 + AssetManager 锁 + Lottie。<br />
+答：</p>
+<blockquote>
+<p>三步。先 Layout Inspector 看层级深度和 wrap_content 嵌套 —— 地图页面主图上叠面板、卡片、路口放大图，层级很容易到十几层。再 Perfetto 看 doFrame 下 measure、layout、draw 三段各占多少，measure 里同一个 View 的 onMeasure 出现两次就是双测量，RelativeLayout、带 weight 的 LinearLayout、嵌套 wrap_content 都会。开发者选项的 GPU 过度绘制看 overdraw。改法：ConstraintLayout 扁平化，merge 去一层，非首屏面板 ViewStub 延迟，列表项固定高度不让子 View 反向撑父。我们那次是 ❓（填真实页面和层数），measure 从 ❓ 压到 ❓。另外启动阶段还查过 inflate 本身：LayoutInflater 解析 XML 和 Lottie 加载都走 AssetManager，它的方法是 synchronized，两边抢锁主线程 Sleep，把 Lottie 改成文件流加载就解了 —— 这个是 inflate 阶段，和每帧的 measure 是两个问题。<br />
+（inflate 案例放最后当补充，不顶替题目。）</p>
+</blockquote>
+<h2>五、埋点与日志（19:41–24:28）</h2>
+<p class="q"><a id="q13"></a><strong>13. 定位信号上抛很频繁，你们怎么给它做埋点或日志？</strong><br />
+意图：高频数据怎么记、怎么不拖垮性能。<br />
+当时：答了 QNX IPC 的 readException / oneway。<br />
+答：</p>
+<blockquote>
+<p>原则是不逐条记。GNSS 1Hz、轮速 ❓ Hz，逐条打 logcat 线上扛不住。我们四层：第一，采样，按时间一秒一条，或者按变化 —— 位置、航向变化超过阈值才记；第二，分级，线上只打聚合统计，每分钟条数、最大间隔、精度分布，逐条只在线下 verbose 开；第三，ring buffer，内存里留最近几百条，偏航、信号丢失或者用户反馈的时候整段 dump，平时不落盘；第四，落盘异步批量，不在信号回调线程里写 IO。线下分析频率不看日志，用 Perfetto counter 把信号间隔画成曲线。<br />
+（IPC 那段他没问；oneway 拿不到异常这个点留给「信号丢了怎么发现」。）</p>
+</blockquote>
+<p class="q"><a id="q14"></a><strong>14. 重问：GNSS 很频繁不可能每次都打，当时降频怎么做的？</strong><br />
+意图：同上，他把题说白了。<br />
+当时：听成 CPU 降频，纠正后只给了「攒 10/20 条合并打」。<br />
+答：</p>
+<blockquote>
+<p>你是说日志降频，对吧。两个手段：采样 —— 时间或变化阈值，正常行驶一秒一条、位置没动不记；聚合 —— 内存里攒一批带时间戳，合并成一条打，拿到日志再解析。这两个一起用，日志量从每秒几十条降到每分钟个位数 ❓（量级确认）。出问题时靠 ring buffer dump 补全量。<br />
+（先复述一遍题，再答。）</p>
+</blockquote>
+<h2>六、反问（24:29–25:12）</h2>
+<p class="q"><a id="q15"></a><strong>15. 你有什么想了解的？</strong><br />
+当时：问了「SDK 还是 APK」，拿到高德/吉利/公版/深度定制。然后「没了」。<br />
+答（三个，按顺序）：</p>
+<blockquote>
+<p>一、项目在什么阶段，车型 SOP 时间，现在卡在哪类问题上。<br />
+二、和高德的分工边界 —— 只改 UI 层，还是能动 SDK 接口和引擎参数；定制需求出了问题谁定位、谁改。<br />
+三、平台 8155 还是 8295，系统是 AAOS 还是 AOSP 定制，车身信号是不是走 VHAL。<br />
+（三个问题本身就是在展示你懂车机地图，比「没了」强。）</p>
+</blockquote>
+<hr />
+<h2>一句话</h2>
+<p>这场 15 问里 11 问是「验证你做过车机地图」，不是考机制。答法改成「先说自己、先说做法、带一个真实例子、90 秒停」，内容你全有。</p><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2026-08-08 复盘</title><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zt_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#6b7280;--line:#e5e2da;--card:#fff;--b:#c62828;--bbg:#fdecea;--m:#b26a00;--mbg:#fff4dc;--g:#1b6e3c;--gbg:#e6f4ea;--n:#555;--nbg:#eee;--acc:#1d4ed8;--hit:#fff3b0}
+html[data-theme=dark]{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2c3036;--card:#1d2025;--b:#ff8a80;--bbg:#4a1f1c;--m:#ffcc80;--mbg:#4a3a14;--g:#81c995;--gbg:#1c3a27;--n:#bbb;--nbg:#30343a;--acc:#8ab4f8;--hit:#5a4a00}
+.tg{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:1px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:none;margin:0;padding:16px 36px 90px}
+h1{font-size:27px;margin:12px 0}h2{font-size:22px;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--line)}h3{font-size:18px;margin:22px 0 6px;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 36px;z-index:5;font-size:16px;display:flex;gap:14px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:15px}.note p{margin:4px 0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px;margin:8px 0}
+.it .t{font-weight:600}.it .sub{color:var(--mut);font-size:15.5px;margin-top:2px}
+.cnt{display:inline-block;min-width:26px;text-align:center;border-radius:12px;padding:0 7px;margin-right:8px;font-size:14px;font-weight:700;background:var(--nbg);color:var(--n)}
+.cat{font-size:14px;color:var(--mut);margin-left:8px;font-weight:400}
+.chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:15px;padding:2px 10px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.chip.b{background:var(--bbg);color:var(--b);border-color:var(--b)}.chip.m{background:var(--mbg);color:var(--m)}.chip.g{background:var(--gbg);color:var(--g)}.chip.n{background:var(--nbg);color:var(--n)}
+.sum{font-size:14px;color:var(--mut);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;font-size:16px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{background:var(--nbg)}
+blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--acc);background:var(--card)}
+code{background:var(--nbg);padding:1px 4px;border-radius:3px;font-size:16px}
+p.q{margin-top:26px;padding:6px 10px;border-left:4px solid var(--acc);background:var(--card);scroll-margin-top:60px}
+p.q.hit{background:var(--hit)}
+.fbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.fbar button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:2px 12px;font-size:15px}
+.fbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.it.hide,h3.hide{display:none}
+.it{scroll-margin-top:60px}.it.hit{outline:2px solid var(--acc);background:var(--hit)}
+.chip.last{outline:2px solid var(--acc);outline-offset:1px;font-weight:700}
+a.fab{position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:9}
+</style></head><body><div class='top'><a class='back' href='../index.html'>⬅ 回到刚才的位置</a><a href='0806.html'>← 0806</a><a href='0812.html'>0812 →</a><span class='note'>面试复盘-20260808-7问口述.md</span><button class='tg' onclick='tg()'>☀︎ / ☾</button></div><main><h1>2026-08-08 面试 · 7 问与重答口述稿（主管面 / 二面）</h1>
+<blockquote>
+<p>来源：录音机-20260808-0944.m4a，总长 17:28，录音完整（从面试官介绍业务开始到约定 HR 面结束）。转写：transcript_20260808_0944.txt/.srt/.json（SenseVoice 离线，无说话人分离，技术名词按发音还原）。<br />
+这是 <strong>0803 一面的同一家公司，二面</strong>。一位面试官，自称负责「座舱的软硬件开发」，业务特征：乘用车主机厂座舱部门，自研车机地图应用，百度和高德两家图商<strong>双供应、按车型分</strong>（「有的车型上的是百度，有的是高德，目前还没同时做在一个车型上」），还做上汽奥迪等品牌；地图方向有自己的框架层，图商 SDK 往上装，往后要做车道级地图、AR 融合、Agent 化。面试官结尾说「一周内推进到 HR 面试」，<strong>实际这家二面没过</strong>。<br />
+这场<strong>没有技术题</strong>，7 道全是动机、规划、痛点、AI 与反问。时长标注是口述建议时长；✅ = 记忆确定，⚠️ = 要核实，❓ = 你自己的事实，填不出来就别说。</p>
+</blockquote>
+<hr />
+<h2>一句话结论</h2>
+<p>面试官从头到尾只问了一件事——<strong>「你为什么来、你怎么看」</strong>，而你给的全是被动叙事：从百度出来是「架构变动、leader 被裁、我也被裁了」，去信贷是「当时工作也不好找、framework 岗觉得我浅」，未来规划开头是「会受当前行情限制」，回车机是「大概率回到车机，因为比较有经验」。七道题里有五道的第一句是在解释「我为什么没得选」。二面是主管在判断「这个人来了会不会待得住、有没有自己的方向」，这一场他听到的是一个被行情推着走的人。这是这家没过的最可能原因，不是技术。</p>
+<p><strong>这场的核心问题按严重度排：</strong></p>
+<p><strong>1. 动机叙事全部被动（03:45、05:24、06:29 三题连续）。</strong> 「架构变动并裁员」「当时工作也不好找」「framework 岗位可能觉得我有些浅」「坦白来说会受当前行情限制」——这些话每一句都是真的，但连在一起面试官听到的结论是「他没有想要的东西，只有不得不的东西」。11-02、11-03 两场空窗与城市题又是同样的被动句，这个毛病从 8 月到 11 月没改。</p>
+<p><strong>2. 自我介绍 2 分 55 秒，信贷开头，没有一个数字、没有一句定位。</strong> 「上一家在宜信做海外信贷…再早在百度做车机地图…」——对一个座舱地图岗的主管，前 40 秒讲的是放贷 KYC 和 Google 合规。11-02 复盘标的「连续第四场信贷开头」，这里是更早的一场，同一个问题。</p>
+<p><strong>3. 「最大痛点」题 4 分 40 秒，结构好但没收口（10:07）。</strong> 信贷 vs 车机的对比是全场最有信息量的一段：信贷业务薄、重转化率与合规；车机系统固定、重内存水位和长续航性能。但车机侧讲到「内存抖动、峰值、场景已经没了怎么检测」就停了，没有一个闭环案例，最后飘到「事件分发延迟怎么检测」戛然而止，面试官直接接「其他问题没有，看你对我们业务什么感受」。</p>
+<p><strong>4. 反问环节是全场最好的一段（14:49–17:20）。</strong> 「双图商是两个应用还是底层 SDK 切换」「只做 SDK 适配不复杂，是不是也要做地图功能定制」——两个问题都问到了岗位实质，面试官讲了接近两分钟（自有框架层、图商也在往 AIDL/Agent 化走、车道级与 AR 融合）。这说明你对业务的判断是准的，只是没有在前面的回答里体现。</p>
+<p><strong>做对的事（别丢）：</strong> 「我这个岗位也是 to B 的」这类对齐语；信贷 vs 车机的对比结构；AI 题里提到 SKILL 约束流程、MCP 接蓝湖/Figma，以及端侧模型量化部署——这三点是实话，不虚；反问两问都切中要害。</p>
+<p><strong>表达统计</strong>（全文 5243 字，含面试官）：嗯 71 / 呃 59 / 就是 47 / 可能 44 / 的话 42 / 然后 27 / 相当于 11。「可能」44 次是这场最突出的——每百字 0.84，几乎每句话带一个「可能」，在动机题里这就是不确定感的来源。</p>
+<hr />
+<h2>时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>问题</th>
+<th>当时答题时长</th>
+<th>反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:04</td>
+<td>面试官介绍：负责座舱软硬件；百度/高德双图商，按品牌车型分</td>
+<td>—</td>
+<td>「那你先简单做个介绍」</td>
+</tr>
+<tr>
+<td>00:50</td>
+<td>自我介绍</td>
+<td><strong>2'55"</strong></td>
+<td>直接问「从百度出来去信贷是怎么考虑的」</td>
+</tr>
+<tr>
+<td>03:45</td>
+<td>从百度出来去做海外信贷，当时怎么考虑的？（追：薪资上有涨吗？）</td>
+<td>1'30"</td>
+<td>「那为什么没想继续在百度/国内大厂？」</td>
+</tr>
+<tr>
+<td>05:24</td>
+<td>为什么没继续在百度、在国内互联网大厂？</td>
+<td>1'</td>
+<td>「所以是手机地图主导了融合」「被动离职」</td>
+</tr>
+<tr>
+<td>06:29</td>
+<td>对未来整体规划怎么看？想往哪个方向做？</td>
+<td>1'40"</td>
+<td>顺接 AI</td>
+</tr>
+<tr>
+<td>08:11</td>
+<td>AI 工具你们用到什么程度？过去几年工作里怎么用？</td>
+<td>1'55"</td>
+<td>「OK 好的」</td>
+</tr>
+<tr>
+<td>10:07</td>
+<td>你做的 Android 产品里，最大的痛点问题是什么？</td>
+<td><strong>4'40"</strong></td>
+<td>「其他问题没有了，看你对我们业务什么感受」</td>
+</tr>
+<tr>
+<td>14:49</td>
+<td>反问：双图商是两个应用还是 SDK 切换？是否也做地图功能定制？</td>
+<td>2'30"</td>
+<td>讲了框架层、Agent 化、车道级/AR；「一周内推进 HR 面」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>逐题重答</h2>
+<p class="q"><a id="q1"></a><strong>1. 自我介绍（00:50，当时 2'55"）</strong><br />
+当时：信贷开头（授信 KYC、活体、OCR、Google 金融政策合规）→ 百度车机地图（现代定制、路测验收、与车机厂商交互、小度/账号系统）→ 三层架构讲了近一分钟 → 借调手机地图做引擎统一专项。没有定位句、没有数字、没有和对方岗位的挂钩；三层架构讲得太细，这是面试里要讲的，不是自我介绍里讲的。<br />
+答（60 秒，车机开头）：</p>
+<blockquote>
+<p>我做 Android 十一年，这几年集中在车机系统应用和性能这条线。最近四年里最长的一段是百度车机地图，给现代做定制：地图是业务 UI、SDK、引擎三层，我负责上两层，带 3 个人做了 35 个车型、156 个验收节点的交付，路测验收和跟车机系统打交道的部分——硬按键、亮灭屏、多屏、档位轮速这些——都在我这边。再早在信恒创给通用做车机，系统是 AOSP 不是 AAOS，我们自研了一个 car service 顶替原生 CarService 和 VHAL 两层的职责。最近两年做了海外信贷 App，主要补的是业务和合规这一面，Google Play 的账号风控和多国金融政策都过了一遍。现在想回车机这条线，做地图或者座舱应用都可以。</p>
+</blockquote>
+<p>（35 车型 / 156 节点 / 带 3 人 ✅，是简历上的数字；其他数字一律不放。信恒创那句只讲一句，追问再展开。）</p>
+<p class="q"><a id="q2"></a><strong>2. 从百度出来去做海外信贷，当时怎么考虑的？（03:45，当时 1'30"）</strong><br />
+当时：先解释公司名「宜信就是宜人贷，和出事的宜信财富是一个集团不同主体」，再说「code 越来越少了，要么纵向往 framework 深度做、要么横向懂业务；当时工作也不好找，framework 岗位可能觉得我浅，正好对口就去了」。前半句解释公司花了 20 秒没必要；后半句「工作不好找」「觉得我浅」是自己给自己判了一次。追问「薪资涨了吗」答「涨了些，幅度不大」。<br />
+答（40 秒，主动句）：</p>
+<blockquote>
+<p>2024 年百度车机地图和手机地图合并，车机侧收缩，我那时候做了个判断：我在系统层和性能上的积累已经够用了，缺的是业务和合规这一面——一个 App 从立项到上架、怎么活下来，这些我没完整做过。海外金融正好是合规最重的业务，Google Play 的账号风控、多国金融政策、KYC 链路，两年时间把这一面补齐了。补完之后更确定：我的长板还是系统层，所以回车机。</p>
+</blockquote>
+<p>（不要再说「工作不好找」「觉得我浅」——两年后再回头讲，就是一个主动选择。公司名一句话都不要解释，面试官不关心。）</p>
+<p class="q"><a id="q3"></a><strong>3. 为什么没继续留在百度、留在国内大厂？（05:24，当时 1'）</strong><br />
+当时：「架构变动以后，我的 +1 和 +2 的 leader 陆陆续续被裁，涉及架构变动并裁员」→ 面试官帮你总结「车机和手机地图合并、手机地图主导」→ 你补「车机里很多 leader 都走了」。全程被面试官牵着收口。<br />
+答（30 秒）：</p>
+<blockquote>
+<p>那次是车机地图并入手机地图，以手机侧为主导，车机团队从上到下基本撤了，我们这一层不是选择留不留，是岗位没有了。我没有去争手机地图那边的位置，原因是手机地图的核心是引擎和算法，我的方向是车机系统集成，留下来也是边缘。这个判断到现在我也觉得是对的——车机这条线这两年岗位反而比手机端多。</p>
+</blockquote>
+<p>（事实不变，但「我们这一层岗位没有了」加「我没去争」是主动语态，面试官听到的是判断力而不是被裁。）</p>
+<p class="q"><a id="q4"></a><strong>4. 对未来的规划怎么看？想往哪个方向做？（06:29，当时 1'40"）</strong><br />
+当时：开头「坦白来说，首先自己有想法，但也会受当前行情限制」；然后「海外放贷不算蓝海了」「大概率回国内还是回车机，因为比较有经验」「最后还得往 framework 发展，技术债能深一些」；中间插了一段「地图以后可能不是一个应用，是 Agent 唤醒工具」。方向是对的，但三次用「大概率」「要么…要么」，像在替自己打赌。<br />
+答（45 秒）：</p>
+<blockquote>
+<p>方向很明确：以车机为场景，往系统层深做。具体是两件事。一是 AAOS 和车机系统集成——CarService、多屏、系统启动、和底层信号的交互，这是我最有积累的地方，也是车企自研座舱最缺的人。二是性能——内存、渲染、长续航下的稳定性，这是车机应用和手机应用差别最大的地方。端侧 AI 我当加分项在做，模型量化部署到车机这件事我调研过，但它是工具，不是我要转的方向。所以来贵司做地图应用，对我来说是回到主线，不是换赛道。</p>
+</blockquote>
+<p>（「不说行情」是硬规则。「回到主线不是换赛道」这句对二面主管是关键信息。）</p>
+<p class="q"><a id="q5"></a><strong>5. AI 工具你们用到什么程度？（08:11，当时 1'55"）</strong><br />
+当时：三层——写工具类直接 AI 写、业务开发要用 SKILL 规范流程、用 MCP 接蓝湖/Figma 写 UI；然后转到人脸识别端侧 AI（模型量化剪枝部署到手机）；再提百度自动驾驶部门往车机部署模型。内容是实的，但是「工作流 → 端侧 AI → 别的部门」三段之间没有过渡，面试官问的是「你怎么用」，第三段是别人在用。<br />
+答（60 秒）：</p>
+<blockquote>
+<p>分两层说。开发上我日常用 Claude Code，工作流固化成几个 SKILL.md：源码阅读模板、问题排查流程、算法题。真正省时间的是读陌生源码——比如要找 Telecom 里所有号码会流出去的出口，以前翻一天，现在让它先把调用链列出来，我逐个到源码里核实，一小时收敛。UI 这块接过蓝湖和 Figma 的 MCP 出初稿，但多机型适配还是手写。它的边界我也清楚：版本相关的 API 行为、类名、字段它会编，所以我的习惯是它给结论、我给验证路径。<br />
+另一层是端侧 AI。信贷项目里人脸活体是按次付费的三方服务，我调研过把模型量化后部署到端上做前置引导——人脸不全、光照差先在本地拦掉，减少无效调用。做了 demo 没上线，但模型量化、算子数和耗时这一套流程走过一遍。放到车机上，座舱里的本地意图识别、语音前置这些场景是一样的思路。</p>
+</blockquote>
+<p>（端侧 AI「做了 demo 没上线」是实话，不要说成上线了。）</p>
+<p class="q"><a id="q6"></a><strong>6. 你做的 Android 产品里最大的痛点是什么？（10:07，当时 4'40"）</strong><br />
+当时：对比结构好——信贷「业务薄，最大工作量在转化率（OCR/活体阶段流失约 10%，要排查是功能阻塞还是节假日意向下降）和合规（Google 判滥用：共享 IP、数据中心 IP、脏 IP 关联）」；车机「系统固定，重心全在运行性能：内存上限、水位、长续航下的抖动和峰值，场景过了怎么检测」，最后跳到「事件分发延迟怎么检测」就停了。4 分 40 秒没有一个「我怎么解决的」。<br />
+答（90 秒，保留对比，车机侧收成一个闭环）：</p>
+<blockquote>
+<p>两段经历的痛点正好相反。信贷的业务很薄，难点不在代码在两头：一头是转化率——授信链路六七个节点，OCR 和活体那两步流失最高，掉下来要分清是功能阻塞还是用户意向，我们按天拆漏斗，有一次掉到进页和点击环节，交叉当地日历发现是大节日，不是 bug；另一头是合规，Google 判账号关联和滥用，我们从设备指纹和网络环境两条线把节点捋了一遍，从流程上杜绝复发。<br />
+车机正相反，系统和硬件是固定的，痛点全在长续航下的性能。最典型的一个：路测跑几个小时后缩放地图偶发掉帧，复现不稳定。我们在车机上常驻 Perfetto ring buffer，测试看到卡顿就触发保存前几十秒的 trace。分析时把主线程按 doFrame 的 input、animation、traversal 分段看，卡的那几帧主线程是 Running 不是 Sleeping，说明是自己在干活不是等锁；展开是等 GC 的痕迹。用 allocation tracking 按分配量排序，顶上是坐标转换——每帧把上千个经纬度点转屏幕坐标，每个点 new 一个对象，长时间跑就是内存抖动触发 GC。改成复用数组和批量 Projection，每帧零分配，同场景回归 trace 里 GC 等待消失。<br />
+另一类车机特有的是输入链路延迟：硬按键和触控从 InputDispatcher 到 ViewRootImpl 这一段在车机上被系统定制过，我们用 FrameMetrics 的 INPUT_HANDLING 加系统侧打点才能分清是系统慢还是应用慢。</p>
+</blockquote>
+<p>（GC 案例 ✅，和 11-02/11-03 口径一致；节假日漏斗案例 ✅，简历主打案例；掉帧前后的具体数字你没说过，不要编 ❓。）</p>
+<p class="q"><a id="q7"></a><strong>7. 反问环节 / 对我们业务什么感受？（14:49，当时 2'30"）</strong><br />
+当时：两个反问都好——「百度/高德双图商是两个应用还是底层 SDK 切换？」（答：不同车型用不同图商，目前没同时做在一个车型上，但行业有人这么做）；「只做 SDK 适配感觉不复杂，是不是也涉及百度/高德的功能定制？」（答：有自己的地图框架层，往上装图商 SDK；两家 SDK 持续引进，往后有 AIDL/Agent 化、车道级地图、AR 融合）。你最后一句「地图更倾向于跟车机系统融合，基础功能让图商解决」接住了。缺的是：听完之后没有把自己的经验挂上去，面试官讲完你只说「那没啥问题了」。<br />
+答（反问保留两问 + 一句收口，60 秒）：</p>
+<blockquote>
+<p>两个问题。一，双图商是按车型分、各自独立适配，还是有一层统一的地图框架在上面？因为这决定了这个岗位是在做适配还是在做平台。二，图商 SDK 之上，我们自己做的部分主要在哪——HMI 定制、车辆信号接入、给其他应用透传导航信息，还是引擎侧的稳定性？<br />
+（听完对方回答后收口）这和我在百度做的事基本是同一个位置，只是站在了另一边：当时我是图商侧给车厂做定制，现代那套定制需求、35 个车型的适配、和车机系统的信号交互都是我们在做；现在是车厂自己建这一层。两边我都知道对方的边界在哪，哪些事图商不会接、哪些事必须车厂自己做，这个经验在搭框架层的时候是直接能用的。</p>
+</blockquote>
+<p>（「站在了另一边」这句是整场最该说而没说的一句——它把你的百度经历和对方岗位缝起来了。）</p>
+<hr />
+<h2>这场暴露的、至今还没补的</h2>
+<p>这场和 0826 HR 面是 12 场里动机题最密集的两场，加上 11-02、11-03 两场的「空窗」「城市」题，被动叙事这一条从 8 月到 11 月一直在。<strong>以下几道题的口述版本以本文档和 0826-1502 那份为准，11 月的面试直接复用，不要再临场组织：</strong></p>
+<ol>
+<li><strong>自我介绍车机开头</strong>（本文 Q1）——8 月这场、11-02、11-03 都是信贷开头，第 N 次写这条。只练开头 20 秒。</li>
+<li><strong>百度 → 信贷为什么</strong>（Q2）——主动句版本：「判断缺业务和合规这一面 → 补齐 → 确认长板是系统层 → 回车机」。整段里不允许出现「工作不好找」「觉得我浅」。</li>
+<li><strong>为什么没留在百度</strong>（Q3）——「岗位没有了 + 我没去争手机地图 + 车机这条线岗位更多」。</li>
+<li><strong>职业规划</strong>（Q4）——「AAOS + 性能为主线，端侧 AI 加分项」，不出现「行情」「大概率」「要么要么」。</li>
+<li><strong>「可能」口头禅</strong>——这场 44 次，每百字 0.84，比 11-03 的「的话」还密。动机题里每个「可能」都在削弱判断。练法：复述 Q2、Q4 口述各一遍，每说一个「可能」停下来重说这句。</li>
+<li><strong>反问后的收口</strong>（Q7）——以后每场反问听完对方回答，补一句「这和我做过的 X 是同一个位置」，把经历缝到对方业务上。</li>
+</ol>
+<p>和 11-03 的「五个不知道」（系统属性前缀、SystemUI/Launcher 时序、Compose 动机、分屏、火焰图/bootchart）无交集——这场没有技术题。</p>
+<hr />
+<h2>自检修正记录</h2>
+<ul>
+<li>面试官人数判为 1 人 ✅：全程单一提问风格，开头自我介绍「负责座舱软硬件」。</li>
+<li>「0803 一面的同一家公司」是按业务特征匹配的（乘用车主机厂、自研座舱地图、图商 SDK 之上做定制、面试间隔五天、流程衔接），⚠️ 转写里没有出现公司名，请你确认。</li>
+<li>「这家二面没过」来自你 8 月的记录（两个机会都挂在二面），本文据此下结论；如果记错了，一句话结论里的因果要重写。</li>
+<li>Q2 面试官追问「薪资有涨吗」你答了「涨了些幅度不大」——本文按规则不写数字也不展开，口述里也不建议主动提薪资变化。</li>
+<li>Q5 转写里「南湖」「飞格玛」按发音还原为蓝湖、Figma ✅；「量化减知」还原为量化剪枝 ✅。</li>
+<li>Q6 转写「内车阻动」「律神」「内前一出」按上下文还原为内存抖动、水位/阈值、内存溢出 ⚠️，个别词可能偏。</li>
+<li>Q6 口述里的 GC 案例沿用 11-02/11-03 已定稿版本；掉帧前后的数字你在任何一场都没说过，保持 ❓ 不编。</li>
+<li>Q7 面试官提到的「A 组 A 的」「AID」转写不清，按上下文理解为图商 SDK 往 Agent / AIDL 化方向走 ⚠️，不影响口述。</li>
+<li>表达统计含面试官发言（面试官约占四分之一），你本人的密度比表中数字高。</li>
+<li>时间线「当时答题时长」按转写时间戳估算，误差 ±10 秒。</li>
+<li>本文把「下一步」一节替换为「这场暴露的、至今还没补的」，按你 11-04 确认的方案执行。</li>
+</ul><a class='back fab' href='../index.html'>⬅ 返回汇总</a></main><script>
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}}
+function hit(){document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var a=document.getElementById(id);if(!a)return;
+ var p=a.closest('p')||a;p.classList.add('hit');p.scrollIntoView({block:'start'});
+ if(/^i/.test(id)){var y=LS('zt_y'),it=LS('zt_item');if(y!==null&&it===id)window.scrollTo(0,parseInt(y,10));}}
+function markLast(){var h=LS('zt_chip');if(!h)return;document.querySelectorAll('a.chip').forEach(function(c){if(c.getAttribute('href')===h)c.classList.add('last');});}
+function tg(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);LS('zt_theme',t);}
+function applyF(f){var bar=document.getElementById('fbar');if(!bar)return;f=f||'';var n=0;
+ document.querySelectorAll('.it').forEach(function(e){var ok=!f||(f.indexOf('cat:')===0&&e.dataset.cat===f.slice(4))||(f.indexOf('tag:')===0&&('|'+e.dataset.tags+'|').indexOf('|'+f.slice(4)+'|')>=0);e.classList.toggle('hide',!ok);if(ok)n++;});
+ document.querySelectorAll('main h3').forEach(function(h){var x=h.nextElementSibling,any=false,has=false;while(x&&!/^H[23]$/.test(x.tagName)){if(x.classList.contains('it')){has=true;if(!x.classList.contains('hide'))any=true;}x=x.nextElementSibling;}h.classList.toggle('hide',has&&!any);});
+ bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+ document.getElementById('fcount').textContent=f?('  当前显示 '+n+' 条（同一题在优先级区和分类区各算一次）'):'';LS('zt_filter',f);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fbar button');if(b)applyF(b.dataset.f);});
+window.addEventListener('load',function(){applyF(LS('zt_filter')||'');});
+window.addEventListener('hashchange',hit);
+window.addEventListener('load',function(){setTimeout(hit,30);markLast();
+ var m=/[?&]from=(i[\w-]+)/.exec(location.search);
+ if(m){document.querySelectorAll('a.back').forEach(function(b){b.setAttribute('href','../index.html#'+m[1]);});}});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.chip');if(!c)return;
+ var it=c.closest('.it');LS('zt_y',String(Math.round(window.scrollY)));LS('zt_chip',c.getAttribute('href'));if(it)LS('zt_item',it.id);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('a.back');if(b)location.href=b.href;}});
+</script></body></html>

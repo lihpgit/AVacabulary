@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>车机开机启动优化 · 系统篇</title>
+<style>
+  :root{--ink:#1f2328;--muted:#57606a;--line:#d0d7de;--bg:#ffffff;--soft:#f6f8fa;--blue:#0969da;--red:#cf222e;--green:#1a7f37;--amber:#9a6700;--purple:#8250df;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 16px 80px;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;max-width:1040px;margin:0 auto}
+  h1{font-size:26px;margin:32px 0 6px;line-height:1.3}
+  h2{font-size:21px;margin:48px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:17px;margin:28px 0 8px;color:var(--blue)}
+  h4{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);margin:0 0 20px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--soft);padding:1px 5px;border-radius:4px}
+  pre{background:#0d1117;color:#e6edf3;padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.55}
+  pre code{background:none;color:inherit;padding:0}
+  table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+  th{background:var(--soft)}
+  .box{border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--soft);padding:10px 14px;margin:14px 0;border-radius:4px}
+  .say{border-left-color:var(--green)}
+  .say::before{content:"🗣 口述";font-weight:600;color:var(--green);display:block;margin-bottom:4px}
+  .trap{border-left-color:var(--red)}
+  .trap::before{content:"⚠ 面试陷阱";font-weight:600;color:var(--red);display:block;margin-bottom:4px}
+  .pro{border-left-color:var(--purple)}
+  .pro::before{content:"🔬 资深加分点";font-weight:600;color:var(--purple);display:block;margin-bottom:4px}
+  .ev{border-left-color:var(--amber)}
+  .ev::before{content:"📎 证据";font-weight:600;color:var(--amber);display:block;margin-bottom:4px}
+  .tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-right:4px}
+  .ok{color:var(--green)} .warn{color:var(--amber)} .no{color:var(--red)}
+  .toc{columns:2;column-gap:28px;font-size:14px}
+  .toc a{color:var(--blue);text-decoration:none}
+  svg{max-width:100%;height:auto;display:block;margin:12px auto}
+  .svgwrap{border:1px solid var(--line);border-radius:6px;padding:8px;background:#fff;overflow-x:auto}
+  .qa dt{font-weight:600;margin-top:10px}
+  .qa dd{margin:2px 0 0 0;color:#333}
+  .small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<h1>车机开机启动优化 · 系统篇</h1>
+<p class="sub">从上电到用户可点击 —— 节点耗时、根因、收益与口述｜基线：某主机厂车机项目，高通 8155（8 核，12GB），Android 11（SDK 30）｜数据来源：2026-09-18 / 09-20 两份上电首启 Perfetto trace（trace 起点 = 上电后 8.28s）｜配套：《应用篇》讲空调应用点击→首帧</p>
+
+<div class="box">
+<b>怎么读这份文档。</b>每个节点固定四块：<b>它干什么 → 耗时怎么量 → 本案发现了什么（带证据等级）→ 怎么优化 → 口述</b>。证据等级：<span class="ok">✅ trace 实测</span>／<span class="warn">⚠️ 通识或推断，标了核实方式</span>／<span class="no">❓ 不知道</span>。本案 trace 从上电 8.28s 开始，<b>之前的 bootloader / kernel / init / zygote / system_server 早期没有实测数据</b>，这几节是通识 + 测法，面试时要分清"我测到的"和"我知道的"。
+</div>
+
+<h2 id="toc">目录</h2>
+<div class="toc">
+<a href="#terms">0. 术语表</a><br>
+<a href="#model">1. 心智模型：开机是一场 CPU 抢夺战</a><br>
+<a href="#flow">2. 整体流程图与节点清单</a><br>
+<a href="#n1">3.1 N1 Bootloader</a><br>
+<a href="#n2">3.2 N2 Kernel</a><br>
+<a href="#n3">3.3 N3 init（含 vendor 脚本）</a><br>
+<a href="#n4">3.4 N4 zygote</a><br>
+<a href="#n5">3.5 N5 system_server</a><br>
+<a href="#n6">3.6 N6 开机动画结束 / enable_screen</a><br>
+<a href="#n7">3.7 N7 进程风暴与 AMS/PMS 锁竞争</a><br>
+<a href="#n8">3.8 N8 横切：CPU 到底去哪了</a><br>
+<a href="#n9">3.9 N9 Launcher / SystemUI 可交互</a><br>
+<a href="#n10">3.10 N10 排除项与测量开销</a><br>
+<a href="#gain">4. 收益总表</a><br>
+<a href="#method">5. 方法论：怎么抓、怎么看、怎么量化</a><br>
+<a href="#trap">6. ⚠ 面试陷阱汇总</a><br>
+<a href="#pro">7. 🔬 资深加分点</a><br>
+<a href="#chain">8. 追问链自测</a><br>
+<a href="#speech">9. 口述自测串词</a><br>
+</div>
+
+<h2 id="terms">0. 术语表（两篇共用）</h2>
+<table>
+<tr><th style="width:26%">术语</th><th>一句话解释</th></tr>
+<tr><td>核·秒（core-second）</td><td>CPU 用量单位：1 个核满负荷跑 1 秒 = 1 核·秒。8 核 20 秒的总容量是 160 核·秒。用它比"占用率百分比"更适合算"谁浪费了多少"</td></tr>
+<tr><td>thread_state：Running / R / R+ / S / D</td><td>Perfetto 里线程的调度状态。Running = 真在 CPU 上跑；R（Runnable）= 想跑但没拿到 CPU；R+ = 被抢占；S = 睡眠（等锁/等 binder/等消息）；D = 不可中断睡眠，通常是等 IO</td></tr>
+<tr><td>boot_progress_*</td><td>system_server 启动各里程碑的 event log（start / preload_start / preload_end / system_run / pms_start / pms_ready / ams_ready / enable_screen），时间单位是开机后毫秒。<code>adb logcat -b events | grep boot_progress</code> 可看</td></tr>
+<tr><td>ro.boottime.&lt;service&gt;</td><td>init 为每个 rc 服务第一次拉起时记的属性（CLOCK_BOOTTIME，纳秒）。<code>getprop | grep boottime</code> 一次看全</td></tr>
+<tr><td>persistent 应用</td><td>manifest 里 <code>android:persistent="true"</code> 的系统应用，AMS 在 <code>systemReady</code> 阶段一次性全部拉起，常驻且被杀会重启</td></tr>
+<tr><td>on-hold 进程</td><td>开机完成前有人请求启动、但被 AMS 扣住（<code>mProcessesOnHold</code>）的进程，等系统 ready 后一次性全放出来</td></tr>
+<tr><td>BOOT_COMPLETED / ACTION_BOOT</td><td>前者是系统广播；后者是本项目厂商自定义的"开机编排器"，按顺序给各业务应用发 startService 把它们拉起来</td></tr>
+<tr><td>dexopt / 编译 filter</td><td>ART 把 dex 预处理成 vdex（校验结果）/ odex（机器码）。filter 从轻到重：verify → quicken → speed-profile → speed。quicken 没有机器码，运行时仍是解释执行 + JIT</td></tr>
+<tr><td>JIT</td><td>即时编译：没有 AOT 机器码时，ART 在运行期把热方法现编成机器码，编译本身要占 CPU（Jit thread pool 线程）</td></tr>
+<tr><td>lock contention / monitor contention</td><td>Java 锁竞争。ART 在线程等锁超过阈值时打出 <code>monitor contention with owner ...</code> 切片，能直接看到谁持锁、锁在哪个方法、几个人排队</td></tr>
+<tr><td>tinymix</td><td>高通/ALSA 平台的音频 mixer 控件命令行工具，不带参数会把 DSP 全部控件读一遍打印</td></tr>
+<tr><td>VDBus / CarInfo</td><td>本项目的车身信号总线框架与信号服务：各应用通过它订阅/读取车身信号（Binder）</td></tr>
+<tr><td>cpuset / top-app</td><td>Android 用 cgroup cpuset 把进程分组（top-app / foreground / background 等），决定可用核和调度优先级</td></tr>
+</table>
+
+<h2 id="model">1. 心智模型：开机是一场 CPU 抢夺战</h2>
+<p><b>先讲原理版。</b>开机慢的本质不是"某一步特别慢"，而是<b>几十个进程在同一个 5~10 秒窗口里同时要起来，CPU、AMS 大锁、PMS、zygote fork 都是串行或有限资源，大家排队</b>。所以系统侧启动优化的三个抓手是：① 把不该在开机期干的活挪走或删掉（省 CPU）；② 把必须干的活分级排序（谁先谁后）；③ 把每个必须干的活本身做轻（预编译、少日志、批量 IPC）。</p>
+<p>本案实测：开机后前 20 秒，8 核总容量 160 核·秒，用掉 <b>144.6 核·秒（90%）</b>，第 3 秒到第 14 秒每秒 97%~100% 满载。其中 <b>约 40 核·秒（28%）是纯浪费或可以整体挪走的</b>：一个调试脚本里的 <code>tinymix</code>（14.6）、每次开机的系统铃声媒体扫描（8.2）、日志落盘+压缩（8.4）、测试工具自身（8.4）。这 40 核·秒等于把 8 核里的 2 个核还给了业务。</p>
+
+<div class="box say">
+面试官问"系统启动优化你怎么做"，我先说一句：车机开机慢，根因通常不是某一步慢，而是开机后前十几秒几十个进程一起抢 CPU 和系统锁。所以我做的第一件事不是改代码，是用 Perfetto 把开机后 20 秒的 CPU 按"谁负责"分账，算出 8 核 160 核·秒的容量里被用掉 145 核·秒，再从里面找"不该在这个时候干的活"。结果发现 28% 是纯浪费：一个调试脚本、一次系统铃声扫描、日志压缩。把这些挪走，相当于白送两个核给真正要起的业务。然后再谈分级启动和预编译。
+</div>
+
+<h2 id="flow">2. 整体流程图与节点清单</h2>
+<div class="svgwrap">
+<svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="12">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+  <!-- timeline axis -->
+  <line x1="40" y1="200" x2="980" y2="200" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="40" y="222" fill="#57606a">0s 上电</text>
+  <text x="300" y="222" fill="#57606a">≈8.3s trace 起点</text>
+  <text x="520" y="222" fill="#57606a">≈13s</text>
+  <text x="700" y="222" fill="#57606a">≈17s 用户点击</text>
+  <text x="900" y="222" fill="#57606a">≈28s</text>
+  <!-- coverage shading -->
+  <rect x="40" y="60" width="270" height="130" fill="#fff8e1" stroke="none"/>
+  <text x="60" y="78" fill="#9a6700" font-size="11">trace 未覆盖：通识 + ro.boottime / boot_progress 测</text>
+  <rect x="310" y="60" width="670" height="130" fill="#e8f5e9" stroke="none"/>
+  <text x="330" y="78" fill="#1a7f37" font-size="11">trace 覆盖：sched / thread_state / slice / logcat / process_stats 全有</text>
+  <!-- nodes -->
+  <g>
+    <rect x="45" y="95" width="60" height="34" rx="4" fill="#fff" stroke="#9a6700"/><text x="75" y="116" text-anchor="middle">N1 BL</text>
+    <rect x="110" y="95" width="60" height="34" rx="4" fill="#fff" stroke="#9a6700"/><text x="140" y="116" text-anchor="middle">N2 kernel</text>
+    <rect x="175" y="95" width="60" height="34" rx="4" fill="#fff" stroke="#9a6700"/><text x="205" y="116" text-anchor="middle">N3 init</text>
+    <rect x="240" y="95" width="65" height="34" rx="4" fill="#fff" stroke="#9a6700"/><text x="272" y="116" text-anchor="middle">N4 zygote</text>
+    <rect x="315" y="95" width="95" height="34" rx="4" fill="#fff" stroke="#1a7f37"/><text x="362" y="110" text-anchor="middle">N5 system_server</text><text x="362" y="124" text-anchor="middle" font-size="10">ams_ready @8.6s</text>
+    <rect x="420" y="95" width="80" height="34" rx="4" fill="#fff" stroke="#1a7f37"/><text x="460" y="110" text-anchor="middle">N6 动画结束</text><text x="460" y="124" text-anchor="middle" font-size="10">@10.5s</text>
+    <rect x="510" y="95" width="190" height="34" rx="4" fill="#ffebee" stroke="#cf222e"/><text x="605" y="110" text-anchor="middle">N7 进程风暴 on-hold/persistent/编排</text><text x="605" y="124" text-anchor="middle" font-size="10">@10.5s~20s，锁竞争高峰 @10~14s</text>
+    <rect x="710" y="95" width="120" height="34" rx="4" fill="#fff" stroke="#1a7f37"/><text x="770" y="110" text-anchor="middle">N9 Launcher 可点</text><text x="770" y="124" text-anchor="middle" font-size="10">首页 @13.3s 点击 @17s</text>
+    <rect x="840" y="95" width="135" height="34" rx="4" fill="#fff" stroke="#1a7f37"/><text x="907" y="110" text-anchor="middle">空调界面显示</text><text x="907" y="124" text-anchor="middle" font-size="10">@26s（见应用篇）</text>
+  </g>
+  <!-- N8 crosscut bar -->
+  <rect x="330" y="150" width="640" height="22" rx="3" fill="#cf222e" opacity="0.15"/>
+  <text x="650" y="165" text-anchor="middle" fill="#cf222e">N8 横切：8 核 97~100% 饱和（@11s~22s）：tinymix / 媒体扫描 / 日志 / JIT / IMU 中断</text>
+  <text x="500" y="40" text-anchor="middle" font-size="14" font-weight="600">开机流程与本案 trace 覆盖范围（横轴为上电后时间，近似）</text>
+  <text x="500" y="260" text-anchor="middle" fill="#57606a" font-size="11">注：trace 内时间 = 上电时间 − 8.28s。文中"trace 相对 2237ms"即上电后 ≈10.5s。</text>
+</svg>
+</div>
+
+<table>
+<tr><th>节点</th><th>本案耗时 / 时刻</th><th>证据</th><th>主要问题</th><th>归属</th></tr>
+<tr><td>N1 Bootloader</td><td>❓ 未测</td><td>—</td><td>通识：固件校验、等待外设</td><td>平台/BSP</td></tr>
+<tr><td>N2 Kernel</td><td>❓ 未测</td><td>—</td><td>通识：驱动 probe 串行、initcall 慢</td><td>BSP</td></tr>
+<tr><td>N3 init + vendor 脚本</td><td>❓ 未测；但 vendor 脚本的副作用在 trace 里 ✅</td><td>svdebugservice → tinymix；oem-iptables-init.sh fork 178 次 ip</td><td>P1 tinymix 占满 1 核 19s；P12 网络脚本逐条 fork</td><td>平台脚本</td></tr>
+<tr><td>N4 zygote</td><td>❓ 未测；fork 排队 ✅</td><td>"Slow operation: asking zygote to start proc" ×222</td><td>fork 串行，被 AMS 锁串成一队</td><td>平台</td></tr>
+<tr><td>N5 system_server</td><td>ams_ready = 上电后 ≈8.6s ✅</td><td>boot_progress_ams_ready 在 trace 336ms</td><td>P5 system_server 自身 1.2s JIT；PMS 锁点被 VDBus 扫包放大</td><td>平台</td></tr>
+<tr><td>N6 开机动画结束</td><td>上电后 ≈10.5s ✅</td><td>trace 2237ms</td><td>—</td><td>—</td></tr>
+<tr><td>N7 进程风暴</td><td>trace 0~6s 拉起 41 个进程 ✅</td><td>system_server 锁等待每秒 6.9/11.0/13.5/4.9s</td><td>P2 分级缺失 + VDBus 逐进程扫包；P13 时间跳变；P10 无效 startService ×253</td><td>平台 + 项目公共层</td></tr>
+<tr><td>N8 CPU 争抢（横切）</td><td>trace 3~14s 8 核 97~100% ✅</td><td>sched 表逐核统计</td><td>P1/P3/P4/P5/P6/P8/P9</td><td>各方</td></tr>
+<tr><td>N9 Launcher/SystemUI</td><td>launcher 首页地图 trace 5.0s；用户 8.7s 点击 ✅</td><td>launching: launcher 切片 972ms 起</td><td>P7 systemui 主线程 Runnable 5.1s，一帧 3871ms；P11 地图 bindApplication 9.4s 在首页关键路径</td><td>平台</td></tr>
+<tr><td>N10 排除项</td><td>内存 10.7GB 可用、无 LMK；IO 等待最多 1.0s；SF 0.56s ✅</td><td>process_stats / thread_state D</td><td>不是瓶颈</td><td>—</td></tr>
+</table>
+
+<h2 id="n1">3.1 N1 Bootloader（XBL/ABL）<span class="tag">通识</span></h2>
+<p><b>干什么</b>：上电后 PBL → XBL（初始化 DDR、时钟）→ ABL（校验并加载 boot.img、传 cmdline、显示 splash）。车机常见的额外动作：等 MCU 握手、等显示初始化。</p>
+<p><b>怎么量</b>：<span class="warn">⚠️</span> 高通/Pixel 平台 <code>getprop ro.boot.boottime</code> 会给出各 bootloader 阶段毫秒数（格式类似 <code>1BLL:xx,1BLE:xx,2BLL:xx,2BLE:xx,SW:xx,KL:xx</code>，分别是一/二级 bootloader 加载与执行、显示、内核加载）。这条属性在 Pixel 上确定存在，本项目的 8155 是否透出<b>需核实</b>：<code>adb shell getprop ro.boot.boottime</code> 为空就没有。另一个办法是串口日志的时间戳。</p>
+<p><b>常见问题与优化</b>（通识）：固件校验链太长（可评估是否每次全量校验）、等外设超时、splash 图片过大解码慢、不必要的 fastboot/按键检测等待。车机上 bootloader 通常几百 ms 到 1s 多，不是大头，但它决定了"用户看到第一个画面"的时间。</p>
+<div class="box say">bootloader 这段我们项目没有单独测，它在 trace 之前。我知道的量法是看 ro.boot.boottime 属性或串口时间戳。一般它不是大头，但车机上会有等 MCU 握手、等显示初始化这类平台特有的等待，如果开机动画出现得晚，先看这里。</div>
+
+<h2 id="n2">3.2 N2 Kernel<span class="tag">通识</span></h2>
+<p><b>干什么</b>：解压、初始化内存/调度/中断、按 initcall 顺序 probe 驱动、挂载 rootfs/ramdisk，最后拉起 PID 1（init）。</p>
+<p><b>怎么量</b>：<span class="ok">✅</span> <code>dmesg</code> 时间戳（<code>CONFIG_PRINTK_TIME</code>）看 "Freeing unused kernel memory" 或 init 第一行日志的时刻就是内核耗时；加 <code>initcall_debug</code> 到 cmdline 能逐个 initcall 打印耗时（配合 <code>scripts/bootgraph.pl</code> 出图）；userdebug 版可以开 <code>bootchart</code>。另外 <code>ro.boottime.init</code> 就是 init 启动时刻，它减去 0 ≈ bootloader + kernel。</p>
+<p><b>常见问题与优化</b>（通识）：某个驱动 probe 同步等硬件（如触摸、camera、modem）几百 ms 到几秒，改成异步 probe 或 deferred；没必要内置的驱动做成模块延后加载；关掉不用的 initcall；车机还有 Linux 侧和 QNX/MCU 侧的启动依赖（本项目是 8155 上 QNX hypervisor + Android guest，Android 的 kernel 起点依赖 hypervisor 把资源分好）。</p>
+<div class="box say">内核这段看 dmesg 时间戳就够：哪个驱动 probe 慢一眼能看到，initcall_debug 能逐条量。通用做法是异步 probe、驱动模块化延后、裁剪 initcall。我们是 8155 带 hypervisor 的架构，Android 内核起点还受 QNX 侧资源分配影响，这块归 BSP。</div>
+
+<h2 id="n3">3.3 N3 init（first/second stage + vendor 脚本）<span class="tag">通识 + 本案副作用实测</span></h2>
+<p><b>干什么</b>：first stage 挂载 system/vendor 等分区、加载 SELinux policy；second stage 解析所有 <code>*.rc</code>，按 trigger（early-init → init → late-init → fs → post-fs → post-fs-data → zygote-start → boot）顺序起服务，其中就包括 <code>servicemanager</code>、<code>zygote</code>、<code>surfaceflinger</code>、各 HAL，以及<b>厂商自己加的 vendor 脚本服务</b>。</p>
+<p><b>怎么量</b>：<span class="ok">✅</span> <code>adb shell getprop | grep ro.boottime</code> —— init 给每个服务记了首次启动时刻，排序一下就是 init 阶段的时间线；<code>bootchart</code> 能看 init 期间各进程的 CPU/IO。</p>
+<div class="box ev">
+本案 trace 虽然没覆盖 init 本身，但 init 拉起的 vendor 脚本在 trace 里留下了明确副作用：<br>
+① <code>/vendor/bin/svdebugservice init</code> 这个 sh 脚本 fork 了 <code>tinymix</code>（pid 2714，无参数），从 trace 3653ms 跑到 22829ms，Running 17.4s + Runnable 1.8s，前 20 秒吃掉 <b>14.6 核·秒</b>（0920 那份 15.6），等于 8 核里一整个核。同一脚本还 fork 了 expr×40、file×29、chmod×6。<br>
+② <code>oem-iptables-init.sh</code> 在 0.4~2.6s 内 fork 了 <code>ip</code>×135、<code>iptables</code>×52、<code>sysctl</code>×18；netd 每次地址删除事件再跑一遍 <code>dsv_network_addr_removed_*.sh</code>（9 次）。<code>ip</code> 合计 1.2 核·秒。<br>
+查询：system-1-cpu.sql（进程 CPU 排行）、system-6-followup.sql §6.1（进程详情与父进程）。
+</div>
+<p><b>根因</b>：<code>tinymix</code> 不带参数 = 把音频 DSP 所有 mixer 控件逐个 ioctl 读一遍再打印，8155 的 ADSP 控件几千个，所以要跑 19 秒。它只是调试信息采集，和业务无关。网络脚本的问题是 shell 逐条 fork 外部命令，每条都是 fork+exec。</p>
+<p><b>优化</b>：P1 —— 删掉脚本里这条 tinymix，或只在工程模式/按需执行，或延到开机 60s 后（<b>改一行脚本，立刻还回一个核</b>，本案最大单项）。P12 —— <code>ip -batch</code> / <code>iptables-restore</code> 一次提交；地址事件脚本去抖。</p>
+<div class="box say">init 阶段的问题往往不在 init 本身，而在厂商 rc 里塞的脚本。本案最大的单项就是一个调试脚本里不带参数的 tinymix，它把 DSP 几千个控件逐个 ioctl 读一遍，占满一个核 19 秒，前 20 秒 14.6 核·秒——8 核里相当于拿走一整个核。我是从进程 CPU 排行看到它排第一，再顺着父进程找到 vendor 脚本的。修法就是删掉那一行或者延后到开机一分钟以后。这种问题的特点是收益最大、改动最小、但没人会去看，因为它不报错。</div>
+<div class="box pro">怎么证明"是它拖慢了别人"而不只是"它自己很忙"：看同窗口里受害者的 thread_state。空调进程 bindApplication 1543ms 里 Runnable 834ms（54%），说明有活干但拿不到 CPU；再看那段时间逐核 busy 都在 96~100%。两个数合在一起才是"因果"，单看 tinymix 占用高只是"相关"。</div>
+
+<h2 id="n4">3.4 N4 zygote<span class="tag">通识 + 本案排队实测</span></h2>
+<p><b>干什么</b>：init 拉起 zygote（<code>app_process</code>），它预加载 <code>preloaded-classes</code> 列表里的几千个类、系统资源、常用 drawable，初始化 ART 后进入 socket 循环；之后所有 Java 进程（含 system_server）都从它 fork。预加载就是为了让 fork 出来的子进程共享这些页，换取每个应用启动更快。</p>
+<p><b>怎么量</b>：<span class="ok">✅</span> <code>boot_progress_preload_start / preload_end</code> 两条 event log 之差就是预加载耗时（通识上 1~2s 量级，⚠️ 本项目未测）；<code>ro.boottime.zygote</code> 是它被拉起的时刻。</p>
+<div class="box ev">本案 trace 从 ams_ready 前 336ms 开始，预加载早已完成，<b>没有预加载耗时数据</b>。但 zygote 作为 fork 服务的排队问题在 trace 里很清楚：system_server 日志 <code>Slow operation: ... asking zygote to start proc</code> 出现 <b>222 次</b>，单次最长 1177ms（system-2-ams.sql）。</div>
+<p><b>根因</b>：zygote fork 是串行的，AMS 拉进程时又持着大锁，几十个进程同时要起时就排成一队，每个都等前面那个 fork+attach 完。</p>
+<p><b>优化</b>（通识，本项目未落地）：① USAP（Unspecialized App Process）预 fork 池，Android 10+ 支持，由 <code>persist.device_config.runtime_native.usap_pool_enabled</code> 控制，让 fork 变成"从池里领一个"；② 裁剪/定制 preloaded-classes（车机不用的类别去掉、本项目公共库的类加进去），这个要配合 profile 数据做；③ 根本上还是减少开机同时拉起的进程数（N7）。</p>
+<div class="box say">zygote 预加载本身我们没单独量，trace 起点在它之后。但 trace 里能看到 fork 排队：system_server 打了 222 次"asking zygote to start proc 慢"的日志，最长一次 1.2 秒。原因是 fork 串行、AMS 又拿着大锁。能做的一是 USAP 预 fork 池，二是从源头减少开机同时拉起的进程。</div>
+
+<h2 id="n5">3.5 N5 system_server<span class="tag">通识 + 本案部分实测</span></h2>
+<p><b>干什么</b>：zygote fork 出 system_server，按 <code>SystemServer.run()</code> 的顺序起几十个系统服务：bootstrap（AMS、PMS、PowerManager…）→ core → other。其中 PMS 要扫描所有 APK（system/vendor/product/data），解析 manifest、核对签名和 dexopt 状态；最后 <code>systemReady</code> 拉 persistent 应用、发 BOOT_COMPLETED。</p>
+<p><b>怎么量</b>：<span class="ok">✅</span> <code>boot_progress_system_run → pms_start → pms_system_scan_start → pms_data_scan_start → pms_scan_end → pms_ready → ams_ready → enable_screen</code>，每两条之差就是一段耗时；<code>am</code> 日志里 <code>SystemServerTiming</code> 也打每个服务的 start 耗时。</p>
+<div class="box ev">
+本案：<code>boot_progress_ams_ready</code> 落在 trace 336ms = 上电后 ≈ <b>8.6s</b>。也就是 bootloader + kernel + init + zygote + system_server 到 AMS 就绪一共 8.6 秒，<b>内部各段的拆分没有数据</b>（需要补抓 events 日志或走方案 2/3 的早期 trace）。<br>
+另外两条和 system_server 自身相关的实测：① system_server 前 20 秒 12.5 核·秒，其中 Binder 线程合计约 8s（应付几十个进程同时 attach/bind/查包）、JIT 1.2s；② PMS 锁点 <code>getPackageSettingInternal</code> 179 次 5.5s、<code>getInstalledPackages</code> 119 次 3.4s——这是被 VDBus 扫包放大的（见 N7）。
+</div>
+<p><b>常见问题与优化</b>：① PMS 扫描时间 ∝ 包数 × 是否有缓存：减少预装包、保证预装包都 preopt 过（扫描时 dexopt 状态健康就不触发额外工作）、Android 11 自带包解析缓存要保证生效（<code>/data/system/package_cache</code>）；② system_server 自己的编译 filter：本案 1.2s JIT 说明它的 services.jar 可能不是 speed（⚠️ 需核实：<code>oatdump --oat-file=/system/framework/oat/arm64/services.odex --header-only | grep compiler-filter</code>），构建里用 <code>PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed</code>；③ 车机厂商往往在 system_server 里加自定义服务（CarService 之外的），要看 SystemServerTiming 有没有某个服务起了几百 ms。</p>
+<div class="box say">system_server 阶段我们能确定的是 AMS 就绪在上电后 8.6 秒，内部拆分没抓到。通用的看法是 boot_progress 那串 event log，PMS 扫包通常是大头，优化就是减预装包、保证预装包 preopt、包解析缓存生效。本案 trace 里还看到 system_server 自己有 1.2 秒 JIT，这提示 services.jar 的编译级别可能不是 speed，可以用 oatdump 核实。</div>
+
+<h2 id="n6">3.6 N6 开机动画结束 / enable_screen</h2>
+<p><b>发生什么</b>：WMS 判断"第一个 Activity 已绘制"后调 <code>enableScreenAfterBoot</code>，关掉 bootanimation（<code>service.bootanim.exit=1</code>），打 <code>boot_progress_enable_screen</code>。用户看到的"开机动画消失"就是这个点，但它<b>不等于</b>可以操作。</p>
+<div class="box ev">本案：开机动画在 trace 2237ms 结束 = 上电后 ≈ <b>10.5s</b>。这之后 system_server 的锁竞争立刻进入高峰（trace 2~6s，每秒锁等待 6.9 / 11.0 / 13.5 / 4.9 秒）——因为动画一结束，on-hold 积压的进程被一次性放出。</div>
+<p><b>优化思路</b>：动画结束时刻是个"体感指标"，可以提前（让 launcher 更早画出第一帧），但提前了只会让用户更早开始点一个还没准备好的界面。真正要优化的是"动画结束 → 可操作"这段（N7、N9）。</p>
+<div class="box say">开机动画消失在上电 10.5 秒，但那只是 WMS 看到第一个 Activity 画出来了，不代表能用。动画一结束，开机完成前被扣住的十几个进程一次性放出，system_server 的锁竞争马上冲到每秒十几秒的累计等待。所以我不把"动画消失"当目标，目标是"动画消失到能点"。</div>
+
+<h2 id="n7">3.7 N7 进程风暴与 AMS/PMS 锁竞争 ★系统侧核心</h2>
+<p><b>发生什么</b>（按 trace 时间）：</p>
+<table>
+<tr><th>trace 时刻</th><th>上电后</th><th>事件</th><th>数量</th></tr>
+<tr><td>0~1s</td><td>8.3~9.3s</td><td>核心服务进程</td><td>12 个</td></tr>
+<tr><td>2.5~3.7s</td><td>10.8~12.0s</td><td><b>on-hold 积压一次放出</b></td><td>14 个</td></tr>
+<tr><td>4.6s</td><td>12.9s</td><td>系统时间跳变 +53 年（RTC 晚给时）</td><td>P13</td></tr>
+<tr><td>4.7~5.0s</td><td>13.0~13.3s</td><td><b>persistent 常驻一次拉起</b>（showroom、adapterservice、蓝牙电话、license、日志、语音×2、VR、麦克风服务）</td><td>9 个</td></tr>
+<tr><td>5~12s</td><td>13.3~20.3s</td><td>BOOT_COMPLETED / ACTION_BOOT 编排拉起（设置、VR 控制、FTP、空调、HVAC 适配…）</td><td>~20 个</td></tr>
+<tr><td>0~6s 合计</td><td></td><td>拉起应用进程</td><td><b>41 个</b></td></tr>
+</table>
+<div class="box ev">
+锁竞争证据（system-2-ams.sql §2.9b）：system_server 各线程在锁上的累计等待，trace 第 2/3/4/5 秒分别 <b>6.9 / 11.0 / 13.5 / 4.9 秒</b>（一秒钟里累计等 13.5 秒 = 平均十几个线程同时在等）。锁点 TOP：<code>attachApplication</code> 103 次 6.9s、<code>bindIsolatedService</code> 162 次 6.7s、<code>PackageManager.getPackageSettingInternal</code> 179 次 5.5s、<code>getInstalledPackages</code> 119 次 3.4s。<br>
+PMS 那两个锁点的来源（system-4-boot.sql §4.8、日志 865 行）：VDBus 框架<b>每个客户端进程初始化时都跑一遍 <code>VDServiceDef.createServiceList → scanPackage</code></b>，逐个候选包去问 PMS 装没装：几十个客户端 × 17 个候选包 ≈ 700 次 PMS 调用，全落在开机 5 秒内。<br>
+添乱项（system-6 §6.12）：<code>Unable to start service ... TtsAdapterService not found</code> 90 秒内 <b>253 次</b>——三个语音/媒体进程每 250ms 重试一次去拉一个这台机器根本没装的 TTS 包，每次都是一次进 AMS 的 binder + 拿 AMS 锁 + PMS 解析。
+</div>
+<p><b>根因</b>两层：① <b>没有分级</b>——所有应用都想在开机前 5 秒起来（persistent 太多、互相 bindService、开机广播），而 zygote fork 串行 + AMS 大锁把它们串成一队；② <b>框架层放大</b>——VDBus 逐进程扫包把 PMS 调用放大了几十倍。</p>
+<p><b>优化</b>：</p>
+<ul>
+<li><b>P2a 分级启动</b>：真正的 persistent 只留 3~5 个（电话、车身信号、安全相关），其余改到 ACTION_BOOT 编排里分批拉起；编排器本来就存在，问题是很多应用绕过它自己先起了。编排顺序按"驾驶员上车第一批操作"排：空调、倒车影像、导航优先，日历、输入法、运营推送延后 20s+。</li>
+<li><b>P2b VDBus 不逐进程扫包</b>：服务列表改静态配置，或由 VDS 侧提供一次、客户端缓存。这是项目自己的代码（vdbus 仓），700 次 PMS 调用直接消失。</li>
+<li><b>P10 无效 startService 加退避</b>：重试前先查包存在；指数退避封顶。改动极小。</li>
+<li><b>P13 RTC 早给时</b>：让 MCU/RTC 在 init 阶段给时，或 init 先把时间设成编译时间，避免从 1970 起步再在锁竞争高峰跳变 53 年（跳变会让所有监听 TIME_CHANGED 的服务重算一遍）。</li>
+<li><b>USAP 预 fork 池</b>（平台评估）。</li>
+</ul>
+<div class="box say">进程风暴是系统侧的核心问题。trace 里开机后 6 秒内拉起了 41 个进程：动画一结束 14 个 on-hold 一起放出，两秒后 9 个 persistent 一起拉起，再接着编排器二十来个。system_server 的锁等待一秒钟累计 13.5 秒。锁点前四个是 attachApplication、bindIsolatedService 和 PMS 的两个查包方法——PMS 那两个我追到了根因，是我们自己的车身信号框架每个客户端初始化都去逐个包问 PMS 装没装，几十个进程乘十七个包，七百次。所以方案分两层：平台做分级启动，persistent 只留三五个；框架把服务列表改成静态配置。前者跨团队，后者是我们自己的仓库，改动小收益直接。</div>
+<div class="box trap">面试官可能问"分级启动不就是改个顺序吗，有什么难的"。难点不在改顺序，在于<b>依赖</b>：很多应用开机 bindService 别人，你把被依赖方延后了，依赖方就走重试路径（本案 TrackerAdapter 里就有带重试计数的绑定逻辑），反而更慢或功能异常。所以分级之前要先画依赖图（trace 里 binder 对端 + bindService 日志能画出来），分级的单位是"依赖闭包"而不是单个应用。</div>
+
+<h2 id="n8">3.8 N8 横切：CPU 到底去哪了（前 20 秒，按"谁负责"分组）</h2>
+<table>
+<tr><th>块</th><th>核·秒</th><th>占容量</th><th>说明</th><th>归属</th><th>编号</th></tr>
+<tr><td>tinymix 调试进程</td><td><b>14.6</b></td><td>9%</td><td>单线程占满一个核 19s</td><td>平台脚本</td><td>P1</td></tr>
+<tr><td>system_server</td><td>12.5</td><td>8%</td><td>Binder 线程 ~8s、JIT 1.2s、GC 115 次 3.4s</td><td>框架</td><td>P2/P5</td></tr>
+<tr><td>JIT 线程池（全系统）</td><td>8.9</td><td>6%</td><td>systemui 3.5s、空调 2.5、launcher 2.3、账号 1.3…——没有 AOT 机器码</td><td>预编译策略</td><td>P5</td></tr>
+<tr><td>测试工具自身</td><td>8.4</td><td>5%</td><td>adbd 5.1 + 主机 logcat 1.8 + traced_probes 1.3 + traced 0.3。<b>汇报要剔除</b></td><td>测量方法</td><td>G</td></tr>
+<tr><td>日志系统</td><td>8.4</td><td>5%</td><td>logd 3.7（被唤醒 6.3 万次）+ 系统 logcat 落盘 3.6 + gzip 1.05；每秒 2000 行，前五 tag 全是车身信号链</td><td>项目公共层 + 平台</td><td>P4</td></tr>
+<tr><td>媒体扫描</td><td>8.2</td><td>5%</td><td>MediaProvider 每次开机扫 /product/media/audio 下 1660 个 ogg，且交给 vendor FFmpegExtractor；mediaserver↔extractor 6302 次 binder</td><td>平台</td><td>P3</td></tr>
+<tr><td>传感器</td><td>3.7</td><td>2%</td><td>IMU 中断线程每秒 1000 次（无 FIFO 批处理）+ HAL + SensorService 每秒 poll 125 次</td><td>传感器驱动</td><td>P8</td></tr>
+<tr><td>车身信号链</td><td>2.6</td><td>2%</td><td>vehicle HAL 1.5 + SPI 桥 1.1。本身不算问题，问题在日志量和上层调用方式</td><td>项目公共层</td><td>P4/P6</td></tr>
+<tr><td>CarInfo 同步调用</td><td>2.4（服务端）+ 客户端等待 6.8s</td><td></td><td>20 秒内被同步 binder 调 2861 次：systemui 762、账号 685、launcher 529、空调 290。根因：VDBus 订阅不回推初值，每个客户端订阅完还要逐信号 get</td><td>项目公共层</td><td>P6</td></tr>
+<tr><td>网络脚本</td><td>~1.5</td><td>1%</td><td>ip×178、iptables×52 逐条 fork</td><td>平台脚本</td><td>P12</td></tr>
+<tr><td>大应用</td><td>地图 6.2 / launcher 5.6 / 日历 5.1 / systemui 4.9 / 运营推送 3.9 / 空调 6.0（含 JIT 2.5）/ 账号 2.6 / 联系人 2.0 / 输入法 1.9</td><td></td><td>地图 bindApplication 9.4s（等 CPU 5.7s）在首页关键路径；日历协程 3.8s + GC 22 次 2.9s；运营推送 RSS 572MB 全机最大</td><td>各应用</td><td>P11</td></tr>
+</table>
+<div class="box ev">蓝牙 P9：7713ms 处蓝牙主线程一次 binder 等了 2436ms，对端是联系人提供者；联系人库用 sqlcipher，开库要做密钥派生（默认 6.4 万次 PBKDF2），CPU 饱和期尤其慢，蓝牙电话本初始化在主线程同步等它。修法：联系人后台预开库 / 蓝牙挪子线程 / 评估 kdf_iter。</div>
+<div class="box say">我把前 20 秒的 CPU 按"谁负责"分了账，而不是按进程名。这样每一块都能对应到一个团队和一个动作：tinymix 是脚本删一行；媒体扫描是 /product/media 放 .nomedia 或延后 30 秒；日志是车身信号链的几个 tag 在 release 降级、gzip 延后；JIT 是预编译策略；CarInfo 两千多次同步调用是框架订阅不回推初值，服务端回推一次就全没了。按这个分法，有五条是"改动小、收益大、没人反对"的，先推这五条。</div>
+<div class="box pro">
+两个"藏在应用数字里"的总量值得主动提：GC 线程 HeapTaskDaemon 合计 3.5 核·秒、顶层 GC 切片累计 16.2 秒（system_server 115 次 3.4s、日历 22 次 2.9s）。说明开机期不只是 CPU 争抢，还有大量分配压力——内存富余（10.7GB 可用）反而可以把堆初始大小调大、减少开机期 GC 次数（<code>dalvik.vm.heapstartsize</code> 等，⚠️ 需结合实际堆增长曲线评估）。<br>
+另一个加分点：测量本身 8.4 核·秒。汇报数据时主动剔除并说明"下次抓取不开主机侧 logcat"，这是数据可信度的体现。
+</div>
+
+<h2 id="n9">3.9 N9 Launcher / SystemUI 可交互</h2>
+<div class="box ev">
+① launcher 的 <code>launching: com.xxx.launcher</code> 切片从 trace 972.8ms 开始、16748.8ms 才结束；首页在 5003ms 就 <code>showMapFirst openAppOnLauncher</code>——首页地图卡片依赖地图进程，而地图 bindApplication 9430ms（等 CPU 5716 + 真跑 2767 + IO 679）。<br>
+② systemui 主线程前 20 秒 Runnable <b>5.1s</b>；SystemUIService.onCreate 2.6s；3755ms 处一帧 doFrame 跑了 <b>3871ms</b>（等 CPU 1.85s + 睡眠等 binder 1.33s + 真跑 0.47s）；HWUI 记录 11 个超级大帧，<code>Skipped 272 frames</code>。dock 栏点了没反应的根源之一。<br>
+③ 用户在 trace 8.7s（上电 17s）点击空调 dock 图标 —— 之后的事见《应用篇》。
+</div>
+<p><b>根因</b>：systemui 和其他几十个进程同优先级抢 CPU（开机期它不在 top-app cpuset），加上帧内 inflate 370+136ms、RV OnLayout 276ms、draw 424ms 本身就重。launcher 首页把地图这种重进程放在关键路径上。</p>
+<p><b>优化</b>：P7a 平台把 systemui/launcher 放进 top-app cpuset 或提高调度优先级（很多车机项目这样做）；P7b dock 首帧只画必要按钮，其余延后；P11 地图改首页先显示静态占位图、地图延后；日历/输入法/运营推送编排到 20s 后。P1/P3/P4 把 CPU 让出来后 systemui 自然缓解。</p>
+<div class="box say">用户"点了没反应"有两个来源：一是 systemui 自己饿死——它主线程前 20 秒有 5 秒在等 CPU，一帧跑了 3.9 秒，因为开机期它和几十个进程同优先级；二是 launcher 首页把地图放在关键路径，地图 bindApplication 9.4 秒。前者给 systemui 提优先级，后者首页先放占位图。</div>
+
+<h2 id="n10">3.10 N10 排除项与测量开销</h2>
+<table>
+<tr><th>项</th><th>数据</th><th>结论</th></tr>
+<tr><td>内存</td><td>总 12GB，开机可用 10.7GB，稳态 8.5GB；swap 4GB 零使用；无 LMK 杀进程</td><td>不是瓶颈，甚至可以反过来用：多常驻、多预加载</td></tr>
+<tr><td>磁盘 IO</td><td>前 20 秒 IO 等待最多：地图 1.0s、输入法 0.7s、SPI 桥 0.69s（设备文件读，正常）、jbd2 0.5s</td><td>相对 145 核·秒 CPU 可忽略。<b>瓶颈是 CPU 不是 IO</b></td></tr>
+<tr><td>SurfaceFlinger</td><td>主线程 Running 0.56s</td><td>正常</td></tr>
+<tr><td>车身信号链本体</td><td>HAL + SPI 桥 2.6 核·秒</td><td>偏高但不是主要矛盾</td></tr>
+<tr><td>测量开销</td><td>adbd 5.1 + 主机 logcat 1.8 + traced* 1.6 = 8.4 核·秒</td><td>汇报时剔除；下次不开主机 logcat</td></tr>
+</table>
+<div class="box say">我也列了排除项：内存很富余、IO 很轻、SurfaceFlinger 正常，所以这台机器开机慢的瓶颈就是 CPU，不用在内存和 IO 上花功夫。另外测量工具自己占了 8.4 核·秒，汇报时我会剔除。</div>
+
+<h2 id="gain">4. 收益总表（所有收益可观的优化点）</h2>
+<table>
+<tr><th>类别</th><th>#</th><th>一句话</th><th>预计还回 CPU（前 20s）/ 效果</th><th>归属</th><th>状态</th></tr>
+<tr><td rowspan="5"><b>A 改动小、收益大</b></td><td>P1</td><td>删/延后调试脚本里的 tinymix</td><td><b>14.6 核·秒（一整个核）</b></td><td>平台脚本</td><td>方案</td></tr>
+<tr><td>P3</td><td>系统铃声目录 .nomedia / 延后 30s / 回原生 OggExtractor</td><td>5~8 核·秒</td><td>平台</td><td>方案</td></tr>
+<tr><td>P4</td><td>VDBus/HAL 日志 release 降级 + 落盘 gzip 延后 60s</td><td>4~6 核·秒</td><td>项目公共层 + 平台</td><td>方案</td></tr>
+<tr><td>P10</td><td>无效 startService 先查包 + 指数退避</td><td>小，减 AMS 锁压力</td><td>语音/媒体应用</td><td>方案</td></tr>
+<tr><td>P12</td><td>网络脚本 ip -batch / iptables-restore</td><td>~1 核·秒</td><td>平台脚本</td><td>方案</td></tr>
+<tr><td rowspan="5"><b>B 跨团队、中等工作量</b></td><td>P5</td><td>开机必起应用 speed-profile 预编译；system_server speed</td><td>5~7 核·秒 + 业务代码提速 2~5×</td><td>平台集成</td><td>方案（应用侧用 <code>cmd package compile -m speed</code> 验证过收益，见应用篇）</td></tr>
+<tr><td>P2</td><td>分级启动（persistent 留 3~5 个）+ VDBus 不逐进程扫包</td><td>锁竞争高峰缩短，拉起排队消失</td><td>平台 + 项目公共层</td><td>方案</td></tr>
+<tr><td>P6</td><td>VDBus 订阅回推初值 / 批量 get</td><td>几千次 binder 消失，CarInfo 2.4 核·秒 + 客户端 6.8s 等待</td><td>项目公共层</td><td>方案</td></tr>
+<tr><td>P7</td><td>systemui 进 top-app + 首帧瘦身</td><td>dock 点击响应</td><td>平台</td><td>方案</td></tr>
+<tr><td>P9</td><td>蓝牙不在主线程等联系人库</td><td>蓝牙就绪提前 2.4s</td><td>平台</td><td>方案</td></tr>
+<tr><td rowspan="2"><b>C 方向明确、先确认</b></td><td>P8</td><td>IMU ODR 降到 100~200Hz + FIFO（先 <code>dumpsys sensorservice</code> 查订阅者）</td><td>2~3 核·秒</td><td>传感器</td><td>待确认</td></tr>
+<tr><td>P13</td><td>RTC 早给时，避免 4.6s 处跳变 53 年</td><td>未量化</td><td>平台</td><td>待确认</td></tr>
+<tr><td><b>D 线索不足</b></td><td>P14/15</td><td>vold↔system_server 互等 1.4s；android.bg 被广播接收器占 3.5s</td><td>—</td><td>平台</td><td>需 simpleperf</td></tr>
+<tr><td><b>E 只能挪不能消</b></td><td>P11</td><td>日历/输入法/运营推送延后 20s；地图首页占位图</td><td>地图在关键路径，基本无解</td><td>各应用</td><td>产品决策</td></tr>
+</table>
+<div class="box trap"><b>面试表述要和落地状态一致。</b>系统侧这 15 条在记录里都是"分析 + 方案"，没有落地记录。口述用"我输出了一份带证据和收益估算的清单给平台，按 A/B/C 分了优先级"，不要说"我把 tinymix 删了"。如果面试官追问"那最后落地了吗"，答"A 类推给平台脚本组了，我离开前的版本里 X 已改/未改"——按你实际知道的说。能证明的是：应用侧四个 fix 实机验证 2536→955ms（应用篇），这是你亲手做的。</div>
+
+<h2 id="method">5. 方法论：怎么抓、怎么看、怎么量化</h2>
+<h3>5.1 Android 11 抓开机 trace 的四种办法</h3>
+<table>
+<tr><th>方案</th><th>做法</th><th>覆盖</th><th>代价</th></tr>
+<tr><td>1 adbd 一起来就抓（本案用的）</td><td><code>adb wait-for-device shell "perfetto --background --txt -c - -o ..."</code> 挂着，再上电；设备一上线立刻开抓。配置用 <code>-c -</code> 从 stdin 喂（perfetto 的 SELinux 域读不了 /data/local/tmp）</td><td>adbd 起来之后：system_server 后半段、服务注册、应用 fork、首帧</td><td>抓不到 kernel/init/zygote 预加载</td></tr>
+<tr><td>2 init.rc 加 perfetto 服务</td><td>手工复刻 A12 的 <code>persist.debug.perfetto.boottrace</code>：vendor rc 里加 oneshot 服务 + SELinux 放行</td><td>最完整</td><td>要刷机，适合长期跟</td></tr>
+<tr><td>3 系统自带 atrace boottrace</td><td><code>setprop persist.debug.atrace.boottrace 1</code> + <code>/data/misc/boottrace/categories</code>；首帧出现立刻 <code>atrace --async_stop</code></td><td>最早的一段</td><td>内核 ring buffer 会覆盖开头，category 要精简；持久属性用完要关</td></tr>
+<tr><td>4 不断电重启 framework</td><td>清 page cache → 起 perfetto → <code>stop</code>/<code>start</code></td><td>zygote/system_server 重启 + 应用冷启动</td><td>缺 vendor/HAL 冷态</td></tr>
+</table>
+<p class="small">⚠️ Android 11 没有 <code>persist.debug.perfetto.boottrace</code>（A12+）和 <code>android.surfaceflinger.frametimeline</code> 数据源（A12+），SDK 30 看 gfx/view 分类。推荐组合：方案 3 + 方案 1 同一轮，两份按 logcat 时间戳对齐。</p>
+<h3>5.2 打开后按这个顺序看</h3>
+<ol>
+<li><b>先分四类</b>（决定方向）：主线程大量 Running → 真在跑代码，simpleperf 往下挖；大量 Runnable → 被抢 CPU，谈启动顺序和优先级，改业务代码收益低；大量 S → 等锁/等 binder，依赖服务没起来，谈 init 异步化；大量 D + VerifyClass/JIT → 卡 IO 或没 AOT，谈预编译。</li>
+<li><b>CPU 分账</b>：sched 表按进程/线程 sum(dur)，按"谁负责"分组，算核·秒。</li>
+<li><b>锁</b>：slice 表 <code>name GLOB 'monitor contention*'</code> 或 <code>Lock contention*</code>，按秒聚合 system_server 的等待总量，再按锁点方法名聚合。</li>
+<li><b>进程拉起时间线</b>：process 表 start_ts + logcat <code>am_proc_start</code> 的 Type（service/broadcast/added application/on-hold）。</li>
+<li><b>binder 依赖</b>：点 binder transaction 切片跳到对端，谁等谁、等多久。</li>
+<li><b>交叉验证</b>：换一天、换一个包再抓一份，排行一致才敢说"必现"。</li>
+</ol>
+<h3>5.3 量化口径</h3>
+<p>核·秒而不是百分比；窗口固定（前 20 秒）；剔除测量开销；两份 trace 对照。RTC 时钟的日志（<code>Start proc</code> 等）要减偏移对齐到 boottime，本案用 fork 时刻和 am_proc_bound 两个锚点校准，误差 &lt;0.5ms。</p>
+<div class="box say">抓的方法：Android 11 没有 A12 那个一条属性抓开机的功能，所以我用的是 adb wait-for-device 挂着、设备一上线立刻拉 perfetto，覆盖 adbd 起来之后的全部；最早那段用系统自带的 atrace boottrace 补。看的方法：先看主线程四种状态的分布定方向，再把 CPU 按"谁负责"分账算核·秒，再看锁和进程拉起时间线，最后换一天再抓一份交叉验证。</div>
+
+<h2 id="trap">6. ⚠ 面试陷阱汇总</h2>
+<table>
+<tr><th>陷阱</th><th>正确说法</th></tr>
+<tr><td>把"系统启动优化"讲成只有 kernel/init</td><td>车机体感慢的大头在 system_server 之后的进程风暴期，先讲这个，kernel/init 作为通识带过</td></tr>
+<tr><td>说"我测了 bootloader/kernel 耗时"</td><td>本案 trace 起点在上电 8.28s，之前没测。说"量法是 ro.boot.boottime / dmesg / ro.boottime.*"</td></tr>
+<tr><td>把 CPU 占用高直接当"拖慢了别人"</td><td>要配受害者的 Runnable 占比（空调 bindApplication 54% 在等 CPU）+ 逐核 busy，才是因果</td></tr>
+<tr><td>"分级启动就是改个顺序"</td><td>难在依赖闭包，先画 bindService 依赖图，否则被延后方的依赖者走重试路径</td></tr>
+<tr><td>把测量开销算进结果</td><td>adbd + 主机 logcat + traced 8.4 核·秒要剔除并说明</td></tr>
+<tr><td>把一次 trace 的结论说成必现</td><td>本案 0918/0920 两天两包交叉验证排行一致，才说必现</td></tr>
+<tr><td>说"我落地了 tinymix 删除"</td><td>按真实状态：输出清单 + 分优先级 + 推给平台，应用侧四个 fix 是亲手做并验证的</td></tr>
+<tr><td>只讲问题不讲排除项</td><td>主动说内存/IO/SF 不是瓶颈，说明分析是闭环的</td></tr>
+</table>
+
+<h2 id="pro">7. 🔬 资深加分点</h2>
+<ul>
+<li><b>"开机动画消失"和"可操作"分开量</b>：前者是 enable_screen，后者要从 systemui 主线程 Runnable 和首帧看。</li>
+<li><b>persistent / on-hold / 编排三类拉起方式</b>能从 <code>am_proc_start</code> 的 Type 字段直接区分（added application = persistent；on-hold 是 systemReady 后一次性放出）。</li>
+<li><b>VDBus 逐进程扫包 → PMS 锁点</b>这条链路是"框架设计缺陷被进程数放大"的典型，讲清楚"几十个客户端 × 17 个包 = 700 次"这个乘法。</li>
+<li><b>CarInfo 订阅不回推初值 → 2861 次同步 get</b>：这是 pub/sub 框架的常见坑，服务端回推一次缓存值就全消失，收益覆盖全车机。</li>
+<li><b>内存富余可以换启动速度</b>：常驻更多、预加载更多，不必为省内存牺牲启动。</li>
+<li><b>测量自身开销 8.4 核·秒</b>主动剔除。</li>
+<li><b>RTC 跳变 53 年</b>导致两套时钟，分析时要校准——说明你处理过真实数据的脏问题。</li>
+<li><b>trace 回答不了的也说清</b>：没 cpu_frequency 事件看不到频率/大小核分配；sched_blocked_reason 为空看不到 D 状态卡在哪个内核函数；无打点的进程要 simpleperf。</li>
+</ul>
+
+<h2 id="chain">8. 追问链自测</h2>
+<dl class="qa">
+<dt>Q1 开机 CPU 饱和，你怎么确定是哪些进程造成的、怎么排优先级？</dt>
+<dd>sched 表按进程求 Running 时长总和，固定前 20 秒窗口算核·秒；再按"谁负责"分组（脚本/框架/平台服务/各应用/测量工具），每组对应一个团队一个动作；优先级按"收益 ÷ 改动成本"——tinymix 14.6 核·秒改一行脚本排第一。</dd>
+<dt>Q2 system_server 锁竞争你怎么量化？锁点怎么找？</dt>
+<dd>slice 表里 ART 打的 monitor contention 切片，按秒聚合 system_server 所有线程的等待总时长（本案峰值一秒 13.5 秒）；切片名里带持锁方法，按方法聚合就是锁点 TOP（attachApplication、bindIsolatedService、PMS 两个查包方法）。</dd>
+<dt>Q3 PMS 为什么会成为锁点？</dt>
+<dd>本案是我们车身信号框架每个客户端初始化都逐包问 PMS 装没装，几十个客户端 × 17 个包 ≈ 700 次，全在开机 5 秒内；PMS 内部大锁把它们串行化。修法是服务列表静态化或服务端提供一次。</dd>
+<dt>Q4 persistent 应用太多有什么问题？怎么减？</dt>
+<dd>systemReady 时一次性全部 fork + attach，撞上 on-hold 放出和开机广播，锁竞争峰值就是这么来的。减法：只留电话/车身信号/安全这类必须常驻的 3~5 个，其余进编排分批；分批前先画 bindService 依赖图避免重试风暴。</dd>
+<dt>Q5 Android 11 上怎么抓到开机早期？</dt>
+<dd>A11 没有 persist.debug.perfetto.boottrace。三个办法：adb wait-for-device 挂着一上线就抓（最简单，抓不到 init 之前）；系统自带 atrace boottrace（Android 7 就有，内核 ring buffer 要精简 category）；vendor rc 里自己加 perfetto oneshot 服务（最完整，要刷机）。</dd>
+<dt>Q6 预编译为什么能省开机 CPU？代价是什么？</dt>
+<dd>没有 AOT 机器码时每个进程都在运行期 JIT 热方法，JIT 线程池本身就吃 CPU（本案前 20 秒 8.9 核·秒），业务代码还在解释器里跑慢 3~10 倍。speed-profile 把热方法编进 odex，JIT 消失、代码提速。代价是 ROM 体积和构建时间，所以只给开机必起的那批应用配。</dd>
+<dt>Q7 内存这么富余，能怎么用？</dt>
+<dd>反向利用：堆初始大小调大减少开机期 GC（本案 GC 切片累计 16 秒）；常驻更多进程让用户点击变 warm start；预解码首页图片。前提是先确认瓶颈是 CPU 不是内存。</dd>
+</dl>
+
+<h2 id="speech">9. 口述自测串词（约 2 分钟）</h2>
+<div class="box say">
+我做过一次车机开机的系统侧分析，平台是 8155、Android 11。背景是开机后空调应用点击要 9 秒，我先分析应用自己的链路，发现它 bindApplication 有一半时间在等 CPU，所以反过来看整机：开机后 20 秒，8 核 160 核·秒的容量用掉了 145，从第 3 秒到第 14 秒每秒都是 97% 到 100% 满载。<br><br>
+我把这 145 核·秒按"谁负责"分账。最大的一块是一个 vendor 调试脚本里不带参数的 tinymix，它把音频 DSP 几千个控件逐个 ioctl 读一遍，占满一个核 19 秒，14.6 核·秒；第二是 MediaProvider 每次开机扫 /product/media 下 1660 个系统铃声；第三是日志，每秒两千行，前五个 tag 全是我们自己的车身信号链，logd 被唤醒六万次，还有系统 logcat 落盘加 gzip；再往后是全系统 JIT 8.9 核·秒，说明开机必起的应用都没有 AOT。这四块加起来 28%，是能整体挪走或删掉的，等于还回两个核。<br><br>
+CPU 之外是进程风暴和锁。开机后 6 秒拉起 41 个进程：动画一结束 14 个 on-hold 一起放出，两秒后 9 个 persistent 一起拉起，system_server 的锁等待一秒钟累计 13.5 秒。锁点我追到两个来源，一个是我们车身信号框架每个客户端初始化都逐包问 PMS，几十个进程乘十七个包七百次；另一个是信号服务订阅不回推初值，每个客户端订阅完还要逐信号同步 get，20 秒内两千八百多次 binder。这两个都是框架层的改动，改一处全车机受益。<br><br>
+我也列了排除项：内存可用 10GB 多、IO 很轻、SurfaceFlinger 正常，所以瓶颈就是 CPU。测量工具自己占了 8.4 核·秒我剔掉了，换一天换一个包再抓一份，排行一致，说明是必现。最后输出的是一份 15 条、按"改动小收益大 / 跨团队 / 待确认 / 线索不足"分了四级的清单给平台。Android 11 没有 A12 那个一条属性抓开机的功能，这份 trace 是 adb wait-for-device 挂着一上线就抓的，所以 kernel 和 init 那段没覆盖，那段我知道怎么量但没有本案数据。
+</div>
+
+<h2>附：自检修正记录</h2>
+<ul class="small">
+<li>术语表 ro.boot.boottime 的分段格式标为 ⚠️（Pixel 确定有，8155 是否透出需 getprop 核实），正文同步。</li>
+<li>system_server 编译 filter 一节：AOSP 默认 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER 本身可能已是 speed，本案 1.2s JIT 只是"提示"，不下结论，给了 oatdump 核实命令。</li>
+<li>zygote 预加载耗时 1~2s 为通识量级，标 ⚠️ 本项目未测。</li>
+<li>N7 表格上电时间 = trace 时间 + 8.28s，全表统一换算。</li>
+<li>收益总表状态列统一为"方案"，避免暗示已落地；陷阱表加了"面试表述与落地状态一致"。</li>
+<li>OEM 名称、包名已脱敏（地图/日历/账号/运营推送）；项目内部框架名 VDBus/CarInfo 保留（属于本人项目，非主机厂信息）。</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内存 → GC → 卡顿：定位总纲</title>
+<style>
+  :root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5c6670;--line:#e3e0d8;--card:#ffffff;--accent:#1f5f8b;--warn:#b7791f;--bad:#b42318;--ok:#1f7a4d;--code:#f3f1ec;--speak:#eef5fb;--speak-line:#9cc3e3;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+  main{max-width:980px;margin:0 auto;padding:32px 16px 80px}
+  h1{font-size:30px;line-height:1.3;margin:0 0 8px}
+  h2{font-size:23px;margin:48px 0 12px;padding-top:12px;border-top:2px solid var(--line)}
+  h3{font-size:18px;margin:28px 0 8px;color:var(--accent)}
+  h4{font-size:16px;margin:18px 0 6px}
+  p{margin:8px 0}
+  code{background:var(--code);padding:1px 5px;border-radius:4px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+  pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow:auto;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line)}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+  th{background:#f1efe9}
+  .meta{color:var(--muted);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .grid{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:15px}
+  .grid b{color:var(--muted);font-weight:600}
+  .speak{background:var(--speak);border-left:4px solid var(--speak-line);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+  .speak::before{content:"🎙 口述";display:block;font-size:12.5px;color:var(--accent);font-weight:700;margin-bottom:4px;letter-spacing:.5px}
+  .trap{background:#fff7e8;border-left:4px solid var(--warn);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+  .trap::before{content:"⚠ 面试陷阱";display:block;font-size:12.5px;color:var(--warn);font-weight:700;margin-bottom:4px}
+  .pro{background:#edf7f1;border-left:4px solid var(--ok);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+  .pro::before{content:"🔬 资深加分点";display:block;font-size:12.5px;color:var(--ok);font-weight:700;margin-bottom:4px}
+  .mental{background:#f4f1fb;border-left:4px solid #7a5cc7;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+  .mental::before{content:"🧠 心智模型";display:block;font-size:12.5px;color:#5b3fb0;font-weight:700;margin-bottom:4px}
+  figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+  .tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-left:4px;vertical-align:middle}
+  .ok{color:var(--ok);font-weight:700}.w{color:var(--warn);font-weight:700}.q{color:var(--bad);font-weight:700}
+  details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+  .toc{columns:2;column-gap:28px;font-size:14.5px}
+  .toc a{text-decoration:none;color:var(--accent)}
+  ol.qa li{margin:8px 0}
+  .small{font-size:13.5px;color:var(--muted)}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.toc{columns:1}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>内存 → GC → 卡顿：定位总纲</h1>
+<p class="meta">基准 android-13 · 概念级 + 证据级，不下到源码 · 每个节点带口述 · 2026-10-22</p>
+<p class="meta">置信度：<span class="ok">✅ 确定</span>（公开工具/稳定机制）· <span class="w">⚠️ 需核实</span>（记忆里的具体数字、日志措辞、版本边界，后面给核实路径）· <span class="q">❓ 不知道</span>（需要你补你项目的事实）。</p>
+
+<div class="card">
+<b>这份文档只回答一个问题：</b>一帧卡了，怎么证明「是内存导致的」，是哪种内存、哪种问题，最后定位到哪行代码。<br>
+它和你已有的监控方案是互补的：<b>监控</b>回答「有没有问题、什么时候、多严重」，<b>定位</b>回答「哪个对象 / 哪个调用栈 / 哪个 buffer」。今天面试官要数字、要工具，要的全是定位层。
+</div>
+
+<div class="toc">
+<a href="#s0">0. 总图：三层、三类证据</a><br>
+<a href="#s1">1. 一个进程的内存长什么样</a><br>
+<a href="#s2">2. ART GC 概念级：两条轴 + 一行日志</a><br>
+<a href="#s3">3. Java 内存四问题的定位</a><br>
+<a href="#s4">4. Native 内存四问题的定位</a><br>
+<a href="#s5">5. 图形内存：泄漏、分配失败、所谓碎片化</a><br>
+<a href="#s6">6. 关联到卡顿：Perfetto 三条线、五种证据</a><br>
+<a href="#s7">7. 总决策树 + 2 分钟串词 + 追问链</a><br>
+<a href="#s8">8. 数字卡（你的三个案例）</a><br>
+<a href="#s9">9. 自检修正记录</a>
+</div>
+
+<!-- ============================ 0 ============================ -->
+<h2 id="s0">0. 总图：三层、三类证据</h2>
+
+<div class="mental">
+卡顿是症状，GC/分配失败/系统回收是机制，Java 堆/native 堆/图形内存是原因。定位就是从症状层往下走两层。证据只有三类：<b>Perfetto 看时间轴</b>（谁在什么时候占了主线程），<b>logcat 看事件</b>（GC 日志、OOM 消息、SurfaceFlinger 报错），<b>dumpsys/proc 看快照</b>（此刻内存分布在哪）。
+</div>
+
+<figure>
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="14">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5c6670"/></marker></defs>
+  <!-- layers -->
+  <rect x="20" y="20" width="620" height="90" rx="8" fill="#fde8e6" stroke="#e3a39d"/>
+  <text x="34" y="44" font-weight="700" fill="#b42318">症状层</text>
+  <text x="34" y="70">掉帧 / 不跟手 · ANR · OOM 崩溃 · 进程被 lmkd 杀 · 黑屏 / 画面不更新</text>
+  <text x="34" y="94" fill="#5c6670" font-size="13">用户和测试看到的是这一层，面试官的问题从这里开始</text>
+
+  <rect x="20" y="150" width="620" height="90" rx="8" fill="#fff4dd" stroke="#e5c27a"/>
+  <text x="34" y="174" font-weight="700" fill="#8a5a00">机制层</text>
+  <text x="34" y="200">GC 阻塞分配线程 · GC 抢 CPU · 分配失败 / 堆涨到上限 · kswapd 回收 · dequeueBuffer 拿不到 buffer</text>
+  <text x="34" y="224" fill="#5c6670" font-size="13">在 Perfetto 里这一层是看得见的 slice 和线程状态</text>
+
+  <rect x="20" y="280" width="620" height="100" rx="8" fill="#e6f0f8" stroke="#9cc3e3"/>
+  <text x="34" y="304" font-weight="700" fill="#1f5f8b">内存层</text>
+  <rect x="34" y="318" width="180" height="48" rx="6" fill="#fff" stroke="#9cc3e3"/><text x="44" y="338" font-weight="600">Java 堆</text><text x="44" y="358" font-size="13">对象 · String · 数组</text>
+  <rect x="230" y="318" width="190" height="48" rx="6" fill="#fff" stroke="#9cc3e3"/><text x="240" y="338" font-weight="600">native 堆</text><text x="240" y="358" font-size="13">malloc · Bitmap 像素 · SDK 引擎</text>
+  <rect x="436" y="318" width="190" height="48" rx="6" fill="#fff" stroke="#9cc3e3"/><text x="446" y="338" font-weight="600">图形内存</text><text x="446" y="358" font-size="13">gralloc dmabuf · GPU 纹理</text>
+
+  <!-- arrows up -->
+  <path d="M330,280 L330,245" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M330,150 L330,115" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- evidence column -->
+  <rect x="670" y="20" width="270" height="360" rx="8" fill="#f4f1fb" stroke="#b9a7e6"/>
+  <text x="684" y="44" font-weight="700" fill="#5b3fb0">三类证据</text>
+  <text x="684" y="80" font-weight="600">Perfetto · 时间轴</text>
+  <text x="684" y="102" font-size="13">主线程 slice · HeapTaskDaemon</text>
+  <text x="684" y="122" font-size="13">thread_state · Heap size 计数器</text>
+  <text x="684" y="162" font-weight="600">logcat · 事件</text>
+  <text x="684" y="184" font-size="13">GC freed 一行 · WaitForGcToComplete</text>
+  <text x="684" y="204" font-size="13">OOM 消息 · SurfaceFlinger 报错</text>
+  <text x="684" y="244" font-weight="600">dumpsys / proc · 快照</text>
+  <text x="684" y="266" font-size="13">dumpsys meminfo · showmap / smaps</text>
+  <text x="684" y="286" font-size="13">hprof(MAT) · heapprofd · dmabuf_dump</text>
+  <text x="684" y="306" font-size="13">/proc/pid/fd · dumpsys SurfaceFlinger</text>
+  <text x="684" y="346" font-size="13" fill="#5c6670">时间轴定「是不是」，快照定「是哪个」</text>
+</svg>
+<figcaption>图 0 · 三层两跳：从症状往下两层才是根因；Perfetto 回答「是不是内存」，快照类工具回答「是哪个对象/栈/buffer」。</figcaption>
+</figure>
+
+<table>
+<tr><th style="width:120px">层</th><th>监控（知道有问题）</th><th>定位（知道是哪里）</th></tr>
+<tr><td>Java 堆</td><td>GC 计数 / blocking GC 计数定时采样；<code>totalMemory - freeMemory</code> 曲线；hprof 阈值触发上传</td><td>Profiler 录分配栈；hprof → MAT 最短引用链；logcat 的 OOM 消息里的分配大小</td></tr>
+<tr><td>native 堆</td><td><code>dumpsys meminfo</code> 的 Native Heap 趋势；RSS 曲线</td><td>heapprofd 分配栈（unreleased / total）；showmap 按 mapping 看是哪个 .so / libc_malloc</td></tr>
+<tr><td>图形内存</td><td>fd 数量曲线；Graphics PSS 趋势</td><td><code>dumpsys SurfaceFlinger</code> 的 Allocated buffers；dmabuf_dump；/proc/pid/fd 里 dmabuf 的数量</td></tr>
+<tr><td>GC ↔ 卡顿</td><td>FrameMetrics / jank 率</td><td>Perfetto 里 doFrame 和 GC slice 的时间重叠、主线程的等待来源</td></tr>
+</table>
+
+<div class="speak">
+我把内存问题分三层看：用户看到的是症状，卡顿、ANR、OOM、被杀；中间是机制，GC 阻塞了分配线程、GC 抢 CPU、分配失败、系统在回收页；最底下才是原因，Java 堆、native 堆还是图形内存出了问题。所以我定位的时候是从症状往下走两层，Perfetto 负责证明「这一帧确实是被内存机制卡住的」，然后再用快照类工具——hprof、heapprofd、dumpsys——找到具体是哪个对象、哪个栈、哪个 buffer。监控告诉我有问题，定位告诉我是哪里，这两件事我是分开做的。
+</div>
+
+<!-- ============================ 1 ============================ -->
+<h2 id="s1">1. 一个进程的内存长什么样</h2>
+
+<div class="mental">
+看一个 app 的内存，第一张图永远是 <code>adb shell dumpsys meminfo &lt;pkg&gt;</code> 底下的 App Summary 六行。它把进程的 PSS 按「谁分配的」分成六类，六类各自对应一套定位工具。先知道钱在哪个口袋，再决定掏哪个工具。
+</div>
+
+<pre><code>App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:    24,312    ← ART 堆：对象、String、数组        → hprof / Profiler / GC 日志
+         Native Heap:    61,880    ← malloc：Bitmap 像素(8.0+)、SDK 引擎 → heapprofd / showmap
+                Code:    38,004    ← .so / .dex / .oat / .art 映射      → 一般不动
+               Stack:     1,216    ← 线程栈，线程数 × 栈大小           → 线程泄漏看这里
+            Graphics:    49,660    ← gralloc dmabuf + GPU(EGL/GL mtrack) → dumpsys SurfaceFlinger / dmabuf_dump
+       Private Other:    12,400    ← ashmem、其他匿名映射
+              System:     9,800    ← 共享库按比例分摊
+           TOTAL PSS:   197,272</code></pre>
+<p class="small">六个分类名和含义 <span class="ok">✅</span>；数字是示意。PSS = 私有页 + 共享页按共享进程数分摊，所以同一个 .so 被 10 个进程用，每个只算 1/10。</p>
+
+<table>
+<tr><th style="width:110px">内存层</th><th>峰值 / 大对象</th><th>泄漏</th><th>抖动</th><th>碎片 / 不归还</th></tr>
+<tr><td><b>Java 堆</b></td><td>一次大分配撞堆上限 → Alloc GC → 涨堆 → OOM；LOS 大对象</td><td>GC 后谷底抬高；Activity/View 被静态或 Handler 持有</td><td>高频小分配 → Background GC 密集 → CPU 被抢</td><td>CC 收集器会整理，Java 堆基本没有碎片问题 <span class="ok">✅</span></td></tr>
+<tr><td><b>native 堆</b></td><td>大 malloc 直接走 mmap；Bitmap 解码 W×H×4</td><td>malloc 了不 free；Java Bitmap 对象泄漏连带像素泄漏；不会 Java OOM，会被 lmkd 杀</td><td>malloc/free 高频 → 没有 GC，但有锁竞争和缺页</td><td>free 后 RSS 不降是分配器缓存/碎片，不等于泄漏</td></tr>
+<tr><td><b>图形内存</b></td><td>多屏 × 分辨率 × 4 字节 × 2~3 buffer</td><td>Surface/VirtualDisplay/ImageReader 没 release → fd + dmabuf 累积</td><td>频繁创建销毁 Surface → gralloc 反复分配（少见）</td><td>CMA 连续内存可能碎片化，app 侧只看到分配失败</td></tr>
+</table>
+
+<div class="speak">
+一个进程的内存我先看 dumpsys meminfo 的 App Summary，六行：Java Heap、Native Heap、Code、Stack、Graphics、Private Other。这六行决定了我下一步用什么工具——Java Heap 高就抓 hprof，Native Heap 高就上 heapprofd 或 showmap，Graphics 高就看 SurfaceFlinger 的 buffer 列表和 dmabuf。车机地图这种 app 的特点是 Native 和 Graphics 两块通常比 Java 还大，因为引擎在 native、底图是 GPU 纹理、多屏每个 Surface 又要两三个 buffer，所以只盯 Java 堆会漏掉一半问题。
+</div>
+
+<div class="trap">
+「Bitmap 占两份内存」是 8.0 之前的说法（Java 堆一个 byte[] + native 一份）。<b>Android 8.0 起像素只在 native 堆一份</b> <span class="ok">✅</span>，Java 侧的 Bitmap 对象只是个壳，靠 <code>NativeAllocationRegistry</code> 在壳被 GC 时释放像素。所以 8.0 以后 Bitmap 问题表现在 Native Heap 和 NativeAlloc GC 上，不在 Java Heap 上。
+</div>
+
+<!-- ============================ 2 ============================ -->
+<h2 id="s2">2. ART GC 概念级：两条轴 + 一行日志</h2>
+
+<div class="mental">
+ART 从 8.0 起默认 Concurrent Copying（CC），堆按 region 分块，边运行边把活对象拷到新 region，所以 stop-the-world 很短。它<b>没有 HotSpot 的新生代/老年代/Full GC 那套词</b>。面试官问「GC 类型」其实问的是两条轴：<b>扫多大范围</b>，和<b>为什么触发</b>。卡顿只跟第二条轴有关。
+</div>
+
+<figure>
+<svg viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="14">
+  <!-- heap spaces -->
+  <text x="20" y="28" font-weight="700" font-size="15">Java 堆里有什么（CC 收集器，android-13）</text>
+  <rect x="20" y="40" width="130" height="60" rx="6" fill="#ece9f6" stroke="#b9a7e6"/><text x="30" y="64" font-weight="600">image space</text><text x="30" y="84" font-size="12.5">boot.art 预置类</text>
+  <rect x="160" y="40" width="130" height="60" rx="6" fill="#ece9f6" stroke="#b9a7e6"/><text x="170" y="64" font-weight="600">zygote space</text><text x="170" y="84" font-size="12.5">fork 前 preload，COW 共享</text>
+  <rect x="300" y="40" width="330" height="60" rx="6" fill="#e6f0f8" stroke="#9cc3e3"/><text x="310" y="64" font-weight="600">region space（主分配区）</text><text x="310" y="84" font-size="12.5">按 region 分块 · 并发拷贝整理 · 10+ 分 young/old region</text>
+  <rect x="640" y="40" width="150" height="60" rx="6" fill="#fff4dd" stroke="#e5c27a"/><text x="650" y="64" font-weight="600">LOS 大对象</text><text x="650" y="84" font-size="12.5">大数组/String 单独 mmap</text>
+  <rect x="800" y="40" width="140" height="60" rx="6" fill="#f1efe9" stroke="#ccc"/><text x="810" y="64" font-weight="600">non-moving</text><text x="810" y="84" font-size="12.5">类对象等不挪的</text>
+
+  <!-- axis 1 -->
+  <text x="20" y="150" font-weight="700" font-size="15">轴 ① 扫多大范围（GcType）</text>
+  <rect x="20" y="162" width="290" height="70" rx="6" fill="#edf7f1" stroke="#9fd3b6"/>
+  <text x="30" y="186" font-weight="600">sticky</text><text x="90" y="186" font-size="13">只扫上次 GC 之后新分配的</text>
+  <text x="30" y="208" font-size="12.5" fill="#5c6670">10+ 分代 CC 里就是 young GC，平时跑的绝大多数</text>
+  <rect x="320" y="162" width="290" height="70" rx="6" fill="#fff4dd" stroke="#e5c27a"/>
+  <text x="330" y="186" font-weight="600">partial</text><text x="400" y="186" font-size="13">扫应用堆，不扫 zygote space</text>
+  <text x="330" y="208" font-size="12.5" fill="#5c6670">zygote 那块几乎不死，扫了白扫</text>
+  <rect x="620" y="162" width="320" height="70" rx="6" fill="#fde8e6" stroke="#e3a39d"/>
+  <text x="630" y="186" font-weight="600">full</text><text x="680" y="186" font-size="13">全堆扫，含 zygote space</text>
+  <text x="630" y="208" font-size="12.5" fill="#5c6670">Alloc 失败后的第二次尝试、Explicit 会走到这</text>
+
+  <!-- axis 2 -->
+  <text x="20" y="275" font-weight="700" font-size="15">轴 ② 为什么触发（GcCause）—— 卡顿只看这条轴</text>
+  <rect x="20" y="288" width="215" height="120" rx="6" fill="#edf7f1" stroke="#9fd3b6"/>
+  <text x="30" y="312" font-weight="700">Background</text>
+  <text x="30" y="334" font-size="13">分配累计过了阈值</text>
+  <text x="30" y="354" font-size="13">HeapTaskDaemon 后台并发跑</text>
+  <text x="30" y="374" font-size="13">分配线程不停</text>
+  <text x="30" y="396" font-size="12.5" fill="#1f7a4d">影响：抢 CPU；有人等它时才卡</text>
+
+  <rect x="250" y="288" width="215" height="120" rx="6" fill="#fde8e6" stroke="#e3a39d"/>
+  <text x="260" y="312" font-weight="700" fill="#b42318">Alloc</text>
+  <text x="260" y="334" font-size="13">这次分配在堆上限内放不下</text>
+  <text x="260" y="354" font-size="13">分配线程自己阻塞着做 GC</text>
+  <text x="260" y="374" font-size="13">收完还不够 → 涨堆 → OOM</text>
+  <text x="260" y="396" font-size="12.5" fill="#b42318">影响：直接卡在分配那条线程</text>
+
+  <rect x="480" y="288" width="215" height="120" rx="6" fill="#fff4dd" stroke="#e5c27a"/>
+  <text x="490" y="312" font-weight="700">NativeAlloc</text>
+  <text x="490" y="334" font-size="13">注册的 native 内存过阈值</text>
+  <text x="490" y="354" font-size="13">典型：Bitmap 像素(8.0+)</text>
+  <text x="490" y="374" font-size="13">走 NativeAllocationRegistry</text>
+  <text x="490" y="396" font-size="12.5" fill="#8a5a00">影响：解码大图时突然来一次 GC</text>
+
+  <rect x="710" y="288" width="230" height="120" rx="6" fill="#f1efe9" stroke="#ccc"/>
+  <text x="720" y="312" font-weight="700">其他</text>
+  <text x="720" y="334" font-size="13">Explicit：System.gc()</text>
+  <text x="720" y="354" font-size="13">HeapTrim：归还空闲页</text>
+  <text x="720" y="374" font-size="13">CollectorTransition：前后台切换</text>
+  <text x="720" y="396" font-size="12.5" fill="#5c6670">日志开头原样打出这些词</text>
+</svg>
+<figcaption>图 2 · 上：堆里的几个空间；中：范围轴；下：原因轴。面试里「GC 类型」答范围轴，「GC 导致卡顿」答原因轴。</figcaption>
+</figure>
+
+<h3>2.1 那一行日志，逐字段</h3>
+<pre><code>Background young concurrent copying GC freed 71432(3MB) AllocSpace objects, 12(1296KB) LOS objects, 49% free, 6MB/12MB, paused 165us total 54.372ms
+│          │                           │                            │                     │        │          │            └ 整次 GC 含并发阶段的总时长
+│          │                           │                            │                     │        │          └ stop-the-world 时间，CC 通常 100~300us
+│          │                           │                            │                     │        └ 已用 / 当前堆上限(target footprint)
+│          │                           │                            │                     └ 收完后空闲比例
+│          │                           │                            └ 大对象空间回收了多少（Bitmap 的 byte[]、大 String 走这）
+│          │                           └ 普通分配区回收了多少个对象、多少空间
+│          └ 收集器名；有 young 就是 sticky 那档，没有就是 full
+└ 触发原因：Background / Alloc / NativeAlloc / Explicit / HeapTrim / CollectorTransition</code></pre>
+<p>字段结构 <span class="ok">✅</span>（记忆，核实路径：<code>art/runtime/gc/heap.cc</code> 的 <code>Heap::LogGC</code>）；具体数字示意。</p>
+
+<div class="card">
+<b>日志里看不到 GC ≠ 没有 GC。</b> <span class="w">⚠️</span> <code>LogGC</code> 不是每次都打：前台进程只在 <b>total 超过约 100ms</b>、或 <b>任一 pause ≥ 约 5ms</b>、或 <b>Alloc 类型且 total ≥ 约 5ms</b>、或 Explicit 时才输出；后台进程只打 Explicit。阈值数字按记忆写的，核实 <code>heap.cc</code> 里 <code>long_gc_log_threshold_</code> / <code>long_pause_log_threshold_</code>。<br>
+推论：<b>logcat 里出现的每一行 GC 都已经是「值得关注」的 GC</b>；要看全量 GC 得开 Perfetto 的 <code>dalvik</code> 类目，或 <code>Debug.getRuntimeStat("art.gc.gc-count")</code> 定时采样。
+</div>
+
+<div class="card">
+<b>第二行要认识：</b><br>
+<code>WaitForGcToComplete blocked Alloc on Background for 15.2ms</code> <span class="ok">✅</span> 措辞按记忆<br>
+意思：某条线程想分配（cause = Alloc），发现后台 GC（Background）正在跑，等了 15.2ms。这一行就是「并发 GC 为什么也会卡主线程」的直接证据——它出现在主线程时，主线程就卡了这么久。
+</div>
+
+<h3>2.2 GC 伤到 UI 的三条通道</h3>
+<table>
+<tr><th style="width:150px">通道</th><th>怎么伤</th><th>在哪看</th></tr>
+<tr><td><b>① Alloc 阻塞</b></td><td>主线程分配时撞上限，自己停下来跑 GC；收完不够再涨堆；这条线程卡的时间 = 这次 GC 的 total</td><td>logcat：<code>Alloc ... GC ... total 48ms</code>；Perfetto：主线程 track 上嵌着 GC slice</td></tr>
+<tr><td><b>② 等并发 GC</b></td><td>后台 GC 正在跑，主线程分配要等它到某个阶段才能继续</td><td>logcat：<code>WaitForGcToComplete blocked Alloc on Background</code>；Perfetto：主线程 Sleeping，唤醒者是 HeapTaskDaemon</td></tr>
+<tr><td><b>③ 抢 CPU</b></td><td>HeapTaskDaemon 的并发标记/拷贝占核，小核机器或发热降频时主线程排队</td><td>Perfetto：主线程 Runnable（绿色）变多，同时段 HeapTaskDaemon Running；GC 本身没出现在主线程</td></tr>
+</table>
+
+<div class="speak">
+ART 现在是 Concurrent Copying，堆按 region 分块，边跑边把活对象拷到新 region，所以 stop-the-world 很短，一般一两百微秒，没有 HotSpot 那种老年代满了来一次 Full GC 的说法。GC 类型我分两条轴记：范围轴是 sticky、partial、full——sticky 只扫上次 GC 后新分配的，10 以后分代了就是 young GC，平时跑的基本都是它；原因轴才和卡顿有关：Background 是分配累计过了阈值，HeapTaskDaemon 在后台并发收，主线程不停；Alloc 是这次分配放不下了，分配线程自己停下来收，这是真正卡人的那种；NativeAlloc 是 Bitmap 这类注册的 native 内存过了阈值触发的。所以 logcat 里一行 GC 日志开头就是原因，中间是收集器名，最后 paused 是停顿、total 是整次耗时。面试官问「GC 停了多久」，我看 Alloc 那行的 total，因为 Alloc 是分配线程自己跑完的；问「有多少次」，我数一个时间窗里 Alloc 和 WaitForGcToComplete 的行数——不过日志只打超过阈值的 GC，要全量得看 Perfetto 的 dalvik 类目。
+</div>
+
+<div class="trap">
+<ul style="margin:4px 0 0 18px;padding:0">
+<li>别说「老年代」「Minor/Major GC」「Full GC 暂停几百毫秒」。ART 里几百毫秒不是 pause，是 Alloc GC 的 total 或大对象分配本身。</li>
+<li>别说「没 ANR 所以 GC 没超过 5 秒」。ANR 是输入分发超时，和 GC 无直接对应；500ms 已经是 30 帧。</li>
+<li>别说「CC 的 pause 很短所以 GC 不影响卡顿」。并发阶段抢 CPU，Alloc GC 直接卡分配线程，这两条都在 pause 之外。</li>
+</ul>
+</div>
+
+<div class="pro">
+Android 14 起在支持 userfaultfd 的内核上，CC 被 CMC（Concurrent Mark-Compact）取代，日志里收集器名会变成 <code>concurrent mark compact</code> 之类 <span class="w">⚠️</span>（记忆；核实 source.android.com 的 ART 页面）。android-13 基准下仍是 CC。面试提一句「14 以后换了收集器但两条轴的分析方法不变」即可，别展开。
+</div>
+
+<!-- ============================ 3 ============================ -->
+<h2 id="s3">3. Java 内存四问题的定位</h2>
+
+<div class="mental">
+四个问题先靠<b>堆曲线的形状</b>分家：谷底抬高是泄漏，锯齿密是抖动，一根针是峰值/大对象。然后各走各的工具：泄漏要<b>引用链</b>，抖动要<b>分配栈</b>，大对象要<b>那一次分配的大小和来源</b>。
+</div>
+
+<figure>
+<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="13">
+  <!-- panel 1 leak -->
+  <rect x="15" y="15" width="300" height="270" rx="8" fill="#fff" stroke="#e3e0d8"/>
+  <text x="30" y="40" font-weight="700" font-size="15" fill="#b42318">泄漏：谷底抬高</text>
+  <line x1="40" y1="250" x2="300" y2="250" stroke="#aaa"/><line x1="40" y1="60" x2="40" y2="250" stroke="#aaa"/>
+  <polyline points="40,230 70,190 72,215 110,160 112,195 150,135 152,175 190,110 192,155 230,85 232,135 270,60" fill="none" stroke="#b42318" stroke-width="2"/>
+  <polyline points="72,215 112,195 152,175 192,155 232,135" fill="none" stroke="#b42318" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="150" y="272" fill="#5c6670">GC 后回不到原来的水位 → 最终 OOM</text>
+  <!-- panel 2 churn -->
+  <rect x="330" y="15" width="300" height="270" rx="8" fill="#fff" stroke="#e3e0d8"/>
+  <text x="345" y="40" font-weight="700" font-size="15" fill="#8a5a00">抖动：锯齿密、谷底平</text>
+  <line x1="355" y1="250" x2="615" y2="250" stroke="#aaa"/><line x1="355" y1="60" x2="355" y2="250" stroke="#aaa"/>
+  <polyline points="355,200 370,140 372,200 387,140 389,200 404,140 406,200 421,140 423,200 438,140 440,200 455,140 457,200 472,140 474,200 489,140 491,200 506,140 508,200 523,140 525,200 540,140 542,200 557,140 559,200 574,140 576,200 591,140 593,200" fill="none" stroke="#b7791f" stroke-width="2"/>
+  <text x="365" y="272" fill="#5c6670">水位回得去，但每秒好几次 GC → 抢 CPU</text>
+  <!-- panel 3 spike -->
+  <rect x="645" y="15" width="300" height="270" rx="8" fill="#fff" stroke="#e3e0d8"/>
+  <text x="660" y="40" font-weight="700" font-size="15" fill="#1f5f8b">峰值/大对象：一根针</text>
+  <line x1="670" y1="250" x2="930" y2="250" stroke="#aaa"/><line x1="670" y1="60" x2="670" y2="250" stroke="#aaa"/>
+  <polyline points="670,200 740,195 790,198 800,70 812,72 822,190 880,195 930,197" fill="none" stroke="#1f5f8b" stroke-width="2"/>
+  <line x1="670" y1="100" x2="930" y2="100" stroke="#b42318" stroke-dasharray="5 3"/><text x="840" y="95" fill="#b42318" font-size="12">堆上限</text>
+  <text x="680" y="272" fill="#5c6670">一次分配撞上限 → Alloc GC → 涨堆/OOM</text>
+</svg>
+<figcaption>图 3 · 三种形状。看曲线用 Android Studio Profiler 的 Memory 时间线、Perfetto 的 <code>Heap size (KB)</code> 计数器、或 <code>dumpsys meminfo</code> 隔几秒采样。</figcaption>
+</figure>
+
+<div class="speak">
+抖动和泄漏我用堆曲线的形状分：GC 之后水位回不到原来的位置、谷底一次比一次高，是泄漏，最后撞 OOM；水位回得去但锯齿很密、每秒好几次 GC，是抖动，它不一定 OOM，伤的是 CPU 和分配线程；曲线上突然一根针直接顶到堆上限，是一次大分配，比如一次解出一张 14MB 的位图。分完家之后工具就不一样了：泄漏要引用链，抖动要分配栈，大对象要看那一次分配的大小从哪来。
+</div>
+
+<!-- 3.1 -->
+<h3>3.1 抖动（churn）：从「GC 多」到「哪一行在分配」</h3>
+<div class="card">
+<div class="grid">
+<b>症状</b><div>滑动/动画期间掉帧，但单帧 measure/layout/draw 都不长；logcat 里 Background GC 密集，偶尔夹 <code>WaitForGcToComplete blocked Alloc on Background</code></div>
+<b>监控信号</b><div><code>Debug.getRuntimeStat("art.gc.gc-count")</code> / <code>"art.gc.blocking-gc-count"</code> 定时采样做差 <span class="ok">✅</span>；Profiler 时间线锯齿</div>
+<b>定位工具</b><div><b>Android Studio Profiler → Memory → Record Java/Kotlin allocations</b>（录一段滑动）→ 按 Allocations 数排序 → 看 Call Stack <span class="ok">✅</span>；Perfetto 的 Java heap sampling（heapprofd 对 <code>com.android.art</code> 堆采样，Android 12+ <span class="w">⚠️</span> 版本边界需核实 perfetto.dev）</div>
+<b>证据长什么样</b><div>Allocations 表顶上是某个小类（<code>PointF</code>、<code>String</code>、<code>Integer</code>、<code>Rect</code>、lambda 的匿名类）几万次，Call Stack 落在 <code>onDraw</code> / <code>onBindViewHolder</code> / <code>onMeasure</code> / 某个每帧回调里。Perfetto 里对应时段 HeapTaskDaemon 一直有 GC slice，主线程 Runnable 占比上升</div>
+<b>常见根因</b><div>帧回调里 new 对象；循环里 <code>+</code> 拼字符串；<code>HashMap&lt;Integer,…&gt;</code> 装箱；日志 <code>String.format</code>；JSON 解析临时对象；每次回调创建 Rect/Paint/Path；for-each 遍历 List 产生 Iterator（小）</div>
+<b>修法</b><div>对象复用/对象池；<code>SparseArray</code>；<code>StringBuilder</code> 复用；把分配挪出帧回调；日志加开关</div>
+</div>
+</div>
+<div class="speak">
+确定是抖动之后，我不会再去看 GC 次数了，那是监控，定位要拿到分配栈。线下最直接的是 Studio Profiler 的 Record allocations，录一段复现操作，按分配次数排序，前几名一般是某个很小的类几万次，点开调用栈就落在某个每帧跑的方法里，比如 onDraw 或者 onBindViewHolder 里 new 了对象，或者 HashMap 的 Integer 装箱。线上拿不到栈，就只能靠 GC 计数定时采样圈出时间段和页面，回到线下复现再录栈。
+</div>
+
+<!-- 3.2 -->
+<h3>3.2 泄漏：从「谷底抬高」到「谁在持有」</h3>
+<div class="card">
+<div class="grid">
+<b>症状</b><div>用得越久越卡、越久越容易 OOM；退出页面后 Java Heap 不回落；GC 日志里 <code>6MB/12MB</code> 那个分母一直在涨</div>
+<b>监控信号</b><div><code>dumpsys meminfo</code> Java Heap 趋势；<code>Runtime.totalMemory()-freeMemory()</code> 采样；LeakCanary（debug 包）；线上按阈值/退页触发 dump 上传</div>
+<b>定位工具</b><div>抓快照：Profiler「Capture heap dump」或 <code>adb shell am dumpheap &lt;pid&gt; /data/local/tmp/a.hprof</code> <span class="ok">✅</span>；分析：Profiler 自带 Leaks 过滤（已销毁的 Activity/Fragment）<span class="ok">✅</span>；<b>MAT</b>（先 <code>hprof-conv a.hprof a-std.hprof</code> 转格式 <span class="ok">✅</span>）：Histogram 过滤类名 → Merge Shortest Paths to GC Roots（exclude all phantom/weak/soft references）→ Dominator Tree 按 Retained Heap 排序；Perfetto 的 <code>java_hprof</code> 数据源能直接抓堆图（Android 11+ <span class="w">⚠️</span>）</div>
+<b>证据长什么样</b><div>Path to GC Roots 里从 root 往下，第一个「不该持有它」的节点：一个 <code>static</code> 字段、一个单例的 List、一个 <code>Handler</code> 的 <code>MessageQueue</code> 里还排着的延迟消息、一个没注销的监听器列表。Dominator Tree 里泄漏对象本身 Shallow 很小、<b>Retained 很大</b>（它拖着整棵 View 树）</div>
+<b>常见根因</b><div>static / 单例持 Context 或 View；内部类 Handler/Runnable 的延时消息；未注销的 BroadcastReceiver/ContentObserver/传感器/车机信号回调；线程或协程没取消；WebView；<b>Bitmap 对象泄漏 → 像素随之泄漏在 native</b>（8.0+）</div>
+<b>修法</b><div>弱引用/生命周期绑定；<code>removeCallbacksAndMessages(null)</code>；对称注册注销；车机常驻 app 里信号监听尤其要对称</div>
+</div>
+</div>
+<div class="speak">
+泄漏我分两步：先用 LeakCanary 或者退页面后 meminfo 不回落圈定「哪个页面泄了」，然后抓 hprof 定位「谁在持有」。hprof 用 am dumpheap 抓，hprof-conv 转成标准格式进 MAT，Histogram 里过滤 Activity 名，右键 Merge Shortest Paths to GC Roots、排除弱引用软引用，从 root 往下看第一个不该持有它的节点，一般就是某个 static、某个单例的 List，或者 Handler 队列里一条没发出去的延迟消息。Dominator Tree 我看 Retained Heap 不看 Shallow，因为一个 Activity 本身几百字节，但它拖着整棵 View 树和位图。面试官问泄的是大对象还是小对象，我的答案是：对象本身小，retained 大。
+</div>
+
+<!-- 3.3 -->
+<h3>3.3 大对象 / 峰值：从「一根针」到「那一次分配是谁」</h3>
+<div class="card">
+<div class="grid">
+<b>症状</b><div>某个操作瞬间卡一下（几十到几百毫秒）；低端机上直接 OOM；GC 日志里出现 <code>Alloc</code> 开头的行、LOS 回收量大；可能跟着 <code>Grow heap (frag case) to 128MB for a 20MB allocation</code> 这类日志 <span class="w">⚠️</span> 措辞按记忆</div>
+<b>监控信号</b><div>Profiler 时间线上的针；OOM 崩溃率（Vitals / 自建）</div>
+<b>定位工具</b><div><b>OOM 消息本身</b>：<code>java.lang.OutOfMemoryError: Failed to allocate a 14745612 byte allocation with 4194304 free bytes and 120MB until OOM, target footprint …, growth limit 268435456</code> <span class="ok">✅</span> 格式按记忆——<b>第一个数就是这次分配的大小</b>，14,745,612 ≈ 2560×1440×4，一看就是整屏位图；Profiler Record allocations 按 Size 排序；hprof Histogram 按 Retained 排序看 byte[] / String</div>
+<b>证据长什么样</b><div>Alloc GC 行的 total 几十到几百毫秒；OOM 消息里的字节数能反推出是什么（W×H×4 → 位图；几 MB 的 byte[] → 整个文件读进内存；大 String → JSON/Base64）；Perfetto 里主线程 doFrame 内嵌一个 Alloc GC slice，紧挨着 <code>decodeBitmap</code> / <code>inflate</code> 之类的 slice</div>
+<b>常见根因</b><div>整张图不缩放解码；整个文件 <code>readBytes()</code>；Base64 编解码；一次把全量数据（整条路线、整个列表）建成对象；<code>String</code> 拼接大 JSON</div>
+<b>修法</b><div><code>inJustDecodeBounds</code> + <code>inSampleSize</code>；流式读写；分页/分段；大图用 <code>Config.HARDWARE</code>（像素进 GPU buffer，不占 Java/native 堆，但不可修改 <span class="ok">✅</span>）；纯色遮罩别用 PNG 用 color</div>
+</div>
+</div>
+
+<div class="card">
+<b>你的两个案例怎么讲（§8 有数字卡）</b><br>
+<b>HVAC pop_mask</b>：trace 里 Service onCreate 阶段有一段 257ms 的位图解码，查资源是一张 2560×1440 的<b>纯色</b> PNG，17KB 文件解成 14.7MB 位图（2560×1440×4 = 14,745,600 B），而且三个 Resources 上下文各解了一次（257 / 85.6 / 85.6 ms），三份 44MB native 内存只为一个半透明遮罩。修法是把 windowBackground 从 PNG 换成 <code>@color</code>，位图直接归零。<br>
+<b>地图长距离算路</b>：一次性把全量路线点建成 Java 对象，堆曲线一根针顶到上限，logcat 里是 Alloc GC，主线程卡的时间就是那行的 total。数字 <span class="q">❓</span> 当时没留，§8 留了位。
+</div>
+
+<div class="speak">
+大对象和峰值的定位我靠一条日志就够：OOM 消息里第一个数字是这次分配的字节数，14,745,612 字节一算就是 2560×1440×4，整屏位图；几兆的 byte[] 是把整个文件读进了内存；大 String 多半是 JSON 或 Base64。没崩的话看 Alloc GC 那行，total 就是卡的时间，Perfetto 里它会嵌在主线程 doFrame 里，旁边挨着 decode 或者 inflate 的 slice。德赛空调那次就是这样，trace 里一段 257ms 的解码，查出来是一张 17KB 的纯色 PNG 解成了 14.7MB 的位图，还解了三次，换成 color 资源直接归零。
+</div>
+
+<div class="trap">
+<b>Base64 那笔账</b>：Base64 是对 JPEG <i>字节</i>编码，≈ JPEG 的 1.33 倍；JPEG 通常比解码后的像素小一个量级。「Base64 比 Bitmap 还大」是反的。OCR 上传 OOM 的真实账是：JPEG <code>byte[]</code> + Base64 <code>String</code> + 网络库再拷一份，三个大对象<b>同时落在 Java 堆</b>，低端机 256MB 上限直接撞顶。结论（落盘 + 流式上传）对，推导要改。
+</div>
+
+<!-- 3.4 -->
+<h3>3.4 Java 侧小结：工具顺序</h3>
+<table>
+<tr><th>问题</th><th>第一步（证明是它）</th><th>第二步（定位到代码）</th><th>线上退路</th></tr>
+<tr><td>抖动</td><td>堆曲线锯齿 / Background GC 密</td><td>Profiler 录分配栈</td><td>gc-count 采样圈时间段</td></tr>
+<tr><td>泄漏</td><td>退页不回落 / LeakCanary</td><td>hprof → MAT 引用链</td><td>阈值触发 dump 上传</td></tr>
+<tr><td>大对象</td><td>Alloc GC 行 / OOM 消息字节数</td><td>按 Size 排序的分配栈</td><td>崩溃平台的 OOM 消息</td></tr>
+</table>
+
+<!-- ============================ 4 ============================ -->
+<h2 id="s4">4. Native 内存四问题的定位</h2>
+
+<div class="mental">
+native 内存没有 GC，所以它的问题<b>不会表现成 GC 卡顿，也不会 Java OOM</b>；它表现成 RSS 一直涨、最后被 lmkd 杀，或者 malloc 失败直接 abort。定位工具也换一套：Java 用 hprof 看引用链，native 用 <b>heapprofd 看分配栈</b>——因为 native 没有「引用」的概念，只有「谁 malloc 了没 free」。
+</div>
+
+<table>
+<tr><th style="width:170px">工具</th><th>看什么</th><th>怎么用</th><th>置信度</th></tr>
+<tr><td><code>dumpsys meminfo &lt;pkg&gt;</code></td><td>Native Heap 总量和趋势；<code>-d</code> 看明细</td><td>隔 30s 采 5 次，看 Native Heap 是不是单调涨</td><td><span class="ok">✅</span></td></tr>
+<tr><td><code>showmap &lt;pid&gt;</code> / <code>/proc/&lt;pid&gt;/smaps</code></td><td>按 mapping 看：<code>[anon:libc_malloc]</code>（11+ 是 <code>[anon:scudo:…]</code> <span class="w">⚠️</span>）是 malloc 堆；<code>libxxx.so</code> 是代码；大块匿名映射多半是大 malloc 直接 mmap 的</td><td>两次采样做差，看哪个 mapping 涨</td><td><span class="ok">✅</span></td></tr>
+<tr><td><b>heapprofd</b>（Perfetto）</td><td>native 分配<b>调用栈</b>，采样 malloc/free；火焰图有 <b>unreleased</b>（分配了没释放）、<b>total allocated</b>（总分配量）、<b>delta</b> 三种视角</td><td>Android 10+；app 要 debuggable/profileable 或 userdebug 机 <span class="ok">✅</span>；perfetto.dev 的 heapprofd 页有一键配置</td><td><span class="ok">✅</span></td></tr>
+<tr><td><code>am dumpheap -n &lt;pid&gt; file</code> + malloc debug</td><td>开 <code>libc.debug.malloc.options=backtrace</code> 后 dump native 堆带栈</td><td>heapprofd 不可用时的退路</td><td><span class="ok">✅</span></td></tr>
+<tr><td><code>dumpsys meminfo --unreachable &lt;pid&gt;</code></td><td>libmemunreachable：扫 native 堆里没有任何指针指向的块 = 疑似泄漏</td><td>不需要重启，直接跑</td><td><span class="ok">✅</span> 存在；输出格式 <span class="w">⚠️</span></td></tr>
+</table>
+
+<table>
+<tr><th style="width:110px">问题</th><th>症状</th><th>证据长什么样</th><th>常见根因</th></tr>
+<tr><td><b>泄漏</b></td><td>Native Heap 谷底抬高；RSS 涨；最后 lmkd 杀（logcat 里 <code>lowmemorykiller</code> / <code>Kill … adj</code>）</td><td>heapprofd 的 <b>unreleased</b> 视角里某个栈持续变粗，栈顶是 SDK 的某个 create/decode 函数；或 Java 侧 Bitmap 对象泄漏（MAT 看 Bitmap 个数）带着像素一起泄</td><td>JNI 创建没 delete；Bitmap/Typeface 对象泄漏；DirectByteBuffer；SDK 引擎的缓存无上限</td></tr>
+<tr><td><b>抖动</b></td><td>没有 GC，但 CPU 在 malloc/free 里打转；可能伴随 <code>page fault</code> 多</td><td>Perfetto 的 CPU 采样 / simpleperf 火焰图里 <code>malloc</code>/<code>free</code>/<code>memcpy</code> 占比高 <span class="w">⚠️</span>；heapprofd 的 <b>total allocated</b> 远大于 unreleased</td><td>每帧 new/delete；频繁 std::string / vector 拷贝；每帧重新解码</td></tr>
+<tr><td><b>峰值</b></td><td>一次大 malloc → 直接 mmap 一块匿名映射；低内存机上 malloc 返回 null / abort</td><td>showmap 里突然多一块几十 MB 的匿名 mapping；heapprofd 按 size 排</td><td>整张图解码；一次性加载整个离线包</td></tr>
+<tr><td><b>碎片/不归还</b></td><td>free 了但 RSS 不降</td><td>heapprofd unreleased <b>没涨</b>，meminfo Native Heap 却高 → 不是泄漏，是分配器缓存/碎片</td><td>分配器策略；可 <code>mallopt(M_PURGE)</code> / 调 <code>M_DECAY_TIME</code> <span class="ok">✅</span> bionic 支持</td></tr>
+</table>
+
+<div class="speak">
+native 内存和 Java 最大的区别是没有 GC，所以它的问题不会表现成 GC 卡顿、也不会 Java OOM，它表现成 RSS 一直涨，最后被 lmkd 杀，或者 malloc 失败直接 abort。我的顺序是：先 dumpsys meminfo 隔一段采几次，看 Native Heap 是不是单调涨；是的话上 heapprofd，它是 Perfetto 的 native 堆采样器，能拿到 malloc 的调用栈，火焰图里 unreleased 视角看哪个栈分配了没释放、一直在变粗，栈顶一般就是 SDK 的某个 create 或 decode 函数；如果 unreleased 没涨但 meminfo 很高，那不是泄漏，是分配器没把页还回去。还有一种是 Java 侧 Bitmap 对象泄漏，像素在 native，表现也是 Native Heap 涨，这种要回 MAT 数 Bitmap 的个数。地图引擎在 native，所以这套是车机 app 必须会的，我之前主要靠引擎同学，这是我在补的短板。
+</div>
+
+<div class="trap">
+面试官问 smaps 时别只答「定位哪个 SO」。smaps/showmap 看的是<b>mapping 级别</b>：malloc 堆是 <code>[anon:libc_malloc]</code>（或 scudo），.so 是代码段，还有 dmabuf 和 ashmem。它回答「钱在哪个口袋」；要「哪一行代码」得上 heapprofd。
+</div>
+
+<!-- ============================ 5 ============================ -->
+<h2 id="s5">5. 图形内存：泄漏、分配失败、所谓碎片化</h2>
+
+<div class="mental">
+图形 buffer 不在任何一个进程的堆里。它是 gralloc 从内核的 dmabuf（老内核叫 ION）分出来的一块物理内存，用一个 <b>fd</b> 代表，app、SurfaceFlinger、GPU、HWC 各自 import 这个 fd 来共用同一块内存。所以它的「泄漏」是<b>引用计数没归零</b>——谁没 release，fd 就在，内存就在。
+</div>
+
+<figure>
+<svg viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="13.5">
+  <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f5f8b"/></marker></defs>
+  <!-- kernel -->
+  <rect x="300" y="230" width="360" height="80" rx="8" fill="#e6f0f8" stroke="#9cc3e3"/>
+  <text x="315" y="256" font-weight="700" fill="#1f5f8b">内核 dmabuf（ION / DMA-BUF heaps）</text>
+  <text x="315" y="280">一块物理内存 = 一个 dmabuf 对象，引用计数</text>
+  <text x="315" y="300" fill="#5c6670" font-size="12.5">dmabuf_dump · /sys/kernel/debug/dma_buf/bufinfo 看全局</text>
+  <!-- app -->
+  <rect x="20" y="30" width="270" height="150" rx="8" fill="#fff" stroke="#e3e0d8"/>
+  <text x="35" y="55" font-weight="700">App 进程</text>
+  <text x="35" y="80">Surface / SurfaceView / TextureView</text>
+  <text x="35" y="100">VirtualDisplay / ImageReader</text>
+  <text x="35" y="124" fill="#5c6670" font-size="12.5">BufferQueue 每个 2~3 个 buffer</text>
+  <text x="35" y="144" fill="#5c6670" font-size="12.5">每个 buffer 在 /proc/pid/fd 里是一个 dmabuf fd</text>
+  <text x="35" y="166" fill="#b42318" font-size="12.5">没 release → fd 不关 → 引用不减</text>
+  <!-- SF -->
+  <rect x="345" y="30" width="270" height="150" rx="8" fill="#fff" stroke="#e3e0d8"/>
+  <text x="360" y="55" font-weight="700">SurfaceFlinger</text>
+  <text x="360" y="80">import 同一个 fd 做合成</text>
+  <text x="360" y="100">每个 Display 还有自己的 framebuffer target</text>
+  <text x="360" y="124" fill="#5c6670" font-size="12.5">dumpsys SurfaceFlinger →</text>
+  <text x="360" y="144" fill="#5c6670" font-size="12.5">Allocated buffers: 列出每块 W×H×format×size</text>
+  <text x="360" y="166" fill="#5c6670" font-size="12.5">列表只增不减 = 有人没 release</text>
+  <!-- GPU/HWC -->
+  <rect x="670" y="30" width="270" height="150" rx="8" fill="#fff" stroke="#e3e0d8"/>
+  <text x="685" y="55" font-weight="700">GPU / HWC</text>
+  <text x="685" y="80">GPU 纹理、渲染目标</text>
+  <text x="685" y="100">HARDWARE Bitmap 也在这</text>
+  <text x="685" y="124" fill="#5c6670" font-size="12.5">meminfo 的 EGL mtrack / GL mtrack</text>
+  <text x="685" y="144" fill="#5c6670" font-size="12.5">厂商驱动上报，口径各家不同</text>
+  <!-- arrows -->
+  <path d="M155,180 L380,232" stroke="#1f5f8b" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <path d="M480,180 L480,228" stroke="#1f5f8b" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <path d="M805,180 L600,232" stroke="#1f5f8b" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <text x="190" y="215" fill="#1f5f8b" font-size="12.5">import fd</text>
+  <text x="490" y="215" fill="#1f5f8b" font-size="12.5">import fd</text>
+  <text x="690" y="215" fill="#1f5f8b" font-size="12.5">import fd</text>
+</svg>
+<figcaption>图 5 · 一块图形 buffer 被三方共用，靠 fd 引用计数；app 侧 Surface 没 release，内核那块内存就永远不回。</figcaption>
+</figure>
+
+<h3>5.1 预算：先算账</h3>
+<p>一个可见 Surface ≈ W × H × 4 字节 × (2~3 个 buffer)。2560×1200 一块屏：12.3MB × 3 ≈ 37MB；再来一个同分辨率的小地图 VirtualDisplay 或 SurfaceView，再 +37MB；SurfaceFlinger 每个 Display 的合成目标再各占 1~2 份。所以多屏车机上<b>图形内存经常比 Java 堆大</b>。<span class="ok">✅</span> 算法；具体 buffer 数由 BufferQueue 策略和 triple buffering 决定 <span class="w">⚠️</span>。</p>
+
+<h3>5.2 三种问题</h3>
+<table>
+<tr><th style="width:120px">问题</th><th>症状</th><th>定位工具 + 证据长什么样</th><th>根因 / 修法</th></tr>
+<tr><td><b>泄漏</b></td><td>开关某个页面若干次后 Graphics PSS 只涨不降；最后 <code>dequeueBuffer</code> 失败、画面不更新、或 SurfaceFlinger 报分配失败；极端时 <code>Too many open files</code></td><td>
+① <code>ls -l /proc/&lt;pid&gt;/fd | grep -c dmabuf</code> 开关 10 次前后对比 <span class="ok">✅</span>（fd 链接名里带 dmabuf，具体形式 <span class="w">⚠️</span>）<br>
+② <code>dumpsys SurfaceFlinger</code> 的 <b>Allocated buffers</b> 段：同一个 W×H 的条目数量只增不减 <span class="ok">✅</span><br>
+③ <code>dmabuf_dump</code> 按进程看 dmabuf 总量（Android 11+ <span class="w">⚠️</span>）<br>
+④ <code>dumpsys meminfo</code> 的 Graphics 行趋势</td><td>SurfaceView/TextureView/VirtualDisplay/ImageReader 没在对应生命周期 release；Surface 被 Service 长期持有（你多屏小地图那次）。修：对称 release；验证方式就是开关 10 次 fd 数回到原值</td></tr>
+<tr><td><b>分配失败</b></td><td>logcat：<code>GraphicBufferAllocator: Failed to allocate</code> / <code>dequeueBuffer: … failed</code> <span class="w">⚠️</span> 措辞；Perfetto 里 RenderThread 的 <code>dequeueBuffer</code> slice 异常长</td><td>先排除是不是自己泄漏把池用光（上一行）；再看系统内存是否紧张（<code>dumpsys meminfo</code> 总览的 Free / <code>kswapd0</code> 忙）；车机上有权限可看 <code>dmabuf_dump</code> 全局总量和 CMA 使用</td><td>自己泄漏 → 修泄漏；全局紧张 → 减 Surface 数、降分辨率、释放不可见 Surface</td></tr>
+<tr><td><b>「碎片化」</b></td><td>总量看着够，分配大块还是失败</td><td>这是内核 CMA/连续内存池的事，<b>app 侧看不到碎片，只看得到分配失败</b>。有权限时看 <code>/proc/meminfo</code> 的 <code>CmaFree</code>、<code>/proc/buddyinfo</code> 高阶页是否枯竭 <span class="w">⚠️</span></td><td>app 侧能做的只有少分配、早释放、避免频繁创建销毁大 buffer；真碎片化是系统侧 heap 配置问题</td></tr>
+</table>
+
+<div class="speak">
+图形 buffer 不在任何进程的堆里，它是 gralloc 从内核 dmabuf 分出来的物理内存，用一个 fd 代表，app、SurfaceFlinger、GPU 各自 import 这个 fd 共用同一块。所以图形内存的泄漏本质是引用计数没归零——谁没 release，fd 就在，内存就在。我定位的证据有三个：/proc/pid/fd 里 dmabuf 的个数，开关页面十次前后对比；dumpsys SurfaceFlinger 的 Allocated buffers 列表，同一个分辨率的条目只增不减；再就是 dmabuf_dump 按进程看总量。多屏小地图那次就是关闭小屏后 Surface 还被 Service 持着，fd 不关，buffer 不回，开关几次之后 dequeueBuffer 拿不到 buffer。至于「碎片化」，那是内核 CMA 池的事，应用侧看不到碎片，只看得到分配失败，所以我在应用侧能做的是少分配、早释放、算清预算：一块 2560×1200 的 Surface 三个 buffer 就是 37MB。
+</div>
+
+<div class="trap">
+今天说的「图形内存碎片化导致回收不了」把两件事混了：<b>没回收</b>是 fd 引用没归零（应用侧问题，能定位）；<b>碎片化</b>是内核连续内存池的分配问题（系统侧，应用看不见）。分开说，面试官会觉得你知道边界在哪。
+</div>
+
+<!-- ============================ 6 ============================ -->
+<h2 id="s6">6. 关联到卡顿：Perfetto 三条线、五种证据</h2>
+
+<div class="mental">
+你的困惑是「GC 在 logcat、卡顿在 Perfetto，怎么对上」。答案：<b>在 Perfetto 里 GC 本身就是 slice</b>，和 <code>Choreographer#doFrame</code> 在同一条时间轴上，不用对表。抓 trace 时把 <code>dalvik</code> 类目打开，HeapTaskDaemon 线程上就有 GC slice，Alloc GC 直接出现在分配线程自己的 track 上；再加上 <code>android.log</code> 数据源，logcat 那几行也会录进 trace，光标一放就对齐 <span class="ok">✅</span>（记忆；核实 perfetto.dev 的 Android log 数据源）。
+</div>
+
+<p><b>看三条线：</b>① 主线程的 slice（<code>Choreographer#doFrame</code> 和它里面的 input/animation/traversal）；② <b>HeapTaskDaemon</b> 线程的 slice；③ 主线程的 <b>thread_state</b>（Running 绿 / Runnable 浅绿 / Sleeping 白 / Uninterruptible 橙，点一段 Sleeping 能看到「被谁唤醒」）。外加一条计数器：<code>Heap size (KB)</code>（dalvik 类目带出来 <span class="ok">✅</span> 记忆）。</p>
+
+<figure>
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="12.5">
+  <!-- helper: each pattern is a mini timeline with 3 tracks -->
+  <!-- Pattern 1 -->
+  <text x="15" y="22" font-weight="700" font-size="14" fill="#b42318">① Alloc GC 嵌在 doFrame 里 → 直接阻塞</text>
+  <text x="120" y="48" fill="#5c6670">主线程 slice</text><rect x="210" y="36" width="420" height="18" fill="#cfe3f3" stroke="#9cc3e3"/><text x="218" y="49">Choreographer#doFrame</text>
+  <rect x="330" y="36" width="140" height="18" fill="#f5b8b3" stroke="#e3a39d"/><text x="338" y="49" font-weight="600">Alloc … GC</text>
+  <text x="120" y="72" fill="#5c6670">主线程 state</text><rect x="210" y="62" width="420" height="12" fill="#9fd3b6"/><text x="640" y="72" fill="#5c6670">一直 Running：自己在跑 GC</text>
+  <text x="120" y="96" fill="#5c6670">HeapTaskDaemon</text><rect x="210" y="86" width="420" height="12" fill="#f1efe9"/><text x="640" y="96" fill="#5c6670">空</text>
+
+  <!-- Pattern 2 -->
+  <text x="15" y="134" font-weight="700" font-size="14" fill="#8a5a00">② 主线程 Sleeping，唤醒者是 HeapTaskDaemon → 等并发 GC</text>
+  <text x="120" y="160" fill="#5c6670">主线程 slice</text><rect x="210" y="148" width="420" height="18" fill="#cfe3f3" stroke="#9cc3e3"/><text x="218" y="161">doFrame … （某次 new 处停住）</text>
+  <text x="120" y="184" fill="#5c6670">主线程 state</text><rect x="210" y="174" width="110" height="12" fill="#9fd3b6"/><rect x="320" y="174" width="190" height="12" fill="#fff" stroke="#aaa"/><rect x="510" y="174" width="120" height="12" fill="#9fd3b6"/>
+  <text x="330" y="184" fill="#5c6670" font-size="11.5">Sleeping · woken by HeapTaskDaemon</text>
+  <text x="120" y="208" fill="#5c6670">HeapTaskDaemon</text><rect x="210" y="198" width="420" height="12" fill="#f1efe9"/><rect x="250" y="196" width="270" height="16" fill="#f5d08a" stroke="#e5c27a"/><text x="258" y="208" font-weight="600">Background … GC</text>
+  <text x="640" y="184" fill="#5c6670">对应 logcat: WaitForGcToComplete</text>
+
+  <!-- Pattern 3 -->
+  <text x="15" y="246" font-weight="700" font-size="14" fill="#1f5f8b">③ 主线程 Runnable 多，同时 HeapTaskDaemon 在 Running → 抢 CPU</text>
+  <text x="120" y="272" fill="#5c6670">主线程 slice</text><rect x="210" y="260" width="420" height="18" fill="#cfe3f3" stroke="#9cc3e3"/><text x="218" y="273">doFrame 整体被拉长，没有单个长 slice</text>
+  <text x="120" y="296" fill="#5c6670">主线程 state</text>
+  <rect x="210" y="286" width="40" height="12" fill="#9fd3b6"/><rect x="250" y="286" width="50" height="12" fill="#d6ecd1"/><rect x="300" y="286" width="40" height="12" fill="#9fd3b6"/><rect x="340" y="286" width="60" height="12" fill="#d6ecd1"/><rect x="400" y="286" width="40" height="12" fill="#9fd3b6"/><rect x="440" y="286" width="70" height="12" fill="#d6ecd1"/><rect x="510" y="286" width="120" height="12" fill="#9fd3b6"/>
+  <text x="640" y="296" fill="#5c6670">浅绿 = Runnable 排队</text>
+  <text x="120" y="320" fill="#5c6670">HeapTaskDaemon</text><rect x="210" y="310" width="420" height="12" fill="#9fd3b6"/><text x="640" y="320" fill="#5c6670">同一个核上 Running</text>
+
+  <!-- Pattern 4 -->
+  <text x="15" y="358" font-weight="700" font-size="14" fill="#7a5cc7">④ 没有 GC，主线程 Uninterruptible + kswapd0 忙 → 系统内存紧张，不是你的堆</text>
+  <text x="120" y="384" fill="#5c6670">主线程 state</text><rect x="210" y="374" width="100" height="12" fill="#9fd3b6"/><rect x="310" y="374" width="200" height="12" fill="#f5b86b"/><rect x="510" y="374" width="120" height="12" fill="#9fd3b6"/><text x="320" y="384" font-size="11.5">Uninterruptible Sleep（缺页等 IO）</text>
+  <text x="120" y="408" fill="#5c6670">HeapTaskDaemon</text><rect x="210" y="398" width="420" height="12" fill="#f1efe9"/>
+  <text x="120" y="432" fill="#5c6670">kswapd0 / lmkd</text><rect x="210" y="422" width="420" height="12" fill="#f1efe9"/><rect x="280" y="420" width="260" height="16" fill="#d9ccf0" stroke="#b9a7e6"/><text x="288" y="432" font-weight="600">kswapd0 Running · lmkd 在杀进程</text>
+  <text x="640" y="408" fill="#5c6670">这时看 dumpsys meminfo 总览</text>
+
+  <!-- Pattern 5 -->
+  <text x="15" y="470" font-weight="700" font-size="14" fill="#1f7a4d">⑤ RenderThread 的 dequeueBuffer 很长 → 图形 buffer，不是 Java 堆</text>
+  <text x="120" y="496" fill="#5c6670">RenderThread</text><rect x="210" y="484" width="420" height="18" fill="#cfe3f3" stroke="#9cc3e3"/><text x="218" y="497">DrawFrame</text><rect x="300" y="484" width="250" height="18" fill="#bfe3cf" stroke="#9fd3b6"/><text x="308" y="497" font-weight="600">dequeueBuffer（等 / 分配）</text>
+  <text x="120" y="520" fill="#5c6670">主线程</text><rect x="210" y="510" width="420" height="12" fill="#f1efe9"/><text x="640" y="520" fill="#5c6670">主线程可能是空的</text>
+  <text x="120" y="544" fill="#5c6670">surfaceflinger</text><rect x="210" y="534" width="420" height="12" fill="#f1efe9"/><text x="640" y="544" fill="#5c6670">看 SF 是否慢 / buffer 是否泄漏</text>
+</svg>
+<figcaption>图 6 · 五种证据形态。前三种是 GC；④ 是系统层面的内存紧张；⑤ 是图形 buffer。认得出形态，就能在面试里说「我是怎么看出来的」。</figcaption>
+</figure>
+
+<table>
+<tr><th style="width:60px">形态</th><th>Perfetto 里看到</th><th>结论</th><th>下一步</th></tr>
+<tr><td>①</td><td>主线程 doFrame 里嵌着 <code>Alloc … GC</code> slice，state 一直 Running</td><td>撞堆上限的阻塞 GC</td><td>看紧挨着它的 slice（decode / inflate / 某业务方法）→ §3.3 大对象；或堆上限一直在涨 → §3.2 泄漏</td></tr>
+<tr><td>②</td><td>主线程 Sleeping，details 里 woken by HeapTaskDaemon；HeapTaskDaemon 同期有 Background GC</td><td>等并发 GC</td><td>Background GC 为什么这么密 → §3.1 抖动</td></tr>
+<tr><td>③</td><td>主线程 Runnable 段变多，HeapTaskDaemon 在 Running，可能还有 CPU 频率低</td><td>GC 抢 CPU（小核 / 降频放大）</td><td>同 ②；同时看 CPU 频率和核分配</td></tr>
+<tr><td>④</td><td>没有 GC slice；主线程 Uninterruptible；kswapd0 忙；lmkd 有动作</td><td>系统内存紧张，缺页等 IO</td><td><code>dumpsys meminfo</code> 总览看谁占大头 → 自己 RSS 大就按 §1 六分类分流</td></tr>
+<tr><td>⑤</td><td>RenderThread <code>dequeueBuffer</code> 长</td><td>图形 buffer 拿不到：消费端慢，或 buffer 泄漏/分配失败</td><td>先看 SF 是否慢（不是内存）；再按 §5 查 fd 和 Allocated buffers</td></tr>
+</table>
+
+<div class="card">
+<b>抓 trace 的配置要点</b>（不写 SQL，面试里提一句就够）：atrace 类目至少 <code>sched freq gfx view dalvik am binder_driver</code>，<code>dalvik</code> 不开就看不到 GC slice 和 Heap size 计数器；加 <code>android.log</code> 数据源把 logcat 录进去；进程内存计数器用 <code>linux.process_stats</code>（RSS 曲线）。分析时可以用 trace_processor 跑 SQL 统计一个窗口里 GC slice 的数量和总时长，我在空调项目里是这么做的——但面试里结论要能在 UI 上指出来，SQL 只是批量统计。
+</div>
+
+<div class="speak">
+把 GC 和卡顿对上，我不靠 logcat 对表，靠 Perfetto 一条时间轴。抓 trace 的时候把 dalvik 类目打开，GC 就是 slice：HeapTaskDaemon 线程上是后台 GC，Alloc GC 直接出现在分配线程自己的 track 上。然后我看三条线：主线程的 doFrame、HeapTaskDaemon、还有主线程的线程状态。GC 导致卡顿只有三种形态：第一种 doFrame 里直接嵌着一个 Alloc GC，主线程自己在跑，这是撞了堆上限；第二种主线程变成 Sleeping，点开看唤醒它的是 HeapTaskDaemon，这是在等并发 GC，对应 logcat 的 WaitForGcToComplete；第三种主线程没有长 slice，但 Runnable 排队的段变多，同时 HeapTaskDaemon 在同一个核上跑，这是抢 CPU，小核机器和发热降频会放大。如果这三种都没有，主线程是橙色的 Uninterruptible、kswapd0 在忙，那不是我的堆，是系统内存紧张在缺页；如果是 RenderThread 的 dequeueBuffer 长，那是图形 buffer 的事。认出形态之后再决定去 §3 录分配栈、抓 hprof，还是去 §5 查 fd。
+</div>
+
+<div class="pro">
+面试官追「GC slice 具体叫什么名」，诚实答法：「HeapTaskDaemon 上的 slice 名就是日志开头那串，Background concurrent copying GC，里面还有 ConcurrentCopying 各阶段的子 slice，具体命名随版本变，我看的是它和 doFrame 的时间重叠和主线程的唤醒来源，不背名字。」<span class="w">⚠️</span> slice 命名按记忆。
+</div>
+
+<!-- ============================ 7 ============================ -->
+<h2 id="s7">7. 总决策树 + 2 分钟串词 + 追问链</h2>
+
+<figure>
+<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif" font-size="13">
+  <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5c6670"/></marker></defs>
+  <rect x="330" y="15" width="300" height="46" rx="8" fill="#fde8e6" stroke="#e3a39d"/><text x="480" y="43" text-anchor="middle" font-weight="700">一帧卡了（Perfetto 里找到 jank 帧）</text>
+  <path d="M480,61 L480,90" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <rect x="280" y="92" width="400" height="46" rx="8" fill="#fff4dd" stroke="#e5c27a"/><text x="480" y="120" text-anchor="middle" font-weight="600">主线程 doFrame 里 / 旁边有没有 GC、等待、缺页、dequeueBuffer？</text>
+  <!-- branches -->
+  <path d="M330,138 L120,185" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <path d="M430,138 L360,185" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <path d="M530,138 L600,185" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <path d="M630,138 L840,185" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <rect x="15" y="188" width="210" height="80" rx="8" fill="#f1efe9" stroke="#ccc"/><text x="120" y="212" text-anchor="middle" font-weight="600">都没有</text><text x="120" y="234" text-anchor="middle">不是内存</text><text x="120" y="254" text-anchor="middle" fill="#5c6670" font-size="12">去看 measure/layout/draw、binder、锁</text>
+  <rect x="245" y="188" width="230" height="80" rx="8" fill="#fde8e6" stroke="#e3a39d"/><text x="360" y="212" text-anchor="middle" font-weight="600">有 GC（形态 ①②③）</text><text x="360" y="234" text-anchor="middle">看 GC 的原因字段</text><text x="360" y="254" text-anchor="middle" fill="#5c6670" font-size="12">Alloc / Background / NativeAlloc / Explicit</text>
+  <rect x="495" y="188" width="210" height="80" rx="8" fill="#ece9f6" stroke="#b9a7e6"/><text x="600" y="212" text-anchor="middle" font-weight="600">形态 ④ 缺页 + kswapd</text><text x="600" y="234" text-anchor="middle">系统内存紧张</text><text x="600" y="254" text-anchor="middle" fill="#5c6670" font-size="12">meminfo 总览 → 谁占大头</text>
+  <rect x="725" y="188" width="220" height="80" rx="8" fill="#edf7f1" stroke="#9fd3b6"/><text x="835" y="212" text-anchor="middle" font-weight="600">形态 ⑤ dequeueBuffer</text><text x="835" y="234" text-anchor="middle">图形 buffer</text><text x="835" y="254" text-anchor="middle" fill="#5c6670" font-size="12">先排除 SF 慢 → §5 fd / 列表</text>
+  <!-- GC sub-branches -->
+  <path d="M300,268 L160,330" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <path d="M360,268 L360,330" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <path d="M420,268 L560,330" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <rect x="40" y="333" width="240" height="90" rx="8" fill="#fff" stroke="#e3a39d"/><text x="160" y="356" text-anchor="middle" font-weight="600">Alloc：撞上限</text><text x="160" y="378" text-anchor="middle" font-size="12.5">OOM 消息 / 紧挨着的 slice</text><text x="160" y="398" text-anchor="middle" font-size="12.5">→ 大对象 §3.3</text><text x="160" y="416" text-anchor="middle" font-size="12" fill="#5c6670">分母一直涨 → 泄漏 §3.2</text>
+  <rect x="240" y="333" width="240" height="90" rx="8" fill="#fff" stroke="#e5c27a"/><text x="360" y="356" text-anchor="middle" font-weight="600">Background 很密：抖动</text><text x="360" y="378" text-anchor="middle" font-size="12.5">Profiler 录分配栈</text><text x="360" y="398" text-anchor="middle" font-size="12.5">→ §3.1</text>
+  <rect x="440" y="333" width="240" height="90" rx="8" fill="#fff" stroke="#9cc3e3"/><text x="560" y="356" text-anchor="middle" font-weight="600">NativeAlloc：Bitmap</text><text x="560" y="378" text-anchor="middle" font-size="12.5">算 W×H×4，找解码点</text><text x="560" y="398" text-anchor="middle" font-size="12.5">→ §3.3 + §4</text>
+  <!-- sys sub -->
+  <path d="M600,268 L740,330" stroke="#5c6670" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <rect x="700" y="333" width="245" height="90" rx="8" fill="#fff" stroke="#b9a7e6"/><text x="822" y="356" text-anchor="middle" font-weight="600">自己 RSS 大？按六分类分流</text><text x="822" y="378" text-anchor="middle" font-size="12.5">Java → hprof · Native → heapprofd</text><text x="822" y="398" text-anchor="middle" font-size="12.5">Graphics → SF 列表 / dmabuf</text>
+  <!-- bottom -->
+  <rect x="200" y="455" width="560" height="46" rx="8" fill="#e6f0f8" stroke="#9cc3e3"/><text x="480" y="483" text-anchor="middle" font-weight="600">修完怎么验证：同一操作再抓一次，GC 行数 / fd 数 / 帧时间 前后对比 —— 这就是面试要的数字</text>
+</svg>
+<figcaption>图 7 · 总决策树。每个叶子对应前面一节；最底下那行是「数字从哪来」。</figcaption>
+</figure>
+
+<h3>7.1 口述自测串词（约 2 分钟，整体流程版）</h3>
+<div class="speak">
+我排内存引起的卡顿，是从一帧往下走两层。第一层先在 Perfetto 里证明「是内存」：抓 trace 的时候把 dalvik 类目打开，GC 就是 slice，我看主线程的 doFrame、HeapTaskDaemon、还有主线程的线程状态这三条线。GC 伤到主线程只有三种形态——doFrame 里直接嵌着一个 Alloc GC，那是分配撞了堆上限，主线程自己停下来收；主线程 Sleeping、唤醒它的是 HeapTaskDaemon，那是在等并发 GC；主线程 Runnable 排队变多、HeapTaskDaemon 在同一个核上跑，那是抢 CPU。这三种都没有、主线程却是 Uninterruptible 加 kswapd 在忙，那是系统内存紧张不是我的堆；如果是 RenderThread 的 dequeueBuffer 长，那是图形 buffer。
+<br><br>
+第二层是定位到哪里。GC 日志开头是原因：Alloc 我就看 OOM 消息或者紧挨着的 slice，第一个数字是这次分配的字节数，14,745,612 一算就是 2560×1440×4 的整屏位图——德赛空调那次就是一张 17KB 的纯色 PNG 解成了 14.7MB 还解了三次；Background 很密是抖动，我用 Profiler 录分配栈，前几名一般是某个小类几万次，栈落在 onDraw 或者 onBindViewHolder；堆上限那个分母一直涨是泄漏，抓 hprof 进 MAT 看最短引用链，看 Retained 不看 Shallow。native 没有 GC，它表现成 RSS 涨、被 lmkd 杀，我用 heapprofd 看 unreleased 的分配栈；图形 buffer 是 fd 引用计数，我数 /proc/pid/fd 里的 dmabuf 和 SurfaceFlinger 的 Allocated buffers 列表，多屏小地图那次就是关闭后 Surface 没 release。
+<br><br>
+最后验证是同一个操作再抓一次，GC 行数、fd 数、帧时间前后对比，这就是我报数字的来源。
+</div>
+
+<h3>7.2 追问链自测</h3>
+<ol class="qa">
+<li><b>你说 CC 的 pause 只有一两百微秒，那 GC 为什么还会卡顿？</b><br>因为 pause 之外有两件事：Alloc GC 是分配线程自己阻塞着跑完整次 GC，卡的是 total 不是 pause；并发阶段 HeapTaskDaemon 抢 CPU，主线程分配时还可能要等它（WaitForGcToComplete）。</li>
+<li><b>logcat 里没有 GC 日志，是不是就没 GC？</b><br>不是。前台进程只打超过阈值的 GC（大约 total &gt; 100ms、pause ≥ 5ms、Alloc 且 ≥ 5ms、Explicit），后台进程只打 Explicit。要全量看 Perfetto 的 dalvik 类目或 <code>art.gc.gc-count</code> 采样。<span class="w">⚠️</span> 阈值按记忆。</li>
+<li><b>抖动和泄漏怎么一眼区分？</b><br>看堆曲线谷底：GC 后回不去是泄漏，回得去但锯齿密是抖动。工具不同：泄漏要引用链（hprof/MAT），抖动要分配栈（Profiler）。</li>
+<li><b>泄漏的是大对象还是小对象？</b><br>对象本身通常小（Activity、监听器），Retained 大，因为它拖着整棵 View 树和位图。所以 MAT 看 Retained Heap。</li>
+<li><b>Bitmap 在 Java 堆还是 native 堆？</b><br>8.0 起像素在 native 堆，Java 侧只是壳，靠 NativeAllocationRegistry 在壳被回收时释放像素；所以大图会触发 NativeAlloc GC，Bitmap 泄漏表现在 Native Heap 上。</li>
+<li><b>native 内存怎么定位到代码？</b><br>heapprofd 采样 malloc 调用栈，unreleased 视角看谁分配了没释放；smaps/showmap 只到 mapping 级别，回答「在哪个口袋」不回答「哪一行」。</li>
+<li><b>图形内存碎片化你怎么看？</b><br>应用侧看不到碎片，只看得到分配失败；先排除自己泄漏（fd 数、SF 的 Allocated buffers），再看全局 dmabuf 总量；真碎片化是内核 CMA 池的事，系统侧处理。</li>
+<li><b>优化前后你怎么给数字？</b><br>同一操作抓两次：GC 行数和 total 之和、fd 数、Perfetto 里 jank 帧数、OOM 率。空调那次是点击到显示 2536ms → 955ms。</li>
+</ol>
+
+<!-- ============================ 8 ============================ -->
+<h2 id="s8">8. 数字卡（你的三个案例）</h2>
+<p class="small">格式：问题 → 证据 → 改法 → 前后数字 → 怎么测。❓ 的格子是你要补的；补不出来就在面试里说「量级 + 测法」。</p>
+
+<table>
+<tr><th style="width:130px"></th><th>HVAC pop_mask（大对象，§3.3）</th><th>地图长距离算路（Alloc GC，§3.3）</th><th>多屏小地图 Surface（图形泄漏，§5）</th></tr>
+<tr><td>问题</td><td>冷启动 Service onCreate 慢</td><td>长距离算路后主线程卡一下</td><td>小屏开关几次后画面不更新 / 内存涨</td></tr>
+<tr><td>证据</td><td>Perfetto：serviceCreate 1314ms 里解码 257ms；资源是 2560×1440 纯色 PNG，17KB → 14.7MB，三个 Resources 各解一次（257/85.6/85.6ms）<span class="ok">✅</span> 来自 fix-records</td><td>堆曲线一根针、logcat Alloc GC 行 <span class="q">❓</span> 当时是否看过这一行</td><td>Service 持有 Surface 未 release；fd / SF Allocated buffers 只增不减 <span class="q">❓</span> 当时用的是哪个证据</td></tr>
+<tr><td>改法</td><td>弹窗懒加载（fix#1）+ windowBackground 改 @color（fix#2，方案已定未实施）</td><td>路线数据分段/按需建对象 <span class="q">❓</span> 实际改法</td><td>关闭小屏时 release；系统侧改多屏方案 <span class="q">❓</span> 应用侧具体改在哪</td></tr>
+<tr><td>前后数字</td><td>serviceCreate 1314 → ~267ms；点击→显示 2536 → 955ms（−62%）；位图 14.7MB×3 → 0（fix#2 预期）</td><td><span class="q">❓</span> GC total / 卡顿帧时长</td><td><span class="q">❓</span> fd 数 / 内存回落</td></tr>
+<tr><td>怎么测</td><td>release 包两次 Perfetto trace 对比（0918 vs 0920）</td><td>可以说：「同一条长路线算路前后各抓一次，数 Alloc GC 行和 total」</td><td>可以说：「开关 10 次，对比 /proc/pid/fd 里 dmabuf 数和 meminfo Graphics」</td></tr>
+</table>
+
+<div class="card">
+<b>面试里没数字时的标准句</b>：「具体数字我要查当时记录，量级是 X，测法是 Y。」比「不记得」强在两点：说明你知道怎么测，说明数字存在只是不在手上。
+</div>
+
+<!-- ============================ 9 ============================ -->
+<h2 id="s9">9. 自检修正记录</h2>
+<ul>
+<li>初稿把「Alloc GC 的 pause」写成卡顿时间，改为 <b>total</b>（Alloc 由分配线程同步跑完，整次时长都是阻塞）。</li>
+<li>初稿在 §2 写「所有 GC 都会打日志」，改为只打超阈值的 GC，并标 ⚠️ 阈值数字需核实 <code>heap.cc</code>。</li>
+<li>§5 把「碎片化导致回收不了」拆成两件事：没回收 = fd 引用没归零（应用侧）；碎片化 = 内核 CMA 池（系统侧，应用侧只见分配失败）。</li>
+<li>§3.3 Base64 账：删掉「Base64 比 Bitmap 大」，改为三个大对象同时落 Java 堆。</li>
+<li>§1 「Bitmap 两份内存」限定为 8.0 之前；8.0+ 一份在 native。</li>
+<li>Perfetto 里 GC slice 的具体命名、<code>android.log</code> 数据源、Java heap sampling 的版本边界、<code>dmabuf_dump</code> 可用版本、<code>WaitForGcToComplete</code> 日志措辞、OOM 消息格式——均为记忆，已逐处标 ⚠️/✅ 并给核实路径；面试里这些用「我看的是形态不是名字」兜底。</li>
+<li>未核实：你的 native-memory-monitoring.html / graphics-memory.html 不在我能读到的目录，本篇自包含，未与其做冲突对照。找到后出对照表再合并。</li>
+</ul>
+
+<p class="small" style="margin-top:40px">核实路径汇总：ART GC 日志与阈值 → <code>art/runtime/gc/heap.cc</code>（cs.android.com, android13-release）；GcCause 枚举 → <code>art/runtime/gc/gc_cause.h</code>；GcType → <code>art/runtime/gc/collector/gc_type.h</code>；heapprofd / java_hprof / android.log → perfetto.dev docs；dumpsys meminfo 分类 → developer.android.com「Investigating RAM usage」；Direct Boot CE/DE（今天另一个坑）→ developer.android.com「Support Direct Boot mode」。</p>
+
+</main>
+</body>
+</html>

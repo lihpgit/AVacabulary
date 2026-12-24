@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>催收手机 AOSP 定制方案</title>
+<meta name="description" content="基于 AOSP 15 定制催收手机的分层实现方案：号码隐藏、频次限制、内容检查、通话录音，面向研发团队培训。">
+<style>
+  :root{
+    --bg:#f6f7f9; --fg:#1b2026; --muted:#5b6672; --card:#ffffff; --border:#e2e6ea;
+    --accent:#2563eb; --accent-weak:#e8f0fe; --teal:#0d9488; --teal-weak:#d7f3ef;
+    --warn:#b45309; --warn-weak:#fdf2e0; --danger:#dc2626; --danger-weak:#fdecec;
+    --ok:#15803d; --ok-weak:#e4f6ea; --code-bg:#f0f2f5; --code-fg:#9333ea;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.05);
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  :root:not([data-theme="light"]){ }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1318; --fg:#e4e8ee; --muted:#9aa5b1; --card:#171c23; --border:#262d36;
+      --accent:#6ea0ff; --accent-weak:#16233d; --teal:#2dd4bf; --teal-weak:#0d2b28;
+      --warn:#f3b55e; --warn-weak:#2e2410; --danger:#f98a8a; --danger-weak:#2e1616;
+      --ok:#6fd58f; --ok-weak:#12271a; --code-bg:#1d242d; --code-fg:#d6a2ff;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1318; --fg:#e4e8ee; --muted:#9aa5b1; --card:#171c23; --border:#262d36;
+    --accent:#6ea0ff; --accent-weak:#16233d; --teal:#2dd4bf; --teal-weak:#0d2b28;
+    --warn:#f3b55e; --warn-weak:#2e2410; --danger:#f98a8a; --danger-weak:#2e1616;
+    --ok:#6fd58f; --ok-weak:#12271a; --code-bg:#1d242d; --code-fg:#d6a2ff;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; font-size:16px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:0 16px 120px;}
+  header.hero{
+    padding:56px 16px 40px; text-align:center; border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,var(--accent-weak),transparent);
+  }
+  header.hero h1{font-size:30px; margin:0 0 10px; letter-spacing:.3px;}
+  header.hero p{color:var(--muted); margin:4px 0; font-size:15px;}
+  .tag{display:inline-block; font-size:12px; padding:3px 10px; border-radius:999px;
+    background:var(--card); border:1px solid var(--border); color:var(--muted); margin:3px;}
+  h2{font-size:23px; margin:48px 0 14px; padding-top:12px; border-top:2px solid var(--border);}
+  h2 .num{color:var(--accent); font-variant-numeric:tabular-nums; margin-right:10px;}
+  h3{font-size:18px; margin:30px 0 10px;}
+  h4{font-size:15px; margin:20px 0 8px; color:var(--muted); text-transform:none;}
+  p{margin:12px 0;}
+  a{color:var(--accent); text-decoration:none;}
+  code,.path{font-family:var(--mono); font-size:.86em; background:var(--code-bg);
+    color:var(--code-fg); padding:1.5px 6px; border-radius:5px; word-break:break-all;}
+  .path{color:var(--teal);}
+  .lead{font-size:16px; color:var(--muted);}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:18px 20px; margin:16px 0; box-shadow:var(--shadow);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr;}}
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; display:block; overflow-x:auto;}
+  th,td{border:1px solid var(--border); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:var(--accent-weak); color:var(--fg); font-weight:600; white-space:nowrap;}
+  tbody tr:nth-child(even){background:color-mix(in srgb,var(--card) 60%,var(--bg));}
+  .callout{border-radius:10px; padding:14px 16px; margin:16px 0; border:1px solid; font-size:14.5px;}
+  .callout .t{font-weight:700; display:block; margin-bottom:4px;}
+  .info{background:var(--accent-weak); border-color:color-mix(in srgb,var(--accent) 35%,transparent);}
+  .warn{background:var(--warn-weak); border-color:color-mix(in srgb,var(--warn) 45%,transparent);}
+  .warn .t{color:var(--warn);}
+  .danger{background:var(--danger-weak); border-color:color-mix(in srgb,var(--danger) 45%,transparent);}
+  .danger .t{color:var(--danger);}
+  .ok{background:var(--ok-weak); border-color:color-mix(in srgb,var(--ok) 40%,transparent);}
+  .ok .t{color:var(--ok);}
+  .pill{display:inline-block; font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:6px; white-space:nowrap;}
+  .pill.build{background:var(--danger-weak); color:var(--danger);}
+  .pill.nobuild{background:var(--ok-weak); color:var(--ok);}
+  .pill.apk{background:var(--accent-weak); color:var(--accent);}
+  .pill.cfg{background:var(--warn-weak); color:var(--warn);}
+  svg{max-width:100%; height:auto; display:block; margin:8px auto;}
+  .figwrap{background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:14px; margin:18px 0; box-shadow:var(--shadow);}
+  .figcap{text-align:center; color:var(--muted); font-size:13px; margin-top:8px;}
+  ol,ul{padding-left:22px;}
+  li{margin:6px 0;}
+  .toc{columns:2; column-gap:28px; font-size:14.5px;}
+  @media(max-width:680px){.toc{columns:1;}}
+  .toc a{display:block; padding:3px 0; color:var(--fg);}
+  .toc a:hover{color:var(--accent);}
+  .kbd{font-family:var(--mono); font-size:.82em; background:var(--code-bg); padding:2px 7px;
+    border-radius:5px; border:1px solid var(--border); color:var(--fg);}
+  .theme-toggle{position:fixed; top:14px; right:14px; z-index:9; background:var(--card);
+    border:1px solid var(--border); color:var(--fg); border-radius:8px; padding:7px 11px;
+    font-size:13px; cursor:pointer; box-shadow:var(--shadow);}
+  .mono-note{font-family:var(--mono); font-size:12.5px; color:var(--muted);}
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--muted); justify-content:center; margin-top:6px;}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .dot{width:11px; height:11px; border-radius:3px; display:inline-block;}
+  hr{border:none; border-top:1px dashed var(--border); margin:28px 0;}
+  h2[id]{scroll-margin-top:16px;}
+  .totop{position:fixed; right:14px; bottom:18px; z-index:9; width:40px; height:40px;
+    border-radius:50%; background:var(--card); border:1px solid var(--border); color:var(--fg);
+    font-size:17px; cursor:pointer; box-shadow:var(--shadow); opacity:0; pointer-events:none;
+    transition:opacity .25s;}
+  .totop.show{opacity:1; pointer-events:auto;}
+  @media print{
+    .theme-toggle,.totop{display:none !important;}
+    body{background:#fff; color:#000; font-size:12px;}
+    header.hero{background:none;}
+    .card,.figwrap,.callout,table,svg,.toc{break-inside:avoid; page-break-inside:avoid;}
+    h2{break-after:avoid;}
+    a{color:#000;}
+  }
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="(function(){var r=document.documentElement;var c=r.getAttribute('data-theme');var n=c==='dark'?'light':(c==='light'?'dark':( matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark'));r.setAttribute('data-theme',n);})()">🌓 主题</button>
+<button class="totop" id="totop" aria-label="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<header class="hero">
+  <h1>催收手机 · AOSP 定制实现方案</h1>
+  <p>号码隐藏 · 频次限制 · 内容检查 · 通话录音留存</p>
+  <p class="mono-note">参考源码：AOSP android-15.0.0_r14 &nbsp;|&nbsp; 面向：研发团队培训 &nbsp;|&nbsp; 文档版本 v2 · 设计蓝图（实现细节见《实现参考》 CHANGE-MANIFEST.md）</p>
+  <div style="margin-top:14px">
+    <span class="tag">分层：技术栈 × 业务链路</span>
+    <span class="tag">含编译级别</span>
+    <span class="tag">含 file:line 锚点</span>
+    <span class="tag">不修改源码</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="callout info" style="margin-top:28px">
+  <span class="t">一句话心智模型</span>
+  借款人号码在设备上<strong>永远只以 token(工单号)存在</strong>。真实号码只在「拨号 / 发信那一刻」由 <code>CollectionAgent</code> 联网向服务端即时换取、交策略服务注入到 Telecom / Telephony 的<strong>唯一汇合点</strong>（策略服务本身不联网，见 §3.4）；所有会把号码递给应用层的「出口」统一替换回 token。次数、内容、来源三道校验都卡在同一个汇合点，<strong>绕过 App 也绕不过 framework</strong>。
+</div>
+
+<h3>目录</h3>
+<nav class="toc card">
+  <a href="#compliance">0 · 合规与边界（先读）</a>
+  <a href="#arch">1 · 总体架构与新增组件</a>
+  <a href="#loop">2 · 端到端闭环总览（10 环节）</a>
+  <a href="#contract">3 · 组件交互契约</a>
+  <a href="#layers">4 · 技术栈分层总表</a>
+  <a href="#buildlevel">5 · AOSP 编译级别科普</a>
+  <a href="#numberflow">6 · 号码流转模型（为什么用 token）</a>
+  <a href="#call">7 · 电话链路（外呼 / 来电 / 录音）</a>
+  <a href="#sms">8 · 短信链路（发送 / 接收 / 内容引擎）</a>
+  <a href="#harden">9 · 系统加固 / 权限 / SEPolicy</a>
+  <a href="#rollout">10 · 实施顺序与验收矩阵</a>
+  <a href="#naming">附 · 命名对照（collection ↔ cuishou）</a>
+</nav>
+<p class="mono-note">本文件是《设计蓝图》(目标架构)。已落地代码的逐文件讲解 / 速查表 / 差异,见配套《实现参考》<span class="path">android15dingzhi/CHANGE-MANIFEST.md</span>。</p>
+
+<!-- ============ 0 合规 ============ -->
+<h2 id="compliance"><span class="num">0</span>合规与边界（先读）</h2>
+<p class="lead">这套系统的价值前提是「在合法催收的框架内，用技术手段约束催收员、保护借款人」。脱离这个前提，下面的工程就失去意义。动手前全员先对齐这一节。</p>
+
+<div class="callout danger">
+  <span class="t">这套系统是「约束工具」，不是「赋能工具」</span>
+  设计目标是让催收员<strong>拿不到号码、打不了超额电话、发不出违规内容</strong>。任何让它反过来变成规避监管、隐藏证据、突破频次上限的改动，都背离初衷，必须拒绝。
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h4 style="color:var(--ok)">✓ 这套方案做到的</h4>
+    <ul style="margin:0">
+      <li>催收员看不到借款人真实号码（仅见工单 token）</li>
+      <li>外呼 / 短信按工单+渠道+天做硬性频次上限</li>
+      <li>违规话术（威胁、辱骂、冒充公检法、夹带号码/链接）被拦截</li>
+      <li>通话录音留存、上传、供事后人工审核</li>
+      <li>陌生来电一律拒接，设备锁定为 kiosk</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4 style="color:var(--danger)">✗ 这套方案<strong>堵不住</strong>的漏洞</h4>
+    <ul style="margin:0">
+      <li><strong>运营商侧话单</strong>：催收员用公司 SIM，到运营商 App/营业厅查通话详单仍可看到号码。AOSP 改不了，需企业集团卡关闭个人查询，或走呼叫中心中继落地。</li>
+      <li>物理拍摄屏幕 / 记忆号码——靠流程和 token 位数设计缓解。</li>
+      <li>Root / 解锁 bootloader——靠加固（见第 9 节）前置堵死，否则全盘失效。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout warn">
+  <span class="t">三条必须落到合规/法务确认的红线</span>
+  <ol style="margin:6px 0 0">
+    <li><strong>录音告知</strong>：通话录音涉及告知义务。<span class="path">CallRecordingTonePlayer</span> 的提示音按运营商/地区配置放，<strong>去留要法务拍板</strong>，不要工程师默认关掉。</li>
+    <li><strong>数据最小化</strong>：录音、话术、号码属敏感个人信息，落盘必须加密（Keystore），上传必须加密通道，服务端 ack 后本地删除，保留期有上限。</li>
+    <li><strong>频次上限对齐监管</strong>：当日次数 / 最小间隔的默认值要对齐当地催收规范，由服务端签发、设备侧强制，不允许催收员或本地配置放大。</li>
+  </ol>
+</div>
+
+<!-- ============ 1 架构 ============ -->
+<h2 id="arch"><span class="num">1</span>总体架构与新增组件</h2>
+<p>整体是「<strong>一个系统服务做决策 + 一个特权 App 做脏活 + framework 汇合点做强制</strong>」。催收 App 退化成纯 UI，自己不持有任何通信权限。</p>
+
+<div class="figwrap">
+<svg viewBox="0 0 860 470" role="img" aria-label="总体架构图">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:var(--card); stroke:var(--border); stroke-width:1.5; rx:10;}
+    .lbl{fill:var(--fg); font:600 14px sans-serif;}
+    .sub{fill:var(--muted); font:11px var(--mono,monospace);}
+    .ln{stroke:var(--muted); stroke-width:1.6; fill:none; marker-end:url(#ar); color:var(--muted);}
+    .zone{fill:none; stroke-dasharray:5 4; stroke-width:1.3;}
+    .ztitle{font:600 12px sans-serif;}
+  </style>
+
+  <!-- app zone -->
+  <rect class="zone" x="12" y="14" width="836" height="92" rx="10" style="stroke:var(--accent)"/>
+  <text class="ztitle" x="24" y="32" fill="var(--accent)">应用层（无通信权限）</text>
+  <rect class="box" x="30" y="40" width="190" height="52" rx="10"/>
+  <text class="lbl" x="48" y="64">催收 App</text><text class="sub" x="48" y="80">纯 UI，调 CollectionManager</text>
+  <rect class="box" x="250" y="40" width="200" height="52" rx="10"/>
+  <text class="lbl" x="268" y="64">CollectionAgent（priv）</text><text class="sub" x="268" y="80">ROLE_SMS · 录音 · 上传队列</text>
+  <rect class="box" x="480" y="40" width="180" height="52" rx="10"/>
+  <text class="lbl" x="498" y="64">MDM（Device Owner）</text><text class="sub" x="498" y="80">Lock Task · 策略下发</text>
+
+  <!-- api -->
+  <rect class="box" x="250" y="135" width="200" height="46" rx="10" style="stroke:var(--teal)"/>
+  <text class="lbl" x="268" y="163">CollectionManager</text>
+
+  <!-- system_server zone -->
+  <rect class="zone" x="12" y="210" width="620" height="150" rx="10" style="stroke:var(--teal)"/>
+  <text class="ztitle" x="24" y="230" fill="var(--teal)">system_server 进程</text>
+
+  <rect class="box" x="30" y="240" width="250" height="100" rx="10" style="stroke:var(--teal)"/>
+  <text class="lbl" x="46" y="264">CollectionPolicyService</text>
+  <text class="sub" x="46" y="284">NumberVault · QuotaStore</text>
+  <text class="sub" x="46" y="300">ContentRuleEngine · ticket</text>
+  <text class="sub" x="46" y="316">audit · 通话状态回调</text>
+
+  <rect class="box" x="310" y="240" width="300" height="100" rx="10"/>
+  <text class="lbl" x="326" y="264">Telecom（本进程）</text>
+  <text class="sub" x="326" y="284">placeOutgoingCall 汇合点</text>
+  <text class="sub" x="326" y="300">CallFilter 来电拒接</text>
+  <text class="sub" x="326" y="316">出口替换 token · 录音触发</text>
+
+  <!-- phone process zone -->
+  <rect class="zone" x="652" y="210" width="196" height="150" rx="10" style="stroke:var(--warn)"/>
+  <text class="ztitle" x="664" y="230" fill="var(--warn)">phone 进程</text>
+  <rect class="box" x="664" y="250" width="172" height="90" rx="10"/>
+  <text class="lbl" x="680" y="274">Telephony</text>
+  <text class="sub" x="680" y="294">IccSmsInterfaceMgr</text>
+  <text class="sub" x="680" y="310">短信汇合点 / 换号</text>
+
+  <!-- server -->
+  <rect class="box" x="310" y="400" width="240" height="50" rx="10" style="stroke:var(--danger)"/>
+  <text class="lbl" x="326" y="424">服务端</text>
+  <text class="sub" x="326" y="440">真号 · 配额 · 规则 · 审计（本方案不展开）</text>
+
+  <!-- lines -->
+  <path class="ln" d="M330,92 L345,133"/>
+  <path class="ln" d="M350,181 L160,238" style="color:var(--teal)"/>
+  <path class="ln" d="M350,181 L600,248" style="color:var(--teal)"/>
+  <path class="ln" d="M280,300 L308,300"/>
+  <path class="ln" d="M610,300 L662,300"/>
+  <path class="ln" d="M155,340 L300,405" style="color:var(--danger)"/>
+</svg>
+<div class="figcap">图 1 · 总体架构。实线箭头为进程间/模块间调用。真号只在 system_server 与 phone 进程内短暂出现。</div>
+</div>
+
+<h3>新增组件清单</h3>
+<table>
+<thead><tr><th>组件</th><th>位置</th><th>进程</th><th>职责</th></tr></thead>
+<tbody>
+<tr><td><code>CollectionPolicyService</code></td><td><span class="path">frameworks/base/services/core/.../collection/</span></td><td>system_server</td><td>换号、配额、内容规则、一次性 ticket、审计、通话状态回调</td></tr>
+<tr><td><code>CollectionPolicyInternal</code></td><td>同上，注册进 <code>LocalServices</code></td><td>system_server</td><td>给同进程 Telecom 的进程内接口，免 Binder</td></tr>
+<tr><td><code>ICollectionPolicy</code> + <code>CollectionManager</code></td><td><span class="path">frameworks/base/core/java/android/collection/</span></td><td>—</td><td>App 与 phone 进程的 Binder 入口，受 signature 权限 <code>COLLECTION_POLICY</code> 保护</td></tr>
+<tr><td><code>CollectionAgent</code>（priv-app）</td><td><span class="path">packages/apps/CollectionAgent/</span></td><td>独立</td><td>持 <code>ROLE_SMS</code>、通话录音、加密上传。重 IO 不进 system_server</td></tr>
+<tr><td><code>CollectionAllowlistFilter</code></td><td><span class="path">packages/services/Telecomm/.../callfiltering/</span></td><td>system_server</td><td>来电白名单过滤器，非白名单拒接</td></tr>
+</tbody>
+</table>
+
+<div class="callout info">
+  <span class="t">ticket 机制（防绕过的关键）</span>
+  策略服务准入通过后生成一次性 nonce，绑定 <code>caseId</code>+渠道+调用 uid，60 秒过期。真号只存在于 <code>NumberVault</code> 的进程内 <code>LruCache</code>，键是 ticket，<strong>取用即删</strong>。汇合点凭 ticket 换号，无 ticket / 失效即拒绝。这样即使有人直接调底层 API，没有合法 ticket 也发不出去。
+</div>
+
+<!-- ============ 2 端到端闭环总览 ============ -->
+<h2 id="loop"><span class="num">2</span>端到端闭环总览（10 环节）</h2>
+<p class="lead">把「催收员发起 → 系统强制 → 后台结算」拆成 10 个环节，作为全篇主线。每环节后文都有对应小节；<strong>是否已落地</strong>见《实现参考》。</p>
+<table>
+<thead><tr><th>#</th><th>环节</th><th>要做到</th><th>对应小节</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>输入侧：催收员只持 token</td><td>App 纯 UI，只传 token/caseId，永不接触真号</td><td>§3 E1</td></tr>
+<tr><td>2</td><td>准入：白名单 + 配额</td><td>该 token 此刻是否可呼/可发、剩余次数</td><td>§3、§7.1、§8.1</td></tr>
+<tr><td>3</td><td>真号解析</td><td>token→真号（即时换取，用完即删）</td><td>§6、§3.4</td></tr>
+<tr><td>4</td><td>拨号/发信：真号进 modem</td><td>用真号真正拨出/发出，不回显催收员</td><td>§7.1、§8.1</td></tr>
+<tr><td>5</td><td>出口脱敏</td><td>UI/log/广播/蓝牙/dumpsys 全替换成 token</td><td>§7.1 出口表</td></tr>
+<tr><td>6</td><td>内容校验（短信）</td><td>话术/结构规则，多档处理</td><td>§8.2</td></tr>
+<tr><td>7</td><td>结算：挂断/发送后</td><td>扣配额、清映射、上报事件</td><td>§3 E2′、§7.1</td></tr>
+<tr><td>8</td><td>来电：陌生拒接</td><td>白名单外一律拒接</td><td>§7.2</td></tr>
+<tr><td>9</td><td>录音 / 审计</td><td>通话录音、加密上传、留痕</td><td>§7.3、§3 E3</td></tr>
+<tr><td>10</td><td>加固：防绕过</td><td>防 root/解锁/adb，否则全失效</td><td>§9</td></tr>
+</tbody>
+</table>
+<div class="callout warn">
+  <span class="t">闭环的两个命门</span>
+  <strong>环节 1（输入侧 token-only）</strong>和<strong>环节 10（加固）</strong>——缺任一，「催收员拿不到号」就不成立：没有 1，催收员自己就输入了真号；没有 10，攻击者直接读内存绕过一切。出口脱敏（环节 5）只是其中一环，不等于闭环。
+</div>
+
+<!-- ============ 3 组件交互契约 ============ -->
+<h2 id="contract"><span class="num">3</span>组件交互契约</h2>
+<p class="lead">§1 给了组件清单，这里补「谁跟谁说话、怎么说、传什么数据」——闭环的接线图。</p>
+
+<h3>3.1 组件角色</h3>
+<table>
+<thead><tr><th>组件</th><th>进程 / 域</th><th>定位</th><th>联网?</th><th>持真号?</th></tr></thead>
+<tbody>
+<tr><td>催收 App</td><td>独立 app</td><td>纯 UI，无任何通信权限，只持 token</td><td>❌</td><td>❌</td></tr>
+<tr><td><code>CollectionAgent</code>（priv-app）</td><td>独立 / <code>priv_app</code></td><td>脏活+联网：<code>ROLE_SMS</code>、录音、加密上传、后台同步。<strong>唯一联网者</strong></td><td>✅</td><td>🔸见 3.4</td></tr>
+<tr><td><code>CollectionPolicyService</code>（svc）</td><td>system_server</td><td>决策大脑：准入/配额/内容/ticket/换号/审计</td><td>❌</td><td>🔸仅用时</td></tr>
+<tr><td>Telecom / Telephony 汇合点</td><td>system_server / phone</td><td>强制执行：拦截 + 脱敏 + ticket 校验</td><td>❌</td><td>拨号瞬间</td></tr>
+<tr><td>后台服务端</td><td>公司机房</td><td>真号/配额/规则/审计的权威源</td><td>—</td><td>✅</td></tr>
+<tr><td>MDM（Device Owner）</td><td>独立</td><td>加固、Lock Task、managed 下发</td><td>✅</td><td>❌</td></tr>
+</tbody>
+</table>
+
+<h3>3.2 交互拓扑（单一决策入口）</h3>
+<div class="figwrap">
+<pre style="margin:0; overflow-x:auto; font:12.5px/1.5 var(--mono); color:var(--fg)">
+ 催收App ──E1(CollectionManager, Binder, 签名权限)──► CollectionPolicyService (svc, system_server)
+  只持token                                               │  ▲
+                                               E2(AIDL 双向)│  │
+                                                          ▼  │
+                                       CollectionAgent (priv-app) ──E3(HTTPS)──► 后台服务端
+                                         ROLE_SMS / 录音 / 上传 / 同步
+                                               │
+                                       E4(默认短信App) ▼
+                                          Telephony 汇合点 (phone)
+</pre>
+<div class="figcap">图 · 交互拓扑。核心原则：App 永远只对 svc 说话，不直接指挥 agent；agent 只听 svc。</div>
+</div>
+
+<h3>3.3 逐条边：机制与数据</h3>
+<table>
+<thead><tr><th>边</th><th>方向</th><th>机制</th><th>数据</th></tr></thead>
+<tbody>
+<tr><td><strong>E1</strong></td><td>App → svc</td><td><code>CollectionManager</code>（framework Binder，<code>COLLECTION_POLICY</code> 签名权限）</td><td><code>getCaseList()</code>、<code>placeCallByToken(token)</code>、<code>sendSmsByToken(token,text)</code>；回调为 token 维度状态</td></tr>
+<tr><td><strong>E2</strong></td><td>agent ⇄ svc</td><td>AIDL；svc→agent 用 <strong>oneway callback + linkToDeath</strong></td><td>agent→svc 推：白名单/配额/规则/managed；svc→agent 下发：通话/短信事件（供上报、录音）</td></tr>
+<tr><td><strong>E3</strong></td><td>agent ⇄ 后台</td><td>HTTPS/长连接（<strong>唯一联网边</strong>）</td><td>拉策略；报事件/审计；传录音（加密）；换真号（见 3.4）</td></tr>
+<tr><td><strong>E4</strong></td><td>agent ⇄ Telephony</td><td>默认短信 App（<code>ROLE_SMS</code>）</td><td>实际收发短信；发送仍过汇合点被拦</td></tr>
+<tr><td><strong>E6</strong></td><td>MDM → 设备</td><td>DevicePolicyManager</td><td>Lock Task、裁剪、禁 adb、写 managed</td></tr>
+</tbody>
+</table>
+
+<div class="callout danger">
+  <span class="t">权限边界：App 绝不能够到「写策略」方法</span>
+  若 <code>updateQuota</code>/<code>updateAllowlist</code> 和 <code>placeCallByToken</code> 在同一接口同一权限下，催收 App 自己就能把配额改成无限、把任意号加进白名单——配额与白名单形同虚设。<strong>必须拆成两套接口 / 两个 binder</strong>：<code>ICollectionClient</code>（App，<code>COLLECTION_POLICY</code>）+ <code>ICollectionAdmin</code>（agent，更强的 <code>COLLECTION_POLICY_ADMIN</code>），或每个写方法校验 <code>caller uid == agent</code>。
+</div>
+
+<h3>3.4 真号解析：即时换取（已定）</h3>
+<p>拨号那刻 <code>placeCallByToken(token)</code> 进到 svc 后，真号由 <strong>agent 向后台即时换取</strong>（方案 a，前提：公司内网拨打、网络常在）。约束：</p>
+<ul>
+  <li><strong>网络留在 agent，svc 不阻塞</strong>：svc 异步等 agent 回号 + 超时；超时/断网/后台拒 → 这通 fail-closed（提示打不了），绝不卡住 system_server。</li>
+  <li><strong>紧急呼叫绝不走此路</strong>，hook 前直接豁免——报警不依赖后台。</li>
+  <li><strong>真号仅进 svc 内存（NumberVault），取用即删</strong>，永不落盘。</li>
+  <li>副作用：后台 <code>resolveNumber(token)</code> 本身就是拨号那刻的权威闸门——只在「此刻允许呼叫该 case」时才返回真号；本地白名单/配额缓存退化为仅供 App 显示。</li>
+</ul>
+
+<!-- ============ 4 技术栈分层 ============ -->
+<h2 id="layers"><span class="num">4</span>技术栈分层总表</h2>
+<p class="lead">这是本文件的核心。把所有改动按技术栈归到 5 层，每层标注：改什么、产物、要不要编译、编译/刷入级别、回归面。</p>
+
+<div class="figwrap">
+<svg viewBox="0 0 840 430" role="img" aria-label="技术栈分层图">
+  <style>
+    .lbox{stroke-width:1.5; rx:9;}
+    .ltxt{fill:var(--fg); font:600 14px sans-serif;}
+    .lsub{fill:var(--fg); font:11.5px var(--mono,monospace); opacity:.85;}
+    .badge{font:700 11px sans-serif;}
+  </style>
+  <!-- L1 -->
+  <rect class="lbox" x="20" y="14" width="620" height="66" rx="9" fill="var(--accent-weak)" stroke="var(--accent)"/>
+  <text class="ltxt" x="38" y="40">L1 应用层</text>
+  <text class="lsub" x="38" y="62">催收App · CollectionAgent · MDM</text>
+  <rect x="656" y="26" width="164" height="42" rx="8" fill="var(--ok-weak)" stroke="var(--ok)"/>
+  <text class="badge" x="672" y="44" fill="var(--ok)">只编 APK</text>
+  <text class="lsub" x="672" y="60" style="fill:var(--ok)">adb install</text>
+
+  <!-- L2 -->
+  <rect class="lbox" x="20" y="92" width="620" height="78" rx="9" fill="var(--teal-weak)" stroke="var(--teal)"/>
+  <text class="ltxt" x="38" y="118">L2 Framework-Java</text>
+  <text class="lsub" x="38" y="140">Telecom · Telephony · frameworks/base</text>
+  <text class="lsub" x="38" y="158">CollectionPolicyService / 汇合点 / 出口替换</text>
+  <rect x="656" y="110" width="164" height="42" rx="8" fill="var(--danger-weak)" stroke="var(--danger)"/>
+  <text class="badge" x="672" y="128" fill="var(--danger)">重编 jar</text>
+  <text class="lsub" x="672" y="144" style="fill:var(--danger)">services/framework.jar</text>
+
+  <!-- L3 -->
+  <rect class="lbox" x="20" y="182" width="620" height="66" rx="9" fill="var(--warn-weak)" stroke="var(--warn)"/>
+  <text class="ltxt" x="38" y="208">L3 Native-C++</text>
+  <text class="lsub" x="38" y="230">audio policy（录音权限门槛）</text>
+  <rect x="656" y="194" width="164" height="42" rx="8" fill="var(--danger-weak)" stroke="var(--danger)"/>
+  <text class="badge" x="672" y="212" fill="var(--danger)">重编 so/bin</text>
+  <text class="lsub" x="672" y="228" style="fill:var(--danger)">audioserver</text>
+
+  <!-- L4 -->
+  <rect class="lbox" x="20" y="260" width="620" height="66" rx="9" fill="var(--accent-weak)" stroke="var(--accent)"/>
+  <text class="ltxt" x="38" y="286">L4 SELinux</text>
+  <text class="lsub" x="38" y="308">service_contexts · te 规则</text>
+  <rect x="656" y="272" width="164" height="42" rx="8" fill="var(--danger-weak)" stroke="var(--danger)"/>
+  <text class="badge" x="672" y="290" fill="var(--danger)">重编策略</text>
+  <text class="lsub" x="672" y="306" style="fill:var(--danger)">sepolicy → img</text>
+
+  <!-- L5 -->
+  <rect class="lbox" x="20" y="338" width="620" height="78" rx="9" fill="var(--teal-weak)" stroke="var(--teal)"/>
+  <text class="ltxt" x="38" y="364">L5 配置 / 构建 / 加固</text>
+  <text class="lsub" x="38" y="386">privapp-permissions · SystemServer 注册</text>
+  <text class="lsub" x="38" y="404">user build · Device Owner 策略</text>
+  <rect x="656" y="356" width="164" height="42" rx="8" fill="var(--warn-weak)" stroke="var(--warn)"/>
+  <text class="badge" x="672" y="374" fill="var(--warn)">构建期生效</text>
+  <text class="lsub" x="672" y="390" style="fill:var(--warn)">进镜像/XML</text>
+</svg>
+<div class="figcap">图 2 · 五层技术栈与各自的编译级别。绿=只编 APK，红=要重编进系统，橙=构建期配置。</div>
+</div>
+
+<table>
+<thead><tr><th>层</th><th>改什么</th><th>构建产物</th><th>编译</th><th>级别 / 命令（调试迭代）</th><th>主要回归面</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>L1 应用</strong></td>
+  <td>催收 App（UI）、CollectionAgent（录音/上传/ROLE_SMS）、MDM</td>
+  <td>APK</td>
+  <td><span class="pill apk">APK</span></td>
+  <td>模块目录 <span class="kbd">mm</span> 或 <span class="kbd">m CollectionAgent</span> → <span class="kbd">adb install -r</span></td>
+  <td>仅自身，不影响系统其他部分</td>
+</tr>
+<tr>
+  <td><strong>L2 Framework-Java</strong></td>
+  <td>新增 <code>CollectionPolicyService</code>；改 Telecom <code>CallsManager</code>/<code>Call</code>/各出口；改 Telephony <code>IccSmsInterfaceManager</code> 等</td>
+  <td><code>services.jar</code> / <code>framework.jar</code>（+ AIDL stub）</td>
+  <td><span class="pill build">重编</span></td>
+  <td><span class="kbd">m services framework telephony-common telecomm</span> → <span class="kbd">adb root &amp;&amp; adb remount &amp;&amp; adb sync</span> → reboot</td>
+  <td>电话/短信全链路；boot classpath，影响面最大</td>
+</tr>
+<tr>
+  <td><strong>L3 Native-C++</strong></td>
+  <td>audio policy 录音权限分支（确认 <code>CAPTURE_AUDIO_OUTPUT</code> 走通）</td>
+  <td><code>audioserver</code> 二进制</td>
+  <td><span class="pill build">重编</span></td>
+  <td><span class="kbd">m audioserver</span> → push 到 <span class="path">/system/bin</span> → reboot</td>
+  <td>音频录制/播放；多数情况<strong>不改代码</strong>，仅靠权限白名单授权</td>
+</tr>
+<tr>
+  <td><strong>L4 SELinux</strong></td>
+  <td>新增 <code>collection_service</code> 类型、<span class="path">service_contexts</span> 条目、<code>allow</code> 规则</td>
+  <td>编译进 system/vendor 镜像的 sepolicy</td>
+  <td><span class="pill build">重编</span></td>
+  <td>随 <span class="kbd">m</span> 进镜像；真机需重刷分区</td>
+  <td>服务注册/查找；写错会 <code>avc denied</code> 导致服务起不来</td>
+</tr>
+<tr>
+  <td><strong>L5 配置/构建/加固</strong></td>
+  <td><span class="path">privapp-permissions-*.xml</span>、<code>SystemServer</code> 注册点、<code>PRODUCT_PACKAGES</code> 裁剪、user build、DO 策略</td>
+  <td>XML 进 <span class="path">/system/etc/permissions</span>；其余进镜像/构建配置</td>
+  <td><span class="pill cfg">构建期</span></td>
+  <td>改 <code>.mk</code>/XML 后整包 <span class="kbd">m</span>；DO 策略运行期下发</td>
+  <td>权限授予失败则服务无权录音/收短信；裁剪错会少装/多装应用</td>
+</tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+  <span class="t">给团队的现实提醒</span>
+  L2 是重头戏，也是回归风险最高的一层：<code>framework.jar</code>/<code>services.jar</code> 在 boot classpath 上，改完<strong>必须整机验证电话、短信、紧急呼叫</strong>。调试期可 <span class="kbd">adb sync</span> + reboot 快速迭代；但因 boot image 预优化（AOT），稳妥做法是重刷 system 分区，量产走 OTA。
+</div>
+
+<!-- ============ 5 编译级别 ============ -->
+<h2 id="buildlevel"><span class="num">5</span>AOSP 编译级别科普</h2>
+<p>「要不要编译、什么级别」对不熟 AOSP 构建的同学最容易卡住。按从轻到重排：</p>
+
+<div class="figwrap">
+<svg viewBox="0 0 820 230" role="img" aria-label="编译级别阶梯">
+  <style>.step{rx:9;} .st{fill:var(--fg);font:600 13px sans-serif;} .ss{fill:var(--muted);font:11px var(--mono,monospace);}</style>
+  <rect class="step" x="16" y="150" width="180" height="64" rx="9" fill="var(--ok-weak)" stroke="var(--ok)"/>
+  <text class="st" x="30" y="176">① 模块增量</text><text class="ss" x="30" y="196">mm / m &lt;module&gt;</text><text class="ss" x="30" y="210">出 apk/jar/so</text>
+
+  <rect class="step" x="212" y="112" width="180" height="102" rx="9" fill="var(--accent-weak)" stroke="var(--accent)"/>
+  <text class="st" x="226" y="138">② adb 同步</text><text class="ss" x="226" y="158">adb root; remount;</text><text class="ss" x="226" y="174">adb sync; reboot</text><text class="ss" x="226" y="196">调试机快速验证</text>
+
+  <rect class="step" x="408" y="66" width="190" height="148" rx="9" fill="var(--warn-weak)" stroke="var(--warn)"/>
+  <text class="st" x="422" y="92">③ 整系统</text><text class="ss" x="422" y="112">m（默认 droid）</text><text class="ss" x="422" y="128">出 system.img 等</text><text class="ss" x="422" y="150">flash / fastboot</text><text class="ss" x="422" y="170">含 sepolicy、权限 XML</text>
+
+  <rect class="step" x="614" y="24" width="190" height="190" rx="9" fill="var(--danger-weak)" stroke="var(--danger)"/>
+  <text class="st" x="628" y="50">④ 量产 / OTA</text><text class="ss" x="628" y="70">user build</text><text class="ss" x="628" y="88">target-files →</text><text class="ss" x="628" y="104">ota package</text><text class="ss" x="628" y="124">签名 · AVB</text><text class="ss" x="628" y="144">整机回归</text>
+</svg>
+<div class="figcap">图 3 · 编译/刷入级别阶梯。日常迭代停在 ①②，联调上 ③，发版才到 ④。</div>
+</div>
+
+<table>
+<thead><tr><th>级别</th><th>命令</th><th>产出</th><th>刷入</th><th>适用改动</th></tr></thead>
+<tbody>
+<tr><td>① 模块增量</td><td><span class="kbd">mm</span> / <span class="kbd">m CollectionAgent</span></td><td>单个 apk/jar/so</td><td><span class="kbd">adb install</span>（APK）</td><td>L1 App 改动</td></tr>
+<tr><td>② adb 同步</td><td><span class="kbd">m services framework ...</span></td><td>jar + 相关产物</td><td><span class="kbd">adb remount &amp;&amp; adb sync</span> + reboot</td><td>L2 framework 调试迭代</td></tr>
+<tr><td>③ 整系统</td><td><span class="kbd">m</span>（<span class="kbd">source build/envsetup.sh; lunch</span> 之后）</td><td><code>system.img</code> / <code>vendor.img</code> 等</td><td><span class="kbd">fastboot flashall</span></td><td>L3/L4/L5 进镜像的改动；sepolicy、权限 XML</td></tr>
+<tr><td>④ 量产/OTA</td><td>target-files → ota 包</td><td>签名 OTA 包</td><td>recovery / A-B 升级</td><td>发版；user build + AVB + 锁 bootloader</td></tr>
+</tbody>
+</table>
+
+<div class="callout info">
+  <span class="t">记忆法</span>
+  <strong>只改 App → ①；改 framework/服务 → ②③；改 sepolicy / 权限 XML / 裁剪 → ③；发版 → ④。</strong>
+  L3 的 audioserver 若只靠权限白名单授权而不改 C++ 代码，则该层「不需要改代码」，只需保证 L5 的 privapp-permissions 授了 <code>CAPTURE_AUDIO_OUTPUT</code>。
+</div>
+
+<!-- ============ 6 号码流转 ============ -->
+<h2 id="numberflow"><span class="num">6</span>号码流转模型（为什么用 token）</h2>
+<p>先讲清楚「为什么不能用系统自带的号码隐藏」，再看 token 怎么流。</p>
+
+<div class="grid2">
+  <div class="callout danger" style="margin:0">
+    <span class="t">走不通的两条路</span>
+    <p style="margin:6px 0"><strong>① <code>PRESENTATION_RESTRICTED</code></strong>：<code>Call.setHandle</code> 在 RESTRICTED/UNKNOWN 时把 <code>mHandle</code> 置 null（<span class="path">Call.java:1616</span>），CallLog 会把号码写成空串（<span class="path">CallLog.java:1810</span>）。结果是连系统自己都不知道号码，没法拨。</p>
+    <p style="margin:6px 0"><strong>② <code>CallRedirectionService</code></strong>：跑在 App 进程，真号最终回到 Telecom 和 InCallUI，还留在 <code>GatewayInfo</code> 里。等于把号码递到了应用层。</p>
+  </div>
+  <div class="callout ok" style="margin:0">
+    <span class="t">走得通的路：token + 汇合点</span>
+    <p style="margin:6px 0">App 全程只拿 token。真号只在系统侧（<code>CollectionAgent</code> 换取 → 策略服务 → phone）、拨号/发信那一刻短暂出现，用完即删（见 §3.4）。</p>
+    <p style="margin:6px 0">所有「出口」（InCallUI、CallLog、PhoneStateListener、蓝牙、dumpsys）统一把号码换回 token，<strong>presentation 保持 ALLOWED</strong>，系统照常工作但看到的是 token。</p>
+  </div>
+</div>
+
+<div class="figwrap">
+<svg viewBox="0 0 840 300" role="img" aria-label="号码流转图">
+  <defs>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="currentColor"/></marker>
+  </defs>
+  <style>.nb{fill:var(--card);stroke:var(--border);stroke-width:1.5;rx:9;} .nt{fill:var(--fg);font:600 13px sans-serif;} .ns{fill:var(--muted);font:10.5px var(--mono,monospace);} .fl{stroke-width:1.8;fill:none;marker-end:url(#ar2);}</style>
+
+  <rect class="nb" x="16" y="120" width="150" height="60" rx="9" stroke="var(--accent)"/>
+  <text class="nt" x="32" y="146">App</text><text class="ns" x="32" y="166">只有 token T-8842</text>
+
+  <rect class="nb" x="210" y="40" width="200" height="70" rx="9" stroke="var(--teal)"/>
+  <text class="nt" x="226" y="66">策略服务</text><text class="ns" x="226" y="84">换真号 + 签 ticket</text><text class="ns" x="226" y="100">NumberVault 短存</text>
+
+  <rect class="nb" x="210" y="190" width="200" height="70" rx="9" stroke="var(--teal)"/>
+  <text class="nt" x="226" y="216">汇合点</text><text class="ns" x="226" y="234">placeOutgoingCall /</text><text class="ns" x="226" y="250">sendTextInternal 换号</text>
+
+  <rect class="nb" x="470" y="190" width="160" height="70" rx="9" stroke="var(--warn)"/>
+  <text class="nt" x="486" y="216">RIL / 拨出</text><text class="ns" x="486" y="240">真号出设备</text>
+
+  <rect class="nb" x="674" y="40" width="150" height="150" rx="9" stroke="var(--danger)"/>
+  <text class="nt" x="690" y="66">各出口</text>
+  <text class="ns" x="690" y="88">InCallUI</text>
+  <text class="ns" x="690" y="106">CallLog</text>
+  <text class="ns" x="690" y="124">PhoneState</text>
+  <text class="ns" x="690" y="142">蓝牙 CLCC</text>
+  <text class="ns" x="690" y="162">dumpsys</text>
+  <text class="ns" x="690" y="182" style="fill:var(--ok)">全部见 token</text>
+
+  <path class="fl" d="M166,140 L208,90" style="color:var(--teal)"/>
+  <path class="fl" d="M310,110 L310,188" style="color:var(--teal)"/>
+  <path class="fl" d="M410,225 L468,225" style="color:var(--warn)"/>
+  <path class="fl" d="M410,205 C560,150 600,120 672,110" style="color:var(--danger)"/>
+  <text class="ns" x="150" y="112" style="fill:var(--teal)">① 准入+换号</text>
+  <text class="ns" x="320" y="160" style="fill:var(--teal)">② 注入真号</text>
+  <text class="ns" x="486" y="150" style="fill:var(--danger)">③ 出口前换回 token</text>
+</svg>
+<div class="figcap">图 4 · 号码流转。真号只活在 ②③ 之间的系统进程内；给应用层的任何出口都替换成 token。</div>
+</div>
+
+<div class="callout info">
+  <span class="t">真号从哪来：即时换取（方案 a，已定）</span>
+  图中「② 注入真号」的真号，由 <code>CollectionAgent</code> 在拨号那刻向后台即时换取（策略服务不碰网，异步 + 超时 + fail-closed），用完即删、永不落盘；紧急呼叫不走此路、hook 前豁免。详见 §3.4。
+</div>
+
+<!-- ============ 7 电话 ============ -->
+<h2 id="call"><span class="num">7</span>电话链路</h2>
+
+<h3>7.1 外呼时序</h3>
+<div class="figwrap">
+<svg viewBox="0 0 840 404" role="img" aria-label="外呼时序图">
+  <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs>
+  <style>.actor{fill:var(--accent-weak);stroke:var(--accent);stroke-width:1.3;rx:7;} .at{fill:var(--fg);font:600 12px sans-serif;text-anchor:middle;} .life{stroke:var(--border);stroke-width:1.3;stroke-dasharray:3 4;} .msg{stroke:var(--muted);stroke-width:1.6;fill:none;marker-end:url(#ar3);color:var(--muted);} .ret{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#ar3);color:var(--muted);} .mt{fill:var(--fg);font:11px sans-serif;text-anchor:middle;} .nx{font:10px var(--mono,monospace);}</style>
+  <!-- actors -->
+  <rect class="actor" x="20" y="14" width="110" height="34" rx="7"/><text class="at" x="75" y="36">催收 App</text>
+  <rect class="actor" x="240" y="14" width="140" height="34" rx="7" style="stroke:var(--teal)"/><text class="at" x="310" y="36">策略服务</text>
+  <rect class="actor" x="470" y="14" width="150" height="34" rx="7"/><text class="at" x="545" y="36">Telecom 汇合点</text>
+  <rect class="actor" x="700" y="14" width="120" height="34" rx="7" style="stroke:var(--warn)"/><text class="at" x="760" y="36">Telephony/RIL</text>
+  <line class="life" x1="75" y1="48" x2="75" y2="396"/>
+  <line class="life" x1="310" y1="48" x2="310" y2="396"/>
+  <line class="life" x1="545" y1="48" x2="545" y2="396"/>
+  <line class="life" x1="760" y1="48" x2="760" y2="396"/>
+  <!-- 1: App -> 策略 -->
+  <path class="msg" d="M78,82 L307,82"/><text class="mt" x="192" y="75">placeCall(caseId)</text>
+  <!-- note: 策略 自处理 -->
+  <rect x="322" y="100" width="172" height="42" rx="6" fill="var(--teal-weak)" stroke="var(--teal)" stroke-width="1.2"/>
+  <text class="nx" x="334" y="118" style="fill:var(--teal)">准入校验 → 换真号</text>
+  <text class="nx" x="334" y="133" style="fill:var(--teal)">存 NumberVault，签 ticket</text>
+  <!-- 2: 策略 -> Telecom -->
+  <path class="msg" d="M312,172 L543,172" style="color:var(--teal)"/><text class="mt" x="427" y="165">placeCall(占位号, ticket)</text>
+  <!-- note: Telecom 汇合点自处理 -->
+  <rect x="556" y="190" width="206" height="56" rx="6" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.2"/>
+  <text class="nx" x="568" y="208" style="fill:var(--fg)">验 ticket → consumeTicket</text>
+  <text class="nx" x="568" y="223" style="fill:var(--fg)">换真号 setHandle，扣配额</text>
+  <text class="nx" x="568" y="238" style="fill:var(--danger)">无效 / 非紧急 → disconnect</text>
+  <!-- 3: Telecom -> Telephony -->
+  <path class="msg" d="M548,274 L757,274" style="color:var(--warn)"/><text class="mt" x="652" y="267">拨出（真号）</text>
+  <!-- 4: 返回 -->
+  <path class="ret" d="M757,308 L551,308"/><text class="mt" x="654" y="301">回填真号 handle</text>
+  <!-- note: 出口替换 -->
+  <rect x="556" y="326" width="200" height="42" rx="6" fill="var(--danger-weak)" stroke="var(--danger)" stroke-width="1.2"/>
+  <text class="nx" x="568" y="344" style="fill:var(--danger)">给出口前：号码换回 token</text>
+  <text class="nx" x="568" y="359" style="fill:var(--danger)">（见下方出口替换表）</text>
+</svg>
+<div class="figcap">图 5 · 外呼时序。准入/换号在策略服务（真号由 agent 即时换取，见 §3.4），强制与出口替换在 Telecom 汇合点。</div>
+</div>
+
+<h4>汇合点与 Call 对象</h4>
+<ul>
+  <li>唯一汇合点：<span class="path">CallsManager.java:2954</span> <code>placeOutgoingCall</code>，广播/重定向/会议三条路都进这里；在 <span class="path">:2971</span> <code>setHandle</code> 前做：无 ticket 且非紧急号 → <code>call.disconnect()</code>；有 ticket → 换真号、打上 <code>mCollectionToken</code>、扣配额（按拨打尝试计数）；换出的号命中 <code>isEmergencyNumber</code> → 拒。</li>
+  <li>准入入口：<span class="path">CallsManager.java:1857</span> <code>startOutgoingCall</code>（<code>callingPackage</code> 可用）。</li>
+  <li><code>Call</code> 增 <code>mCollectionToken</code> 字段；<span class="path">Call.java:1655</span> <code>startCallerInfoLookup</code> 对带 token 的呼叫跳过（不查 Contacts）。</li>
+  <li>连接成功回填：<span class="path">Call.java:2682</span> <code>handleCreateConnectionSuccess</code> → <code>setHandle</code>，这段不改。</li>
+</ul>
+
+<h4>出口替换表（仅对带 token 的 Call 生效）</h4>
+<table>
+<thead><tr><th>出口</th><th>位置</th><th>改法</th></tr></thead>
+<tbody>
+<tr><td>Dialer InCallUI</td><td><span class="path">ParcelableCallUtils.java:199 / :293</span></td><td>handle 置 null，<code>callerDisplayName</code> 设为工单 token，presentation 保持 ALLOWED</td></tr>
+<tr><td>通话记录</td><td><span class="path">CallLogManager.java:305</span></td><td>构造 AddCallParams 时 number 用 token 串，presentation ALLOWED</td></tr>
+<tr><td>PhoneStateListener / 广播</td><td><span class="path">PhoneStateBroadcaster.java:122</span> → <span class="path">TelephonyRegistry.java:3949</span></td><td>号码换 token，否则明文进 <code>EXTRA_INCOMING_NUMBER</code></td></tr>
+<tr><td>蓝牙 HFP</td><td><span class="path">BluetoothInCallService.java:878</span></td><td><code>+CLCC</code> 不下发号码（蓝牙已禁用，双保险）</td></tr>
+<tr><td>CallScreening</td><td><span class="path">CallScreeningServiceHelper.java:118</span></td><td>复用 ParcelableCallUtils 改动</td></tr>
+<tr><td>dumpsys</td><td><span class="path">Call.java:1203</span> / <span class="path">Log.java:429</span></td><td>已走 <code>piiHandle</code>，非 VERBOSE 打码，不改</td></tr>
+</tbody>
+</table>
+
+<h3>7.2 来电：全部拒接（白名单除外）</h3>
+<p>新增 <code>CollectionAllowlistFilter extends CallFilter</code>，在 <span class="path">CallsManager.java:926-970</span> 的 <code>setUpCallFilterGraph</code> 里作为首个节点加入过滤图。白名单内放行，否则返回 <code>shouldAllowCall=false, shouldReject=true, shouldAddToCallLog=true</code>，<span class="path">CallsManager.java:987</span> <code>onCallFilteringComplete</code> 执行拒接。白名单由服务端下发。</p>
+
+<h3>7.3 录音</h3>
+<p>Telecom 新增 <code>CollectionCallTracker implements CallsManagerListener</code>，在 <span class="path">CallsManager.java:741-803</span> 注册；<code>onCallStateChanged</code> 把 token+状态经 <code>CollectionPolicyInternal</code> 转给策略服务，再回调 <code>CollectionAgent</code>。Agent 在 ACTIVE 用 <code>AudioRecord(VOICE_CALL,16k,MONO,PCM_16BIT)</code> 开录，DISCONNECTED 停录。</p>
+<div class="callout warn">
+  <span class="t">权限门槛 + 真机验证项</span>
+  录音权限卡在 <span class="path">AudioPolicyInterfaceImpl.cpp:714-724</span>（<code>getInputForAttr</code>）：<code>VOICE_CALL</code>/<code>VOICE_UPLINK</code>/<code>VOICE_DOWNLINK</code> 源需 <code>CAPTURE_AUDIO_OUTPUT</code> 或 <code>CALL_AUDIO_INTERCEPTION</code>（二者其一即可，均 signature/privileged），由 L5 的 privapp 白名单授予。<strong>能否同时录到上下行取决于 vendor 音频 HAL，必须真机抓一通验证。</strong>
+</div>
+<p class="mono-note">📎 录音的进程分层与数据通路（三进程边界、<code>AudioRecord</code>↔<code>AudioFlinger</code> 共享内存、CollectionAgent 自己即录音 client）见配套《录音链路专题》<span class="path">催收手机-录音链路专题.md</span>。</p>
+
+<!-- ============ 8 短信 ============ -->
+<h2 id="sms"><span class="num">8</span>短信链路</h2>
+
+<h3>8.1 发送：汇合点在哪、为什么在这</h3>
+<p><code>ISms</code> 的所有入口（<span class="path">SmsController.java:165~458</span>）经 <code>IccSmsInterfaceManager</code> 收敛到 <code>SmsDispatchersController</code>，GSM/CDMA/IMS 共用。关键：调用是在 <strong>Binder 线程同步进入</strong>的，<code>Binder.getCallingUid()</code> 在 <code>IccSmsInterfaceManager</code> 层可用；再往下有卫星/域选择的异步分支，uid 会丢。<strong>所以来源校验必须放在 <code>IccSmsInterfaceManager</code> 这一层。</strong></p>
+
+<div class="figwrap">
+<svg viewBox="0 0 840 300" role="img" aria-label="短信发送流程">
+  <defs><marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs>
+  <style>.fb{fill:var(--card);stroke:var(--border);stroke-width:1.4;rx:8;} .ft{fill:var(--fg);font:600 12px sans-serif;} .fs{fill:var(--muted);font:10px var(--mono,monospace);} .ff{stroke:var(--muted);stroke-width:1.6;fill:none;marker-end:url(#ar4);color:var(--muted);} .dia{fill:var(--warn-weak);stroke:var(--warn);stroke-width:1.4;} .dt{fill:var(--fg);font:600 11px sans-serif;text-anchor:middle;}</style>
+  <rect class="fb" x="16" y="30" width="130" height="54" rx="8" stroke="var(--accent)"/><text class="ft" x="30" y="52">App</text><text class="fs" x="30" y="70">sendSms(caseId,text)</text>
+  <rect class="fb" x="186" y="20" width="170" height="74" rx="8" stroke="var(--teal)"/><text class="ft" x="200" y="42">策略服务</text><text class="fs" x="200" y="60">uid/条数/内容校验</text><text class="fs" x="200" y="76">换号+ticket</text>
+  <polygon class="dia" points="470,57 540,27 610,57 540,87"/><text class="dt" x="540" y="54">汇合点</text><text class="dt" x="540" y="68" style="font-size:9px;fill:var(--muted)">uid+占位号+ticket?</text>
+  <rect class="fb" x="680" y="30" width="140" height="54" rx="8" stroke="var(--warn)"/><text class="ft" x="694" y="52">换真号→下发</text><text class="fs" x="694" y="70">Dispatcher</text>
+  <rect class="fb" x="470" y="150" width="150" height="48" rx="8" stroke="var(--danger)"/><text class="ft" x="484" y="172">拒绝</text><text class="fs" x="484" y="190">回 sentIntent 失败</text>
+  <rect class="fb" x="680" y="150" width="140" height="68" rx="8"/><text class="ft" x="694" y="172">落库开关</text><text class="fs" x="694" y="190">persistMessage</text><text class="fs" x="694" y="206">=false</text>
+
+  <path class="ff" d="M146,57 L184,57"/>
+  <path class="ff" d="M356,57 L468,57" style="color:var(--teal)"/>
+  <path class="ff" d="M610,57 L678,57" style="color:var(--ok)"/><text class="fs" x="618" y="48" style="fill:var(--ok)">通过</text>
+  <path class="ff" d="M540,87 L540,148" style="color:var(--danger)"/><text class="fs" x="548" y="120" style="fill:var(--danger)">不通过</text>
+  <path class="ff" d="M750,84 L750,148"/>
+</svg>
+<div class="figcap">图 6 · 短信发送流程。校验在策略服务 + IccSmsInterfaceManager 汇合点，非法一律拒。</div>
+</div>
+
+<table>
+<thead><tr><th>汇合点</th><th>位置</th><th>钩子动作</th></tr></thead>
+<tbody>
+<tr><td>单条文本</td><td><span class="path">IccSmsInterfaceManager.java:582</span> <code>sendTextInternal</code>（在 <span class="path">:594</span> <code>filterDestAddress</code> 前）</td><td>校验 uid=system + destAddr=占位号 + ticket 有效 → 换真号；否则 sentIntent 失败。非紧急短信一律不放行</td></tr>
+<tr><td>长短信</td><td><span class="path">IccSmsInterfaceManager.java:724</span> <code>sendMultipartText</code></td><td>同上；parts 拼成全文再复核一次，防分段绕过</td></tr>
+<tr><td>数据短信</td><td><span class="path">IccSmsInterfaceManager.java:476</span></td><td>直接拒绝</td></tr>
+<tr><td>存储转发</td><td><span class="path">IccSmsInterfaceManager.java:1331 / :1412</span></td><td>直接拒绝</td></tr>
+<tr><td>PDU 注入</td><td><span class="path">SmsController.java:677</span></td><td>拒绝非 system 调用</td></tr>
+<tr><td>底层兜底</td><td><span class="path">SmsDispatchersController.java:1822 / :1986</span></td><td>校验 destAddr 已被上层标记「已换号」，否则丢弃（防未来有人绕过上层直调）</td></tr>
+<tr><td>落库</td><td><span class="path">SMSDispatcher.java:1898</span></td><td>策略发送强制 <code>persistMessage=false</code>，明文地址不进 sms 表</td></tr>
+<tr><td>MMS</td><td><span class="path">packages/services/Mms</span></td><td>整体禁用</td></tr>
+</tbody>
+</table>
+
+<h3>8.2 自由文本内容规则引擎</h3>
+<p>自由文本不完全禁止，但过 <code>ContentRuleEngine</code>（规则服务端签发、本地验签）：</p>
+<ul>
+  <li><strong>归一化</strong>：NFKC、全角转半角、去分隔、繁转简、同音/拆字替换表——防「拆字绕过」。</li>
+  <li><strong>三档</strong>：block（威胁、辱骂、冒充公检法）直接拒；review（敏感可放行）放行+标记人工复核；warn 仅提示。</li>
+  <li><strong>结构检查</strong>：正文含电话号码/URL/第三方姓名 → block；长度上限；相同正文日重复上限。</li>
+  <li>可选服务端同步复核，3 秒超时按拒绝。所有已发正文无论结果都上传审计。</li>
+</ul>
+
+<h3>8.3 接收</h3>
+<p><code>CollectionAgent</code> 持 <code>ROLE_SMS</code>，需实现 <span class="path">SmsApplication.java:227-237</span> 列的 5 个组件；<span class="path">InboundSmsHandler.java:1515</span> 把 PDU 定向投给它。不需要回复，收到的短信默认不展示给催收员，反查 token 后仅加密上传审计；白名单内部号码才透传。<code>SMS_RECEIVED</code> 只发给持 <code>RECEIVE_SMS</code> 的包，权限白名单保证只有 Agent。</p>
+
+<!-- ============ 7 加固 ============ -->
+<h2 id="harden"><span class="num">9</span>系统加固 / 权限 / SEPolicy</h2>
+<div class="callout danger">
+  <span class="t">加固是前提，不是可选项</span>
+  上面所有「号码隐藏」都建立在「设备没被 root、没解锁 bootloader、adb 不可用」之上。缺任一项，攻击者直接读内存/改 jar，全盘失效。
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h4>构建/系统</h4>
+    <ul style="margin:0">
+      <li>user build，<code>ro.debuggable=0</code></li>
+      <li>锁 bootloader + 开 AVB</li>
+      <li><code>PRODUCT_PACKAGES</code> 只留 Dialer、Settings、SystemUI、CollectionAgent、催收 App、MDM；移除 Messaging/Contacts/Browser/Gallery</li>
+      <li>日志脱敏：Telecom <code>piiHandle</code>、Telephony <code>Rlog.pii</code>；RIL/vendor 日志真机核实</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>运行期（Device Owner）</h4>
+    <ul style="margin:0">
+      <li>自研 MDM 作 DO，Lock Task 只放行催收 App</li>
+      <li>限制：<code>DISALLOW_DEBUGGING_FEATURES</code>、<code>DISALLOW_USB_FILE_TRANSFER</code>、<code>DISALLOW_INSTALL_APPS</code>、<code>DISALLOW_ADD_USER</code>、<code>DISALLOW_BLUETOOTH</code></li>
+      <li><code>setScreenCaptureDisabled</code></li>
+    </ul>
+  </div>
+</div>
+
+<h4>权限与 SEPolicy</h4>
+<ul>
+  <li><span class="path">frameworks/base/core/res/AndroidManifest.xml</span> 新增 <code>COLLECTION_POLICY</code>（<code>signature|privileged</code>）。</li>
+  <li><span class="path">privapp-permissions-collection.xml</span> 给 CollectionAgent 授 <code>CAPTURE_AUDIO_OUTPUT</code>、<code>RECEIVE_SMS</code>、<code>SEND_SMS</code>、<code>READ_SMS</code>、<code>COLLECTION_POLICY</code>；<strong>不给任何其他包</strong>。</li>
+  <li>SEPolicy：新增 <code>collection_service</code> 类型，<span class="path">system/sepolicy/private/service_contexts:452</span> 加条目；<code>allow radio collection_service:service_manager find</code>、<code>allow priv_app collection_service:service_manager find</code>。</li>
+  <li>服务注册：<span class="path">SystemServer.java:1555</span> 在 <code>TelecomLoaderService</code> 之前注册 <code>CollectionPolicyService</code>。</li>
+</ul>
+
+<!-- ============ 8 实施/验收 ============ -->
+<h2 id="rollout"><span class="num">10</span>实施顺序与验收矩阵</h2>
+
+<h3>建议实施顺序</h3>
+<ol>
+  <li>策略服务 + AIDL + 权限 + SEPolicy + SystemServer 注册，先跑通 <code>queryQuota</code>。</li>
+  <li>短信链路（改动集中、易验证）：<code>IccSmsInterfaceManager</code> 钩子、落库开关、结果码、Agent 的 ROLE_SMS。</li>
+  <li>电话外呼：<code>placeOutgoingCall</code> 钩子、Call 的 token 字段、4 个出口替换。</li>
+  <li>来电过滤器、状态回调、录音上传。</li>
+  <li>加固：DO + Lock Task、应用裁剪、privapp 白名单、user build。</li>
+  <li>按下表做绕过与泄漏测试。</li>
+</ol>
+
+<h3>验收矩阵</h3>
+<table>
+<thead><tr><th>类别</th><th>手段</th><th>预期</th></tr></thead>
+<tbody>
+<tr><td>绕过</td><td>非授权 uid 用 <code>am start -a ...CALL</code>、<code>service call isms</code>、<code>TelecomManager.placeCall</code></td><td>全部被汇合点拒绝并记审计</td></tr>
+<tr><td>泄漏</td><td>通话中 <code>dumpsys telecom</code>、<code>content query call_log</code>、注册 PhoneStateListener、<code>content query sms</code></td><td>只见 token 或空</td></tr>
+<tr><td>配额</td><td>达上限后拨号/发信；改系统时钟；断网</td><td>超限被拒；改时钟无效（用 elapsedRealtime）；断网按缓存配额，过期即拒</td></tr>
+<tr><td>内容</td><td>block/review/warn 三档样本 + 长短信分段拼接</td><td>按档处理，分段不绕过</td></tr>
+<tr><td>来电</td><td>陌生号 + 借款人回拨 + 白名单号</td><td>前两者拒接，白名单正常振铃</td></tr>
+<tr><td>录音</td><td>真机抓一通，验上下行、加密上传、ack 后删除</td><td>含对方声音、落盘加密、上传后本地清除</td></tr>
+</tbody>
+</table>
+
+<!-- ============ 附 命名对照 ============ -->
+<h2 id="naming"><span class="num">附</span>命名对照（collection ↔ cuishou）</h2>
+<p>本蓝图用<strong>设计命名</strong>（<code>collection</code>）叙述；已落地代码用 <code>cuishou</code> 命名（历史原因）。两者指同一组件，择机统一。逐文件讲解、速查表见《实现参考》。</p>
+<table>
+<thead><tr><th>蓝图（设计）</th><th>已落地（android15dingzhi）</th></tr></thead>
+<tbody>
+<tr><td><code>android.collection.*</code></td><td><code>android.cuishou.*</code></td></tr>
+<tr><td><code>ICollectionPolicy</code> / <code>CollectionManager</code></td><td><code>ICollectionPolicyService</code></td></tr>
+<tr><td><code>collection_service</code>（SELinux 服务类型）</td><td><code>cuishou_collection_policy_service</code></td></tr>
+<tr><td>Telecom↔svc 用 <code>LocalServices</code>（进程内）</td><td>暂用 <code>ServiceManager</code> Binder（技术债，择机改）</td></tr>
+<tr><td>受控开关由 MDM / 服务端下发</td><td>暂用系统属性 <code>persist.sys.cuishou.managed</code></td></tr>
+</tbody>
+</table>
+<div class="callout info">
+  <span class="t">设计 vs 已落地</span>
+  本蓝图描述<strong>目标架构</strong>；当前实际落地的是其中「外呼 + 短信发送」的垂直切片。完整的差异对照、逐文件讲解、文件→模块/进程/域速查表，见配套《实现参考》<span class="path">android15dingzhi/CHANGE-MANIFEST.md</span>。
+</div>
+
+<hr>
+<p class="mono-note" style="text-align:center">文档基于 AOSP android-15.0.0_r14 阅读核对的 file:line 锚点。行号随版本漂移，落地前以实际 tag 为准。本方案不修改任何源码。</p>
+
+</div>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;
+  var on=function(){if(window.scrollY>400)b.classList.add('show');else b.classList.remove('show');};
+  window.addEventListener('scroll',on,{passive:true});on();})();
+</script>
+</body>
+</html>
