@@ -10,6 +10,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,6 +26,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import android.view.WindowManager
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -40,12 +44,24 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import com.tencent.mmkv.MMKV
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 
 class WordListActivity : ComponentActivity() {
+    /** 每次 onStop 加一：列表页据此暂停连续朗读（进闪卡 / 退后台 / 灭屏） */
+    val stopTick = mutableIntStateOf(0)
+
+    override fun onStop() {
+        super.onStop()
+        stopTick.intValue++
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -125,6 +141,41 @@ fun WordListScreen() {
                 ttsRef.value?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, null)
             }
         }
+    }
+
+    /** 连续朗读用：读一遍 [word]，读完（或失败改用 TTS 读完）才返回；协程被取消时停止出声。 */
+    suspend fun playWordAwait(word: Word) {
+        val bytes = withContext(Dispatchers.IO) {
+            repository.readZpk(word.topicId)?.let { wordAudioBytesFromZpk(it) }
+        }
+        val prepared = bytes != null && bytes.isNotEmpty() && withContext(Dispatchers.IO) {
+            try {
+                listPlayer.reset()
+                listPlayer.setAudioAttributes(listAudioAttrs)
+                listPreviewCache.writeBytes(bytes)
+                listPlayer.setDataSource(listPreviewCache.absolutePath)
+                listPlayer.prepare()
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+        if (prepared) {
+            val ok = suspendCancellableCoroutine<Boolean> { cont ->
+                listPlayer.setOnCompletionListener { if (cont.isActive) cont.resume(true) }
+                listPlayer.setOnErrorListener { _, _, _ -> if (cont.isActive) cont.resume(false); true }
+                cont.invokeOnCancellation {
+                    try { if (listPlayer.isPlaying) listPlayer.pause() } catch (_: Exception) {}
+                }
+                try { listPlayer.start() } catch (_: Exception) { if (cont.isActive) cont.resume(false) }
+            }
+            if (ok) return
+        }
+        val tts = ttsRef.value ?: return
+        tts.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, "seq")
+        delay(150)
+        var waited = 0
+        while (tts.isSpeaking && waited < 6000) { delay(100); waited += 100 }
     }
 
     val loadState       by repository.loadState.collectAsState()
@@ -207,6 +258,97 @@ fun WordListScreen() {
         else baseList.filter {
             it.word.contains(searchQuery, ignoreCase = true) || it.meanCn.contains(searchQuery)
         }
+    }
+
+    // ── 多列：按屏宽算列数（每格至少约 140dp，右侧 28dp 留给字母索引），手机一般 2 列 ──
+    val columns = ((LocalConfiguration.current.screenWidthDp - 28) / 140).coerceIn(1, 4)
+    val listState = rememberLazyListState()
+    LaunchedEffect(allWords) { listState.scrollToItem(0) }   // 换词书 / 重载：回到顶部
+    // 展开了释义的词（提到这里，滚出屏幕再回来仍保留）
+    val revealed = remember { mutableStateMapOf<Int, Boolean>() }
+
+    // ── 连续朗读：读一遍、停一下、接下一个；规则与桌面版网页一致 ──
+    // 朗读中点词 = 暂停并展开释义；暂停时再点这个词（收起释义）= 从它接着读；点别的词只是把起点挪过去
+    var seqOn by remember { mutableStateOf(false) }
+    var seqCurId by remember { mutableStateOf<Int?>(null) }   // 读到 / 停在哪个词（topicId），null = 没有位置
+    val seqJob = remember { mutableStateOf<Job?>(null) }
+    val latestList = rememberUpdatedState(displayList)
+    val seqKey = "${selectedBook.id}_${WordRepository.normalizeFilter(filterType)}"
+
+    fun seqMark(id: Int) {                       // 记下位置：topicId + 它在列表里的下标（词被斩掉后用下标兜底）
+        seqCurId = id
+        prefs.encode("seq_id_$seqKey", id)
+        prefs.encode("seq_idx_$seqKey", latestList.value.indexOfFirst { it.topicId == id })
+    }
+    fun seqPause() {
+        seqJob.value?.cancel()
+        seqJob.value = null
+        seqOn = false
+        try { if (listPlayer.isPlaying) listPlayer.pause() } catch (_: Exception) {}
+        ttsRef.value?.stop()
+    }
+    fun seqStart(fromId: Int) {
+        seqJob.value?.cancel()
+        seqOn = true
+        seqJob.value = scope.launch {
+            var id = fromId
+            var idx = latestList.value.indexOfFirst { it.topicId == id }
+            while (true) {
+                val list = latestList.value
+                val i = list.indexOfFirst { it.topicId == id }.let { if (it >= 0) it else idx }
+                val w = list.getOrNull(i) ?: break
+                idx = i
+                seqMark(w.topicId)
+                playWordAwait(w)
+                delay(SEQ_GAP_MS)
+                // 读的过程中这个词可能被斩掉移出列表：那它原来的位置上就是下一个词
+                val after = latestList.value
+                val j = after.indexOfFirst { it.topicId == w.topicId }
+                val next = if (j >= 0) after.getOrNull(j + 1) else after.getOrNull(i)
+                if (next == null) {              // 读到末尾：位置清掉，下次从屏幕里第一个词读起
+                    seqCurId = null
+                    prefs.encode("seq_id_$seqKey", -1)
+                    break
+                }
+                id = next.topicId
+                if (j >= 0) idx = j + 1
+            }
+            seqOn = false
+            seqJob.value = null
+        }
+    }
+    // 换词书 / 列表 / 重载：停止朗读，恢复这个列表上次读到的位置（显示为「继续」）
+    LaunchedEffect(selectedBook, filterType, allWords) {
+        seqPause()
+        revealed.clear()
+        val saved = prefs.decodeInt("seq_id_$seqKey", -1)
+        seqCurId = when {
+            saved < 0 || baseList.isEmpty() -> null
+            baseList.any { it.topicId == saved } -> saved
+            else -> baseList.getOrNull(prefs.decodeInt("seq_idx_$seqKey", -1))?.topicId
+        }
+    }
+    // 离开页面（进闪卡 / 退后台 / 灭屏）时暂停
+    val stopTick = (context as? WordListActivity)?.stopTick?.intValue ?: 0
+    LaunchedEffect(stopTick) { if (stopTick > 0) seqPause() }
+    // 朗读期间保持屏幕常亮
+    DisposableEffect(seqOn) {
+        val window = (context as? android.app.Activity)?.window
+        if (seqOn) window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
+    }
+    // 正在读的词所在的行始终滚到列表正中
+    LaunchedEffect(seqCurId, seqOn, columns) {
+        val id = seqCurId
+        if (!seqOn || id == null) return@LaunchedEffect
+        val i = latestList.value.indexOfFirst { it.topicId == id }
+        if (i < 0) return@LaunchedEffect
+        val row = i / columns
+        val info = listState.layoutInfo
+        val rowH = info.visibleItemsInfo.firstOrNull { it.index == row }?.size
+            ?: info.visibleItemsInfo.firstOrNull()?.size ?: 0
+        val viewport = info.viewportEndOffset - info.viewportStartOffset
+        listState.animateScrollToItem(row, -((viewport - rowH) / 2).coerceAtLeast(0))
     }
 
     // ── 词书选择对话框 ──────────────────────────────────────────
@@ -405,6 +547,16 @@ fun WordListScreen() {
                     label    = { Text(filterLabel) },
                     modifier = Modifier.weight(1f),
                 )
+                TextButton(onClick = {
+                    if (seqOn) seqPause()
+                    else {
+                        val from = seqCurId?.takeIf { id -> displayList.any { it.topicId == id } }
+                            ?: displayList.getOrNull(listState.firstVisibleItemIndex * columns)?.topicId
+                        if (from != null) seqStart(from)
+                    }
+                }) {
+                    Text(if (seqOn) "❚❚ 暂停" else if (seqCurId != null) "▶ 继续" else "▶ 朗读")
+                }
                 TextButton(onClick = { editMode = !editMode }) {
                     Text(if (editMode) "完成" else "编辑")
                 }
@@ -446,13 +598,13 @@ fun WordListScreen() {
                             Text(if (searchQuery.isBlank()) "暂无单词" else "未找到匹配单词")
                         }
                     } else {
-                        val listState = rememberLazyListState()
+                        val rows = remember(displayList, columns) { displayList.chunked(columns) }
                         // 有已读单词时，滚动到第一个未读单词
                         LaunchedEffect(displayList, readTopicIds) {
                             if (readTopicIds.isNotEmpty()) {
                                 val firstUnreadIndex = displayList.indexOfFirst { it.topicId !in readTopicIds }
                                 if (firstUnreadIndex > 0) {
-                                    listState.scrollToItem(firstUnreadIndex)
+                                    listState.scrollToItem(firstUnreadIndex / columns)
                                 }
                             }
                         }
@@ -463,37 +615,61 @@ fun WordListScreen() {
                                     .padding(end = 28.dp),
                                 state = listState,
                             ) {
-                                itemsIndexed(displayList) { idx, word ->
-                                    val indexInBase = baseList.indexOf(word)
-                                    val isRead = readTopicIds.contains(word.topicId)
-                                    val crossBookCount = if (isUnmasteredView)
-                                        crossBookCounts[word.topicId] ?: 1 else 1
-                                    WordListItem(
-                                        word = word, index = idx + 1, isRead = isRead,
-                                        crossBookCount = crossBookCount,
-                                        editMode = editMode,
-                                        isUnmastered = isUnmasteredView,
-                                        onToggleMastered = {
-                                            val currentEffective = repository.effectiveMastered(
-                                                word.topicId, word.masteredInDb, overrides)
-                                            scope.launch {
-                                                repository.toggleMastered(word.topicId, currentEffective)
-                                            }
-                                            playWordPreview(word)
-                                        },
-                                        onRevealTranslationAndPlay = { playWordPreview(word) },
-                                        onWordClick = {
-                                            context.startActivity(
-                                                Intent(context, FlashCardActivity::class.java).apply {
-                                                    putExtra(FlashCardActivity.EXTRA_FILTER, filterType)
-                                                    putExtra(FlashCardActivity.EXTRA_START_INDEX,
-                                                        indexInBase.coerceAtLeast(0))
-                                                    putExtra(FlashCardActivity.EXTRA_BOOK_ID, selectedBook.id)
-                                                    putExtra(FlashCardActivity.EXTRA_CROSS_BOOK_FILTER, filterEnabled)
-                                                }
+                                itemsIndexed(rows) { rowIdx, rowWords ->
+                                    Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                                        rowWords.forEachIndexed { col, word ->
+                                            val idx = rowIdx * columns + col
+                                            val isRead = readTopicIds.contains(word.topicId)
+                                            val crossBookCount = if (isUnmasteredView)
+                                                crossBookCounts[word.topicId] ?: 1 else 1
+                                            WordGridCell(
+                                                word = word, index = idx + 1, isRead = isRead,
+                                                crossBookCount = crossBookCount,
+                                                editMode = editMode,
+                                                isUnmastered = isUnmasteredView,
+                                                translationVisible = revealed[word.topicId] == true,
+                                                reading = seqCurId == word.topicId,
+                                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                                onToggleMastered = {
+                                                    val currentEffective = repository.effectiveMastered(
+                                                        word.topicId, word.masteredInDb, overrides)
+                                                    scope.launch {
+                                                        repository.toggleMastered(word.topicId, currentEffective)
+                                                    }
+                                                    if (!seqOn) playWordPreview(word)   // 连读进行中不插播
+                                                },
+                                                onClick = {
+                                                    val id = word.topicId
+                                                    when {
+                                                        seqOn -> {                       // 朗读中：暂停并查看
+                                                            seqPause(); revealed[id] = true; seqMark(id)
+                                                        }
+                                                        seqCurId == id && revealed[id] == true -> {   // 停在这个词上再点：收起并续读
+                                                            revealed.remove(id); seqStart(id)
+                                                        }
+                                                        else -> {
+                                                            revealed[id] = true
+                                                            if (seqCurId != null) seqMark(id)   // 有朗读位置时把起点挪过来
+                                                            playWordPreview(word)
+                                                        }
+                                                    }
+                                                },
+                                                onLongClick = {
+                                                    val indexInBase = baseList.indexOf(word)
+                                                    context.startActivity(
+                                                        Intent(context, FlashCardActivity::class.java).apply {
+                                                            putExtra(FlashCardActivity.EXTRA_FILTER, filterType)
+                                                            putExtra(FlashCardActivity.EXTRA_START_INDEX,
+                                                                indexInBase.coerceAtLeast(0))
+                                                            putExtra(FlashCardActivity.EXTRA_BOOK_ID, selectedBook.id)
+                                                            putExtra(FlashCardActivity.EXTRA_CROSS_BOOK_FILTER, filterEnabled)
+                                                        }
+                                                    )
+                                                },
                                             )
                                         }
-                                    )
+                                        repeat(columns - rowWords.size) { Spacer(Modifier.weight(1f)) }
+                                    }
                                     HorizontalDivider()
                                 }
                             }
@@ -501,6 +677,7 @@ fun WordListScreen() {
                                 displayList = displayList,
                                 listState = listState,
                                 scope = scope,
+                                columns = columns,
                                 modifier = Modifier.align(Alignment.CenterEnd),
                             )
                         }
@@ -510,6 +687,9 @@ fun WordListScreen() {
         }
     }
 }
+
+/** 连续朗读时两个词之间的停顿（与网页 NEXT_GAP_MS 一致） */
+private const val SEQ_GAP_MS = 300L
 
 /** 右侧索引条：固定 A–Z + #；首字母按不区分大小写，非字母归入 # */
 private val ALPHABET_INDEX_LETTERS: List<Char> = ('A'..'Z').toList() + '#'
@@ -536,13 +716,15 @@ private fun FloatingAlphabetSidebar(
     listState: LazyListState,
     scope: kotlinx.coroutines.CoroutineScope,
     modifier: Modifier = Modifier,
+    /** 列表一行放几个词：LazyColumn 的 item 是「行」，单词下标 = 行号 × columns */
+    columns: Int = 1,
 ) {
     val letterToFirstIndex = remember(displayList) { buildLetterToFirstIndex(displayList) }
-    val highlightedLetter by remember(displayList, listState) {
+    val highlightedLetter by remember(displayList, listState, columns) {
         derivedStateOf {
             val idx = listState.layoutInfo.visibleItemsInfo.firstOrNull()?.index
                 ?: return@derivedStateOf null
-            displayList.getOrNull(idx)?.word?.let { bucketForWord(it) }
+            displayList.getOrNull(idx * columns)?.word?.let { bucketForWord(it) }
         }
     }
 
@@ -561,7 +743,7 @@ private fun FloatingAlphabetSidebar(
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.52f),
                     shape = RoundedCornerShape(12.dp),
                 )
-                .pointerInput(letterToFirstIndex, listState, scope, displayList) {
+                .pointerInput(letterToFirstIndex, listState, scope, displayList, columns) {
                     fun scrollAt(py: Float) {
                         val h = size.height.toFloat()
                         if (h <= 0f) return
@@ -570,11 +752,11 @@ private fun FloatingAlphabetSidebar(
                             (py / h * seg).toInt().coerceIn(0, seg - 1)
                         val ch = ALPHABET_INDEX_LETTERS[letterIdx]
                         val wi = letterToFirstIndex[ch] ?: return
-                        scope.launch { listState.scrollToItem(wi) }
+                        scope.launch { listState.scrollToItem(wi / columns) }
                     }
                     detectTapGestures(onTap = { off -> scrollAt(off.y) })
                 }
-                .pointerInput(letterToFirstIndex, listState, scope, displayList) {
+                .pointerInput(letterToFirstIndex, listState, scope, displayList, columns) {
                     fun scrollAt(py: Float) {
                         val h = size.height.toFloat()
                         if (h <= 0f) return
@@ -583,7 +765,7 @@ private fun FloatingAlphabetSidebar(
                             (py / h * seg).toInt().coerceIn(0, seg - 1)
                         val ch = ALPHABET_INDEX_LETTERS[letterIdx]
                         val wi = letterToFirstIndex[ch] ?: return
-                        scope.launch { listState.scrollToItem(wi) }
+                        scope.launch { listState.scrollToItem(wi / columns) }
                     }
                     detectVerticalDragGestures { change, _ ->
                         scrollAt(change.position.y)
@@ -684,23 +866,25 @@ private fun WordCellScaledText(
     }
 }
 
+/** 列表里的一格：上面单词，点开后释义在下面。单击 = 看释义 + 朗读（连读时是暂停 / 续读），长按 = 进闪卡。 */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun WordListItem(
+private fun WordGridCell(
     word: Word, index: Int, isRead: Boolean,
     crossBookCount: Int = 1,
     /** 编辑模式：右侧显示「斩」按钮 */
     editMode: Boolean = false,
     /** true = 当前条目在未斩列表；false = 已斩列表 */
     isUnmastered: Boolean = true,
+    translationVisible: Boolean,
+    /** 连续朗读读到 / 停在这个词：整格高亮 */
+    reading: Boolean,
+    modifier: Modifier = Modifier,
     /** 点击斩按钮：切换掌握状态 */
     onToggleMastered: () -> Unit = {},
-    /** 点击释义区域：首次显示翻译并播报；再次点击可重复播报 */
-    onRevealTranslationAndPlay: () -> Unit,
-    /** 点击左侧单词区域：进入闪卡 */
-    onWordClick: () -> Unit,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
 ) {
-    var translationVisible by remember(word.topicId) { mutableStateOf(false) }
-
     val wordColor = when (crossBookCount) {
         5    -> Color(0xFFFF5252) // 5 本词书都出现 → 亮红
         4    -> Color(0xFFE040FB) // 出现 4 次 → 亮紫
@@ -708,89 +892,71 @@ private fun WordListItem(
         2    -> Color(0xFF69F0AE) // 出现 2 次 → 薄荷绿
         else -> Color.Unspecified // 仅当前词书 → 默认白色
     }
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+    Box(
+        modifier = modifier
+            .heightIn(min = 64.dp)
+            .background(if (reading) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f) else Color.Transparent)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)
     ) {
-        // 左侧宽约条目 1/5（weight 1:4）：点击进闪卡
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .weight(1f)
-                .clickable(onClick = onWordClick),
-        ) {
-            if (isRead) {
-                Box(
+        Column(modifier = Modifier.fillMaxWidth().align(Alignment.CenterStart)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (isRead) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .background(
+                                color = Color(0xFF69F0AE),
+                                shape = RoundedCornerShape(2.dp)
+                            )
+                    )
+                    Spacer(Modifier.width(6.dp))
+                }
+                WordCellScaledText(
+                    text = word.word,
+                    color = wordColor,
                     modifier = Modifier
-                        .size(8.dp)
-                        .background(
-                            color = Color(0xFF69F0AE),
-                            shape = RoundedCornerShape(2.dp)
-                        )
+                        .weight(1f)
+                        .padding(end = 2.dp)
                 )
-                Spacer(Modifier.width(6.dp))
+                if (editMode) {
+                    Box(
+                        modifier = Modifier
+                            .clickable(onClick = onToggleMastered)
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = "斩",
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = (if (isUnmastered)
+                                MaterialTheme.colorScheme.error
+                            else
+                                MaterialTheme.colorScheme.onSurfaceVariant).copy(alpha = 0.50f),
+                            textDecoration = if (isUnmastered) null else TextDecoration.LineThrough,
+                        )
+                    }
+                }
             }
-            WordCellScaledText(
-                text = word.word,
-                color = wordColor,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(end = 2.dp)
-            )
-        }
-        // 右侧：默认隐藏释义；点击显示翻译（最多两行）并播报
-        // 序号悬浮在翻译上方（70% 透明度），编辑模式的斩按钮叠在序号上（50% 透明度）
-        Box(
-            modifier = Modifier
-                .weight(4f)
-                .clickable(onClick = {
-                    translationVisible = true
-                    onRevealTranslationAndPlay()
-                })
-                .heightIn(min = 64.dp)
-        ) {
             if (translationVisible) {
                 Text(
                     text = word.meanCn,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .align(Alignment.CenterStart),
-                    maxLines = 2,
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Text(
-                text = "$index",
-                fontSize = 9.sp,
-                lineHeight = 10.sp,
-                fontWeight = FontWeight.Normal,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.70f),
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-            )
-            if (editMode) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .fillMaxHeight()
-                        .clickable(onClick = onToggleMastered)
-                        .padding(horizontal = 5.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = "斩",
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = (if (isUnmastered)
-                            MaterialTheme.colorScheme.error
-                        else
-                            MaterialTheme.colorScheme.onSurfaceVariant).copy(alpha = 0.50f),
-                        textDecoration = if (isUnmastered) null else TextDecoration.LineThrough,
-                    )
-                }
-            }
         }
+        Text(
+            text = "$index",
+            fontSize = 9.sp,
+            lineHeight = 10.sp,
+            fontWeight = FontWeight.Normal,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.70f),
+            modifier = Modifier.align(Alignment.BottomEnd)
+        )
     }
 }

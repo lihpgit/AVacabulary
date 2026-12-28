@@ -55,6 +55,7 @@ body { font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue
   padding: 10px 8px 4px; cursor: pointer; min-width: 0; user-select: none; -webkit-user-select: none; }
 .wcell:hover { background: var(--hover); }
 .wcell.open { background: var(--open); }
+.wcell.reading { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 6px; }
 .w { --ws: clamp(24px, 2.7vw, 46px); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; min-width: 0;
   /* --n 是最长单段的估算宽度（em）；放不下时按格宽缩小，56px 留给斩按钮和间距 */
   font-size: max(13px, min(var(--ws), calc((100cqw - 56px) / var(--n, 6)))); }
@@ -130,7 +131,7 @@ body.show-all #story .zh { display: block; }
   <div class="seg" id="books" role="group" aria-label="词书"></div>
   <span class="sp"></span>
   <button id="storyBtn" class="tool" type="button" aria-pressed="false" hidden>阅读故事</button>
-  <button id="hoverBtn" class="tool" type="button" aria-pressed="false">悬停朗读：关</button>
+  <button id="seqBtn" class="tool" type="button" aria-pressed="false">▶ 朗读</button>
   <button id="themeBtn" class="tool" type="button">夜间模式</button>
   <button id="exportBtn" class="tool" type="button">导出改动</button>
   <button id="toggleAll" type="button">显示全部翻译</button>
@@ -248,33 +249,101 @@ function render() {
     frag.appendChild(row); rowEls.push(row);
   }
   listEl.appendChild(frag);
+  seqRestore();
 }
 
 // ── 交互 ──
 let player = null;
 
-function speak(text) {
+function speak(text, done) {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-US";
+    if (done) u.onend = u.onerror = done;
     speechSynthesis.speak(u);
-  } catch (e) {}
+  } catch (e) { if (done) done(); }
 }
 let playSeq = 0;
-function play(it) {
+function play(it, done) {                      // done：这个词读完（且期间没被别的朗读打断）时调用
   const seq = ++playSeq;
+  let finished = false;
+  const fin = () => { if (done && seq === playSeq && !finished) { finished = true; done(); } };
   try { speechSynthesis.cancel(); } catch (e) {}
-  if (!it.au) { if (player) player.pause(); return speak(it.w); }
+  if (!it.au) { if (player) player.pause(); return speak(it.w, fin); }
   if (!player) player = new Audio();
   player.pause();
   let spoken = false;
-  const fallback = () => { if (seq === playSeq && !spoken) { spoken = true; speak(it.w); } };
+  const fallback = () => { if (seq === playSeq && !spoken) { spoken = true; speak(it.w, fin); } };
   player.onerror = fallback;
+  player.onended = fin;
   player.src = it.au;
   const p = player.play();
   if (p && p.catch) p.catch(fallback);
 }
+
+// ── 连续朗读：点「朗读」从屏幕里第一个词读起，读一遍、停一下、接下一个；再点暂停 / 继续 ──
+// 朗读中点单词 = 暂停并展开它的释义；暂停时再点这个词（收起释义）= 从它接着读；点别的词只是把起点挪过去
+const NEXT_GAP_MS = 300;                       // 两个词之间的停顿
+const seqBtn = document.getElementById("seqBtn");
+let seqOn = false, seqCur = null, seqTimer = null;   // seqCur：读到 / 停在哪个词（格子 id），null = 没在连读
+function seqIcon() {
+  seqBtn.textContent = seqOn ? "❚❚ 暂停" : seqCur != null ? "▶ 继续" : "▶ 朗读";
+  seqBtn.setAttribute("aria-pressed", seqOn);
+}
+function seqMark(id) {
+  const old = cellsById.get(seqCur);
+  if (old) old.wc.classList.remove("reading");
+  seqCur = id;
+  const c = cellsById.get(id);
+  if (c) { c.wc.classList.add("reading"); store.set(seqKey(), JSON.stringify({ id: id, w: keyOf(c.g) })); }
+}
+// 每个「状态 + 词书」各记一个读到的位置；重新打开 / 切回来时恢复成「暂停在这个词上」，点「继续」接着读
+const seqKey = () => "wordlist_seq_" + view.state + "_" + (view.book < 0 ? "all" : BOOKS[view.book]);
+function seqRestore() {
+  if (storyOpen || seqCur != null) return;
+  let a = null;
+  try { a = JSON.parse(store.get(seqKey())); } catch (e) {}
+  if (!a) return;
+  // 那个词已经不在这个列表里（斩掉后重新导出）：落到按字母顺序紧随其后的词
+  const g = cellsById.has(a.id) ? cellsById.get(a.id).g : shown.find(x => keyOf(x) >= a.w);
+  if (g) { seqMark(g.id); seqIcon(); }
+}
+function seqPause() {
+  seqOn = false;
+  clearTimeout(seqTimer);
+  playSeq++;                                  // 让正在读的那个词的回调作废
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (player) player.pause();
+  seqIcon();
+}
+function seqReset() { seqMark(null); seqPause(); }
+function seqCenter(el) {                       // 可视区 = 顶栏以下；已经在正中附近就不动，免得同一行的词来回抖
+  const r = el.getBoundingClientRect(), top = barH();
+  const d = r.top + r.height / 2 - (top + (innerHeight - top) / 2);
+  if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: "smooth" });
+}
+function seqPlay(id, auto) {
+  const c = cellsById.get(id);
+  if (!c) return seqReset();
+  clearTimeout(seqTimer);
+  seqOn = true;
+  seqMark(id);
+  seqIcon();
+  seqCenter(c.wc);                            // 正在读的词始终滚到可视区正中
+  play(c.g, () => {
+    seqTimer = setTimeout(() => {
+      const n = shown[shown.findIndex(g => g.id === id) + 1];
+      if (n) seqPlay(n.id, true); else { store.set(seqKey(), ""); seqReset(); }   // 读到末尾：结束，位置清掉，下次从头
+    }, NEXT_GAP_MS);
+  });
+}
+seqBtn.addEventListener("click", () => {
+  if (seqOn) return seqPause();
+  if (seqCur != null && cellsById.has(seqCur)) return seqPlay(seqCur, true);
+  const row = rowEls.find(r => r.getBoundingClientRect().bottom > barH() + 8) || rowEls[0];
+  if (row) seqPlay(row._first.id, false);
+});
 
 listEl.addEventListener("click", e => {
   const wc = e.target.closest(".wcell");
@@ -286,11 +355,15 @@ listEl.addEventListener("click", e => {
     return;
   }
   const c = cellsById.get(id);
-  const open = !wc.classList.contains("open");
+  const wasOn = seqOn, wasCur = seqCur === id;
+  const open = wasOn || !wc.classList.contains("open");   // 朗读中点词：只展开，不收起
+  if (wasOn) seqPause();
+  if (seqCur != null) seqMark(id);
   wc.classList.toggle("open", open);
   if (open) openIds.add(id); else openIds.delete(id);
   c.tc.classList.toggle("open", open);
   c.row.classList.toggle("has-open", !!c.row.querySelector(".wcell.open"));
+  if (!wasOn && wasCur && !open) seqPlay(id, false);      // 暂停在这个词上，再点一次：从它接着读
 });
 
 // ── 斩：单词留在原位变灰，切换分类或重新打开后才移走 ──
@@ -306,8 +379,7 @@ function toggleZan(g, wc) {
   wc.classList.toggle("moved", stateOf(g.list[0]) !== view.state);
   renderBar();
   renderExport();
-  clearTimeout(hoverTimer);                   // 点击已经读过，悬停计时不再重复读
-  play(g);
+  if (!seqOn) play(g);                        // 连读进行中不插播，免得打断
 }
 
 const exportBtn = document.getElementById("exportBtn");
@@ -327,35 +399,7 @@ exportBtn.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-// ── 悬停朗读：浏览器要求先有一次点击才允许出声，所以每次打开默认关 ──
-const HOVER_MS = 900;
-const SILENCE = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
-const hoverBtn = document.getElementById("hoverBtn");
-let hoverOn = false, hoverCell = null, hoverTimer = null;
-hoverBtn.addEventListener("click", () => {
-  hoverOn = !hoverOn;
-  hoverBtn.setAttribute("aria-pressed", hoverOn);
-  hoverBtn.textContent = "悬停朗读：" + (hoverOn ? "开" : "关");
-  clearTimeout(hoverTimer);
-  if (hoverOn) {                              // 在点击手势里解锁播放
-    if (!player) player = new Audio();
-    playSeq++;
-    player.onerror = null;
-    player.src = SILENCE;
-    const p = player.play();
-    if (p && p.catch) p.catch(() => {});
-  }
-});
-function hoverTo(cell) {
-  if (cell === hoverCell) return;             // 在同一格内移动不重复播
-  hoverCell = cell;
-  clearTimeout(hoverTimer);
-  if (cell && hoverOn && !paraBusy()) hoverTimer = setTimeout(() => play(cell.dataset.k ? wordByKey().get(cell.dataset.k) : cellsById.get(Number(cell.dataset.id)).g), HOVER_MS);
-}
-listEl.addEventListener("mouseover", e => hoverTo(e.target.closest(".wcell")));
-listEl.addEventListener("mouseleave", () => hoverTo(null));
-
-// ── 故事：当前「词书 + 状态」有故事时显示按钮；目标词悬停朗读，点击弹出释义 3 秒 ──
+// ── 故事：当前「词书 + 状态」有故事时显示按钮；点正文里的词朗读一遍并弹出释义 3 秒 ──
 const storyEl = document.getElementById("story");
 const storyBtn = document.getElementById("storyBtn");
 const popEl = document.getElementById("pop");
@@ -403,6 +447,8 @@ function renderStory() {
   azEl.hidden = storyOpen;
   document.getElementById("trFab").hidden = !storyOpen;
   readBtn.hidden = !storyOpen;
+  seqReset();                                 // 换视图 / 进出故事：连续朗读结束
+  seqBtn.hidden = storyOpen;
   restoreRead();
   fsFab.hidden = !storyOpen;
   hidePop();
@@ -485,7 +531,7 @@ tocEl.addEventListener("click", e => {
 });
 document.addEventListener("click", e => { if (!tocEl.hidden && !e.target.closest("#toc, #prog")) closeToc(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeToc(); });
-// ── 段落朗读：独立播放器，播完自动接下一段（跨章节一直读到全篇结束）；播放期间悬停朗读让路 ──
+// ── 段落朗读：独立播放器，播完自动接下一段（跨章节一直读到全篇结束）；播放期间单词朗读让路 ──
 let paraPlayer = null, paraEl = null;
 const paraBusy = () => !!paraEl && !paraPlayer.paused;
 const readBtn = document.getElementById("readBtn");
@@ -549,9 +595,7 @@ function playPara(p, auto, from) {            // from：从这段音频的第几
     paraPlayer.addEventListener("timeupdate", updateSent);
     paraPlayer.addEventListener("seeked", updateSent);
   }
-  playSeq++; clearTimeout(hoverTimer);        // 停掉正在读的单词
-  try { speechSynthesis.cancel(); } catch (e) {}
-  if (player) player.pause();
+  seqPause();                                 // 停掉正在读的单词
   const same = p === paraEl && paraPlayer.readyState > 0;   // 还是这一段：不重新加载，直接跳
   setPara(p);
   if (!same) paraPlayer.src = p.dataset.au;
@@ -642,6 +686,7 @@ storyBtn.addEventListener("click", () => {
   store.set("story_open", storyOpen ? "1" : "0");
   renderStory();
   restoreView();                              // 回到这一边上次看到的地方
+  seqRestore();
 });
 
 function hidePop() { clearTimeout(popTimer); popEl.hidden = true; }
@@ -659,7 +704,10 @@ storyEl.addEventListener("click", e => {
   const pa = e.target.closest(".pa");
   if (pa) return togglePara(pa.parentElement);
   const el = e.target.closest(".tw, .lw");
-  if (el) showPop(el);
+  if (el) {
+    showPop(el);
+    if (!paraBusy()) play(wordByKey().get(el.dataset.k));   // 段落朗读进行中不插播，下面会跳回句首重读
+  }
   replaySentence(e);
 });
 // 朗读进行中点正文里的词：跳回这句话的开头重读，然后照常往下读（没在朗读时不动，只弹释义）
@@ -681,8 +729,6 @@ function replaySentence(e) {
   for (const [c, sec] of JSON.parse(p.dataset.st)) { if (c <= off) t = sec; else break; }
   playPara(p, false, t);
 }
-storyEl.addEventListener("mouseover", e => hoverTo(e.target.closest(".tw, .lw")));
-storyEl.addEventListener("mouseleave", () => hoverTo(null));
 window.addEventListener("scroll", hidePop, { passive: true });
 
 // ── A–Z 索引 ──

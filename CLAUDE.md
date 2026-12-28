@@ -166,8 +166,9 @@ WordListActivity 和 FlashCardActivity 都用这同一个模式。
 - **默认词书**：中考（ZHONGKAO）
 - **列表选择**：单个 FilterChip + 3 选项弹窗（未斩 / 已斩 / 不认识，各带数量），选择存 `filter_type`（旧值进入时 `normalizeFilter` 归一化）
 - **编辑模式**：点"编辑"按钮，每条目右侧出现"斩"按钮（未斩=红色 / 已斩=灰色中划线），点击切换掌握状态并朗读单词，切换 tab/词书自动退出编辑模式
-- **单词区（左 1/5）**：点击进入闪卡，从对应索引位置开始
-- **释义区（右 4/5）**：点击显示翻译并朗读（zpk 音频优先，TTS 兜底）
+- **多列格子**：`LazyColumn` 的 item 是「行」（`displayList.chunked(columns)`），`columns = ((screenWidthDp - 28) / 140).coerceIn(1, 4)`，手机一般 2 列。凡是拿单词下标去滚列表的地方都要 `/ columns`（首个未读词、`FloatingAlphabetSidebar(columns = ..)`）。格子是 `WordGridCell`：上面单词，释义点开后在下面（展开状态提在屏幕级 `revealed` 里）。
+- **单击格子**：显示翻译并朗读（zpk 音频优先，TTS 兜底）；**长按**：进入闪卡，从对应索引位置开始
+- **连续朗读**（规则与桌面版网页 `wordlist_template.html` 的 `seq*` 一致）：筛选行的「▶ 朗读 / ❚❚ 暂停 / ▶ 继续」。`seqStart` 起一个协程逐词 `playWordAwait`（读完才返回）+ `SEQ_GAP_MS`（300ms）停顿；`seqCurId` 是读到 / 停在的 topicId，那一格高亮，朗读时所在行用 `animateScrollToItem` 保持在列表正中。朗读中点词 = 暂停并展开；停在这个词上再点（已展开）= 收起并从它续读；点别的词只挪起点。位置存 `word_list_prefs` 的 `seq_id_{bookId}_{filter}` / `seq_idx_..`（词被斩掉后按下标兜底），读到末尾清掉。只做前台：`onStop`（`WordListActivity.stopTick`）暂停，朗读期间 `FLAG_KEEP_SCREEN_ON`；连读进行中点「斩」不插播。
 - **已读标记**：绿色小方块，闪卡浏览后自动标记，轮次结束时清空
 - **跨词书颜色**（出现在 N 本词书中）：
   - 5本 → `0xFFFF5252`（亮红）
@@ -262,7 +263,7 @@ Compose Multiplatform 桌面版，只做**语境猜词**（无列表/闪卡）�
 | `DesktopAudio.kt` | `afplay` 播放 + `afconvert` 解码；每段前拼 250ms 静音防「吞头」 |
 | `DesktopPrefs.kt` | 单 JSON 文件 `mac_data/prefs.json` 持久化 |
 | `SyncJson.kt` | 与 Android `exportProgress/importProgress` 对齐（`overrides` + `notRecognized` 互通） |
-| `HtmlExporter.kt` | `./gradlew :desktop:exportHtml`：导出单词速览离线 HTML + 音频到 `mac_data/wordlist/`；模板 `src/main/resources/wordlist_template.html`；页面内切换未斩/已斩与词书、悬停朗读、斩、A–Z；音频在 `html_audio/`；生成前合并 `~/Downloads/wordlist-changes*.json` 进 `prefs.json`（按词记录在 `mac_data/html_sync.json`）；故事正文在 `resources/wordlist_stories.json`（`**word**` / `**变形|原形**` 标注目标词）；段落朗读音频由 `desktop/story_src/tts.py`（edge-tts，`--verify` 回听校验）生成到 `mac_data/story_audio/<sha1 前16位>.mp3`，导出时拷到 `wordlist/story_audio/` 并给每章注入 `au` 数组，`storyAudioName` 的 hash 规则须与 `tts.py` 的 `plain`/`name_of` 一致；参数 `-Pcolumns`/`-PchangesDir` |
+| `HtmlExporter.kt` | `./gradlew :desktop:exportHtml`：导出单词速览离线 HTML + 音频到 `mac_data/wordlist/`；模板 `src/main/resources/wordlist_template.html`；页面内切换未斩/已斩与词书、点击连续朗读（朗读/暂停，点词暂停、再点续读）、斩、A–Z；音频在 `html_audio/`；生成前合并 `~/Downloads/wordlist-changes*.json` 进 `prefs.json`（按词记录在 `mac_data/html_sync.json`）；故事正文在 `resources/wordlist_stories.json`（`**word**` / `**变形|原形**` 标注目标词）；段落朗读音频由 `desktop/story_src/tts.py`（edge-tts，`--verify` 回听校验）生成到 `mac_data/story_audio/<sha1 前16位>.mp3`，导出时拷到 `wordlist/story_audio/` 并给每章注入 `au` 数组，`storyAudioName` 的 hash 规则须与 `tts.py` 的 `plain`/`name_of` 一致；参数 `-Pcolumns`/`-PchangesDir` |
 
 **与 Android 的对应：**
 - 过滤视图用 `Int filterMode`（`FILTER_UNMASTERED`/`FILTER_MASTERED`/`FILTER_UNKNOWN` = 0/1/2），顶栏 3 选项下拉；旧 `filter_mode=3` 经 `normalizeFilterMode` 归一化为 2。
