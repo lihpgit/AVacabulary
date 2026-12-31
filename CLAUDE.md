@@ -208,7 +208,7 @@ WordListActivity 和 FlashCardActivity 都用这同一个模式。
 - **素材打包**：`app/build.gradle.kts` 的 `prepareStoryAssets`（`Sync`，挂在 `preBuild` 前）把两者同步到 `app/build/generated/storyAssets/story/`，作为额外 assets 目录进 APK → `assets/story/wordlist_stories.json`、`assets/story/audio/<hash>.mp3`。**续写故事后要重新打包安装才能看到新章节**；音频缺失不会让构建失败，只是那一段没有播放按钮。
 - **解析与命名在 `core/Story.kt`**（`parseStories` / `storyTokens` / `storyAudioName` / `lemmaCandidates`），桌面 `HtmlExporter` 也用同一个 `storyAudioName`；Python 侧 `tts.py` 的 `plain`/`name_of` 须保持一致。
 - **播放架构**：`StoryPlaybackService` 持有 ExoPlayer，整篇故事是一个播放列表（一段一个 `MediaItem`，`mediaId = "<book>|<state>|<flat 段落序号>"`，URI 为 `asset:///story/audio/..`），由播放器自己接续下一段，所以灭屏/退后台不依赖界面。`StoryActivity` 只通过 `MediaController` 发指令、听 `onMediaItemTransition`/`onIsPlayingChanged`。音频焦点、拔耳机暂停、唤醒锁都交给 ExoPlayer（`setAudioAttributes(.., true)` / `setHandleAudioBecomingNoisy` / `WAKE_MODE_LOCAL`）。
-- 页面：顶栏切换故事（中考/高考）、「目录」跳章、「译文」开关；段落前 ▶ 从该段开始播，正在播的段落高亮并自动滚入屏幕；底部播放条：上一段 / 播放暂停 / 下一段 / 倍速（0.8/1.0/1.2）。点单词弹释义（`WordRepository.loadDictionary()`，全词书只读查词，不动 `loadState`）。
+- 页面：顶栏切换故事（中考/高考）、「目录」跳章、「译文」开关；段落前 ▶ 从该段开始播，正在播的段落高亮并自动滚入屏幕；底部播放条：上一段 / 播放暂停 / 下一段 / 倍速（0.8/0.9/1.0/1.1）。点单词弹释义（`WordRepository.loadDictionary()`，全词书只读查词，不动 `loadState`）。
 - MMKV `story_prefs`：`story_idx`、`show_zh`、`speed`、`pos_<book>|<state>`（上次播到的段落）。
 - 清单：`FOREGROUND_SERVICE_MEDIA_PLAYBACK` + service `foregroundServiceType="mediaPlayback"`；`gradle.properties` 里 `android.jetifier.ignorelist=media3`（不让 Jetifier 改写 Media3）。
 

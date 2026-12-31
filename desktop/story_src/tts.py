@@ -1,7 +1,7 @@
 # 给 resources/wordlist_stories.json 的每一段生成朗读音频（edge-tts），并可回听校验。
 # 环境（一次）：python3 -m venv desktop/story_src/.venv && desktop/story_src/.venv/bin/pip install edge-tts faster-whisper
 # 用法：desktop/story_src/.venv/bin/python desktop/story_src/tts.py [--verify] [--force] [--data=目录]
-#   默认只生成缺失的段落（增量），并清理不再被引用的旧文件；--force 全部重来（换音色时用）
+#   默认只生成缺失的段落（增量，音色或输出格式 FORMAT 变了的也会重做），并清理不再被引用的旧文件；--force 全部重来
 #   --verify  用 faster-whisper 转写后与原文逐词比对，结果记入 manifest.json；另列出多音词位置供人工听
 #   --align   用 faster-whisper 的逐词时间戳算出每句话在音频里的起点，写入 sentences.json（增量；--realign 全部重算）
 #             页面用它实现「朗读时点一个词 → 跳回这句话的开头重读」；改了文字、重新生成音频后要再跑一次
@@ -10,6 +10,9 @@
 import asyncio, difflib, hashlib, json, os, re, subprocess, sys
 
 VOICE = 'en-US-AvaNeural'
+# 输出格式：edge-tts 库里写死 24kHz/48kbps，这里在请求发出前替换成 96kbps（免费接口的上限；48kHz 的格式会被拒绝）
+FORMAT = 'audio-24khz-96kbitrate-mono-mp3'
+LIB_FORMAT = 'audio-24khz-48kbitrate-mono-mp3'
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'desktop/src/main/resources/wordlist_stories.json')
 opts = dict(a.lstrip('-').partition('=')[::2] for a in sys.argv[1:])
@@ -27,6 +30,10 @@ estimate moderate elaborate alternate appropriate deliberate duplicate associate
 
 def plain(p):  # 与 HtmlExporter.kt 的 storyPlain 保持一致
     return re.sub(r'\*\*([^*|]+)(?:\|[^*]+)?\*\*', r'\1', p)
+
+
+def speak(text):  # 送去合成的文字：话被打断时写的「 -"」会被念成 dash，换成破折号（只影响读法，不影响文件名）
+    return re.sub(r'\s-(?=["”’])', '—', text)
 
 
 def name_of(text):  # 与 HtmlExporter.kt 的 storyAudioName 保持一致
@@ -105,19 +112,53 @@ def align(model, text, path):
 
 
 def duration(f):
-    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f],
-                       capture_output=True, text=True)
-    return round(float(r.stdout.strip() or 0), 2)
+    try:
+        r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f],
+                           capture_output=True, text=True)
+        return round(float(r.stdout.strip() or 0), 2)
+    except FileNotFoundError:                 # 没装 ffmpeg（Windows 上常见）：用 faster-whisper 自带的 PyAV 读时长
+        import av
+        with av.open(f) as c:
+            return round(float(c.duration or 0) / av.time_base, 2)
+
+
+def whisper_model():
+    """faster-whisper 的解码还在传 PyAV 新版已删掉的 metadata_errors 参数：包一层丢掉它，新旧 PyAV 都能跑。"""
+    import av
+    from faster_whisper import WhisperModel
+    if not getattr(av.open, '_story_compat', False):
+        orig = av.open
+
+        def av_open(*a, metadata_errors=None, **k):
+            try:
+                return orig(*a, metadata_errors=metadata_errors, **k) if metadata_errors else orig(*a, **k)
+            except TypeError:
+                return orig(*a, **k)
+        av_open._story_compat = True
+        av.open = av_open
+    return WhisperModel(opts.get('model') or 'small.en', device='cpu', compute_type='int8')
+
+
+def use_format():
+    import aiohttp
+    if FORMAT == LIB_FORMAT or getattr(aiohttp.ClientWebSocketResponse, '_story_fmt', False): return
+    send = aiohttp.ClientWebSocketResponse.send_str
+
+    async def send_str(self, data, *a, **k):
+        return await send(self, data.replace(LIB_FORMAT, FORMAT), *a, **k)
+    aiohttp.ClientWebSocketResponse.send_str = send_str
+    aiohttp.ClientWebSocketResponse._story_fmt = True
 
 
 async def synth(text, path):
     import edge_tts
+    use_format()
     for attempt in range(8):  # 接口偶尔连续重置连接，退避久一点
         try:
             tmp = path + '.part'
             # aiohttp 默认不读环境变量里的代理，直连容易被重置，这里显式带上
             proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy') or None
-            await edge_tts.Communicate(text, VOICE, proxy=proxy).save(tmp)
+            await edge_tts.Communicate(speak(text), VOICE, proxy=proxy).save(tmp)
             if os.path.getsize(tmp) < 1000: raise RuntimeError('音频过小')
             os.replace(tmp, path)
             return
@@ -142,9 +183,10 @@ def main():
     for where, text in paras:
         n = name_of(text)
         f = os.path.join(OUT, n)
-        if 'force' not in opts and os.path.exists(f) and manifest.get(n, {}).get('voice') == VOICE: continue
+        old = manifest.get(n, {})                                    # 没记 fmt 的是旧的 48kbps 文件
+        if 'force' not in opts and os.path.exists(f) and old.get('voice') == VOICE and old.get('fmt', LIB_FORMAT) == FORMAT: continue
         asyncio.run(synth(text, f))
-        manifest[n] = {'voice': VOICE, 'where': where, 'dur': duration(f), 'words': len(words(text))}
+        manifest[n] = {'voice': VOICE, 'fmt': FORMAT, 'where': where, 'dur': duration(f), 'words': len(words(text))}
         made += 1
         print('生成', where, manifest[n]['dur'], 's')
         json.dump(manifest, open(MANIFEST, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -153,8 +195,7 @@ def main():
     manifest = {k: v for k, v in manifest.items() if k in wanted}
 
     if 'verify' in opts:
-        from faster_whisper import WhisperModel
-        model = WhisperModel(opts.get('model') or 'small.en', device='cpu', compute_type='int8')
+        model = whisper_model()
         for where, text in paras:
             n = name_of(text)
             if manifest[n].get('verify') == 'ok' and 'reverify' not in opts: continue
@@ -175,8 +216,7 @@ def main():
             if hit: print('  ', where, name_of(text), ', '.join(hit))
 
     if 'align' in opts or 'realign' in opts:
-        from faster_whisper import WhisperModel
-        model = WhisperModel(opts.get('model') or 'small.en', device='cpu', compute_type='int8')
+        model = whisper_model()
         sent = json.load(open(SENTENCES, encoding='utf-8')) if os.path.exists(SENTENCES) and 'realign' not in opts else {}
         sent = {k: v for k, v in sent.items() if k in wanted}
         todo = [(w, t) for w, t in paras if name_of(t) not in sent and os.path.exists(os.path.join(OUT, name_of(t)))]

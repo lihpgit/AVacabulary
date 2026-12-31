@@ -97,7 +97,7 @@ class StoryActivity : ComponentActivity() {
 private const val ASSET_JSON = "story/wordlist_stories.json"
 private const val ASSET_AUDIO_DIR = "story/audio"
 private const val PREFS = "story_prefs"
-private val SPEEDS = floatArrayOf(0.8f, 1.0f, 1.2f)
+private val SPEEDS = floatArrayOf(0.8f, 0.9f, 1.0f, 1.1f)
 
 /** 列表里的一行：章标题，或一个段落（flat = 该故事内跨章连续的段落序号）。 */
 private sealed interface StoryRow {
@@ -130,7 +130,10 @@ private fun StoryScreen(onBack: () -> Unit) {
 
     var storyIdx by remember { mutableIntStateOf(prefs.decodeInt("story_idx", 0)) }
     var showZh by remember { mutableStateOf(prefs.decodeBool("show_zh", false)) }
-    var speed by remember { mutableFloatStateOf(prefs.decodeFloat("speed", 1.0f)) }
+    // 档位改过：存的旧值（如 1.2）不在档位里时取最接近的一档
+    var speed by remember {
+        mutableFloatStateOf(prefs.decodeFloat("speed", 1.0f).let { s -> SPEEDS.minByOrNull { kotlin.math.abs(it - s) } ?: 1.0f })
+    }
 
     var controller by remember { mutableStateOf<MediaController?>(null) }
     var isPlaying by remember { mutableStateOf(false) }

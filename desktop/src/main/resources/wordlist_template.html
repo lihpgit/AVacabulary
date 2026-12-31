@@ -85,10 +85,11 @@ body.show-all #story .zh { display: block; }
 .pa { font: inherit; font-size: .5em; width: 2.2em; height: 2.2em; margin-right: .7em; padding: 0; vertical-align: .25em;
   border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--sub); cursor: pointer; }
 .pa:hover, p.playing .pa { border-color: var(--accent); color: var(--accent); }
-#trFab, #fsFab, #readBtn { position: fixed; right: 28px; bottom: 28px; z-index: 15; font: inherit; font-size: 16px; padding: 12px 20px;
+#trFab, #fsFab, #spFab, #readBtn { position: fixed; right: 28px; bottom: 28px; z-index: 15; font: inherit; font-size: 16px; padding: 12px 20px;
   border-radius: 999px; border: 1px solid var(--line); background: var(--bar); backdrop-filter: blur(8px); color: var(--fg);
   box-shadow: 0 4px 18px rgba(0,0,0,.25); opacity: .5; cursor: pointer; transition: opacity .15s; }
 #fsFab { bottom: 84px; }
+#spFab { bottom: 140px; }
 #prog { position: fixed; right: 28px; top: calc(var(--bar-h, 60px) + 10px); z-index: 15; font-size: 14px; padding: 6px 14px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--bar); backdrop-filter: blur(8px); color: var(--fg); opacity: .8; cursor: pointer;
   font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -101,10 +102,10 @@ body.show-all #story .zh { display: block; }
   border: 0; border-radius: 8px; background: transparent; color: var(--fg); cursor: pointer; }
 #toc button:hover { background: var(--hover); }
 #toc button[aria-current="true"] { background: var(--open); color: var(--accent); font-weight: 600; }
-#readBtn { bottom: 140px; font-size: 24px; padding: 18px 30px; opacity: 1; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#readBtn { bottom: 196px; font-size: 24px; padding: 18px 30px; opacity: 1; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 #readBtn:hover { opacity: .5; }             /* 与另外两个悬浮按钮相反：平时不透明，鼠标移上去变半透明 */
 #readBtn.drag { cursor: grabbing; transition: none; }
-#trFab:hover, #fsFab:hover { opacity: 1; }
+#trFab:hover, #fsFab:hover, #spFab:hover { opacity: 1; }
 .tw { font-weight: 800; color: var(--accent); cursor: pointer; border-bottom: 2px solid transparent; }
 .tw:hover { border-bottom-color: var(--accent); }
 .lw { cursor: pointer; }
@@ -140,6 +141,7 @@ body.show-all #story .zh { display: block; }
 <div id="pop" hidden></div>
 <button id="trFab" type="button" hidden>显示翻译</button>
 <button id="fsFab" type="button" hidden>字号：中</button>
+<button id="spFab" type="button" hidden>语速：1.0×</button>
 <button id="prog" type="button" aria-expanded="false" title="点击展开目录" hidden></button>
 <div id="toc" hidden></div>
 <button id="readBtn" type="button" hidden>▶ 朗读</button>
@@ -451,6 +453,7 @@ function renderStory() {
   seqBtn.hidden = storyOpen;
   restoreRead();
   fsFab.hidden = !storyOpen;
+  spFab.hidden = !storyOpen;
   hidePop();
   stopPara();
   if (!storyOpen) { storyEl.textContent = ""; progParas = []; updateProg(); return; }
@@ -588,6 +591,7 @@ function nextPara(p) {                         // 下一个有音频的段落，
 function playPara(p, auto, from) {            // from：从这段音频的第几秒开始（点词跳回句首时用）
   if (!paraPlayer) {
     paraPlayer = new Audio();
+    applySp();
     paraPlayer.addEventListener("ended", () => { const n = paraEl && nextPara(paraEl); if (n) playPara(n, true); else setPara(null); });
     paraPlayer.addEventListener("error", () => setPara(null));
     paraPlayer.addEventListener("play", paraIcon);
@@ -630,6 +634,23 @@ fsFab.addEventListener("click", () => {
   store.set("story_fs", String(fsIdx));
   applyFs();
   if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+});
+// ── 故事朗读语速：悬浮按钮在几档之间循环，记住选择；朗读中切换立即生效 ──
+const spFab = document.getElementById("spFab");
+const SP_STEPS = [0.8, 0.9, 1, 1.1];
+let spIdx = SP_STEPS.indexOf(parseFloat(store.get("story_speed") ?? "1"));
+if (spIdx < 0) spIdx = SP_STEPS.indexOf(1);
+function applySp() {
+  spFab.textContent = "语速：" + SP_STEPS[spIdx].toFixed(1) + "×";
+  if (!paraPlayer) return;
+  paraPlayer.defaultPlaybackRate = SP_STEPS[spIdx];   // 换段（重设 src）时播放器会回到默认速度，所以默认值也要改
+  paraPlayer.playbackRate = SP_STEPS[spIdx];
+}
+applySp();
+spFab.addEventListener("click", () => {
+  spIdx = (spIdx + 1) % SP_STEPS.length;
+  store.set("story_speed", String(SP_STEPS[spIdx]));
+  applySp();
 });
 // 朗读开关是悬浮按钮，可以拖到任意位置（记住位置）；拖动超过几像素就不算点击
 let readDrag = null, readDragged = false;
