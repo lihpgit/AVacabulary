@@ -701,8 +701,17 @@ document.addEventListener("keydown", e => {
   e.preventDefault();
   if (!e.repeat) readBtn.click();
 });
+// 故事页里点鼠标右键 = 暂停 / 继续朗读，同空格，不弹浏览器的右键菜单。
+// 仍要菜单时：先选中文字再右键（复制 / 查词），或按住 Shift / Alt 右键；输入框里照常弹
+document.addEventListener("contextmenu", e => {
+  if (!storyOpen || e.shiftKey || e.altKey) return;
+  if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (String(getSelection()).trim()) return;
+  e.preventDefault();
+  readBtn.click();
+});
 storyBtn.addEventListener("click", () => {
-  savePos();                                  // 记下离开的那一边（单词列表 / 故事）的位置
+  savePos();                                 // 记下离开的那一边（单词列表 / 故事）的位置
   storyOpen = !storyOpen;
   store.set("story_open", storyOpen ? "1" : "0");
   renderStory();
