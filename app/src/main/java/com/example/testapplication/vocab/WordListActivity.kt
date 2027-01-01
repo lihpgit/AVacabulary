@@ -35,6 +35,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.lazy.LazyListState
@@ -915,9 +917,13 @@ private fun WordGridCell(
                 WordCellScaledText(
                     text = word.word,
                     color = wordColor,
+                    // 固定高度：行用了 height(IntrinsicSize.Min)，而 WordCellScaledText 是 BoxWithConstraints
+                    // （SubcomposeLayout），不支持固有尺寸查询；给定高度后查询在这里直接返回，不再下探。
                     modifier = Modifier
                         .weight(1f)
                         .padding(end = 2.dp)
+                        .height(with(LocalDensity.current) { 30.sp.toDp() })
+                        .wrapContentHeight()
                 )
                 if (editMode) {
                     Box(
